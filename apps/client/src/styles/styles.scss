@@ -1,0 +1,13 @@
+// importing tailwindcss
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+// regular style toast
+@import "ngx-toastr/toastr";
+
+// project main style
+@import "./app";
+
+// project tailwind theme
+@import "./components/theme.scss";
