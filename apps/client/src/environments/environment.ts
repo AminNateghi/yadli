@@ -1,8 +1,6 @@
-import { Environment } from "src/app/shared/classes/environment";
-import packageInfo from './../../package.json';
+import { Environment } from '../app/shared/interfaces/environment';
 
 export const environment: Environment = {
   production: false,
-  appVersion: packageInfo.version + '-dev',
-  apiUrl: 'http://localhost:3000'
+  apiUrl: 'http://localhost:3000/api'
 };

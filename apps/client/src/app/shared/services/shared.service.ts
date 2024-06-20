@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Toolbar } from '../classes/toolbar';
+import { Toolbar } from '../interfaces/toolbar';
 
 @Injectable({ providedIn: 'root' })
 export class SharedService {
