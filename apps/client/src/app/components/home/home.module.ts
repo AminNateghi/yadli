@@ -3,10 +3,10 @@ import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 import { HomeComponent } from './home.component';
-import { VehicleService } from '@app/shared/services/vehicle.service';
-import { LoadingModule } from '@app/shared/modules/loading/loading.module';
-import { YlVehicleBoxModule } from '@app/shared/modules/yl-vehicle-box/vehicle-box.module';
-import { YlSliderModule } from '@app/shared/modules/yl-slider/slider.module';
+import { LoadingModule } from '../../shared/modules/loading/loading.module';
+import { YlSliderModule } from '../../shared/modules/yl-slider/slider.module';
+import { YlVehicleBoxModule } from '../../shared/modules/yl-vehicle-box/vehicle-box.module';
+import { VehicleService } from '../../shared/services/vehicle.service';
 
 const routes: Routes = [
   {

@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { SharedService } from '../../../shared/services/shared.service';
+import { UserService } from '../../../shared/services/user.service';
 
-import { SharedService } from '@app/shared/services/shared.service';
-import { UserService } from '@app/shared/services/user.service';
 
 @Component({
   selector: 'app-edit-profile',
