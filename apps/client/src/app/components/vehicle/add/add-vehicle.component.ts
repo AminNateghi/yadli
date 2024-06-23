@@ -3,9 +3,9 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
-import { SharedService } from '@app/shared/services/shared.service';
-import { VehicleService } from '@app/shared/services/vehicle.service';
 import { KeyValue } from '@angular/common';
+import { SharedService } from '../../../shared/services/shared.service';
+import { VehicleService } from '../../../shared/services/vehicle.service';
 
 @Component({
   selector: 'app-add-vehicle',

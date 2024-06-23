@@ -3,9 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 import { UiComponent } from './ui.component';
-import { YlTextBoxModule } from '@app/shared/modules/yl-text-box/text-box.module';
-import { YlSelectBoxModule } from '@app/shared/modules/yl-select-box/select-box.module';
-import { YlHeadingModule } from '@app/shared/modules/yl-heading/heading.module';
+import { YlHeadingModule } from '../../shared/modules/yl-heading/heading.module';
+import { YlSelectBoxModule } from '../../shared/modules/yl-select-box/select-box.module';
+import { YlTextBoxModule } from '../../shared/modules/yl-text-box/text-box.module';
 
 const routes: Routes = [
   {

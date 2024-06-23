@@ -2,7 +2,6 @@ import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 
-import { environment } from "./../../../environments/environment";
 import { Login } from "../models/login.model";
 import { Register } from "../models/register.model";
 import { Verify } from "../models/verify.model";
@@ -11,7 +10,7 @@ import { ResponseBaseWithData, ResponseBase } from "../interfaces/response-base"
 @Injectable()
 export class AuthService {
 
-  private api: string = environment.apiUrl + '/auth';
+  private api: string = process.env.API_URL + '/auth';
 
   constructor(
     private http: HttpClient

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { UserInfo } from '@app/shared/models/user-info.model';
-import { SharedService } from '@app/shared/services/shared.service';
-import { UserService } from '@app/shared/services/user.service';
+import { UserInfo } from '../../../shared/models/user-info.model';
+import { SharedService } from '../../../shared/services/shared.service';
+import { UserService } from '../../../shared/services/user.service';
 
 @Component({
   selector: 'app-view-profile',

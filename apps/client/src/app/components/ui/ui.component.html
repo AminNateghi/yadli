@@ -4,23 +4,50 @@
 <button class="btn-agree mr-1">Green button</button>
 <button class="btn-default">Default button</button>
 
-<hr>
+<hr />
 
 <app-text-box></app-text-box>
-<app-text-box [title]="'Name'" [placeholder]="'exp: My BMW'" [required]="true" [value]="''"></app-text-box>
-<app-text-box [title]="'Name'" [readonly]="true" [value]="'readonly'"></app-text-box>
-<app-text-box [title]="'Name:'" [showColon]="false" [placeholder]="'exp: My BMW'" [required]="true" [value]="'value'">
+<app-text-box
+  [title]="'Name'"
+  [placeholder]="'exp: My BMW'"
+  [required]="true"
+  [value]="''"
+></app-text-box>
+<app-text-box
+  [title]="'Name'"
+  [readonly]="true"
+  [value]="'readonly'"
+></app-text-box>
+<app-text-box
+  [title]="'Name:'"
+  [showColon]="false"
+  [placeholder]="'exp: My BMW'"
+  [required]="true"
+  [value]="'value'"
+>
 </app-text-box>
 
-<hr>
+<hr />
 
 <app-select-box [list]="list"></app-select-box>
-<app-select-box [title]="'Type'" [required]="true" [list]="list"></app-select-box>
-<app-select-box [title]="'Type'" [required]="true" [list]="list"></app-select-box>
+<app-select-box
+  [title]="'Type'"
+  [required]="true"
+  [list]="list"
+></app-select-box>
+<app-select-box
+  [title]="'Type'"
+  [required]="true"
+  [list]="list"
+></app-select-box>
 
-<hr>
+<hr />
 
 <app-heading [title]="'Vehicle info'"></app-heading>
 <app-heading [title]="'Vehicle info'" [hasSeparatorLine]="true"></app-heading>
-<app-heading [title]="'Vehicle info'" [hasSeparatorLine]="true" [hasDescription]="true"
-[description]="'simple description'"></app-heading>
+<app-heading
+  [title]="'Vehicle info'"
+  [hasSeparatorLine]="true"
+  [hasDescription]="true"
+  [description]="'simple description'"
+></app-heading>

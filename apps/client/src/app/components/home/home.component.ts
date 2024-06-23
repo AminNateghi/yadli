@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { VehicleBase } from '@app/shared/models/vehicle.model';
-import { VehicleService } from '@app/shared/services/vehicle.service';
 import { SharedService } from '../../shared/services/shared.service';
+import { VehicleBase } from '../../shared/models/vehicle.model';
+import { VehicleService } from '../../shared/services/vehicle.service';
 
 @Component({
   selector: 'app-home',

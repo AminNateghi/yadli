@@ -31,7 +31,7 @@ export class AuthGuard {
       .verify({ token })
       .toPromise()
       .then((result) => {
-        return result.success;
+        return result?.success;
       });
   }
 }

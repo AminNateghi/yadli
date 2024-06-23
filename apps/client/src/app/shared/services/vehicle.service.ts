@@ -2,14 +2,13 @@ import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 
-import { environment } from "@environments/environment";
-import { ResponseBase, ResponseBaseWithData } from "@app/shared/classes/response-base";
 import { VehicleAdd, VehicleBase } from "../models/vehicle.model";
+import { ResponseBase, ResponseBaseWithData } from "../interfaces/response-base";
 
 @Injectable()
 export class VehicleService {
 
-  private api: string = environment.apiUrl + '/vehicle';
+  private api: string = process.env.API_URL + '/vehicle';
 
   constructor(
     private http: HttpClient

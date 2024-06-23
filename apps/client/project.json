@@ -23,8 +23,12 @@
           }
         ],
         "styles": ["apps/client/src/styles/styles.scss"],
-        "scripts": []
+        "scripts": [],
+        "define": {
+          "process.env.API_URL": "http://localhost:3000/api"
+        }
       },
+
       "configurations": {
         "production": {
           "budgets": [
