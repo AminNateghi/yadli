@@ -4,7 +4,7 @@ import {
   RouterStateSnapshot,
 } from '@angular/router';
 import { Injectable } from '@angular/core';
-import { AuthService } from '@app/shared/services/auth.service';
+import { AuthService } from '../../shared/services/auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard {
