@@ -8,9 +8,6 @@
       "node"
     ]
   },
-  "files": [
-    "src/test-setup.ts"
-  ],
   "include": [
     "src/**/*.test.ts",
     "src/**/*.spec.ts",
