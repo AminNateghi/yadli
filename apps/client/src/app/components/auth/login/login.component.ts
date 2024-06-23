@@ -3,7 +3,7 @@ import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { AuthService } from '@app/shared/services/auth.service';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -40,9 +40,9 @@ export class LoginComponent implements OnInit {
 
     this.spinner.show();
     this.authService.login({
-      email: this.form.controls.userName.value.trim(),
-      password: this.form.controls.password.value
-    }).toPromise().then((result) => {
+      email: this.form.controls['userName'].value.trim(),
+      password: this.form.controls['password'].value
+    }).subscribe((result) => {
       if (result.success) {
         localStorage.setItem('token', result.data);
         this.router.navigate(['home']);
@@ -50,7 +50,7 @@ export class LoginComponent implements OnInit {
         localStorage.removeItem('token');
         this.notify.info(result.message);
       }
-    }).finally(() => {
+    }).add(() => {
       this.spinner.hide();
     });
 

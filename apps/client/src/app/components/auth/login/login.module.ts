@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { LoginComponent } from './login.component';
-import { AuthService } from '@app/shared/services/auth.service';
+import { AuthService } from '../../../shared/services/auth.service';
 
 const routes: Routes = [
   {

@@ -7,7 +7,7 @@ import {
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { AuthService } from '@app/shared/services/auth.service';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-signup',
@@ -45,12 +45,11 @@ export class SignUpComponent implements OnInit {
     this.spinner.show();
     this.authService
       .register({
-        name: this.form.controls.name.value.trim(),
-        email: this.form.controls.email.value.trim(),
-        password: this.form.controls.password.value,
+        name: this.form.controls['name'].value.trim(),
+        email: this.form.controls['email'].value.trim(),
+        password: this.form.controls['password'].value,
       })
-      .toPromise()
-      .then((result) => {
+      .subscribe((result) => {
         if (result.success) {
           this.notify.success('Registration is complete, Please login.');
           this.router.navigate(['home']);
@@ -58,7 +57,7 @@ export class SignUpComponent implements OnInit {
           this.notify.info(result.message);
         }
       })
-      .finally(() => {
+      .add(() => {
         this.spinner.hide();
       });
   }

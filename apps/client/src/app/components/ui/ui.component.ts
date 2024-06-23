@@ -22,7 +22,4 @@ export class UiComponent implements OnInit {
     this.list.push({ key: 'bmw', value: 'BMW' });
   }
 
-  openModal() {
-
-  }
 }

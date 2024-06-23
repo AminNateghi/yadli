@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Toolbar } from '@app/shared/classes/toolbar';
-import { SharedService } from '@app/shared/services/shared.service';
+import { Toolbar } from '../../interfaces/toolbar';
+import { SharedService } from '../../services/shared.service';
 
 @Component({
   selector: 'app-header',
