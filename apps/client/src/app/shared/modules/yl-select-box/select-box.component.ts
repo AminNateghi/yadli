@@ -16,13 +16,13 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 export class YlSelectBoxComponent implements ControlValueAccessor {
 
-  @Input() title: string = '';
-  @Input() placeholder: string = '';
-  @Input() value: string = '';
+  @Input() title = '';
+  @Input() placeholder = '';
+  @Input() value = '';
   @Input() list: KeyValue<string, string>[] = [];
-  @Input() disabled: boolean = false;
-  @Input() required: boolean = false;
-  @Input() showColon: boolean = true;
+  @Input() disabled = false;
+  @Input() required = false;
+  @Input() showColon = true;
 
   @Output() valueChange = new EventEmitter<string>()
 
@@ -48,7 +48,7 @@ export class YlSelectBoxComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  //#endregion 
+  //#endregion
 
 
   focusChange(value: boolean) {
