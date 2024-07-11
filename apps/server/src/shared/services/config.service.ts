@@ -1,9 +1,5 @@
-import { TypeOrmModuleOptions } from '@nestjs/typeorm';
-
-require('dotenv').config();
-
 export class EnvConfig {
-  constructor(private env: { [k: string]: string | undefined }) { }
+  constructor(private env: { [k: string]: string | undefined }) {}
 
   private getValue(key: string, throwOnMissing = true): string {
     const value = this.env[key];
@@ -35,30 +31,6 @@ export class EnvConfig {
   public getExpireTime() {
     return this.getValue('JWT_EXPIRES_IN', true);
   }
-
-  public getDatabaseConnectionConfig(): TypeOrmModuleOptions {
-    return {
-      type: 'postgres',
-
-      host: this.getValue('POSTGRES_HOST'),
-      port: parseInt(this.getValue('POSTGRES_PORT')),
-      username: this.getValue('POSTGRES_USER'),
-      password: this.getValue('POSTGRES_PASSWORD'),
-      database: this.getValue('POSTGRES_DATABASE'),
-
-      entities: ['**/*.entity.ts'],
-
-      migrationsTableName: 'migration',
-
-      migrations: ['src/migration/*.ts'],
-
-      cli: {
-        migrationsDir: 'src/migration',
-      },
-
-      ssl: this.isProduction(),
-    };
-  }
 }
 
 const envConfigService = new EnvConfig(process.env).ensureValues([
@@ -69,4 +41,4 @@ const envConfigService = new EnvConfig(process.env).ensureValues([
   'POSTGRES_DATABASE',
 ]);
 
-export { envConfigService }
+export { envConfigService };
