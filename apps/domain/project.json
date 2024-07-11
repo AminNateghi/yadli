@@ -3,7 +3,7 @@
   "$schema": "../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "domain/src",
   "projectType": "library",
-  "tags": ["scope:shared", "type:domain"],
+  "tags": ["type:domain"],
   "targets": {
     "build": {
       "executor": "@nx/js:tsc",

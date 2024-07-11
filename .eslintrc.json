@@ -17,12 +17,16 @@
                 "onlyDependOnLibsWithTags": ["*"]
               },
               {
-                "sourceTag": "scope:server",
-                "onlyDependOnLibsWithTags": ["scope:server", "scope:shared"]
+                "sourceTag": "type:server",
+                "onlyDependOnLibsWithTags": ["type:server", "type:domain"]
               },
               {
-                "sourceTag": "scope:client",
-                "onlyDependOnLibsWithTags": ["scope:client", "scope:shared"]
+                "sourceTag": "type:client",
+                "onlyDependOnLibsWithTags": ["type:client", "type:domain"]
+              },
+              {
+                "sourceTag": "type:domain",
+                "onlyDependOnLibsWithTags": ["type:domain"]
               }
             ]
           }
