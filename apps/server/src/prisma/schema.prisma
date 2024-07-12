@@ -18,7 +18,7 @@ enum FuelType {
   Petrol
   Electric
   Diesel
-  CNG
+  Gaseous
   Hybrid
 }
 

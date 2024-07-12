@@ -1,19 +1,10 @@
 import * as bcrypt from 'bcrypt';
-import { Injectable, Post } from '@nestjs/common';
-import { CreateUserDto } from '../auth/dto/create-user.dto';
+import { Injectable } from '@nestjs/common';
 import { prisma } from '../../prisma/prisma';
-import { IResponseBase } from '@yadli/domain';
+import { IResponseBase, IUser, IUserCreate } from '@yadli/domain';
 
 @Injectable()
 export class UsersService {
-  async findByEmailPassword(email: string, password: string): Promise<boolean> {
-    const user = await prisma.user.findFirst({
-      where: { email, password },
-    });
-    if (!user) return false;
-    return await bcrypt.compare(password, user.password);
-  }
-
   // async userInfo(req: Request): Promise<ResponseBaseWithData<UserInfoDto>> {
   //   const result: ResponseBaseWithData<UserInfoDto> = {
   //     success: true,
@@ -26,8 +17,7 @@ export class UsersService {
   //   return result;
   // }
 
-  @Post()
-  async create(user: CreateUserDto): Promise<IResponseBase> {
+  async create(user: IUserCreate): Promise<IResponseBase> {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(user.password, salt);
     const result = await prisma.user.create({
@@ -44,7 +34,32 @@ export class UsersService {
     return { success: Boolean(result.id) };
   }
 
-  @Post()
+  async findOne(user: IUser): Promise<IUser> {
+    return await prisma.user.findFirst({
+      where: {
+        OR: [
+          { name: user.name },
+          { email: user.email },
+          { mobile: user.mobile },
+        ],
+      },
+    });
+  }
+
+  async findByEmail(email: string): Promise<IUser> {
+    return await prisma.user.findUnique({
+      where: { email },
+    });
+  }
+
+  async findByEmailPassword(email: string, password: string): Promise<boolean> {
+    const user = await prisma.user.findFirst({
+      where: { email, password },
+    });
+    if (!user) return false;
+    return await bcrypt.compare(password, user.password);
+  }
+
   async delete(id: string): Promise<string> {
     return '👍';
   }

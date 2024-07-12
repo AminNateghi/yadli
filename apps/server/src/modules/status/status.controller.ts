@@ -1,5 +1,4 @@
 import { Controller, Get } from '@nestjs/common';
-import * as ver from '../../../package.json';
 
 @Controller('status')
 export class StatusController {
@@ -15,7 +14,6 @@ export class StatusController {
     return {
       success: true,
       status: 'Online',
-      version: ver.version,
       uptime: Number((now - this.startTime) / 1000).toFixed(0),
     };
   }

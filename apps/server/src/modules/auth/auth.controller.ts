@@ -1,36 +1,25 @@
-import {
-  Controller,
-  HttpStatus,
-  Response,
-  Post,
-  Body
-} from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
-
+import { Controller, HttpStatus, Response, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { CreateUserDto } from './dto/create-user.dto';
-import { LoginUserDto } from './dto/login-user.dto';
-import { TokenVerifyDto } from './dto/token-verify.dto';
+import { ILogin, ITokenVerify, IUserCreate } from '@yadli/domain';
 
-@ApiTags('auth')
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) { }
+  constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  public async register(@Body() createUserDto: CreateUserDto) {
+  public async register(@Body() createUserDto: IUserCreate) {
     return await this.authService.register(createUserDto);
   }
 
   @Post('login')
-  public async login(@Response() res, @Body() model: LoginUserDto) {
+  public async login(@Response() res, @Body() model: ILogin) {
     return await this.authService.login(model).then((result) => {
       return res.status(HttpStatus.OK).json(result);
     });
   }
 
   @Post('verify')
-  public async verify(@Body() model: TokenVerifyDto) {
+  public async verify(@Body() model: ITokenVerify) {
     return await this.authService.verifyToken(model);
   }
 }
