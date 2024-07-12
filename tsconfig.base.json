@@ -15,7 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@yadli/domain": ["apps/domain/src/index.ts"]
+      "@yadli/domain": ["apps/domain/src/index.ts"],
+      "@yadli/prisma": ["apps/prisma/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

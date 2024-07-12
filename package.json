@@ -5,7 +5,7 @@
   "scripts": {},
   "private": true,
   "prisma": {
-    "schema": "apps/server/src/prisma/schema.prisma"
+    "schema": "apps/prisma/prisma/schema.prisma"
   },
   "dependencies": {
     "@angular/animations": "~18.0.7",
