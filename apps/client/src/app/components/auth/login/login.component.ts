@@ -38,6 +38,7 @@ export class LoginComponent implements OnInit {
       return;
     }
 
+
     this.spinner.show();
     this.authService.login({
       email: this.form.controls['userName'].value.trim(),

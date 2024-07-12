@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SharedService } from '../../shared/services/shared.service';
-import { VehicleBase } from '../../shared/models/vehicle.model';
 import { VehicleService } from '../../shared/services/vehicle.service';
+import { IVehicle } from '@yadli/domain';
 
 @Component({
   selector: 'app-home',
@@ -12,7 +12,7 @@ import { VehicleService } from '../../shared/services/vehicle.service';
 export class HomeComponent implements OnInit {
 
   isLoading = false;
-  vehicles: VehicleBase[] = [];
+  vehicles: IVehicle[] = [];
 
   constructor(
     private router: Router,
@@ -29,7 +29,7 @@ export class HomeComponent implements OnInit {
     this.isLoading = true;
     this.vehicleService.getAll().subscribe(result => {
       if (result.success) {
-        this.vehicles = result.data;
+        // this.vehicles = result.data;
       }
     }).add(() => {
       this.isLoading = false;

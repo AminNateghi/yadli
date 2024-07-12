@@ -1,5 +1,8 @@
 {
   "cSpell.words": [
     "yadli"
-  ]
+  ],
+  "files.associations": {
+    "*.scss": "tailwindcss"
+  },
 }

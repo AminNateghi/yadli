@@ -1,23 +1,26 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { UserInfo } from '../../../shared/models/user-info.model';
 import { SharedService } from '../../../shared/services/shared.service';
 import { UserService } from '../../../shared/services/user.service';
+import { IUser } from '@yadli/domain';
 
 @Component({
   selector: 'app-view-profile',
   templateUrl: './view-profile.component.html',
-  styleUrls: ['./view-profile.component.scss']
+  styleUrls: ['./view-profile.component.scss'],
 })
 export class ViewProfileComponent implements OnInit {
-
-  user: UserInfo = new UserInfo();
+  user: IUser = {
+    name: '',
+    email: '',
+    mobile: '',
+  };
 
   constructor(
     private router: Router,
     private sharedService: SharedService,
     private userService: UserService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.sharedService.toolbarState.next({ title: 'Profile' });
@@ -25,11 +28,11 @@ export class ViewProfileComponent implements OnInit {
   }
 
   getData() {
-    this.userService.info().subscribe(result => {
-      if (result.success) {
+    this.userService.info().subscribe((result) => {
+      if (result?.success && result?.data) {
         this.user = result.data;
       }
-    })
+    });
   }
 
   editClick() {

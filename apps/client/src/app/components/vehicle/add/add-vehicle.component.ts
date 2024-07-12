@@ -1,5 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import {
+  UntypedFormBuilder,
+  UntypedFormGroup,
+  Validators,
+} from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
@@ -10,10 +14,9 @@ import { VehicleService } from '../../../shared/services/vehicle.service';
 @Component({
   selector: 'app-add-vehicle',
   templateUrl: './add-vehicle.component.html',
-  styleUrls: ['./add-vehicle.component.scss']
+  styleUrls: ['./add-vehicle.component.scss'],
 })
 export class AddVehicleComponent implements OnInit {
-
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
 
@@ -23,7 +26,7 @@ export class AddVehicleComponent implements OnInit {
     private notify: ToastrService,
     private router: Router,
     private vehicleService: VehicleService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.sharedService.toolbarState.next({ title: 'Add vehicle' });
@@ -47,8 +50,7 @@ export class AddVehicleComponent implements OnInit {
     this.fuelType.push({ key: '2', value: 'Electric' });
     this.fuelType.push({ key: '3', value: 'Diesel' });
     this.fuelType.push({ key: '4', value: 'Gaseous' });
-    this.fuelType.push({ key: '5', value: 'Bifuel' });
-    this.fuelType.push({ key: '6', value: 'Hybrid' });
+    this.fuelType.push({ key: '5', value: 'Hybrid' });
   }
 
   saveClick() {
@@ -57,13 +59,15 @@ export class AddVehicleComponent implements OnInit {
       return;
     }
 
-    this.vehicleService.create(this.form.value).subscribe(result => {
-      if (result.success) {
-        this.notify.success('Vehicle added.');
-        this.router.navigate(['']);
-      } else {
-        this.notify.error(result.message);
-      }
+    this.vehicleService.create(this.form.value).subscribe((result) => {
+      // if (!result) return;
+
+      // if (result && result.success) {
+      //   this.notify.success('Vehicle added.');
+      //   this.router.navigate(['']);
+      // } else if (result && !result.success) {
+      //   this.notify.error(result.message);
+      // }
     });
   }
 }

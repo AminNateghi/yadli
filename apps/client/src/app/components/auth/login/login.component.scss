@@ -7,7 +7,19 @@
     &--header {
       @apply text-black mt-10;
       @apply dark:text-neutral-300;
+
+      .title {
+        @apply font-bold text-4xl;
+      }
+
+      .subtitle {
+        @apply font-bold text-2xl;
+      }
     }
+  }
+
+  .login-form {
+    @apply flex flex-col gap-3 mt-6;
   }
 }
 
