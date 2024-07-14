@@ -1,7 +1,7 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigType } from '@nestjs/config';
-import { IJwtPayload, ILogin, IRefreshToken, IUser, IUserCreate } from '@yadli/domain';
+import { IJwtPayload, ILogin, IRefreshToken, IResponseToken, IUserCreate } from '@yadli/domain';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import jwtConfig from './jwt/jwt.config';
@@ -22,7 +22,6 @@ export class AuthService {
   }
 
   async login(userDto: ILogin) {
-
     const user = await this.usersService.findByEmail(userDto.email);
     if (!user) {
       // const response: IResponseBase = {
@@ -52,13 +51,14 @@ export class AuthService {
       this.signToken<Partial<IJwtPayload>>(user.email, this.jwtConfiguration.accessTokenTtl),
       this.signToken(user.email, this.jwtConfiguration.refreshTokenTtl),
     ]);
-    return {
+    const response: IResponseToken = {
       accessToken,
       refreshToken,
       user: {
         email: user.email,
       },
     };
+    return response;
   }
 
   async refreshTokens(refreshTokenDto: IRefreshToken) {

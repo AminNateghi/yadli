@@ -26,3 +26,11 @@ export interface IJwtPayload {
 export interface IRefreshToken {
   refreshToken: string;
 }
+
+export interface IResponseToken {
+  accessToken: string;
+  refreshToken: string;
+  user: {
+    email: string;
+  };
+}
