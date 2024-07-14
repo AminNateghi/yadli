@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "FuelType" AS ENUM ('Other', 'Petrol', 'Electric', 'Diesel', 'CNG', 'Hybrid');
+CREATE TYPE "FuelType" AS ENUM ('Other', 'Petrol', 'Electric', 'Diesel', 'Gaseous', 'Hybrid');
 
 -- CreateTable
 CREATE TABLE "user" (
@@ -11,6 +11,8 @@ CREATE TABLE "user" (
     "mobileConfirmed" BOOLEAN NOT NULL DEFAULT false,
     "password" TEXT NOT NULL,
     "disabled" BOOLEAN NOT NULL DEFAULT false,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "user_pkey" PRIMARY KEY ("id")
 );
@@ -27,6 +29,8 @@ CREATE TABLE "vehicle" (
     "fuelType" "FuelType",
     "description" TEXT,
     "userId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "vehicle_pkey" PRIMARY KEY ("id")
 );
