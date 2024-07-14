@@ -8,10 +8,9 @@ import { AuthService } from '../../../shared/services/auth.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
-
   form: UntypedFormGroup = new UntypedFormGroup({});
 
   constructor(
@@ -19,7 +18,7 @@ export class LoginComponent implements OnInit {
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
     private authService: AuthService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.initField();
@@ -38,27 +37,33 @@ export class LoginComponent implements OnInit {
       return;
     }
 
-
     this.spinner.show();
-    this.authService.login({
-      email: this.form.controls['userName'].value.trim(),
-      password: this.form.controls['password'].value
-    }).subscribe((result) => {
-      if (result.success) {
-        localStorage.setItem('token', result.data);
-        this.router.navigate(['home']);
-      } else {
-        localStorage.removeItem('token');
-        this.notify.info(result.message);
-      }
-    }).add(() => {
-      this.spinner.hide();
-    });
-
+    this.authService
+      .login({
+        email: this.form.controls['userName'].value.trim(),
+        password: this.form.controls['password'].value,
+      })
+      .subscribe({
+        next: result => {
+          if (result.accessToken) {
+            localStorage.setItem('token', result.accessToken);
+            this.router.navigate(['home']);
+          } else {
+            localStorage.removeItem('token');
+            this.notify.info('Email or password not found.');
+          }
+        },
+        error: () => {
+          localStorage.removeItem('token');
+          this.notify.info('Email or password not found!');
+        },
+      })
+      .add(() => {
+        this.spinner.hide();
+      });
   }
 
   registerClick() {
     this.router.navigate(['register']);
   }
-
 }

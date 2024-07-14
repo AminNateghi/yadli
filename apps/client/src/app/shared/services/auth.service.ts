@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ILogin, IResponseBase, IResponseBaseWithData, ITokenVerify, IUserCreate } from '@yadli/domain';
+import { ILogin, IResponseBase, IResponseBaseWithData, IResponseToken, ITokenVerify, IUserCreate } from '@yadli/domain';
 
 @Injectable()
 export class AuthService {
@@ -9,7 +9,7 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   login(model: ILogin) {
-    return this.http.post<IResponseBaseWithData<any>>(`${this.api}/login`, model);
+    return this.http.post<IResponseToken>(`${this.api}/login`, model);
   }
 
   register(model: IUserCreate) {
