@@ -1,10 +1,5 @@
-import { Body, Controller, Get, Param, Post, Put, Query, Req } from '@nestjs/common';
-// import { Request } from 'express';
+import { Controller } from '@nestjs/common';
 import { UsersService } from './users.service';
-// import { CreateUserDto } from '../auth/dto/create-user.dto';
-// import { Roles } from '../auth/guards/roles.decorator';
-// import { RolesEnum } from '../auth/guards/roles.enum';
-// import { UpdateUserDto } from '../auth/dto/update-user.dto';
 
 
 @Controller('users')

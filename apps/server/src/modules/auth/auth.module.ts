@@ -1,25 +1,23 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
-
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { UsersModule } from '../users/users.module';
-// Strategies
-import { JwtStrategy } from './strategies/jwt.strategy';
-import { envConfigService } from '../../shared/services/config.service';
+import { ConfigModule } from '@nestjs/config';
+import { HashingService } from './jwt/hashing.service';
+import { BcryptService } from './jwt/bcrypt.service';
+import jwtConfig from './jwt/jwt.config';
 
 @Module({
-  controllers: [AuthController],
-  imports: [
-    UsersModule,
-    PassportModule.register({ defaultStrategy: 'jwt' }),
-    JwtModule.register({
-      secret: envConfigService.getSecretsKey(),
-      signOptions: { expiresIn: envConfigService.getExpireTime() },
-    }),
+  imports: [UsersModule, ConfigModule.forFeature(jwtConfig), JwtModule.registerAsync(jwtConfig.asProvider())],
+  providers: [
+    AuthService,
+    {
+      provide: HashingService,
+      useClass: BcryptService,
+    },
   ],
-  providers: [AuthService, JwtStrategy],
-  exports: [PassportModule, AuthService, JwtModule],
+  exports: [AuthService, JwtModule, UsersModule],
+  controllers: [AuthController],
 })
-export class AuthModule { }
+export class AuthModule {}

@@ -1,21 +1,19 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { IJwtPayload } from './interfaces/jwt-payload.interface';
+import { ConfigType } from '@nestjs/config';
+import { IJwtPayload, ILogin, IRefreshToken, IUser, IUserCreate } from '@yadli/domain';
 import { UsersService } from '../users/users.service';
-import { envConfigService } from '../../shared/services/config.service';
-import {
-  ILogin,
-  IResponseBase,
-  IResponseBaseWithData,
-  ITokenVerify,
-  IUserCreate,
-} from '@yadli/domain';
+import { HashingService } from './jwt/hashing.service';
+import jwtConfig from './jwt/jwt.config';
 
 @Injectable()
 export class AuthService {
   constructor(
+    @Inject(jwtConfig.KEY)
+    private readonly jwtConfiguration: ConfigType<typeof jwtConfig>,
     private readonly jwtService: JwtService,
-    private readonly usersService: UsersService
+    private readonly usersService: UsersService,
+    private readonly hashingService: HashingService
   ) {}
 
   async register(user: IUserCreate) {
@@ -23,64 +21,70 @@ export class AuthService {
   }
 
   async login(userDto: ILogin) {
-    const result = await this.usersService.findByEmailPassword(
-      userDto.email,
-      userDto.password
-    );
-    if (!result) {
-      const response: IResponseBase = {
-        success: false,
-        message: 'Wrong data!',
-      };
-      return response;
+    const user = await this.usersService.findByEmailPassword(userDto.email, userDto.password);
+    if (!user) {
+      // const response: IResponseBase = {
+      //   success: false,
+      //   message: 'Wrong data!',
+      // };
+      // return response;
+      throw new UnauthorizedException('User does not exists');
     }
 
-    const token = this.createToken(userDto);
-    const response: IResponseBaseWithData<string> = {
-      success: true,
-      data: token.accessToken,
-    };
-    return response;
+    const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
+
+    if (!passwordIsValid) {
+      // const response: IResponseBase = {
+      //   success: false,
+      //   message: 'Wrong password!',
+      // };
+      // return response;
+      throw new UnauthorizedException('Authentication failed. Wrong password');
+    }
+
+    return await this.generateTokens(user);
   }
 
-  async validateUserByPayload(payload: IJwtPayload): Promise<any> {
-    return await this.usersService.findByEmail(payload.email);
-  }
-
-  async verifyToken(model: ITokenVerify): Promise<IResponseBase> {
-    return await this.jwtService
-      .verifyAsync(model.token, { secret: envConfigService.getSecretsKey() })
-      .then(
-        (result) => {
-          const response: IResponseBase = {
-            success: true,
-            message: 'token valid.',
-          };
-          return response;
-        },
-        (error) => {
-          const response: IResponseBase = {
-            success: false,
-            message: 'token invalid!',
-          };
-          return response;
-        }
-      );
-  }
-
-  private createToken(user: ILogin) {
-    const accessToken = this.jwtService.sign(
-      {
-        email: user.email,
-      },
-      {
-        secret: envConfigService.getSecretsKey(),
-        expiresIn: envConfigService.getExpireTime(),
-      }
-    );
-
+  private async generateTokens(user: IUser) {
+    const [accessToken, refreshToken] = await Promise.all([
+      this.signToken<Partial<IJwtPayload>>(user.email, this.jwtConfiguration.accessTokenTtl),
+      this.signToken(user.email, this.jwtConfiguration.refreshTokenTtl),
+    ]);
     return {
       accessToken,
+      refreshToken,
+      user: {
+        name: user.name,
+        email: user.email,
+      },
     };
+  }
+
+  async refreshTokens(refreshTokenDto: IRefreshToken) {
+    try {
+      const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(
+        refreshTokenDto.refreshToken,
+        {
+          secret: this.jwtConfiguration.secret,
+        }
+      );
+      const user = await this.usersService.findByEmail(email);
+      return this.generateTokens(user);
+    } catch (err) {
+      throw new UnauthorizedException(err);
+    }
+  }
+
+  private async signToken<T>(email: string, expiresIn: number, payload?: T) {
+    return await this.jwtService.signAsync(
+      {
+        sub: email,
+        ...payload,
+      },
+      {
+        secret: this.jwtConfiguration.secret,
+        expiresIn,
+      }
+    );
   }
 }

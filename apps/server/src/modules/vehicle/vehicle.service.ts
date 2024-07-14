@@ -1,10 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { prisma } from '../../prisma/prisma';
+import { PrismaService } from '@yadli/prisma';
 
 @Injectable()
 export class VehicleService {
+  constructor(private prisma: PrismaService) {}
+
   async findUserVehicles(userId: string) {
-    const result = prisma.vehicle.findMany({
+    const result = this.prisma.vehicle.findMany({
       where: { userId: userId },
     });
     return result;

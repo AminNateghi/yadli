@@ -9,13 +9,20 @@ export interface IUser {
   mobile: string;
 }
 
-export interface IUserCreate {
-  name: string;
-  email: string;
-  mobile: string;
+export interface IUserCreate extends IUser {
   password: string;
 }
 
+export interface IUserInfo extends IUserCreate {}
+
 export interface ITokenVerify {
   token: string;
+}
+
+export interface IJwtPayload {
+  email: string;
+}
+
+export interface IRefreshToken {
+  refreshToken: string;
 }
