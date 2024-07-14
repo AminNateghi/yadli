@@ -67,6 +67,8 @@ export class AuthService {
         refreshTokenDto.refreshToken,
         {
           secret: this.jwtConfiguration.secret,
+          audience: this.jwtConfiguration.audience,
+          issuer: this.jwtConfiguration.issuer,
         }
       );
       const user = await this.usersService.findByEmail(email);
@@ -83,6 +85,8 @@ export class AuthService {
         ...payload,
       },
       {
+        audience: this.jwtConfiguration.audience,
+        issuer: this.jwtConfiguration.issuer,
         secret: this.jwtConfiguration.secret,
         expiresIn,
       }
