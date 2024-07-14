@@ -24,22 +24,12 @@ export class AuthService {
   async login(userDto: ILogin) {
     const user = await this.usersService.findByEmail(userDto.email);
     if (!user) {
-      // const response: IResponseBase = {
-      //   success: false,
-      //   message: 'Wrong data!',
-      // };
-      // return response;
       throw new UnauthorizedException('User does not exists!');
     }
 
     const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
 
     if (!passwordIsValid) {
-      // const response: IResponseBase = {
-      //   success: false,
-      //   message: 'Wrong password!',
-      // };
-      // return response;
       throw new UnauthorizedException('Authentication failed. Wrong password');
     }
 
