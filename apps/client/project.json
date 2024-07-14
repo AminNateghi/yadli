@@ -25,7 +25,7 @@
         "styles": ["apps/client/src/styles/styles.scss"],
         "scripts": [],
         "define": {
-          "process.env.API_URL": "'http://localhost:3333'"
+          "process.env.API_URL": "'http://localhost:3000/api'"
         }
       },
 

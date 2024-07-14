@@ -1,6 +1,5 @@
-import * as bcrypt from 'bcrypt';
 import { Injectable } from '@nestjs/common';
-import { IResponseBase, IUser, IUserCreate, IUserInfo } from '@yadli/domain';
+import { ILogin, IResponseBase, IUser, IUserCreate, IUserInfo } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable()
@@ -19,15 +18,10 @@ export class UsersService {
   // }
 
   async create(user: IUserCreate): Promise<IResponseBase> {
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(user.password, salt);
+    console.log({ user });
+
     const result = await this.prisma.user.create({
-      data: {
-        email: user.email,
-        name: user.name,
-        password: hashedPassword,
-        mobile: user.mobile,
-      },
+      data: { ...user },
       select: {
         id: true,
       },
@@ -44,7 +38,7 @@ export class UsersService {
     });
   }
 
-  async findByEmail(email: string): Promise<IUser> {
+  async findByEmail(email: string): Promise<ILogin> {
     return await this.prisma.user.findUnique({
       where: { email },
     });

@@ -17,18 +17,20 @@ export class AuthService {
   ) {}
 
   async register(user: IUserCreate) {
+    user.password = await this.hashingService.hash(user.password);
     return await this.usersService.create(user);
   }
 
   async login(userDto: ILogin) {
-    const user = await this.usersService.findByEmailPassword(userDto.email, userDto.password);
+
+    const user = await this.usersService.findByEmail(userDto.email);
     if (!user) {
       // const response: IResponseBase = {
       //   success: false,
       //   message: 'Wrong data!',
       // };
       // return response;
-      throw new UnauthorizedException('User does not exists');
+      throw new UnauthorizedException('User does not exists!');
     }
 
     const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
@@ -45,7 +47,7 @@ export class AuthService {
     return await this.generateTokens(user);
   }
 
-  private async generateTokens(user: IUser) {
+  private async generateTokens(user: ILogin) {
     const [accessToken, refreshToken] = await Promise.all([
       this.signToken<Partial<IJwtPayload>>(user.email, this.jwtConfiguration.accessTokenTtl),
       this.signToken(user.email, this.jwtConfiguration.refreshTokenTtl),
@@ -54,7 +56,6 @@ export class AuthService {
       accessToken,
       refreshToken,
       user: {
-        name: user.name,
         email: user.email,
       },
     };

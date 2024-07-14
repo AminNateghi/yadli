@@ -4,7 +4,7 @@ import { IResponseBase, IResponseBaseWithData, IVehicle } from '@yadli/domain';
 
 @Injectable()
 export class VehicleService {
-  private api: string = process.env.API_URL + '/vehicle';
+  private api: string = process.env['API_URL'] + '/vehicle';
 
   constructor(private http: HttpClient) {}
 

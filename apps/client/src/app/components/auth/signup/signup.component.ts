@@ -32,6 +32,7 @@ export class SignUpComponent implements OnInit {
     this.form = new UntypedFormGroup({
       name: new UntypedFormControl('', Validators.required),
       email: new UntypedFormControl('', Validators.required),
+      mobile: new UntypedFormControl('', Validators.required),
       password: new UntypedFormControl('', Validators.required),
     });
   }
@@ -47,6 +48,7 @@ export class SignUpComponent implements OnInit {
       .register({
         name: this.form.controls['name'].value.trim(),
         email: this.form.controls['email'].value.trim(),
+        mobile: this.form.controls['mobile'].value.trim(),
         password: this.form.controls['password'].value,
       })
       .subscribe((result) => {
