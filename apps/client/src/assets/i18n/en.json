@@ -1,4 +1,18 @@
 {
+  "app": {
+    "name": "Yadli",
+    "language": "زبان",
+    "lang-en": "English (انگلیسی)",
+    "lang-fa-formal": "Persian (فارسی رسمی)",
+    "lang-fa-informal": "Persian (فارسی خودمونی)",
+    "ok": "Ok",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "submit": "Submit",
+    "close": "Close"
+  },
   "login": {
     "title": "Welcome back",
     "subtitle": "Let's login!",

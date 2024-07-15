@@ -1,4 +1,18 @@
 {
+  "app": {
+    "name": "یادلی",
+    "language": "Language",
+    "lang-en": "English (انگلیسی)",
+    "lang-fa-formal": "Persian (فارسی رسمی)",
+    "lang-fa-informal": "Persian (فارسی خودمونی)",
+    "ok": "تایید",
+    "cancel": "انصراف",
+    "yes": "بله",
+    "no": "خیر",
+    "save": "ذخیره",
+    "submit": "ارسال",
+    "close": "بستن"
+  },
   "login": {
     "title": "خوش آمدید",
     "subtitle": "وارد شوید!",

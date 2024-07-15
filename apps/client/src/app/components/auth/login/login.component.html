@@ -1,3 +1,21 @@
+<ng-container *transloco="let t; read: 'app'">
+  <div class="navbar bg-base-100">
+    <div class="flex-1">
+      <a class="btn btn-ghost text-xl">{{ t('name') }}</a>
+    </div>
+    <div class="flex-none">
+      <ul class="menu menu-horizontal px-1">
+        <li>
+          <app-ui-theme-controller />
+        </li>
+        <li>
+          <app-ui-menu-language />
+        </li>
+      </ul>
+    </div>
+  </div>
+</ng-container>
+
 <ng-container *transloco="let t; read: 'login'">
   <div class="login-page">
     <div class="login-page__content">
@@ -15,28 +33,29 @@
           formControlName="userName"
           required
           autofocus
-          class="input"
+          class="input input-bordered"
         />
         <input
           type="password"
           placeholder="{{ t('password') }}"
           formControlName="password"
           required
-          class="input"
+          class="input input-bordered"
         />
+
         <button
-          class="btn-primary"
+          class="btn btn-primary"
           (click)="loginClick()"
         >
           {{ t('signIn') }}
         </button>
 
         <button
-          class="btn-default mt-4"
+          class="btn"
           (click)="registerClick()"
         >
           {{ t('noAccount') }}
-          <strong>{{t('register')}}</strong>
+          <strong>{{ t('register') }}</strong>
         </button>
       </form>
     </div>

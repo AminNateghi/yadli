@@ -13,7 +13,7 @@ import { LayoutEmptyComponent } from './infrastructure/layouts/layout-empty/layo
 import { LayoutMainComponent } from './infrastructure/layouts/layout-main/layout-main.component';
 import { FooterComponent } from './shared/modules/footer/footer.component';
 import { HeaderComponent } from './shared/modules/header/header.component';
-import { TranslocoRootModule } from './transloco-root.module';
+import { TranslocoRootModule } from './infrastructure/localization/transloco-root.module';
 
 @NgModule({
   declarations: [

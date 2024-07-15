@@ -1,4 +1,18 @@
 {
+  "app": {
+    "name": "یادلی",
+    "language": "Language",
+    "lang-en": "English (انگلیسی)",
+    "lang-fa-formal": "Persian (فارسی رسمی)",
+    "lang-fa-informal": "Persian (فارسی خودمونی)",
+    "ok": "باشه",
+    "cancel": "بیخال",
+    "yes": "آره",
+    "no": "نه",
+    "save": "ذخیره",
+    "submit": "بفرست",
+    "close": "بستن"
+  },
   "login": {
     "title": "خوش برگشتی",
     "subtitle": "مشخصاتت بزن",
@@ -6,6 +20,6 @@
     "password": "رمز عبورت",
     "signIn": "ورود",
     "noAccount": "اکانت نداری؟",
-    "register": "اکانت جدید"
+    "register": "ساختن اکانت"
   }
 }
