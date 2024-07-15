@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { AuthService } from '../../../shared/services/auth.service';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-login',
@@ -17,7 +18,8 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
-    private authService: AuthService
+    private authService: AuthService,
+    private translocoService: TranslocoService
   ) {}
 
   ngOnInit(): void {
@@ -33,7 +35,7 @@ export class LoginComponent implements OnInit {
 
   loginClick() {
     if (!this.form.valid) {
-      this.notify.error('Fill all items.');
+      this.notify.error(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 
@@ -50,12 +52,12 @@ export class LoginComponent implements OnInit {
             this.router.navigate(['home']);
           } else {
             localStorage.removeItem('token');
-            this.notify.info('Email or password not found.');
+            this.notify.info(this.translocoService.translate('app.userNotFound'));
           }
         },
         error: () => {
           localStorage.removeItem('token');
-          this.notify.info('Email or password not found!');
+          this.notify.info(this.translocoService.translate('app.userNotFound'));
         },
       })
       .add(() => {

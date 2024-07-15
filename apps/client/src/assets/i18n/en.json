@@ -11,7 +11,11 @@
     "no": "No",
     "save": "Save",
     "submit": "Submit",
-    "close": "Close"
+    "close": "Close",
+    "pleaseWait": "Please wait...",
+    "userNotFound": "Email or password not found.",
+    "fillAllItem": "Fill all items.",
+    "registerCompleted": "Registration is complete, Please login."
   },
   "themes": {
     "dark": "Dark",
