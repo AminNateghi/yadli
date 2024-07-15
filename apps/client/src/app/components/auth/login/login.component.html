@@ -1,20 +1,4 @@
-<ng-container *transloco="let t; read: 'app'">
-  <div class="navbar bg-base-100">
-    <div class="flex-1">
-      <a class="btn btn-ghost text-xl">{{ t('name') }}</a>
-    </div>
-    <div class="flex-none">
-      <ul class="menu menu-horizontal px-1">
-        <li>
-          <app-ui-theme-controller />
-        </li>
-        <li>
-          <app-ui-menu-language />
-        </li>
-      </ul>
-    </div>
-  </div>
-</ng-container>
+<app-ui-navbar-auth />
 
 <ng-container *transloco="let t; read: 'login'">
   <div class="login-page">

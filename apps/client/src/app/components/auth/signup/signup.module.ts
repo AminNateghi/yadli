@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { SignUpComponent } from './signup.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../shared/services/auth.service';
+import { UiNavbarAuthModule } from '../../../shared/modules/navbar-auth/navbar-auth.module';
 
 const routes: Routes = [
   {
@@ -20,7 +21,8 @@ const routes: Routes = [
     CommonModule,
     RouterModule.forChild(routes),
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    UiNavbarAuthModule
   ],
   exports: [
   ],
