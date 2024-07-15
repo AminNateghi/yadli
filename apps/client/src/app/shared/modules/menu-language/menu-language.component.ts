@@ -13,6 +13,7 @@ export class UiMenuLanguageComponent {
 
   constructor(@Inject(DOCUMENT) private document: Document, private translocoService: TranslocoService) {
     const userLanguageSelected = localStorage.getItem('lang');
+    if (!userLanguageSelected) localStorage.setItem('lang', this.selectedLang);
     this.selectedLang = userLanguageSelected ?? translocoService.getActiveLang();
     this.changeLanguage(this.selectedLang);
   }

@@ -13,6 +13,17 @@
     "submit": "بفرست",
     "close": "بستن"
   },
+  "themes": {
+    "dark": "دارک",
+    "cupcake": "کاپ‌کیکی",
+    "retro": "کلاسیک",
+    "pastel": "پاستیلی",
+    "lemonade": "لیمویی",
+    "dim": "کم‌نور",
+    "coffee": "کافه‌ای",
+    "sunset": "غروب",
+    "night": "سیاه"
+  },
   "login": {
     "title": "خوش برگشتی",
     "subtitle": "مشخصاتت بزن",

@@ -13,6 +13,17 @@
     "submit": "Submit",
     "close": "Close"
   },
+  "themes": {
+    "dark": "Dark",
+    "cupcake": "Cupcake",
+    "retro": "Retro",
+    "pastel": "Pastel",
+    "lemonade": "Lemonade",
+    "dim": "Dim",
+    "coffee": "Coffee",
+    "sunset": "Sunset",
+    "night": "Night"
+  },
   "login": {
     "title": "Welcome back",
     "subtitle": "Let's login!",

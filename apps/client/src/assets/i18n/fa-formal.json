@@ -13,6 +13,17 @@
     "submit": "ارسال",
     "close": "بستن"
   },
+  "themes": {
+    "dark": "تیره",
+    "cupcake": "کاپ‌کیکی",
+    "retro": "کلاسیک",
+    "pastel": "پاستیلی",
+    "lemonade": "لیمویی",
+    "dim": "کم‌نور",
+    "coffee": "کافه‌ای",
+    "sunset": "غروب",
+    "night": "سیاه"
+  },
   "login": {
     "title": "خوش آمدید",
     "subtitle": "وارد شوید!",
