@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { ILogin, IRefreshToken, IUserCreate } from '@yadli/domain';
+import { ILogin, IRefreshToken, ITokenVerify, IUserCreate } from '@yadli/domain';
 
 @Controller('auth')
 export class AuthController {
@@ -19,5 +19,10 @@ export class AuthController {
   @Post('refreshToken')
   public async refreshTokens(@Body() refreshToken: IRefreshToken) {
     return await this.authService.refreshTokens(refreshToken);
+  }
+
+  @Post('tokenVerify')
+  public async tokenVerify(@Body() token: ITokenVerify) {
+    return await this.authService.tokenVerify(token);
   }
 }

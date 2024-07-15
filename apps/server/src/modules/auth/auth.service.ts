@@ -1,7 +1,15 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigType } from '@nestjs/config';
-import { IJwtPayload, ILogin, IRefreshToken, IResponseToken, IUserCreate } from '@yadli/domain';
+import {
+  IJwtPayload,
+  ILogin,
+  IRefreshToken,
+  IResponseBase,
+  IResponseToken,
+  ITokenVerify,
+  IUserCreate,
+} from '@yadli/domain';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import jwtConfig from './jwt/jwt.config';
@@ -36,21 +44,6 @@ export class AuthService {
     return await this.generateTokens(user);
   }
 
-  private async generateTokens(user: ILogin) {
-    const [accessToken, refreshToken] = await Promise.all([
-      this.signToken<Partial<IJwtPayload>>(user.email, this.jwtConfiguration.accessTokenTtl),
-      this.signToken(user.email, this.jwtConfiguration.refreshTokenTtl),
-    ]);
-    const response: IResponseToken = {
-      accessToken,
-      refreshToken,
-      user: {
-        email: user.email,
-      },
-    };
-    return response;
-  }
-
   async refreshTokens(refreshTokenDto: IRefreshToken) {
     try {
       const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(
@@ -66,6 +59,40 @@ export class AuthService {
     } catch (err) {
       throw new UnauthorizedException(err);
     }
+  }
+
+  async tokenVerify(model: ITokenVerify) {
+    return await this.jwtService.verifyAsync(model.token, { secret: this.jwtConfiguration.secret }).then(
+      result => {
+        const response: IResponseBase = {
+          success: true,
+          message: 'token valid.',
+        };
+        return response;
+      },
+      error => {
+        const response: IResponseBase = {
+          success: false,
+          message: 'token invalid!',
+        };
+        return response;
+      }
+    );
+  }
+
+  private async generateTokens(user: ILogin) {
+    const [accessToken, refreshToken] = await Promise.all([
+      this.signToken<Partial<IJwtPayload>>(user.email, this.jwtConfiguration.accessTokenTtl),
+      this.signToken(user.email, this.jwtConfiguration.refreshTokenTtl),
+    ]);
+    const response: IResponseToken = {
+      accessToken,
+      refreshToken,
+      user: {
+        email: user.email,
+      },
+    };
+    return response;
   }
 
   private async signToken<T>(email: string, expiresIn: number, payload?: T) {

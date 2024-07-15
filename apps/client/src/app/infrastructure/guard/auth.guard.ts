@@ -1,16 +1,19 @@
 import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { AuthService } from '../../shared/services/auth.service';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard {
   constructor(private router: Router, private authService: AuthService) {}
 
   async canActivate() {
-    const token = localStorage.getItem('token');
-    if (token) {
-      const tokenValid = await this.checkToken(token);
-      if (tokenValid) {
+    const localToken = localStorage.getItem('token');
+    console.log(localToken);
+
+    if (localToken) {
+      const tokenValid = await firstValueFrom(this.authService.verify({ token: localToken }));
+      if (tokenValid.success) {
         return true;
       } else {
         this.router.navigate(['login']);
@@ -20,14 +23,5 @@ export class AuthGuard {
       this.router.navigate(['login']);
       return false;
     }
-  }
-
-  private async checkToken(token: string) {
-    return await this.authService
-      .verify({ token })
-      .toPromise()
-      .then((result) => {
-        return result?.success;
-      });
   }
 }
