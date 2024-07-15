@@ -9,8 +9,17 @@ html {
   scroll-behavior: smooth;
 }
 
+@font-face {
+  font-family: 'vazirmatn';
+  src: url('vazirmatn.woff2') format('woff2 supports variations'),
+       url('vazirmatn.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'vazirmatn', Tahoma, Geneva, Verdana, sans-serif;
 
   margin: 0;
   padding: 0;
