@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { TranslocoModule } from '@jsverse/transloco';
 import { SignUpComponent } from './signup.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../shared/services/auth.service';
@@ -9,25 +10,21 @@ import { UiNavbarAuthModule } from '../../../shared/modules/navbar-auth/navbar-a
 const routes: Routes = [
   {
     path: '',
-    component: SignUpComponent
+    component: SignUpComponent,
   },
 ];
 
 @NgModule({
-  declarations: [
-    SignUpComponent,
-  ],
+  declarations: [SignUpComponent],
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
     FormsModule,
+    TranslocoModule,
     ReactiveFormsModule,
-    UiNavbarAuthModule
+    UiNavbarAuthModule,
   ],
-  exports: [
-  ],
-  providers: [
-    AuthService
-  ]
+  exports: [],
+  providers: [AuthService],
 })
-export class SignUpModule { }
+export class SignUpModule {}

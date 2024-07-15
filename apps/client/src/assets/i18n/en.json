@@ -32,5 +32,16 @@
     "signIn": "Sign in",
     "noAccount": "No account?",
     "register": "Create one"
+  },
+  "signup": {
+    "title": "Welcome",
+    "subtitle": "Let's create your account!",
+    "email": "Your email",
+    "password": "Your password",
+    "name": "Full name",
+    "mobile": "Your mobile",
+    "register": "Register",
+    "hasAccount": "Already have an account?",
+    "signin": "Sign-in"
   }
 }

@@ -32,5 +32,16 @@
     "signIn": "ورود",
     "noAccount": "اکانت نداری؟",
     "register": "ساختن اکانت"
+  },
+  "signup": {
+    "title": "خوش اومدی",
+    "subtitle": "اکانت خودتو بساز!",
+    "email": "ایمیلت",
+    "password": "رمز عبورت",
+    "name": "اسم کاملت",
+    "mobile": "موبایلت",
+    "register": "ساخت اکانت",
+    "hasAccount": "اکانت داشتی؟",
+    "signin": "بیا تو"
   }
 }

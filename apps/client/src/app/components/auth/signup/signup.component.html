@@ -1,21 +1,62 @@
 <app-ui-navbar-auth />
 
-<div class="login-page">
-  <div class="login-page__content">
-    <div class="login-page__content--header">
-      <h1 class="font-bold text-4xl">Welcome</h1>
-      <p class="font-semibold">Let's create your account!</p>
+<ng-container *transloco="let t; read: 'signup'">
+  <div class="signup-page">
+    <div class="signup-page__content">
+      <div class="signup-page__content--header">
+        <h1 class="font-bold text-4xl">{{ t('title') }}</h1>
+        <p class="font-semibold">{{ t('subtitle') }}</p>
+      </div>
+      <form
+        [formGroup]="form"
+        class="signup-form"
+      >
+        <input
+          type="text"
+          placeholder="{{ t('name') }}"
+          formControlName="name"
+          required
+          autofocus
+          class="input input-bordered"
+        />
+        <input
+        dir="ltr"
+          type="text"
+          placeholder="{{ t('email') }}"
+          formControlName="email"
+          required
+          class="input input-bordered"
+        />
+        <input
+        dir="ltr"
+          type="text"
+          placeholder="{{ t('mobile') }}"
+          formControlName="mobile"
+          required
+          class="input input-bordered"
+        />
+        <input
+        dir="ltr"
+          type="password"
+          placeholder="{{ t('password') }}"
+          formControlName="password"
+          required
+          class="input input-bordered"
+        />
+        <button
+        class="btn btn-primary"
+          (click)="registerClick()"
+        >
+          {{ t('register') }}
+        </button>
+        <button
+          class="btn btn-default"
+          (click)="loginClick()"
+        >
+          {{ t('hasAccount') }}
+          <strong>{{ t('signin') }}</strong>
+        </button>
+      </form>
     </div>
-    <form [formGroup]="form" class="flex flex-col space-y-8 mt-10">
-      <input type="text" placeholder="Full name" formControlName="name" required autofocus
-      class="input">
-      <input type="text" placeholder="Your email" formControlName="email" required class="input">
-      <input type="text" placeholder="Your mobile" formControlName="mobile" required class="input">
-      <input type="password" placeholder="Password" formControlName="password"
-      required class="input">
-      <button class="btn-primary" (click)="registerClick()">Register</button>
-      <button class="btn-default"
-      (click)="loginClick()">Already have an account? <strong>Sign-in</strong></button>
-    </form>
   </div>
-</div>
+</ng-container>
