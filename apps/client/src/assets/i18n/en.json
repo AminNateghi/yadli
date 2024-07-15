@@ -1,0 +1,11 @@
+{
+  "login": {
+    "title": "Welcome back",
+    "subtitle": "Let's login!",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "noAccount": "No account?",
+    "register": "Create one"
+  }
+}

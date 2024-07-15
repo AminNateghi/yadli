@@ -23,7 +23,7 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     YlTextBoxModule,
     YlSelectBoxModule,
-    YlHeadingModule
+    YlHeadingModule,
   ],
   providers: [
   ]

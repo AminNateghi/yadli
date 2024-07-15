@@ -20,7 +20,8 @@
           {
             "glob": "**/*",
             "input": "apps/client/public"
-          }
+          },
+          "apps/client/src/assets"
         ],
         "styles": ["apps/client/src/styles/styles.scss"],
         "scripts": [],

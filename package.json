@@ -42,6 +42,7 @@
     "@angular/cli": "~18.0.7",
     "@angular/compiler-cli": "~18.0.7",
     "@angular/language-service": "~18.0.7",
+    "@jsverse/transloco": "^7.4.2",
     "@nestjs/schematics": "^10.1.2",
     "@nestjs/testing": "^10.3.10",
     "@nx/eslint": "19.3.0",

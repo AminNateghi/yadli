@@ -1,18 +1,44 @@
-<div class="login-page">
-  <div class="login-page__content">
-    <div class="login-page__content--header">
-      <h1 class="title">Welcome back.</h1>
-      <span class="subtitle">Let's login!</span>
-    </div>
-    <form [formGroup]="form" class="login-form">
-      <input type="text" placeholder="User Name / Email" formControlName="userName" required autofocus
-      class="input">
-      <input type="password" placeholder="Password" formControlName="password" required
-      class="input">
-      <button class="btn-primary" (click)="loginClick()">Sign in</button>
+<ng-container *transloco="let t; read: 'login'">
+  <div class="login-page">
+    <div class="login-page__content">
+      <div class="login-page__content--header">
+        <h1 class="title">{{ t('title') }}</h1>
+        <span class="subtitle">{{ t('subtitle') }}</span>
+      </div>
+      <form
+        [formGroup]="form"
+        class="login-form"
+      >
+        <input
+          type="text"
+          placeholder="{{ t('email') }}"
+          formControlName="userName"
+          required
+          autofocus
+          class="input"
+        />
+        <input
+          type="password"
+          placeholder="{{ t('password') }}"
+          formControlName="password"
+          required
+          class="input"
+        />
+        <button
+          class="btn-primary"
+          (click)="loginClick()"
+        >
+          {{ t('signIn') }}
+        </button>
 
-      <button class="btn-default mt-4"
-      (click)="registerClick()">No account? <strong>Create one</strong></button>
-    </form>
+        <button
+          class="btn-default mt-4"
+          (click)="registerClick()"
+        >
+          {{ t('noAccount') }}
+          <strong>{{t('register')}}</strong>
+        </button>
+      </form>
+    </div>
   </div>
-</div>
+</ng-container>
