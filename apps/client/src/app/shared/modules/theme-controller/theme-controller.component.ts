@@ -32,8 +32,6 @@ export class UiThemeControllerComponent {
   }
 
   changeTheme(theme: string) {
-    console.log(theme);
-
     this.document.documentElement.setAttribute('data-theme', theme);
   }
 
