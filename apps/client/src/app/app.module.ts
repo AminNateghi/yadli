@@ -16,6 +16,7 @@ import { TranslocoRootModule } from './infrastructure/localization/transloco-roo
 import { UiNavbarModule } from './shared/modules/navbar/navbar.module';
 import { UiNavbarBottomComponent } from './shared/modules/navbar-bottom/navbar-bottom.component';
 import { IconHomeComponent } from "./shared/icons/icon-home.component";
+import { UiNavbarAuthModule } from './shared/modules/navbar-auth/navbar-auth.module';
 
 @NgModule({
   declarations: [LayoutEmptyComponent, LayoutMainComponent, AppComponent, HeaderComponent, UiNavbarBottomComponent],
@@ -27,12 +28,13 @@ import { IconHomeComponent } from "./shared/icons/icon-home.component";
     HttpClientModule,
     NgxSpinnerModule,
     TranslocoRootModule,
-    UiNavbarModule,
     ToastrModule.forRoot({
         timeOut: 7000,
         positionClass: 'toast-bottom-center',
         preventDuplicates: true,
     }),
+    UiNavbarModule,
+    UiNavbarAuthModule,
     IconHomeComponent
 ],
   providers: [{ provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }],

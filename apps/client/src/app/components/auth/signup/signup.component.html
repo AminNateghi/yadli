@@ -1,5 +1,3 @@
-<app-ui-navbar-auth />
-
 <ng-container *transloco="let t; read: 'signup'">
   <div class="signup-page">
     <div class="signup-page__content">
@@ -20,7 +18,7 @@
           class="input input-bordered"
         />
         <input
-        dir="ltr"
+          dir="ltr"
           type="text"
           placeholder="{{ t('email') }}"
           formControlName="email"
@@ -28,7 +26,7 @@
           class="input input-bordered"
         />
         <input
-        dir="ltr"
+          dir="ltr"
           type="text"
           placeholder="{{ t('mobile') }}"
           formControlName="mobile"
@@ -36,7 +34,7 @@
           class="input input-bordered"
         />
         <input
-        dir="ltr"
+          dir="ltr"
           type="password"
           placeholder="{{ t('password') }}"
           formControlName="password"
@@ -44,7 +42,7 @@
           class="input input-bordered"
         />
         <button
-        class="btn btn-primary"
+          class="btn btn-primary"
           (click)="registerClick()"
         >
           {{ t('register') }}

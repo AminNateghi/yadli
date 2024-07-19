@@ -5,7 +5,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoModule } from '@jsverse/transloco';
 import { LoginComponent } from './login.component';
 import { AuthService } from '../../../shared/services/auth.service';
-import { UiNavbarAuthModule } from '../../../shared/modules/navbar-auth/navbar-auth.module';
 
 const routes: Routes = [
   {
@@ -22,7 +21,6 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
-    UiNavbarAuthModule,
   ],
   exports: [],
   providers: [AuthService],
