@@ -47,5 +47,16 @@
     "register": "ثبت نام",
     "hasAccount": "حساب کاربری دارید؟",
     "signin": "ورود"
+  },
+  "vehicleAdd": {
+    "title": "مشخصات خودرو",
+    "name": "نام (مثال: ماشین بابا)",
+    "brandName": "نام برند",
+    "modelName": "نام مدل",
+    "year": "سال تولید",
+    "fuelType": "نوع سوخت",
+    "licenseNo": "شماره پلاک",
+    "vin": "شماره VIN",
+    "description": "یادداشت"
   }
 }

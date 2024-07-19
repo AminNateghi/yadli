@@ -47,5 +47,16 @@
     "register": "ساخت اکانت",
     "hasAccount": "اکانت داشتی؟",
     "signin": "بیا تو"
+  },
+  "vehicleAdd": {
+    "title": "مشخصات ماشینت",
+    "name": "اسمش",
+    "brandName": "برندش",
+    "modelName": "مدلش",
+    "year": "سال ساختش",
+    "fuelType": "نوع سوختش",
+    "licenseNo": "شماره پلاکش",
+    "vin": "شماره VIN",
+    "description": "یادداشت"
   }
 }

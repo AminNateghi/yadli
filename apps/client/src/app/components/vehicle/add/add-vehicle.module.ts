@@ -7,6 +7,7 @@ import { YlTextBoxModule } from '../../../shared/modules/yl-text-box/text-box.mo
 import { YlSelectBoxModule } from '../../../shared/modules/yl-select-box/select-box.module';
 import { YlHeadingModule } from '../../../shared/modules/yl-heading/heading.module';
 import { VehicleService } from '../../../shared/services/vehicle.service';
+import { TranslocoModule } from '@jsverse/transloco';
 
 const routes: Routes = [
   {
@@ -24,6 +25,7 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     FormsModule,
     ReactiveFormsModule,
+    TranslocoModule,
     YlTextBoxModule,
     YlSelectBoxModule,
     YlHeadingModule

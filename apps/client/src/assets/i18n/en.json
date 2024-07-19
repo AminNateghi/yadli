@@ -47,5 +47,16 @@
     "register": "Register",
     "hasAccount": "Already have an account?",
     "signin": "Sign-in"
+  },
+  "vehicleAdd": {
+    "title": "Vehicle info",
+    "name": "Name",
+    "brandName": "Brand name",
+    "modelName": "Model name",
+    "year": "Year",
+    "fuelType": "Fuel type",
+    "licenseNo": "License No",
+    "vin": "VIN",
+    "description": "Note"
   }
 }
