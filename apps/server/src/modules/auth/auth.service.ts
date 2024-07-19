@@ -35,8 +35,11 @@ export class AuthService {
       throw new UnauthorizedException('User does not exists!');
     }
 
-    const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
+    if (!userDto.password) {
+      throw new UnauthorizedException('Need password!');
+    }
 
+    const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
     if (!passwordIsValid) {
       throw new UnauthorizedException('Authentication failed. Wrong password');
     }

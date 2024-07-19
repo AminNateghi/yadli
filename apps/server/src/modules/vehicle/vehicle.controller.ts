@@ -1,17 +1,23 @@
-import { Body, Controller, Get, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req, Request, UseGuards } from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
+import { IVehicle } from '@yadli/domain';
+import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
 
+@AuthGuard(AuthType.Bearer)
 @Controller('vehicle')
 export class VehicleController {
-  // constructor(private vehicleService: VehicleService) {}
+  constructor(private vehicleService: VehicleService) {}
 
-  @Get()
-  vehicles(@Req() request: Request) {
+  @Get('test')
+  vehicles() {
+    console.log('test');
+
+    return 'ok'
     // return this.vehicleService.findAll();
   }
 
   @Post()
-  create() {
-    // return this.vehicleService.create(model);
+  create(@Req() req, @Body() model: IVehicle) {
+    // return this.vehicleService.create(model, req.);
   }
 }

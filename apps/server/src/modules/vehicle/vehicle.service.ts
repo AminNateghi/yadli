@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { IResponseBase, IVehicle } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable()
@@ -20,15 +21,14 @@ export class VehicleService {
   //   throw new Error('Method not implemented.');
   // }
 
-  // async create(model: IVehicle): Promise<ResponseBase> {
-  //   const mappedModel = this.mapper.mapToCreateEntity(model);
-  //   try {
-  //     await this.vehicleRepo.save(mappedModel);
-  //     const response: ResponseBase = { success: true };
-  //     return response;
-  //   } catch (error) {
-  //     throw new Error(error);
-  //   }
+  // async create(model: IVehicle): Promise<IResponseBase> {
+  //   const result = this.prisma.vehicle.create({
+  //     data: {...model, userId: '1'},
+
+  //     select: {id: true}
+  //   })
+
+  //   return { success : Boolean(result.id) }
   // }
 
   // update(newValue: IVehicle): Promise<ResponseBase> {

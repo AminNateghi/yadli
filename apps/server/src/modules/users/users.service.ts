@@ -18,8 +18,6 @@ export class UsersService {
   // }
 
   async create(user: IUserCreate): Promise<IResponseBase> {
-    console.log({ user });
-
     const result = await this.prisma.user.create({
       data: { ...user },
       select: {
@@ -39,8 +37,8 @@ export class UsersService {
   }
 
   async findByEmail(email: string): Promise<ILogin> {
-    return await this.prisma.user.findUnique({
-      where: { email },
+    return await this.prisma.user.findFirst({
+      where: { email: email },
     });
   }
 
