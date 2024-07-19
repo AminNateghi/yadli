@@ -9,7 +9,7 @@ import { ToastrModule } from 'ngx-toastr';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { JwtInterceptor } from './infrastructure/interceptor/jwt.Interceptor';
-import { LayoutEmptyComponent } from './infrastructure/layouts/layout-empty/layout-empty.component';
+import { LayoutAuthComponent } from './infrastructure/layouts/layout-auth/layout-auth.component';
 import { LayoutMainComponent } from './infrastructure/layouts/layout-main/layout-main.component';
 import { HeaderComponent } from './shared/modules/header/header.component';
 import { TranslocoRootModule } from './infrastructure/localization/transloco-root.module';
@@ -19,7 +19,7 @@ import { IconHomeComponent } from "./shared/icons/icon-home.component";
 import { UiNavbarAuthModule } from './shared/modules/navbar-auth/navbar-auth.module';
 
 @NgModule({
-  declarations: [LayoutEmptyComponent, LayoutMainComponent, AppComponent, HeaderComponent, UiNavbarBottomComponent],
+  declarations: [LayoutAuthComponent, LayoutMainComponent, AppComponent, HeaderComponent, UiNavbarBottomComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

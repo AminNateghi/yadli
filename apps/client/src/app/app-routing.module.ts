@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './infrastructure/guard/auth.guard';
-import { LayoutEmptyComponent } from './infrastructure/layouts/layout-empty/layout-empty.component';
+import { LayoutAuthComponent } from './infrastructure/layouts/layout-auth/layout-auth.component';
 import { LayoutMainComponent } from './infrastructure/layouts/layout-main/layout-main.component';
 import { AuthService } from './shared/services/auth.service';
 
@@ -20,12 +20,12 @@ const routes: Routes = [
   },
   {
     path: 'login',
-    component: LayoutEmptyComponent,
+    component: LayoutAuthComponent,
     loadChildren: () => import('./components/auth/login/login.module').then(m => m.LoginModule)
   },
   {
     path: 'register',
-    component: LayoutEmptyComponent,
+    component: LayoutAuthComponent,
     loadChildren: () => import('./components/auth/signup/signup.module').then(m => m.SignUpModule)
   },
   {
