@@ -1,81 +1,99 @@
 <ng-container *transloco="let t; prefix: 'vehicleAdd'">
-  <div>
-    <form
-      [formGroup]="form"
-      class="form flex flex-col"
-    >
-      <h4>{{ t('title') }}</h4>
-      <label class="input input-bordered flex items-center gap-2">
-        {{ t('name') }}
-        <input
-          type="text"
-          class="grow"
-          placeholder="{{ t('namePlaceholder') }}"
-        />
-      </label>
-      <label class="input input-bordered flex items-center gap-2">
-        {{ t('brandName') }}
-        <input
-          type="text"
-          class="grow"
-        />
-      </label>
-      <label class="input input-bordered flex items-center gap-2">
-        {{ t('modelName') }}
-        <input
-          type="text"
-          class="grow"
-        />
-      </label>
-
-      <label class="input input-bordered flex items-center gap-2">
-        {{ t('year') }}
-        <input
-          type="text"
-          class="grow"
-        />
-      </label>
-
-      <h4>{{ t('title2') }}</h4>
-
-      <select class="select select-bordered">
-        <option
-          disabled
-          selected
-        >
-          {{ t('fuelType') }}
-        </option>
-        @for (item of fuelType; track $index) {
-        <option value="{{ item.key }}">{{ item.value }}</option>
-        }
-      </select>
-
-      <label class="input input-bordered flex items-center gap-2">
-        {{ t('licenseNo') }}
-        <input
-          type="text"
-          class="grow"
-        />
-      </label>
-      <label class="input input-bordered flex items-center gap-2">
-        {{ t('vin') }}
-        <input
-          dir="ltr"
-          type="text"
-          class="grow"
-        />
-      </label>
-
-      <textarea
-        class="textarea textarea-bordered"
-        placeholder="{{ t('description') }}"
-      ></textarea>
-
-      <ng-container *transloco="let t; prefix: 'app'">
-        <button class="btn btn-primary" (click)="saveClick()">
-          {{ t('save') }}
-        </button>
-      </ng-container>
-    </form>
+  <div
+    role="alert"
+    class="alert"
+  >
+    <small>{{t('pageNote')}}</small>
   </div>
+
+  <form
+    [formGroup]="form"
+    class="form flex flex-col"
+  >
+    <h4>{{ t('title') }}</h4>
+    <label class="input input-bordered input-accent flex items-center gap-2">
+      {{ t('name') }}
+      <input
+        type="text"
+        class="grow"
+        placeholder="{{ t('namePlaceholder') }}"
+        formControlName="name"
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('brandName') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="brandName"
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('modelName') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="modelName"
+      />
+    </label>
+
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('year') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="year"
+      />
+    </label>
+
+    <h4>{{ t('title2') }}</h4>
+
+    <select
+      class="select select-bordered"
+      formControlName="fuelType"
+    >
+      <option
+        disabled
+        selected
+      >
+        {{ t('fuelType') }}
+      </option>
+      @for (item of fuelType; track $index) {
+      <option value="{{ item.key }}">{{ item.value }}</option>
+      }
+    </select>
+
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('licenseNo') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="licenseNo"
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('vin') }}
+      <input
+        dir="ltr"
+        type="text"
+        class="grow"
+        formControlName="vin"
+      />
+    </label>
+
+    <textarea
+      class="textarea textarea-bordered"
+      placeholder="{{ t('description') }}"
+      formControlName="description"
+    ></textarea>
+
+    <ng-container *transloco="let t; prefix: 'app'">
+      <button
+        class="btn btn-primary"
+        (click)="saveClick()"
+      >
+        {{ t('save') }}
+      </button>
+    </ng-container>
+  </form>
 </ng-container>

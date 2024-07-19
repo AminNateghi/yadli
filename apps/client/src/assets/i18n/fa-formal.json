@@ -18,7 +18,7 @@
     "registerCompleted": "ثبت نام تکمیل شد، لطفاً وارد شوید.",
     "fuelType-other": "سایر",
     "fuelType-petrol": "بنزین",
-    "fuelType-electric": "برقی",
+    "fuelType-electric": "الکتریکی",
     "fuelType-diesel": "گازوئیل",
     "fuelType-gaseous": "گازسوز",
     "fuelType-hybrid": "هیبریدی"
@@ -65,6 +65,7 @@
     "fuelType": "سوخت",
     "licenseNo": "پلاک",
     "vin": "VIN",
-    "description": "یادداشت"
+    "description": "یادداشت",
+    "pageNote" : "مشخصات خودرو را وارد کنید. از موارد زیر فقط گزینه نام اجباری است، بقیه موارد را می‌توانید خالی بگذارید."
   }
 }

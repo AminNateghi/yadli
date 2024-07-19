@@ -31,7 +31,7 @@ import { IconReportComponent } from "./shared/icons/icon-report.component";
     NgxSpinnerModule,
     TranslocoRootModule,
     ToastrModule.forRoot({
-        timeOut: 70000,
+        timeOut: 7000,
         positionClass: 'toast-bottom-center',
         preventDuplicates: true,
     }),

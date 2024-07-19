@@ -65,6 +65,7 @@
     "fuelType": "Fuel type",
     "licenseNo": "License No",
     "vin": "VIN",
-    "description": "Note"
+    "description": "Note",
+    "pageNote" : "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank."
   }
 }

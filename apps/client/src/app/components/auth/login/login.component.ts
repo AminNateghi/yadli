@@ -35,7 +35,7 @@ export class LoginComponent implements OnInit {
 
   loginClick() {
     if (!this.form.valid) {
-      this.notify.error(this.translocoService.translate('app.fillAllItem'));
+      this.notify.warning(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 

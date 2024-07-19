@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormControl, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
@@ -23,7 +23,7 @@ export class AddVehicleComponent implements OnInit {
     private notify: ToastrService,
     private router: Router,
     private vehicleService: VehicleService,
-    private translateService: TranslocoService
+    private translocoService: TranslocoService
   ) {}
 
   ngOnInit(): void {
@@ -33,38 +33,38 @@ export class AddVehicleComponent implements OnInit {
 
   initFields() {
     this.form = this.formBuilder.group({
-      name: ['', Validators.required],
-      brandName: [],
-      modelName: [],
-      year: [],
-      fuelType: [],
-      licenseNo: [],
-      vin: [],
-      description: [],
+      name: new FormControl('', Validators.required),
+      brandName: new FormControl(),
+      modelName: new FormControl(),
+      year: new FormControl(),
+      fuelType: new FormControl(),
+      licenseNo: new FormControl(),
+      vin: new FormControl(),
+      description: new FormControl(),
     });
 
-    this.fuelType.push({ key: '0', value: this.translateService.translate('app.fuelType-other') });
-    this.fuelType.push({ key: '1', value: this.translateService.translate('app.fuelType-petrol') });
-    this.fuelType.push({ key: '2', value: this.translateService.translate('app.fuelType-electric') });
-    this.fuelType.push({ key: '3', value: this.translateService.translate('app.fuelType-diesel') });
-    this.fuelType.push({ key: '4', value: this.translateService.translate('app.fuelType-gaseous') });
-    this.fuelType.push({ key: '5', value: this.translateService.translate('app.fuelType-hybrid') });
+    this.fuelType.push({ key: 'Other', value: this.translocoService.translate('app.fuelType-other') });
+    this.fuelType.push({ key: 'Petrol', value: this.translocoService.translate('app.fuelType-petrol') });
+    this.fuelType.push({ key: 'Electric', value: this.translocoService.translate('app.fuelType-electric') });
+    this.fuelType.push({ key: 'Diesel', value: this.translocoService.translate('app.fuelType-diesel') });
+    this.fuelType.push({ key: 'Gaseous', value: this.translocoService.translate('app.fuelType-gaseous') });
+    this.fuelType.push({ key: 'Hybrid', value: this.translocoService.translate('app.fuelType-hybrid') });
   }
 
   saveClick() {
     if (!this.form.valid) {
-      this.notify.warning('Please set name.');
+      this.notify.warning(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 
     this.vehicleService.create(this.form.value).subscribe(result => {
-      // if (!result) return;
-      // if (result && result.success) {
-      //   this.notify.success('Vehicle added.');
-      //   this.router.navigate(['']);
-      // } else if (result && !result.success) {
-      //   this.notify.error(result.message);
-      // }
+      if (!result) return;
+      if (result && result.success) {
+        this.notify.success('Vehicle added.');
+        this.router.navigate(['']);
+      } else if (result && !result.success) {
+        this.notify.error(result.message);
+      }
     });
   }
 }
