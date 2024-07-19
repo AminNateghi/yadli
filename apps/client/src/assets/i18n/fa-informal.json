@@ -15,7 +15,13 @@
     "pleaseWait": "یه لحظه...",
     "userNotFound": "ایمیل یا رمز عبورت اشتباهه!",
     "fillAllItem": "فرم کامل پر نکردی!",
-    "registerCompleted": "اکانتت ساخته شد، میتونی وارد بشی."
+    "registerCompleted": "اکانتت ساخته شد، میتونی وارد بشی.",
+    "fuelType-other": "هیچکدوم",
+    "fuelType-petrol": "بنزین",
+    "fuelType-electric": "برقی",
+    "fuelType-diesel": "گازوئیل",
+    "fuelType-gaseous": "گازسوز",
+    "fuelType-hybrid": "هیبریدی"
   },
   "themes": {
     "dark": "دارک",
@@ -50,13 +56,15 @@
   },
   "vehicleAdd": {
     "title": "مشخصات ماشینت",
+    "title2": "جزییات ماشینت",
     "name": "اسمش",
+    "namePlaceholder": "مثلا: ماشین آقاجون",
     "brandName": "برندش",
     "modelName": "مدلش",
     "year": "سال ساختش",
-    "fuelType": "نوع سوختش",
-    "licenseNo": "شماره پلاکش",
-    "vin": "شماره VIN",
+    "fuelType": "سوختش",
+    "licenseNo": "پلاکش",
+    "vin": "VIN",
     "description": "یادداشت"
   }
 }

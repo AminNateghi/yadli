@@ -15,7 +15,13 @@
     "pleaseWait": "لطفاً صبر کنید...",
     "userNotFound": "ایمیل یا کلمه عبور درست نیست!",
     "fillAllItem": "همه موارد فرم را وارد کنید.",
-    "registerCompleted": "ثبت نام تکمیل شد، لطفاً وارد شوید."
+    "registerCompleted": "ثبت نام تکمیل شد، لطفاً وارد شوید.",
+    "fuelType-other": "سایر",
+    "fuelType-petrol": "بنزین",
+    "fuelType-electric": "برقی",
+    "fuelType-diesel": "گازوئیل",
+    "fuelType-gaseous": "گازسوز",
+    "fuelType-hybrid": "هیبریدی"
   },
   "themes": {
     "dark": "تیره",
@@ -50,13 +56,15 @@
   },
   "vehicleAdd": {
     "title": "مشخصات خودرو",
-    "name": "نام (مثال: ماشین بابا)",
+    "title2": "جزییات خودرو",
+    "name": "نام",
+    "namePlaceholder": "مثال: ماشین بابا",
     "brandName": "نام برند",
     "modelName": "نام مدل",
     "year": "سال تولید",
-    "fuelType": "نوع سوخت",
-    "licenseNo": "شماره پلاک",
-    "vin": "شماره VIN",
+    "fuelType": "سوخت",
+    "licenseNo": "پلاک",
+    "vin": "VIN",
     "description": "یادداشت"
   }
 }

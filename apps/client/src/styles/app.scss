@@ -12,7 +12,7 @@ html {
 @font-face {
   font-family: 'vazirmatn';
   src: url('vazirmatn.woff2') format('woff2 supports variations'),
-       url('vazirmatn.woff2') format('woff2-variations');
+    url('vazirmatn.woff2') format('woff2-variations');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -31,4 +31,8 @@ body {
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
+}
+
+.navbar {
+  height: 64px !important;
 }

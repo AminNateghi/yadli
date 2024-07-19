@@ -1,77 +1,81 @@
-<!-- <form [formGroup]="form">
-  <app-heading [title]="'Vehicle info'"></app-heading>
-  <app-text-box
-    formControlName="name"
-    [title]="'Vehicle name'"
-    [required]="true"
-  ></app-text-box>
-  <app-text-box
-    formControlName="brandName"
-    [title]="'Brand name'"
-  ></app-text-box>
-  <app-text-box
-    formControlName="modelName"
-    [title]="'Model name'"
-  ></app-text-box>
-  <app-text-box
-    formControlName="year"
-    [title]="'Year'"
-  ></app-text-box>
-
-  <app-heading [title]="'Vehicle details'"></app-heading>
-  <app-select-box
-    formControlName="fuelType"
-    [title]="'Fuel type'"
-    [list]="fuelType"
-  ></app-select-box>
-  <app-text-box
-    formControlName="licenseNo"
-    [title]="'License No'"
-  ></app-text-box>
-  <app-text-box
-    formControlName="vin"
-    [title]="'VIN'"
-  ></app-text-box>
-  <app-text-box
-    formControlName="description"
-    [title]="'Notes'"
-  ></app-text-box>
-
-  <button
-    [disabled]="!form.value"
-    class="btn-primary"
-    (click)="saveClick()"
-  >
-    save
-  </button>
-</form> -->
-
 <ng-container *transloco="let t; prefix: 'vehicleAdd'">
-  <h3>{{ t('title') }}</h3>
+  <div>
+    <form
+      [formGroup]="form"
+      class="form flex flex-col"
+    >
+      <h4>{{ t('title') }}</h4>
+      <label class="input input-bordered flex items-center gap-2">
+        {{ t('name') }}
+        <input
+          type="text"
+          class="grow"
+          placeholder="{{ t('namePlaceholder') }}"
+        />
+      </label>
+      <label class="input input-bordered flex items-center gap-2">
+        {{ t('brandName') }}
+        <input
+          type="text"
+          class="grow"
+        />
+      </label>
+      <label class="input input-bordered flex items-center gap-2">
+        {{ t('modelName') }}
+        <input
+          type="text"
+          class="grow"
+        />
+      </label>
 
-  <form
-    [formGroup]="form"
-    class="form"
-  >
-    <input
-      type="text"
-      placeholder="{{ t('name') }}"
-      formControlName="userName"
-      required
-      autofocus
-      class="input input-bordered"
-    />
-    <input
-      type="text"
-      placeholder="{{ t('name') }}"
-      formControlName="userName"
-      required
-      autofocus
-      class="input input-bordered"
-    />
+      <label class="input input-bordered flex items-center gap-2">
+        {{ t('year') }}
+        <input
+          type="text"
+          class="grow"
+        />
+      </label>
 
-    <button class="btn btn-primary">
-      {{ t('app.save') }}
-    </button>
-  </form>
+      <h4>{{ t('title2') }}</h4>
+
+      <select class="select select-bordered">
+        <option
+          disabled
+          selected
+        >
+          {{ t('fuelType') }}
+        </option>
+        @for (item of fuelType; track $index) {
+        <option value="{{ item.key }}">{{ item.value }}</option>
+        }
+      </select>
+
+      <label class="input input-bordered flex items-center gap-2">
+        {{ t('licenseNo') }}
+        <input
+          type="text"
+          class="grow"
+        />
+      </label>
+      <label class="input input-bordered flex items-center gap-2">
+        {{ t('vin') }}
+        <input
+          dir="ltr"
+          type="text"
+          class="grow"
+        />
+      </label>
+
+      <textarea
+        class="textarea textarea-bordered"
+        placeholder="{{ t('description') }}"
+      ></textarea>
+
+      <ng-container *transloco="let t; prefix: 'app'">
+        <button class="btn btn-primary" (click)="saveClick()">
+          {{ t('save') }}
+        </button>
+      </ng-container>
+    </form>
+  </div>
 </ng-container>
