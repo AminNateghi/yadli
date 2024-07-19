@@ -21,15 +21,26 @@ export class VehicleService {
   //   throw new Error('Method not implemented.');
   // }
 
-  // async create(model: IVehicle): Promise<IResponseBase> {
-  //   const result = this.prisma.vehicle.create({
-  //     data: {...model, userId: '1'},
+  async create(model: IVehicle, userEmail: string): Promise<IResponseBase> {
+    console.log(userEmail);
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
+    });
+    const result = await this.prisma.vehicle.create({
+      data: {
+        ...model,
+        user: {
+          connect: {
+            id: user.id,
+          },
+        },
+      },
 
-  //     select: {id: true}
-  //   })
+      select: { id: true },
+    });
 
-  //   return { success : Boolean(result.id) }
-  // }
+    return { success: Boolean(result.id) };
+  }
 
   // update(newValue: IVehicle): Promise<ResponseBase> {
   //   throw new Error('Method not implemented.');

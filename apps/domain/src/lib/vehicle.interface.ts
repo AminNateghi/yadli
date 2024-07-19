@@ -1,11 +1,20 @@
-export enum FuelTypeEnum {
-  Other = 0,
-  Petrol = 1,
-  Electric = 2,
-  Diesel = 3,
-  Gaseous = 4,
-  Hybrid = 5,
-}
+export const FuelTypeEnum: {
+  Other: 'Other';
+  Petrol: 'Petrol';
+  Electric: 'Electric';
+  Diesel: 'Diesel';
+  Gaseous: 'Gaseous';
+  Hybrid: 'Hybrid';
+} = {
+  Other: 'Other',
+  Petrol: 'Petrol',
+  Electric: 'Electric',
+  Diesel: 'Diesel',
+  Gaseous: 'Gaseous',
+  Hybrid: 'Hybrid',
+};
+
+export type FuelTypeEnum = (typeof FuelTypeEnum)[keyof typeof FuelTypeEnum];
 
 export interface IVehicle {
   name: string;

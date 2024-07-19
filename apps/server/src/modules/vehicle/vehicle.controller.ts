@@ -8,16 +8,8 @@ import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
 export class VehicleController {
   constructor(private vehicleService: VehicleService) {}
 
-  @Get('test')
-  vehicles() {
-    console.log('test');
-
-    return 'ok'
-    // return this.vehicleService.findAll();
-  }
-
   @Post()
-  create(@Req() req, @Body() model: IVehicle) {
-    // return this.vehicleService.create(model, req.);
+  create(@Request() req, @Body() model: IVehicle) {
+    return this.vehicleService.create(model, req.user.sub);
   }
 }
