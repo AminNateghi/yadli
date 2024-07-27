@@ -9,7 +9,7 @@
   "htmlWhitespaceSensitivity": "ignore",
   "bracketSpacing": true,
   "useTabs": false,
-  "printWidth": 110,
+  "printWidth": 120,
   "singleAttributePerLine": true,
   "endOfLine": "auto"
 }
