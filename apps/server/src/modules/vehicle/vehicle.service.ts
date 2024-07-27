@@ -1,16 +1,24 @@
 import { Injectable } from '@nestjs/common';
-import { IResponseBase, IVehicle } from '@yadli/domain';
+import { IResponseBase, IResponseBaseWithData, IResponseUserVehicles, IVehicle } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable()
 export class VehicleService {
   constructor(private prisma: PrismaService) {}
 
-  async findUserVehicles(userId: string) {
-    const result = this.prisma.vehicle.findMany({
-      where: { userId: userId },
+  async userVehicles(userEmail: string): Promise<IResponseBaseWithData<IResponseUserVehicles[]>> {
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
     });
-    return result;
+    const result = await this.prisma.vehicle.findMany({
+      where: { userId: user.id },
+      select: {
+        id: true,
+        name: true,
+        brandName: true,
+      },
+    });
+    return { success: true, data: result };
   }
 
   // findById(id: string): Promise<IVehicle> {
@@ -22,7 +30,6 @@ export class VehicleService {
   // }
 
   async create(model: IVehicle, userEmail: string): Promise<IResponseBase> {
-    console.log(userEmail);
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });

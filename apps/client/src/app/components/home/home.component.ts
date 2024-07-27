@@ -2,23 +2,22 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SharedService } from '../../shared/services/shared.service';
 import { VehicleService } from '../../shared/services/vehicle.service';
-import { IVehicle } from '@yadli/domain';
+import { IResponseUserVehicles } from '@yadli/domain';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+  styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent implements OnInit {
-
   isLoading = false;
-  vehicles: IVehicle[] = [];
+  vehicles: IResponseUserVehicles[] = [];
 
   constructor(
     private router: Router,
     private sharedService: SharedService,
     private vehicleService: VehicleService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.sharedService.toolbarState.next({ title: 'YADLI' });
@@ -27,13 +26,16 @@ export class HomeComponent implements OnInit {
 
   getData() {
     this.isLoading = true;
-    this.vehicleService.getAll().subscribe(result => {
-      if (result.success) {
-        // this.vehicles = result.data;
-      }
-    }).add(() => {
-      this.isLoading = false;
-    });
+    this.vehicleService
+      .getAll()
+      .subscribe(result => {
+        if (result.success) {
+          this.vehicles = result.data ?? [];
+        }
+      })
+      .add(() => {
+        this.isLoading = false;
+      });
   }
 
   addVehicleClick() {

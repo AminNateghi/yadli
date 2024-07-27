@@ -30,3 +30,10 @@ export interface IVehicle {
 export interface IVehicleUpdate extends IVehicle {
   id: string;
 }
+
+// ======== responses api ==========
+export interface IResponseUserVehicles {
+  id: string;
+  name: string;
+  brandName: string;
+}
