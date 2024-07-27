@@ -2,32 +2,36 @@
 
 <app-slider></app-slider>
 
-<div *ngIf="!isLoading">
-  <ng-template [ngIf]="vehicles.length === 0">
-    <div class="card">
-      <img
-        alt=""
-        src="/assets/images/vehicle.png"
-      />
-      <p>The car list is empty.</p>
+<ng-container *transloco="let t; prefix: 'home'">
+  <div *ngIf="!isLoading">
+    <ng-template [ngIf]="vehicles.length === 0">
+      <div class="card">
+        <img
+          alt=""
+          src="/assets/images/vehicle.png"
+        />
+        <p>{{ t('listEmpty') }}</p>
+      </div>
+    </ng-template>
+
+    <div class="content-buttons">
+      <button
+        class="btn btn-block"
+        (click)="addVehicleClick()"
+      >
+        {{ t('addVehicle') }}
+      </button>
+
+      <div class="divider divider-start">{{t('selectVehicleTitle')}}</div>
+
+      <ng-template [ngIf]="vehicles.length > 0">
+        <button
+          class="btn btn-primary btn-block"
+          *ngFor="let item of vehicles"
+        >
+          {{ item.name }}
+        </button>
+      </ng-template>
     </div>
-  </ng-template>
-
-  <div class="row">
-    <button
-      class="btn-primary add-vehicle"
-      (click)="addVehicleClick()"
-    >
-      Add vehicle
-    </button>
   </div>
-
-  <ng-template [ngIf]="vehicles.length > 0">
-    <button
-      class="btn btn-block"
-      *ngFor="let item of vehicles"
-    >
-      {{ item.name }}
-    </button>
-  </ng-template>
-</div>
+</ng-container>

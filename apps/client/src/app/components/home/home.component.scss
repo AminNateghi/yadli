@@ -9,10 +9,6 @@
   }
 }
 
-.row {
-  @apply flex;
-
-  .add-vehicle {
-    @apply w-full mt-3 mb-3;
-  }
+.content-buttons {
+  @apply flex flex-col gap-2;
 }

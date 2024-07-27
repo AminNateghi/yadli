@@ -66,6 +66,11 @@
     "licenseNo": "License No",
     "vin": "VIN",
     "description": "Note",
-    "pageNote" : "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank."
+    "pageNote": "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank."
+  },
+  "home": {
+    "listEmpty": "The car list is empty.",
+    "selectVehicleTitle": "Select your car:",
+    "addVehicle": "Add vehicle"
   }
 }

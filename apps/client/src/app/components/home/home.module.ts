@@ -7,6 +7,7 @@ import { LoadingModule } from '../../shared/modules/loading/loading.module';
 import { YlSliderModule } from '../../shared/modules/yl-slider/slider.module';
 import { YlVehicleBoxModule } from '../../shared/modules/yl-vehicle-box/vehicle-box.module';
 import { VehicleService } from '../../shared/services/vehicle.service';
+import { TranslocoModule } from '@jsverse/transloco';
 
 const routes: Routes = [
   {
@@ -23,6 +24,7 @@ const routes: Routes = [
     CommonModule,
     RouterModule.forChild(routes),
     LoadingModule,
+    TranslocoModule,
     YlVehicleBoxModule,
     YlSliderModule
   ],
