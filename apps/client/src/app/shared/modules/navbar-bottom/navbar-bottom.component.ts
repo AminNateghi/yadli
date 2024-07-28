@@ -9,6 +9,12 @@ import { Router } from '@angular/router';
 export class UiNavbarBottomComponent {
   constructor(private router: Router) {}
 
+  activePage(pageName: string) {
+    const page = this.router.url;
+    if (page == pageName) return 'active';
+    else return '';
+  }
+
   gotoClick(path: string[]) {
     this.router.navigate(path);
   }
