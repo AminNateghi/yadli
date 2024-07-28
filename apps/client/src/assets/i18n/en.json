@@ -72,5 +72,10 @@
     "listEmpty": "The car list is empty.",
     "selectVehicleTitle": "Select your car:",
     "addVehicle": "Add vehicle"
+  },
+  "navbar": {
+    "dashboard": "Dashboard",
+    "add": "Add",
+    "statics": "Statics"
   }
 }

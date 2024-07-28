@@ -1,14 +1,16 @@
-<div class="btm-nav">
-  <button (click)="gotoClick(['home'])">
-    <app-icon-home />
-    <span class="btm-nav-label">Dashboard</span>
-  </button>
-  <button class="active">
-    <app-icon-plus />
-    <span class="btm-nav-label">Add</span>
-  </button>
-  <button>
-    <app-icon-report />
-    <span class="btm-nav-label">Statics</span>
-  </button>
-</div>
+<ng-container *transloco="let t; prefix: 'navbar'">
+  <div class="btm-nav">
+    <button (click)="gotoClick(['home'])">
+      <app-icon-home />
+      <span class="btm-nav-label">{{ t('dashboard') }}</span>
+    </button>
+    <button class="active">
+      <app-icon-vehicle />
+      <span class="btm-nav-label">{{ t('add') }}</span>
+    </button>
+    <button>
+      <app-icon-report />
+      <span class="btm-nav-label">{{ t('statics') }}</span>
+    </button>
+  </div>
+</ng-container>

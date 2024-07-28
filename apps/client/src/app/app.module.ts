@@ -19,6 +19,7 @@ import { IconHomeComponent } from "./shared/icons/icon-home.component";
 import { UiNavbarAuthModule } from './shared/modules/navbar-auth/navbar-auth.module';
 import { IconPlusComponent } from "./shared/icons/icon-plus.component";
 import { IconReportComponent } from "./shared/icons/icon-report.component";
+import { IconVehicleComponent } from "./shared/icons/icon-vehicle.component";
 
 @NgModule({
   declarations: [LayoutAuthComponent, LayoutMainComponent, AppComponent, HeaderComponent, UiNavbarBottomComponent],
@@ -39,7 +40,8 @@ import { IconReportComponent } from "./shared/icons/icon-report.component";
     UiNavbarAuthModule,
     IconHomeComponent,
     IconPlusComponent,
-    IconReportComponent
+    IconReportComponent,
+    IconVehicleComponent
 ],
   providers: [{ provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }],
   bootstrap: [AppComponent],
