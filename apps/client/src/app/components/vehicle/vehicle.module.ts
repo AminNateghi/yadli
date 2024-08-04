@@ -5,14 +5,15 @@ import { CommonModule } from '@angular/common';
 const routes: Routes = [
   {
     path: 'add',
-    loadChildren: () => import('./add/add-vehicle.module').then(m => m.AddVehicleModule)
+    loadChildren: () => import('./add/add-vehicle.module').then(m => m.AddVehicleModule),
+  },
+  {
+    path: 'fuel',
+    loadChildren: () => import('./fuel/fuel-vehicle.module').then(m => m.FuelVehicleModule),
   },
 ];
 
 @NgModule({
-  imports: [
-    CommonModule,
-    RouterModule.forChild(routes),
-  ],
+  imports: [CommonModule, RouterModule.forChild(routes)],
 })
-export class VehicleModule { }
+export class VehicleModule {}
