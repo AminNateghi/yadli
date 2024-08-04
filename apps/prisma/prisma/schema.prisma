@@ -14,12 +14,41 @@ datasource db {
 }
 
 enum FuelType {
-  Other
-  Petrol
-  Electric
-  Diesel
-  Gaseous
-  Hybrid
+  Other // سایر
+  Petrol // بنزین
+  Electric // الکتریکی
+  Diesel // گازوئیل
+  Gaseous // گازسوز
+  Hybrid // هیبریدی
+}
+
+enum HistoryType {
+  Fuel // هزینه ای سوخت
+  Service // هزینه های سرویسها
+  Expense // سایر خرجها
+}
+
+enum ServiceType {
+  Other // سایر موارد
+  AirConditioning // کولر
+  Battery // برق - باتری - شمع - لامپ
+  BreakSystem // لنت ترمز - روغن ترمز - دیسک ترمز
+  CarWash // کارواش - دیتبلینگ
+  Lubricants // روغن موتور - گیربکس
+  Tires // لاستیک - آپارات - رینگ
+  Coolant // آب رادیاتور - رادیاتور
+  SuspensionSystem // کمک فنر
+  Engine // واشر سرسیلندر - تعمیرات - کلاچ - انژکتور - تسمه تایم
+  Repair // انواع تعمیرات
+}
+
+enum ExpenseType {
+  Fine // جریمه ها
+  Rental // اجاره خودرو
+  Insurances // بیمه ها
+  Parking // پارکینگ
+  Tax // مالیات ها
+  Tolls // عوارض ها
 }
 
 model User {
@@ -49,11 +78,86 @@ model Vehicle {
   vin         String?
   fuelType    FuelType?
   description String?
-  user        User      @relation(fields: [userId], references: [id])
-  userId      String
+  history     History[]
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@map("vehicle")
+}
+
+model History {
+  id          String      @id @default(uuid())
+  historyType HistoryType
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Vehicle   Vehicle? @relation(fields: [vehicleId], references: [id])
+  vehicleId String?
+
+  fuels    HistoryFuel[]
+  services HistoryService[]
+  expenses HistoryExpense[]
+
+  @@map("history")
+}
+
+model HistoryFuel {
+  id          String   @id @default(uuid())
+  odometer    Int
+  dateTime    DateTime
+  price       Int
+  liters      Int
+  totalCost   Int
+  fillTank    Boolean
+  place       String
+  description String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  History   History? @relation(fields: [historyId], references: [id])
+  historyId String?
+
+  @@map("history_fuel")
+}
+
+model HistoryService {
+  id          String      @id @default(uuid())
+  odometer    Int
+  dateTime    DateTime
+  price       Int
+  type        ServiceType
+  place       String
+  description String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  History   History? @relation(fields: [historyId], references: [id])
+  historyId String?
+
+  @@map("history_service")
+}
+
+model HistoryExpense {
+  id       String      @id @default(uuid())
+  odometer Int
+  dateTime DateTime
+  price    Int
+  type     ExpenseType
+  place    String
+  notes    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  History   History? @relation(fields: [historyId], references: [id])
+  historyId String?
+
+  @@map("history_expense")
 }
