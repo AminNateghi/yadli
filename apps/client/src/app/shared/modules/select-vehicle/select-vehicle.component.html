@@ -1,0 +1,44 @@
+<button
+  class="btn btn-secondary btn-block"
+  onclick="select_vehicle_modal.showModal()"
+>
+  {{selectedVehicle?.name}}
+</button>
+
+<dialog
+  id="select_vehicle_modal"
+  class="modal"
+>
+  <div class="modal-box">
+    @for (item of vehicles; track item) {
+    <div class="form-control">
+      <label class="label cursor-pointer">
+        <span class="label-text">
+          {{ item.name }}
+        </span>
+
+        <input
+          type="radio"
+          [value]="item.id"
+          class="radio"
+          [checked]="item.id === selectedVehicle?.id"
+          (change)="handleChange($event)"
+        />
+      </label>
+    </div>
+    }
+
+    <ng-container *transloco="let t; prefix: 'app'">
+      <div class="modal-action">
+        <form method="dialog">
+          <button
+            class="btn btn-primary"
+            (click)="handleSave()"
+          >
+            {{ t('save') }}
+          </button>
+        </form>
+      </div>
+    </ng-container>
+  </div>
+</dialog>

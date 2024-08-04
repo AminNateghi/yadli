@@ -11,6 +11,7 @@ import { TranslocoModule } from '@jsverse/transloco';
 import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
 import { IconToolsComponent } from "../../../shared/icons/icon-tools.component";
 import { IconCostComponent } from "../../../shared/icons/icon-cost.component";
+import { UiSelectVehicleModule } from "../../../shared/modules/select-vehicle/select-vehicle.module";
 
 const routes: Routes = [
   {
@@ -34,7 +35,8 @@ const routes: Routes = [
     YlHeadingModule,
     IconFuelComponent,
     IconToolsComponent,
-    IconCostComponent
+    IconCostComponent,
+    UiSelectVehicleModule
 ],
   providers: [
     VehicleService
