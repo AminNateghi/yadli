@@ -1,0 +1,27 @@
+<ng-container *transloco="let t; prefix: 'vehicleHome'">
+  <div
+    role="alert"
+    class="alert"
+  >
+    <small>{{ t('pageNote') }}</small>
+  </div>
+
+  <div class="divider divider-start">{{ t('selectVehicle') }}</div>
+  <button class="btn btn-secondary btn-block">car name</button>
+
+  <div class="divider divider-start">{{ t('selectService') }}</div>
+  <div class="content-buttons">
+    <button class="btn btn-block">
+      <app-icon-fuel />
+      {{ t('btnFuel') }}
+    </button>
+    <button class="btn btn-block">
+      <app-icon-tools />
+      {{ t('btnService') }}
+    </button>
+    <button class="btn btn-block">
+      <app-icon-cost />
+      {{ t('btnExpense') }}
+    </button>
+  </div>
+</ng-container>

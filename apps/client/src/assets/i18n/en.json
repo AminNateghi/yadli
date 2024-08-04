@@ -54,6 +54,14 @@
     "hasAccount": "Already have an account?",
     "signin": "Sign-in"
   },
+  "vehicleHome": {
+    "pageNote": "First, choose your car and then choose the cost you want to add",
+    "selectVehicle": "Select Vehicle:",
+    "selectService": "Select Service:",
+    "btnFuel": "Fuel",
+    "btnService": "Service",
+    "btnExpense": "Expense"
+  },
   "vehicleAdd": {
     "title": "Vehicle info",
     "title2": "Vehicle details",

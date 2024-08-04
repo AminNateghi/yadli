@@ -54,6 +54,14 @@
     "hasAccount": "حساب کاربری دارید؟",
     "signin": "ورود"
   },
+  "vehicleHome": {
+    "pageNote": "ابتدا خودرو خود را انتخاب کنید و سپس نوع سرویس را از بخش پایین انتخاب کنید.",
+    "selectVehicle": "انتخاب خودرو:",
+    "selectService": "انتخاب سرویس:",
+    "btnFuel": "بنزین",
+    "btnService": "سرویس‌ها",
+    "btnExpense": "هزینه‌ها"
+  },
   "vehicleAdd": {
     "title": "مشخصات خودرو",
     "title2": "جزییات خودرو",

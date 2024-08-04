@@ -54,6 +54,14 @@
     "hasAccount": "اکانت داشتی؟",
     "signin": "بیا تو"
   },
+  "vehicleHome": {
+    "pageNote": "اول ماشینت انتخاب کن و بعدش سرویسی که می‌خوای براش اضافه کنی و انتخاب کن",
+    "selectVehicle": "انتخاب ماشین:",
+    "selectService": "انتخاب سرویس:",
+    "btnFuel": "بزنین",
+    "btnService": "سرویس‌ها",
+    "btnExpense": "هزینه‌ها"
+  },
   "vehicleAdd": {
     "title": "مشخصات ماشینت",
     "title2": "جزییات ماشینت",
@@ -71,7 +79,7 @@
   "home": {
     "listEmpty": "هیچ ماشینی تعریف نکردی!",
     "selectVehicleTitle": "ماشین خودت انتخاب کن:",
-    "addVehicle": "ماشین جدید"
+    "addVehicle": "اضافه کردن ماشین"
   },
   "navbar": {
     "dashboard": "داشبورد",
