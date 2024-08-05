@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Post, Request } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, Request } from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
-import { IVehicle } from '@yadli/domain';
+import { IVehicle, IVehicleUpdate, IVehicleView } from '@yadli/domain';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
 
 @AuthGuard(AuthType.Bearer)
@@ -8,15 +8,23 @@ import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
 export class VehicleController {
   constructor(private vehicleService: VehicleService) {}
 
-  @Get()
+  @Get('list')
   vehicles(@Request() req) {
-    console.log(req.user.sub);
-
     return this.vehicleService.userVehicles(req.user.sub);
   }
 
-  @Post()
-  create(@Request() req, @Body() model: IVehicle) {
-    return this.vehicleService.create(model, req.user.sub);
+  @Post('create')
+  create(@Request() req, @Body() payload: IVehicle) {
+    return this.vehicleService.create(payload, req.user.sub);
+  }
+
+  @Patch('update')
+  update(@Request() req, @Body() payload: IVehicleUpdate) {
+    return this.vehicleService.update(payload, req.user.sub);
+  }
+
+  @Get('view')
+  view(@Request() req, @Query() payload: IVehicleView) {
+    return this.vehicleService.findById(payload, req.user.sub);
   }
 }

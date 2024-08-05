@@ -73,7 +73,7 @@ model Vehicle {
   name        String
   brandName   String?
   modelName   String?
-  year        Int?
+  year        String?
   licenseNo   String?
   vin         String?
   fuelType    FuelType?

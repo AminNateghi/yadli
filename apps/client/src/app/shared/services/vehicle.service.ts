@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { IResponseBase, IResponseBaseWithData, IResponseUserVehicles, IVehicle } from '@yadli/domain';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { IResponseBase, IResponseBaseWithData, IResponseUserVehicles, IVehicle, IVehicleUpdate, IVehicleView } from '@yadli/domain';
 
 @Injectable()
 export class VehicleService {
@@ -9,10 +9,20 @@ export class VehicleService {
   constructor(private http: HttpClient) {}
 
   getAll() {
-    return this.http.get<IResponseBaseWithData<IResponseUserVehicles[]>>(`${this.api}`);
+    return this.http.get<IResponseBaseWithData<IResponseUserVehicles[]>>(`${this.api}/list`);
   }
 
   create(model: IVehicle) {
-    return this.http.post<IResponseBase>(`${this.api}`, model);
+    return this.http.post<IResponseBase>(`${this.api}/create`, model);
+  }
+
+  update(model: IVehicleUpdate) {
+    return this.http.patch<IResponseBase>(`${this.api}/update`, model);
+  }
+
+  getById(payload: IVehicleView) {
+    let params = new HttpParams();
+    params = params.append('id', payload.id);
+    return this.http.get<IResponseBaseWithData<IVehicle>>(`${this.api}/view`, { params });
   }
 }

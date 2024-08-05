@@ -1,9 +1,17 @@
-<button
-  class="btn btn-secondary btn-block"
-  onclick="select_vehicle_modal.showModal()"
->
-  {{selectedVehicle?.name}}
-</button>
+<div class="vehicle-buttons">
+  <button
+    class="btn btn-secondary btn-name"
+    onclick="select_vehicle_modal.showModal()"
+  >
+    {{ selectedVehicle?.name }}
+  </button>
+  <button
+    class="btn btn-square"
+    (click)="handleEdit()"
+  >
+    <app-icon-edit />
+  </button>
+</div>
 
 <dialog
   id="select_vehicle_modal"
@@ -33,7 +41,7 @@
         <form method="dialog">
           <button
             class="btn btn-primary"
-            (click)="handleSave()"
+            (click)="handleSelect()"
           >
             {{ t('save') }}
           </button>

@@ -20,7 +20,7 @@ export interface IVehicle {
   name: string;
   brandName: string | null;
   modelName: string | null;
-  year: number | null;
+  year: string | null;
   fuelType: FuelTypeEnum;
   licenseNo: string | null;
   vin: string | null;
@@ -31,9 +31,17 @@ export interface IVehicleUpdate extends IVehicle {
   id: string;
 }
 
+export interface IVehicleView {
+  id: string;
+}
+
 // ======== responses api ==========
 export interface IResponseUserVehicles {
   id: string;
   name: string;
   brandName: string;
+}
+
+export interface IResponseVehicle extends IVehicle {
+  id: string;
 }

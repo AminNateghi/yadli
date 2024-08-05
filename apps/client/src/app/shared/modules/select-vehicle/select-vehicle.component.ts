@@ -1,6 +1,7 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { IResponseUserVehicles } from '@yadli/domain';
 import { VehicleService } from '../../services/vehicle.service';
+import { Router } from '@angular/router';
 
 interface Themes {
   id: string;
@@ -19,7 +20,7 @@ export class UiSelectVehicleComponent {
   isLoading = false;
   vehicles: IResponseUserVehicles[] = [];
 
-  constructor(private vehicleService: VehicleService) {
+  constructor(private router: Router, private vehicleService: VehicleService) {
     this.getData();
   }
 
@@ -47,7 +48,11 @@ export class UiSelectVehicleComponent {
     this.selectedVehicle = event.target.value;
   }
 
-  handleSave() {
+  handleSelect() {
     this.valueChange.emit(this.selectedVehicle);
+  }
+
+  handleEdit() {
+    this.router.navigate(['/vehicle/form'], { queryParams: { id: this.selectedVehicle?.id } });
   }
 }

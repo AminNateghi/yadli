@@ -1,19 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
 import { KeyValue } from '@angular/common';
 import { SharedService } from '../../../shared/services/shared.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoService } from '@jsverse/transloco';
+import { IVehicleUpdate } from '@yadli/domain';
 
 @Component({
-  selector: 'app-add-vehicle',
-  templateUrl: './add-vehicle.component.html',
-  styleUrls: ['./add-vehicle.component.scss'],
+  selector: 'app-form-vehicle',
+  templateUrl: './form-vehicle.component.html',
+  styleUrls: ['./form-vehicle.component.scss'],
 })
-export class AddVehicleComponent implements OnInit {
+export class FormVehicleComponent implements OnInit {
+  isEditMode = false;
+  vehicleId = '';
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
 
@@ -21,6 +24,7 @@ export class AddVehicleComponent implements OnInit {
     private formBuilder: UntypedFormBuilder,
     private sharedService: SharedService,
     private notify: ToastrService,
+    private activeRoute: ActivatedRoute,
     private router: Router,
     private vehicleService: VehicleService,
     private translocoService: TranslocoService
@@ -28,7 +32,12 @@ export class AddVehicleComponent implements OnInit {
 
   ngOnInit(): void {
     this.sharedService.toolbarState.next({ title: 'Add vehicle' });
+
+    this.vehicleId = this.activeRoute.snapshot.queryParams['id'];
+    this.isEditMode = Boolean(this.vehicleId);
+
     this.initFields();
+    this.initEdit();
   }
 
   initFields() {
@@ -51,20 +60,54 @@ export class AddVehicleComponent implements OnInit {
     this.fuelType.push({ key: 'Hybrid', value: this.translocoService.translate('app.fuelType-hybrid') });
   }
 
+  initEdit() {
+    if (this.isEditMode) {
+      this.vehicleService.getById({ id: this.vehicleId }).subscribe({
+        next: result => {
+          if (result.success) {
+            this.form.setValue({
+              name: result.data?.name,
+              brandName: result.data?.brandName,
+              modelName: result.data?.modelName,
+              year: result.data?.year,
+              fuelType: result.data?.fuelType,
+              licenseNo: result.data?.licenseNo,
+              vin: result.data?.vin,
+              description: result.data?.description,
+            });
+          }
+        },
+      });
+    }
+  }
+
   saveClick() {
     if (!this.form.valid) {
       this.notify.warning(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 
-    this.vehicleService.create(this.form.value).subscribe(result => {
-      if (!result) return;
-      if (result && result.success) {
-        this.notify.success('Vehicle added.');
-        this.router.navigate(['']);
-      } else if (result && !result.success) {
-        this.notify.error(result.message);
-      }
-    });
+    if (this.isEditMode) {
+      const payload: IVehicleUpdate = { ...this.form.value, id: this.vehicleId };
+      this.vehicleService.update(payload).subscribe(result => {
+        if (!result) return;
+        if (result && result.success) {
+          this.notify.success('Vehicle edited.');
+          this.router.navigate(['/vehicle/home']);
+        } else if (result && !result.success) {
+          this.notify.error(result.message);
+        }
+      });
+    } else {
+      this.vehicleService.create(this.form.value).subscribe(result => {
+        if (!result) return;
+        if (result && result.success) {
+          this.notify.success('Vehicle added.');
+          this.router.navigate(['/vehicle/home']);
+        } else if (result && !result.success) {
+          this.notify.error(result.message);
+        }
+      });
+    }
   }
 }

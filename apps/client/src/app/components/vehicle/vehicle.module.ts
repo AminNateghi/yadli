@@ -8,8 +8,8 @@ const routes: Routes = [
     loadChildren: () => import('./home/home-vehicle.module').then(m => m.HomeVehicleModule),
   },
   {
-    path: 'add',
-    loadChildren: () => import('./add/add-vehicle.module').then(m => m.AddVehicleModule),
+    path: 'form',
+    loadChildren: () => import('./form/form-vehicle.module').then(m => m.FormVehicleModule),
   },
   {
     path: 'fuel',

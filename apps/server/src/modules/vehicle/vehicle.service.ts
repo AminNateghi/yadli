@@ -1,5 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { IResponseBase, IResponseBaseWithData, IResponseUserVehicles, IVehicle } from '@yadli/domain';
+import {
+  IResponseBase,
+  IResponseBaseWithData,
+  IResponseUserVehicles,
+  IResponseVehicle,
+  IVehicle,
+  IVehicleUpdate,
+  IVehicleView,
+} from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable()
@@ -21,39 +29,65 @@ export class VehicleService {
     return { success: true, data: result };
   }
 
-  // findById(id: string): Promise<IVehicle> {
-  //   throw new Error('Method not implemented.');
-  // }
+  async findById(payload: IVehicleView, userEmail: string): Promise<IResponseBaseWithData<IResponseVehicle>> {
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
+    });
+    const result = await this.prisma.vehicle.findFirst({
+      where: { id: payload.id, userId: user.id },
+      select: {
+        id: true,
+        name: true,
+        brandName: true,
+        modelName: true,
+        year: true,
+        licenseNo: true,
+        vin: true,
+        fuelType: true,
+        description: true,
+      },
+    });
 
-  // findOne(options: object): Promise<IVehicle> {
-  //   throw new Error('Method not implemented.');
-  // }
+    return { success: Boolean(result.id), data: result };
+  }
 
-  async create(model: IVehicle, userEmail: string): Promise<IResponseBase> {
+  async create(payload: IVehicle, userEmail: string): Promise<IResponseBase> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
     const result = await this.prisma.vehicle.create({
       data: {
-        ...model,
+        ...payload,
         user: {
           connect: {
             id: user.id,
           },
         },
       },
-
       select: { id: true },
     });
 
     return { success: Boolean(result.id) };
   }
 
-  // update(newValue: IVehicle): Promise<ResponseBase> {
-  //   throw new Error('Method not implemented.');
-  // }
+  async update(payload: IVehicleUpdate, userEmail: string): Promise<IResponseBase> {
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
+    });
+    if (user) {
+      const result = await this.prisma.vehicle.update({
+        where: {
+          id: payload.id,
+        },
+        data: {
+          ...payload,
+        },
+        select: { id: true },
+      });
 
-  // delete(id: string): Promise<ResponseBase> {
-  //   throw new Error('Method not implemented.');
-  // }
+      return { success: Boolean(result.id) };
+    } else {
+      return { success: false, message: 'current user not permission to update!' };
+    }
+  }
 }

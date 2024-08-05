@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { AddVehicleComponent } from './add-vehicle.component';
+import { FormVehicleComponent } from './form-vehicle.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { YlTextBoxModule } from '../../../shared/modules/yl-text-box/text-box.module';
 import { YlSelectBoxModule } from '../../../shared/modules/yl-select-box/select-box.module';
@@ -12,13 +12,13 @@ import { TranslocoModule } from '@jsverse/transloco';
 const routes: Routes = [
   {
     path: '',
-    component: AddVehicleComponent
+    component: FormVehicleComponent
   },
 ];
 
 @NgModule({
   declarations: [
-    AddVehicleComponent,
+    FormVehicleComponent,
   ],
   imports: [
     CommonModule,
@@ -34,4 +34,4 @@ const routes: Routes = [
     VehicleService
   ]
 })
-export class AddVehicleModule { }
+export class FormVehicleModule { }
