@@ -62,7 +62,7 @@
     "btnService": "Service",
     "btnExpense": "Expense"
   },
-  "vehicleAdd": {
+  "vehicleForm": {
     "title": "Vehicle info",
     "title2": "Vehicle details",
     "name": "Name",
@@ -71,6 +71,7 @@
     "modelName": "Model name",
     "year": "Year",
     "fuelType": "Fuel type",
+    "tankCapacity": "Tank capacity",
     "licenseNo": "License No",
     "vin": "VIN",
     "description": "Note",

@@ -69,16 +69,17 @@ model User {
 }
 
 model Vehicle {
-  id          String    @id @default(uuid())
-  name        String
-  brandName   String?
-  modelName   String?
-  year        String?
-  licenseNo   String?
-  vin         String?
-  fuelType    FuelType?
-  description String?
-  history     History[]
+  id           String    @id @default(uuid())
+  name         String
+  brandName    String?
+  modelName    String?
+  year         String?
+  licenseNo    String?
+  vin          String?
+  fuelType     FuelType?
+  tankCapacity Int?
+  description  String?
+  history      History[]
 
   user   User   @relation(fields: [userId], references: [id])
   userId String

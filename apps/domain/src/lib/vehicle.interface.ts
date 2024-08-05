@@ -22,6 +22,7 @@ export interface IVehicle {
   modelName: string | null;
   year: string | null;
   fuelType: FuelTypeEnum;
+  tankCapacity: number | null;
   licenseNo: string | null;
   vin: string | null;
   description: string | null;

@@ -62,7 +62,7 @@
     "btnService": "سرویس‌ها",
     "btnExpense": "هزینه‌ها"
   },
-  "vehicleAdd": {
+  "vehicleForm": {
     "title": "مشخصات ماشینت",
     "title2": "جزییات ماشینت",
     "name": "اسمش",
@@ -71,6 +71,7 @@
     "modelName": "مدلش",
     "year": "سال ساختش",
     "fuelType": "سوختش",
+    "tankCapacity": "ظرفیت باک",
     "licenseNo": "پلاکش",
     "vin": "VIN",
     "description": "یادداشت",
