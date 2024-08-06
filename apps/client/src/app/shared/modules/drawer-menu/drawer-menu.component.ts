@@ -5,4 +5,15 @@ import { Component } from '@angular/core';
   templateUrl: './drawer-menu.component.html',
   styleUrls: ['./drawer-menu.component.scss'],
 })
-export class DrawerMenuComponent {}
+export class DrawerMenuComponent {
+  isDrawerShow = true;
+
+  handleSignOut() {
+    localStorage.removeItem('token');
+    window.location.reload();
+  }
+
+  handleCancel() {
+    this.isDrawerShow = false;
+  }
+}

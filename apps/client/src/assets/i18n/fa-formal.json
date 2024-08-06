@@ -16,6 +16,7 @@
     "userNotFound": "ایمیل یا کلمه عبور درست نیست!",
     "fillAllItem": "همه موارد فرم را وارد کنید.",
     "registerCompleted": "ثبت نام تکمیل شد، لطفاً وارد شوید.",
+    "exitPrompt": "از حساب کاربری خود خارج می‌شوید؟",
     "fuelType-other": "سایر",
     "fuelType-petrol": "بنزین",
     "fuelType-electric": "الکتریکی",
@@ -24,7 +25,8 @@
     "fuelType-hybrid": "هیبریدی"
   },
   "menu": {
-    "account": "حساب کاربری"
+    "account": "حساب کاربری",
+    "signOut": "خروج از برنامه"
   },
   "themes": {
     "dark": "تیره",

@@ -21,15 +21,46 @@
       ></label>
       <ul class="menu bg-base-200 text-base-content min-h-full w-80 p-4">
         <li>
-          <button><app-icon-user /> {{ t('account') }}</button>
+          <button>
+            <app-icon-user />
+            {{ t('account') }}
+          </button>
         </li>
         <div class="divider"></div>
         <li><button>list vehicle</button></li>
         <li><button>history</button></li>
         <li><button>history</button></li>
         <div class="divider"></div>
-        <li><button>history</button></li>
+        <li>
+          <button onclick="modal_confirm_sign_out.showModal()">
+            <app-icon-sign-out />
+            {{ t('signOut') }}
+          </button>
+        </li>
       </ul>
     </div>
   </div>
+</ng-container>
+
+<ng-container *transloco="let t; prefix: 'app'">
+  <dialog
+    id="modal_confirm_sign_out"
+    class="modal"
+  >
+    <div class="modal-box">
+      <h3 class="text-lg font-bold">Hello!</h3>
+      <p class="py-4">{{ t('exitPrompt') }}</p>
+      <div class="modal-action">
+        <form method="dialog" class="flex gap-2">
+          <button
+            class="btn btn-secondary"
+            (click)="handleSignOut()"
+          >
+            {{ t('yes') }}
+          </button>
+          <button class="btn">{{ t('no') }}</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
 </ng-container>

@@ -16,6 +16,7 @@
     "userNotFound": "Email or password not found.",
     "fillAllItem": "Fill all items.",
     "registerCompleted": "Registration is complete, Please login.",
+    "exitPrompt": "Are you sure to sign-out?",
     "fuelType-other": "Other",
     "fuelType-petrol": "Petrol",
     "fuelType-electric": "Electric",
@@ -24,7 +25,8 @@
     "fuelType-hybrid": "Hybrid"
   },
   "menu": {
-    "account": "Account"
+    "account": "Account",
+    "signOut": "Sign-out"
   },
   "themes": {
     "dark": "Dark",

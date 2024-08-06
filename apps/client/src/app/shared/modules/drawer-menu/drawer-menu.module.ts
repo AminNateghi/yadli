@@ -5,10 +5,11 @@ import { DrawerMenuComponent } from './drawer-menu.component';
 import { IconMenuComponent } from '../../icons/icon-menu.component';
 import { UserService } from '../../services/user.service';
 import { IconUserComponent } from "../../icons/icon-user.component";
+import { IconSignOutComponent } from "../../icons/icon-signout.component";
 
 @NgModule({
   declarations: [DrawerMenuComponent],
-  imports: [CommonModule, IconMenuComponent, TranslocoModule, IconUserComponent],
+  imports: [CommonModule, IconMenuComponent, TranslocoModule, IconUserComponent, IconSignOutComponent],
   exports: [DrawerMenuComponent],
   providers: [UserService],
 })
