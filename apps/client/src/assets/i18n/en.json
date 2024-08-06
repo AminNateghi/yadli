@@ -66,6 +66,8 @@
     "btnExpense": "Expense"
   },
   "vehicleForm": {
+    "navbarTitleCreate": "Add Vehicle",
+    "navbarTitleUpdate": "Edit Vehicle",
     "title": "Vehicle info",
     "title2": "Vehicle details",
     "name": "Name",

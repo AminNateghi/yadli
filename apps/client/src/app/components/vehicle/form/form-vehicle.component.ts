@@ -31,7 +31,9 @@ export class FormVehicleComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.toolbarState.next({ title: 'Add vehicle' });
+    this.sharedService.toolbarState.next({
+      title: this.translocoService.translate(this.isEditMode ? 'vehicleForm.navbarTitleUpdate' : 'vehicleForm.navbarTitleCreate'),
+    });
 
     this.vehicleId = this.activeRoute.snapshot.queryParams['id'];
     this.isEditMode = Boolean(this.vehicleId);

@@ -66,6 +66,8 @@
     "btnExpense": "هزینه‌ها"
   },
   "vehicleForm": {
+    "navbarTitleCreate": "ثبت ماشین",
+    "navbarTitleUpdate": "ویرایش ماشین",
     "title": "مشخصات ماشینت",
     "title2": "جزییات ماشینت",
     "name": "اسمش",
