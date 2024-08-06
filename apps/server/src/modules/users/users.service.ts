@@ -1,21 +1,32 @@
 import { Injectable } from '@nestjs/common';
-import { ILogin, IResponseBase, IUser, IUserCreate, IUserInfo } from '@yadli/domain';
+import { ILogin, IResponseBase, IResponseBaseWithData, IUser, IUserCreate, IUserInfo } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable()
 export class UsersService {
   constructor(private prisma: PrismaService) {}
-  // async userInfo(req: Request): Promise<ResponseBaseWithData<UserInfoDto>> {
-  //   const result: ResponseBaseWithData<UserInfoDto> = {
-  //     success: true,
-  //     data: {
-  //       name: user.name,
-  //       email: user.email,
-  //       mobile: user.mobile,
-  //     },
-  //   };
-  //   return result;
-  // }
+
+  async info(userEmail: string): Promise<IResponseBaseWithData<IUser>> {
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
+    });
+
+    if (user) {
+      return {
+        success: true,
+        data: {
+          name: user.name,
+          email: user.email,
+          mobile: user.mobile,
+        },
+      };
+    } else {
+      return {
+        success: false,
+        message: 'user not found!',
+      };
+    }
+  }
 
   async create(user: IUserCreate): Promise<IResponseBase> {
     const result = await this.prisma.user.create({

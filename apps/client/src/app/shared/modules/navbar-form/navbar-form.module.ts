@@ -6,6 +6,7 @@ import { UiThemeControllerModule } from '../theme-controller/theme-controller.mo
 import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
 import { IconMenuComponent } from '../../icons/icon-menu.component';
 import { IconArrowComponent } from '../../icons/icon-arrow.component';
+import { DrawerMenuModule } from "../drawer-menu/drawer-menu.module";
 
 @NgModule({
   declarations: [UiNavbarFormComponent],
@@ -16,7 +17,8 @@ import { IconArrowComponent } from '../../icons/icon-arrow.component';
     UiMenuLanguageModule,
     IconMenuComponent,
     IconArrowComponent,
-  ],
+    DrawerMenuModule
+],
   exports: [UiNavbarFormComponent],
 })
 export class UiNavbarFormModule {}

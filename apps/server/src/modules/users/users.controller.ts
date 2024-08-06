@@ -1,10 +1,11 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get, Request } from '@nestjs/common';
 import { UsersService } from './users.service';
+import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
 
-
+@AuthGuard(AuthType.Bearer)
 @Controller('users')
 export class UsersController {
-  constructor(private readonly userService: UsersService) { }
+  constructor(private readonly userService: UsersService) {}
 
   // @Post()
   // @Roles(RolesEnum.Admin)
@@ -18,11 +19,10 @@ export class UsersController {
   //   return this.userService.findAll();
   // }
 
-  // @Get('info')
-  // @Roles(RolesEnum.User)
-  // info(@Req() request: Request) {
-  //   return this.userService.userInfo(request);
-  // }
+  @Get('info')
+  info(@Request() req) {
+    return this.userService.info(req.user.sub);
+  }
 
   // @Put()
   // @Roles(RolesEnum.User)

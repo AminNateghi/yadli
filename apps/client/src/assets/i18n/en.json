@@ -23,6 +23,9 @@
     "fuelType-gaseous": "Gaseous",
     "fuelType-hybrid": "Hybrid"
   },
+  "menu": {
+    "account": "Account"
+  },
   "themes": {
     "dark": "Dark",
     "cupcake": "Cupcake",
