@@ -20,6 +20,12 @@
         class="drawer-overlay"
       ></label>
       <ul class="menu bg-base-200 text-base-content min-h-full w-80 p-4">
+        <li style="display: flex; flex-direction: row; justify-content: flex-end">
+          <label for="drawer_menu">
+            <app-icon-close />
+          </label>
+        </li>
+
         <li>
           <button>
             <app-icon-user />
@@ -51,7 +57,10 @@
       <h3 class="text-lg font-bold">Hello!</h3>
       <p class="py-4">{{ t('exitPrompt') }}</p>
       <div class="modal-action">
-        <form method="dialog" class="flex gap-2">
+        <form
+          method="dialog"
+          class="flex gap-2"
+        >
           <button
             class="btn btn-secondary"
             (click)="handleSignOut()"
