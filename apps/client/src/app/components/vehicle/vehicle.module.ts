@@ -4,10 +4,6 @@ import { CommonModule } from '@angular/common';
 
 const routes: Routes = [
   {
-    path: 'home',
-    loadChildren: () => import('./home/home-vehicle.module').then(m => m.HomeVehicleModule),
-  },
-  {
     path: 'form',
     loadChildren: () => import('./form/form-vehicle.module').then(m => m.FormVehicleModule),
   },

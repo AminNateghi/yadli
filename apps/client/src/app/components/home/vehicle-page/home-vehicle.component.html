@@ -7,7 +7,7 @@
   </div>
 
   <div class="divider divider-start">{{ t('selectVehicle') }}</div>
-  <app-ui-select-vehicle (valueChange)="handleSelectedVehicle($event)" />
+  <app-ui-select-vehicle [showEdit]="true" (valueChange)="handleSelectedVehicle($event)" />
 
   <div class="divider divider-start">{{ t('selectService') }}</div>
   <div class="content-buttons">

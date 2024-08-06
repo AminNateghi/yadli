@@ -4,6 +4,7 @@ import { TranslocoModule } from '@jsverse/transloco';
 import { UiNavbarComponent } from './navbar.component';
 import { UiThemeControllerModule } from '../theme-controller/theme-controller.module';
 import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
+import { IconMenuComponent } from "../../icons/icon-menu.component";
 
 @NgModule({
   declarations: [
@@ -13,8 +14,9 @@ import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
     CommonModule,
     TranslocoModule,
     UiThemeControllerModule,
-    UiMenuLanguageModule
-  ],
+    UiMenuLanguageModule,
+    IconMenuComponent
+],
   exports: [
     UiNavbarComponent
   ]

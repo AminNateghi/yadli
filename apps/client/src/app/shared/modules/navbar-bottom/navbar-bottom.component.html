@@ -7,7 +7,10 @@
       <app-icon-home />
       <span class="btm-nav-label">{{ t('dashboard') }}</span>
     </button>
-    <button (click)="gotoClick(['vehicle/home'])" class="{{ activePage('/vehicle/home') }}">
+    <button
+      (click)="gotoClick(['/home/vehicles'])"
+      class="{{ activePage('/home/vehicles') }}"
+    >
       <app-icon-vehicle />
       <span class="btm-nav-label">{{ t('add') }}</span>
     </button>

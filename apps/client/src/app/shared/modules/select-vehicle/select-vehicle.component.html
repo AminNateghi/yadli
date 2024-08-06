@@ -5,12 +5,15 @@
   >
     {{ selectedVehicle?.name }}
   </button>
+
+  @if (showEdit) {
   <button
     class="btn btn-square"
     (click)="handleEdit()"
   >
     <app-icon-edit />
   </button>
+  }
 </div>
 
 <dialog

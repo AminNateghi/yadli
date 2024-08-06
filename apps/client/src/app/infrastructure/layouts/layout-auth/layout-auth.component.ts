@@ -4,4 +4,4 @@ import { Component } from '@angular/core';
   selector: 'app-layout-auth',
   templateUrl: './layout-auth.component.html',
 })
-export class LayoutAuthComponent { }
+export class LayoutAuthComponent {}

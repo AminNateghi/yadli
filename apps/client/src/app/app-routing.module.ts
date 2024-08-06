@@ -5,6 +5,7 @@ import { LayoutAuthComponent } from './infrastructure/layouts/layout-auth/layout
 import { LayoutMainComponent } from './infrastructure/layouts/layout-main/layout-main.component';
 import { AuthService } from './shared/services/auth.service';
 import { APP_GUARD } from '@nestjs/core';
+import { LayoutFormComponent } from './infrastructure/layouts/layout-form/layout-form.component';
 
 const routes: Routes = [
   {
@@ -37,7 +38,7 @@ const routes: Routes = [
   },
   {
     path: 'vehicle',
-    component: LayoutMainComponent,
+    component: LayoutFormComponent,
     loadChildren: () => import('./components/vehicle/vehicle.module').then(m => m.VehicleModule),
     canActivate: [AuthGuard],
   },

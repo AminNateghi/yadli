@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { SharedService } from '../../shared/services/shared.service';
-import { VehicleService } from '../../shared/services/vehicle.service';
+import { SharedService } from '../../../shared/services/shared.service';
+import { VehicleService } from '../../../shared/services/vehicle.service';
 import { IResponseUserVehicles } from '@yadli/domain';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
+  selector: 'app-home-page',
+  templateUrl: './home-page.component.html',
+  styleUrls: ['./home-page.component.scss'],
 })
 export class HomeComponent implements OnInit {
   isLoading = false;

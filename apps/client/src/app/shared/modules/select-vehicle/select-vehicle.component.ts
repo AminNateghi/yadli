@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, Input } from '@angular/core';
 import { IResponseUserVehicles } from '@yadli/domain';
 import { VehicleService } from '../../services/vehicle.service';
 import { Router } from '@angular/router';
@@ -14,6 +14,7 @@ interface Themes {
   styleUrls: ['./select-vehicle.component.scss'],
 })
 export class UiSelectVehicleComponent {
+  @Input() showEdit  = false;
   @Output() valueChange = new EventEmitter<IResponseUserVehicles>();
 
   selectedVehicle: IResponseUserVehicles | undefined;
