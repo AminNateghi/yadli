@@ -32,7 +32,7 @@ const routes: Routes = [
   },
   {
     path: 'profile',
-    component: LayoutMainComponent,
+    component: LayoutFormComponent,
     loadChildren: () => import('./components/profile/profile.module').then(m => m.ProfileModule),
     canActivate: [AuthGuard],
   },

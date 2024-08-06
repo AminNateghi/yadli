@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-drawer-menu',
@@ -6,14 +7,14 @@ import { Component } from '@angular/core';
   styleUrls: ['./drawer-menu.component.scss'],
 })
 export class DrawerMenuComponent {
-  isDrawerShow = true;
+  constructor(private router: Router) {}
 
   handleSignOut() {
     localStorage.removeItem('token');
     window.location.reload();
   }
 
-  handleCancel() {
-    this.isDrawerShow = false;
+  handleProfile() {
+    this.router.navigate(['profile/view']);
   }
 }
