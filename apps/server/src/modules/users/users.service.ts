@@ -15,7 +15,9 @@ export class UsersService {
       return {
         success: true,
         data: {
-          name: user.name,
+          displayName: user.displayName,
+          firstName: user.firstName,
+          lastName: user.lastName,
           email: user.email,
           mobile: user.mobile,
         },
@@ -42,7 +44,13 @@ export class UsersService {
   async findOne(user: IUser): Promise<IUser> {
     return await this.prisma.user.findFirst({
       where: {
-        OR: [{ name: user.name }, { email: user.email }, { mobile: user.mobile }],
+        OR: [
+          { displayName: user.displayName },
+          { firstName: user.firstName },
+          { lastName: user.lastName },
+          { email: user.email },
+          { mobile: user.mobile },
+        ],
       },
     });
   }

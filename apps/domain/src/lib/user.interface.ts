@@ -4,7 +4,9 @@ export interface ILogin {
 }
 
 export interface IUser {
-  name: string;
+  displayName: string;
+  firstName: string;
+  lastName: string;
   email: string;
   mobile: string;
 }

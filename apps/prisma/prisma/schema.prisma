@@ -53,7 +53,9 @@ enum ExpenseType {
 
 model User {
   id              String    @id @default(uuid())
-  name            String
+  firstName       String?
+  lastName        String?
+  displayName     String?
   email           String    @unique
   emailConfirmed  Boolean   @default(false)
   mobile          String    @unique
