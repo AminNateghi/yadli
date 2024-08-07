@@ -94,7 +94,19 @@
     "lastName": "فامیلی:",
     "displayName": "چی صدات کنیم:",
     "email": "ایمیلت:",
-    "mobile": "موبایلت:"
+    "mobile": "موبایلت:",
+    "changePassword": "تغییر رمز عبور"
+  },
+  "changePassword": {
+    "navbarTitle": "تغییر رمز عبور",
+    "pageNote": "رمز عبور باید حداقل ۸ حرف باشه، سعی کن رمز عبور قوی وارد کنی.",
+    "currentPassword": "رمز عبور الانت:",
+    "newPassword": "رمز عبور جدیدت:",
+    "confirmPassword": "تکرار رمز عبور:",
+    "changeSuccessfully": "رمز عبورت ذخیره شد. دوباره لاگین کن",
+    "errorWrongPassword": "رمز عبور الانت اشتباهه!",
+    "errorNeedPassword": "رمز عبور جدید نزدی که!",
+    "errorConfirm": "رمزهای وارد شده شبیه هم نیستن!"
   },
   "home": {
     "listEmpty": "هیچ ماشینی تعریف نکردی!",

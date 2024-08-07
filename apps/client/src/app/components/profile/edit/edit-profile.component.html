@@ -37,6 +37,7 @@
     <label class="input input-bordered flex items-center gap-2">
       {{ t('email') }}
       <input
+        dir="ltr"
         type="text"
         class="grow"
         formControlName="email"
@@ -45,6 +46,7 @@
     <label class="input input-bordered flex items-center gap-2">
       {{ t('mobile') }}
       <input
+        dir="ltr"
         type="text"
         class="grow"
         formControlName="mobile"
@@ -59,5 +61,12 @@
         {{ t('save') }}
       </button>
     </ng-container>
+
+    <button
+      class="btn"
+      (click)="changePasswordClick()"
+    >
+      {{ t('changePassword') }}
+    </button>
   </form>
 </ng-container>

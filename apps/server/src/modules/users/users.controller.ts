@@ -1,24 +1,12 @@
-import { Body, Controller, Get, Patch, Request } from '@nestjs/common';
+import { Body, Controller, Get, Patch, Post, Request } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
-import { IUser } from '@yadli/domain';
+import { IChangePassword, IUser } from '@yadli/domain';
 
 @AuthGuard(AuthType.Bearer)
 @Controller('users')
 export class UsersController {
   constructor(private readonly userService: UsersService) {}
-
-  // @Post()
-  // @Roles(RolesEnum.Admin)
-  // create(@Body() user: CreateUserDto) {
-  //   return this.userService.create(user);
-  // }
-
-  // @Get()
-  // @Roles(RolesEnum.Admin)
-  // findAll() {
-  //   return this.userService.findAll();
-  // }
 
   @Get('info')
   info(@Request() req) {
@@ -28,5 +16,10 @@ export class UsersController {
   @Patch('update')
   update(@Request() req, @Body() payload: IUser) {
     return this.userService.update(payload, req.user.sub);
+  }
+
+  @Post('changePassword')
+  changePassword(@Request() req, @Body() payload: IChangePassword) {
+    return this.userService.changePassword(payload, req.user.sub);
   }
 }

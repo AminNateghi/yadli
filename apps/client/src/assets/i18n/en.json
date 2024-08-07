@@ -94,7 +94,19 @@
     "lastName": "Last name:",
     "displayName": "Display name:",
     "email": "Email",
-    "mobile": "Mobile"
+    "mobile": "Mobile",
+    "changePassword": "Change Password"
+  },
+  "changePassword": {
+    "navbarTitle": "Change Password",
+    "pageNote": "All fields are mandatory",
+    "currentPassword": "Current Password:",
+    "newPassword": "New Password:",
+    "confirmPassword": "Confirm Password:",
+    "changeSuccessfully": "Password changed, Please login again.",
+    "errorWrongPassword": "Current password is not correct!",
+    "errorNeedPassword": "Please enter new password!",
+    "errorConfirm": "Passwords did not match!"
   },
   "home": {
     "listEmpty": "The car list is empty.",

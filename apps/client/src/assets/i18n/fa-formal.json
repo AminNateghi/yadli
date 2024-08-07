@@ -94,7 +94,19 @@
     "lastName": "نام خانوادگی:",
     "displayName": "نام جهت نمایش:",
     "email": "ایمیل:",
-    "mobile": "شماره موبایل:"
+    "mobile": "شماره موبایل:",
+    "changePassword": "تغییر کلمه عبور"
+  },
+  "changePassword": {
+    "navbarTitle": "تغییر کلمه عبور",
+    "pageNote": "همه موارد اجباری هستند. لطفا کلمه عبور مطمئن و حداقل با ۸ حرف وارد کنید.",
+    "currentPassword": "کلمه عبور کنونی:",
+    "newPassword": "کلمه عبور جدید:",
+    "confirmPassword": "تکرار کلمه عبور:",
+    "changeSuccessfully": "کلمه عبور ذخیره شد، لطفا دوباره وارد شوید",
+    "errorWrongPassword": "کلمه عبور کنونی شما درست نیست!",
+    "errorNeedPassword": "لطفا کلمه عبور جدید را وارد کنید!",
+    "errorConfirm": "کلمه عبورهای وارد شده یکسان نیست!"
   },
   "home": {
     "listEmpty": "شما هیچ خودروی ثبت نکرده‌اید.",

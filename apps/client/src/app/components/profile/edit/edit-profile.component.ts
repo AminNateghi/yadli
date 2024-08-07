@@ -63,4 +63,8 @@ export class EditProfileComponent implements OnInit {
       }
     });
   }
+
+  changePasswordClick() {
+    this.router.navigate(['profile/change-password']);
+  }
 }

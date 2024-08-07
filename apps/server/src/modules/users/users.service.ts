@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { ILogin, IResponseBase, IResponseBaseWithData, IUser, IUserCreate } from '@yadli/domain';
+import { IChangePassword, ILogin, IResponseBase, IResponseBaseWithData, IUser, IUserCreate } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
+import { HashingService } from '../auth/jwt/hashing.service';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService, private readonly hashingService: HashingService) {}
 
   async info(userEmail: string): Promise<IResponseBaseWithData<IUser>> {
     const user = await this.prisma.user.findFirst({
@@ -59,6 +60,37 @@ export class UsersService {
       return { success: Boolean(result) };
     } else {
       return { success: false, message: 'current user not permission to update!' };
+    }
+  }
+
+  async changePassword(payload: IChangePassword, userEmail: string): Promise<IResponseBase> {
+    const user = await this.findByEmail(userEmail);
+    if (!user) {
+      return { success: false, message: '404' };
+    }
+
+    if (!payload.newPassword) {
+      return { success: false, message: '400' };
+    }
+
+    const passwordIsValid = await this.hashingService.compare(payload.currentPassword, user.password);
+    if (!passwordIsValid) {
+      return { success: false, message: '401' };
+    }
+
+    if (user) {
+      const hashNewPassword = await this.hashingService.hash(payload.newPassword);
+      const result = await this.prisma.user.update({
+        where: {
+          email: user.email,
+        },
+        data: {
+          password: hashNewPassword,
+        },
+        select: { email: true },
+      });
+
+      return { success: Boolean(result) };
     }
   }
 
