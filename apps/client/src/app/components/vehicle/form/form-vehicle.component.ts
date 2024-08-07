@@ -108,10 +108,10 @@ export class FormVehicleComponent implements OnInit {
       this.vehicleService.create(this.form.value).subscribe(result => {
         if (!result) return;
         if (result && result.success) {
-          this.toastService.success('Vehicle added.');
+          this.toastService.success(this.translocoService.translate('app.toastUpdate'));
           this.router.navigate(['/vehicle/home']);
         } else if (result && !result.success) {
-          this.toastService.error(result.message);
+          this.toastService.success(this.translocoService.translate('app.toastError'));
         }
       });
     }

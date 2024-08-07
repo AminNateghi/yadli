@@ -17,6 +17,8 @@
     "fillAllItem": "Fill all items.",
     "registerCompleted": "Registration is complete, Please login.",
     "exitPrompt": "Are you sure to sign-out?",
+    "toastUpdate": "Updated",
+    "toastError": "We have an error! Sorry 😓",
     "fuelType-other": "Other",
     "fuelType-petrol": "Petrol",
     "fuelType-electric": "Electric",

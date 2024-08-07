@@ -50,16 +50,16 @@ export class EditProfileComponent implements OnInit {
 
   saveClick() {
     if (!this.form.valid) {
-      this.toastService.warning('Please fill add fields.');
+      this.toastService.warning(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 
     this.userService.update(this.form.value).subscribe(result => {
       if (result.success) {
-        this.toastService.success('Profile updated.');
+        this.toastService.success(this.translocoService.translate('app.toastUpdate'));
         this.router.navigate(['']);
       } else {
-        this.toastService.error(result.message);
+        this.toastService.error(this.translocoService.translate('app.toastError'));
       }
     });
   }
