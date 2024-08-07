@@ -28,7 +28,7 @@ export class UiSelectVehicleComponent {
   getData() {
     this.isLoading = true;
     this.vehicleService
-      .getAll()
+      .list()
       .subscribe(result => {
         if (result.success) {
           this.vehicles = result.data ?? [];

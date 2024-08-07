@@ -1,0 +1,22 @@
+<ng-container *transloco="let t; prefix: 'vehicleList'">
+  <button
+    class="btn btn-secondary btn-block"
+    (click)="handleAdd()"
+  >
+    {{ t('add') }}
+  </button>
+  <ul class="menu bg-base-200 rounded-box">
+    <li class="menu-title flex flex-row justify-between">{{ t('list') }}</li>
+    @for (item of vehicles; track $index) {
+    <li>
+      <span
+        class="flex justify-between"
+        (click)="handleEdit(item.id)"
+      >
+        {{ item.name }}
+        <small>{{ item.brandName }}</small>
+      </span>
+    </li>
+    }
+  </ul>
+</ng-container>

@@ -17,4 +17,8 @@ export class DrawerMenuComponent {
   handleProfile() {
     this.router.navigate(['profile/view']);
   }
+
+  handleVehicles() {
+    this.router.navigate(['vehicle/list']);
+  }
 }

@@ -33,11 +33,14 @@
           </button>
         </li>
         <div class="divider"></div>
-        <li><button>list vehicle</button></li>
-        <li><button>history</button></li>
-        <li><button>history</button></li>
+        <li>
+          <button (click)="handleVehicles()">
+            <app-icon-vehicle />
+            {{ t('vehicles') }}
+          </button>
+        </li>
         <div class="divider"></div>
-        <li><app-ui-menu-language type="buttonWithIcon"/></li>
+        <li><app-ui-menu-language type="buttonWithIcon" /></li>
         <li><app-ui-theme-controller type="buttonWithIcon" /></li>
         <div class="divider"></div>
         <li>

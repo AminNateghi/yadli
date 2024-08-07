@@ -30,7 +30,8 @@
     "account": "Account",
     "signOut": "Sign-out",
     "theme": "Theme",
-    "language": "Language (زبان)"
+    "language": "Language (زبان)",
+    "vehicles": "Vehicles List"
   },
   "themes": {
     "dark": "Dark",
@@ -88,6 +89,11 @@
     "vin": "VIN:",
     "description": "Note:",
     "pageNote": "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank."
+  },
+  "vehicleList": {
+    "navbarTitle": "Vehicles",
+    "add": "New Vehicle",
+    "list": "List"
   },
   "profile": {
     "navbarTitle": "Account",

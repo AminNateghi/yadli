@@ -8,8 +8,8 @@ export class VehicleService {
 
   constructor(private http: HttpClient) {}
 
-  getAll() {
-    return this.http.get<IResponseBaseWithData<IResponseUserVehicles[]>>(`${this.api}/list`);
+  list() {
+    return this.http.get<IResponseBaseWithData<IResponseUserVehicles[] | null>>(`${this.api}/list`);
   }
 
   create(model: IVehicle) {

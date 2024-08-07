@@ -30,7 +30,8 @@
     "account": "پروفایل",
     "signOut": "خروج از حسابم",
     "theme": "قالب",
-    "language": "زبان (Language)"
+    "language": "زبان (Language)",
+    "vehicles": "گاراژ"
   },
   "themes": {
     "dark": "دارک",
@@ -88,6 +89,11 @@
     "vin": "VIN:",
     "description": "یادداشت:",
     "pageNote": "مشخصات ماشینت بنویس. از این گزینه‌ها فقط اسم اجباریه، بقیه رو می‌تونی خالی بذاری."
+  },
+  "vehicleList": {
+    "navbarTitle": "گاراژ",
+    "add": "ثبت ماشین جدید",
+    "list": "لیست ماشین‌ها"
   },
   "profile": {
     "navbarTitle": "پروفایل",
