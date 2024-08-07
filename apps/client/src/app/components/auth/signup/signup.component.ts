@@ -1,14 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import {
-  UntypedFormControl,
-  UntypedFormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { AuthService } from '../../../shared/services/auth.service';
 import { TranslocoService } from '@jsverse/transloco';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-signup',
@@ -16,9 +12,10 @@ import { TranslocoService } from '@jsverse/transloco';
   styleUrls: ['./signup.component.scss'],
 })
 export class SignUpComponent implements OnInit {
-  form: UntypedFormGroup = new UntypedFormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor(
+    private formBuilder: FormBuilder,
     private router: Router,
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
@@ -31,11 +28,12 @@ export class SignUpComponent implements OnInit {
   }
 
   initField() {
-    this.form = new UntypedFormGroup({
-      name: new UntypedFormControl('', Validators.required),
-      email: new UntypedFormControl('', Validators.required),
-      mobile: new UntypedFormControl('', Validators.required),
-      password: new UntypedFormControl('', Validators.required),
+    this.form = this.formBuilder.group({
+      firstName: new FormControl('', Validators.required),
+      lastName: new FormControl('', Validators.required),
+      email: new FormControl('', Validators.required),
+      mobile: new FormControl('', Validators.required),
+      password: new FormControl('', Validators.required),
     });
   }
 
@@ -48,12 +46,14 @@ export class SignUpComponent implements OnInit {
     this.spinner.show();
     this.authService
       .register({
-        name: this.form.controls['name'].value.trim(),
+        firstName: this.form.controls['firstName'].value.trim(),
+        lastName: this.form.controls['lastName'].value.trim(),
+        displayName: this.form.controls['firstName'].value.trim() + ' ' + this.form.controls['lastName'].value.trim(),
         email: this.form.controls['email'].value.trim(),
         mobile: this.form.controls['mobile'].value.trim(),
         password: this.form.controls['password'].value,
       })
-      .subscribe((result) => {
+      .subscribe(result => {
         if (result.success) {
           this.notify.success(this.translocoService.translate('app.registerCompleted'));
           this.router.navigate(['home']);

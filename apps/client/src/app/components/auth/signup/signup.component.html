@@ -11,10 +11,17 @@
       >
         <input
           type="text"
-          placeholder="{{ t('name') }}"
-          formControlName="name"
+          placeholder="{{ t('firstName') }}"
+          formControlName="firstName"
           required
           autofocus
+          class="input input-bordered"
+        />
+        <input
+          type="text"
+          placeholder="{{ t('lastName') }}"
+          formControlName="lastName"
+          required
           class="input input-bordered"
         />
         <input
