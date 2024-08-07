@@ -28,7 +28,8 @@
   },
   "menu": {
     "account": "Account",
-    "signOut": "Sign-out"
+    "signOut": "Sign-out",
+    "theme": "Theme"
   },
   "themes": {
     "dark": "Dark",

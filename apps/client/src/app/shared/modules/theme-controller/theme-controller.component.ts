@@ -1,5 +1,7 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, Input } from '@angular/core';
+
+type ButtonType = 'icon' | 'buttonWithIcon';
 
 interface Themes {
   id: string;
@@ -12,6 +14,8 @@ interface Themes {
   styleUrls: ['./theme-controller.component.scss'],
 })
 export class UiThemeControllerComponent {
+  @Input() type: ButtonType = 'icon';
+
   selectedTheme = 'retro';
   themes: Themes[] = [
     { id: 'cupcake', isDark: false },

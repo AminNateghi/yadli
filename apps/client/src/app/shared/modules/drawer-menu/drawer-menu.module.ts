@@ -7,10 +7,11 @@ import { UserService } from '../../services/user.service';
 import { IconUserComponent } from "../../icons/icon-user.component";
 import { IconSignOutComponent } from "../../icons/icon-signout.component";
 import { IconCloseComponent } from "../../icons/icon-close.component";
+import { UiThemeControllerModule } from "../theme-controller/theme-controller.module";
 
 @NgModule({
   declarations: [DrawerMenuComponent],
-  imports: [CommonModule, IconMenuComponent, TranslocoModule, IconUserComponent, IconSignOutComponent, IconCloseComponent],
+  imports: [CommonModule, IconMenuComponent, TranslocoModule, IconUserComponent, IconSignOutComponent, IconCloseComponent, UiThemeControllerModule],
   exports: [DrawerMenuComponent],
   providers: [UserService],
 })
