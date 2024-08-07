@@ -29,7 +29,8 @@
   "menu": {
     "account": "حساب کاربری",
     "signOut": "خروج از برنامه",
-    "theme": "پوسته"
+    "theme": "پوسته",
+    "language": "زبان (Language)"
   },
   "themes": {
     "dark": "تیره",

@@ -29,7 +29,8 @@
   "menu": {
     "account": "Account",
     "signOut": "Sign-out",
-    "theme": "Theme"
+    "theme": "Theme",
+    "language": "Language (زبان)"
   },
   "themes": {
     "dark": "Dark",

@@ -1,14 +1,18 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { Title } from '@angular/platform-browser';
+
+type ButtonType = 'icon' | 'buttonWithIcon';
 
 @Component({
   selector: 'app-ui-menu-language',
   templateUrl: './menu-language.component.html',
   styleUrls: ['./menu-language.component.scss'],
 })
-export class UiMenuLanguageComponent {
+export class UiMenuLanguageComponent implements OnInit {
+  @Input() type: ButtonType = 'icon';
+
   selectedLang = 'fa-formal';
   languages = ['en', 'fa-formal', 'fa-informal'];
 
@@ -16,10 +20,12 @@ export class UiMenuLanguageComponent {
     @Inject(DOCUMENT) private document: Document,
     private translocoService: TranslocoService,
     private titleService: Title
-  ) {
+  ) {}
+
+  ngOnInit(): void {
     const userLanguageSelected = localStorage.getItem('lang');
     if (!userLanguageSelected) localStorage.setItem('lang', this.selectedLang);
-    this.selectedLang = userLanguageSelected ?? translocoService.getActiveLang();
+    this.selectedLang = userLanguageSelected ?? this.translocoService.getActiveLang();
     this.changeLanguage(this.selectedLang);
   }
 

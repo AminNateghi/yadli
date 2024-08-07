@@ -29,7 +29,8 @@
   "menu": {
     "account": "پروفایل",
     "signOut": "خروج از حسابم",
-    "theme": "قالب"
+    "theme": "قالب",
+    "language": "زبان (Language)"
   },
   "themes": {
     "dark": "دارک",
