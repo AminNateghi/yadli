@@ -1,8 +1,63 @@
-<form [formGroup]="form">
-  <app-heading [title]="'Edit profile'"></app-heading>
-  <app-text-box [title]="'Your name'" formControlName="name"></app-text-box>
-  <app-text-box [title]="'Email'" formControlName="email"></app-text-box>
-  <app-text-box [title]="'Mobile'" formControlName="mobile"></app-text-box>
+<ng-container *transloco="let t; prefix: 'profile'">
+  <div
+    role="alert"
+    class="alert"
+  >
+    <small>{{ t('pageNote') }}</small>
+  </div>
 
-  <button type="button" class="btn-primary mt-2" (click)="saveClick()">Save profile</button>
-</form>
+  <form
+    [formGroup]="form"
+    class="form flex flex-col gap-3 mt-6"
+  >
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('firstName') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="firstName"
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('lastName') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="lastName"
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('displayName') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="displayName"
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('email') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="email"
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2">
+      {{ t('mobile') }}
+      <input
+        type="text"
+        class="grow"
+        formControlName="mobile"
+      />
+    </label>
+
+    <ng-container *transloco="let t; prefix: 'app'">
+      <button
+        class="btn btn-primary"
+        (click)="saveClick()"
+      >
+        {{ t('save') }}
+      </button>
+    </ng-container>
+  </form>
+</ng-container>

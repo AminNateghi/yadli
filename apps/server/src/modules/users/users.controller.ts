@@ -1,6 +1,7 @@
-import { Controller, Get, Request } from '@nestjs/common';
+import { Body, Controller, Get, Patch, Request } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { IUser } from '@yadli/domain';
 
 @AuthGuard(AuthType.Bearer)
 @Controller('users')
@@ -24,9 +25,8 @@ export class UsersController {
     return this.userService.info(req.user.sub);
   }
 
-  // @Put()
-  // @Roles(RolesEnum.User)
-  // update(@Body() model: UpdateUserDto, @Req() request: Request) {
-  //   return this.userService.update(request, model);
-  // }
+  @Patch('update')
+  update(@Request() req, @Body() payload: IUser) {
+    return this.userService.update(payload, req.user.sub);
+  }
 }

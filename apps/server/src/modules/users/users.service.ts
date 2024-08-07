@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ILogin, IResponseBase, IResponseBaseWithData, IUser, IUserCreate, IUserInfo } from '@yadli/domain';
+import { ILogin, IResponseBase, IResponseBaseWithData, IUser, IUserCreate } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable()
@@ -41,6 +41,27 @@ export class UsersService {
     return { success: Boolean(result.id) };
   }
 
+  async update(payload: IUser, userEmail: string): Promise<IResponseBase> {
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
+    });
+    if (user) {
+      const result = await this.prisma.user.update({
+        where: {
+          email: payload.email,
+        },
+        data: {
+          ...payload,
+        },
+        select: { email: true },
+      });
+
+      return { success: Boolean(result) };
+    } else {
+      return { success: false, message: 'current user not permission to update!' };
+    }
+  }
+
   async findOne(user: IUser): Promise<IUser> {
     return await this.prisma.user.findFirst({
       where: {
@@ -58,12 +79,6 @@ export class UsersService {
   async findByEmail(email: string): Promise<ILogin> {
     return await this.prisma.user.findUnique({
       where: { email: email },
-    });
-  }
-
-  async findByEmailPassword(email: string, password: string): Promise<IUserInfo> {
-    return await this.prisma.user.findFirst({
-      where: { email, password },
     });
   }
 

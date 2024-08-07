@@ -1,13 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import {
-  UntypedFormControl,
-  UntypedFormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { SharedService } from '../../../shared/services/shared.service';
 import { UserService } from '../../../shared/services/user.service';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-edit-profile',
@@ -15,31 +12,35 @@ import { UserService } from '../../../shared/services/user.service';
   styleUrls: ['./edit-profile.component.scss'],
 })
 export class EditProfileComponent implements OnInit {
-  form: UntypedFormGroup = new UntypedFormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor(
+    private formBuilder: FormBuilder,
+    private toastService: ToastrService,
     private sharedService: SharedService,
-    private notify: ToastrService,
     private router: Router,
-    private userService: UserService
+    private userService: UserService,
+    private translocoService: TranslocoService
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.toolbarState.next({ title: 'Edit profile' });
+    this.sharedService.toolbarState.next({ title: this.translocoService.translate('profile.navbarTitle') });
     this.initFields();
-    this.getData();
+    this.initEdit();
   }
 
   initFields() {
-    this.form = new UntypedFormGroup({
-      name: new UntypedFormControl('', [Validators.required]),
-      email: new UntypedFormControl(''),
-      mobile: new UntypedFormControl(''),
+    this.form = this.formBuilder.group({
+      displayName: new FormControl('', [Validators.required]),
+      firstName: new FormControl('', [Validators.required]),
+      lastName: new FormControl('', [Validators.required]),
+      email: new FormControl('', [Validators.required]),
+      mobile: new FormControl(''),
     });
   }
 
-  getData() {
-    this.userService.info().subscribe((result) => {
+  initEdit() {
+    this.userService.info().subscribe(result => {
       if (!result) return;
       if (result.success && result.data) {
         this.form.patchValue(result.data);
@@ -49,16 +50,16 @@ export class EditProfileComponent implements OnInit {
 
   saveClick() {
     if (!this.form.valid) {
-      this.notify.warning('Please fill add fields.');
+      this.toastService.warning('Please fill add fields.');
       return;
     }
 
-    this.userService.update(this.form.value).subscribe((result) => {
+    this.userService.update(this.form.value).subscribe(result => {
       if (result.success) {
-        this.notify.success('Profile updated.');
-        this.router.navigate(['profile', 'view']);
+        this.toastService.success('Profile updated.');
+        this.router.navigate(['']);
       } else {
-        this.notify.error(result.message);
+        this.toastService.error(result.message);
       }
     });
   }

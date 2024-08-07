@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
@@ -17,13 +17,13 @@ import { IVehicleUpdate } from '@yadli/domain';
 export class FormVehicleComponent implements OnInit {
   isEditMode = false;
   vehicleId = '';
-  form: UntypedFormGroup = new UntypedFormGroup({});
+  form: FormGroup = new FormGroup({});
   fuelType: KeyValue<string, string>[] = [];
 
   constructor(
-    private formBuilder: UntypedFormBuilder,
+    private formBuilder: FormBuilder,
     private sharedService: SharedService,
-    private notify: ToastrService,
+    private toastService: ToastrService,
     private activeRoute: ActivatedRoute,
     private router: Router,
     private vehicleService: VehicleService,
@@ -32,7 +32,9 @@ export class FormVehicleComponent implements OnInit {
 
   ngOnInit(): void {
     this.sharedService.toolbarState.next({
-      title: this.translocoService.translate(this.isEditMode ? 'vehicleForm.navbarTitleUpdate' : 'vehicleForm.navbarTitleCreate'),
+      title: this.translocoService.translate(
+        this.isEditMode ? 'vehicleForm.navbarTitleUpdate' : 'vehicleForm.navbarTitleCreate'
+      ),
     });
 
     this.vehicleId = this.activeRoute.snapshot.queryParams['id'];
@@ -87,7 +89,7 @@ export class FormVehicleComponent implements OnInit {
 
   saveClick() {
     if (!this.form.valid) {
-      this.notify.warning(this.translocoService.translate('app.fillAllItem'));
+      this.toastService.warning(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 
@@ -96,20 +98,20 @@ export class FormVehicleComponent implements OnInit {
       this.vehicleService.update(payload).subscribe(result => {
         if (!result) return;
         if (result && result.success) {
-          this.notify.success('Vehicle edited.');
+          this.toastService.success('Vehicle edited.');
           this.router.navigate(['/vehicle/home']);
         } else if (result && !result.success) {
-          this.notify.error(result.message);
+          this.toastService.error(result.message);
         }
       });
     } else {
       this.vehicleService.create(this.form.value).subscribe(result => {
         if (!result) return;
         if (result && result.success) {
-          this.notify.success('Vehicle added.');
+          this.toastService.success('Vehicle added.');
           this.router.navigate(['/vehicle/home']);
         } else if (result && !result.success) {
-          this.notify.error(result.message);
+          this.toastService.error(result.message);
         }
       });
     }

@@ -85,6 +85,15 @@
     "description": "Note:",
     "pageNote": "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank."
   },
+  "profile": {
+    "navbarTitle": "Account",
+    "pageNote": "All fields except mobile number are mandatory",
+    "firstName": "Fist name:",
+    "lastName": "Last name:",
+    "displayName": "Display name:",
+    "email": "Email",
+    "mobile": "Mobile"
+  },
   "home": {
     "listEmpty": "The car list is empty.",
     "selectVehicleTitle": "Select your car:",

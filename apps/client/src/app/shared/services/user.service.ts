@@ -13,6 +13,6 @@ export class UserService {
   }
 
   update(model: IUser) {
-    return this.http.put<IResponseBase>(`${this.api}`, model);
+    return this.http.patch<IResponseBase>(`${this.api}/update`, model);
   }
 }

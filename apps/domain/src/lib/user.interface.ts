@@ -15,8 +15,6 @@ export interface IUserCreate extends IUser {
   password: string;
 }
 
-export interface IUserInfo extends IUserCreate {}
-
 export interface ITokenVerify {
   token: string;
 }

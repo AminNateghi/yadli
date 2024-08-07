@@ -4,19 +4,17 @@ import { CommonModule } from '@angular/common';
 
 const routes: Routes = [
   {
-    path: 'view',
-    loadChildren: () => import('./view/view-profile.module').then(m => m.ViewProfileModule)
+    path: '',
+    redirectTo: 'view',
+    pathMatch: 'prefix',
   },
   {
-    path: 'edit',
-    loadChildren: () => import('./edit/edit-profile.module').then(m => m.EditProfileModule)
+    path: 'view',
+    loadChildren: () => import('./edit/edit-profile.module').then(m => m.EditProfileModule),
   },
 ];
 
 @NgModule({
-  imports: [
-    CommonModule,
-    RouterModule.forChild(routes),
-  ],
+  imports: [CommonModule, RouterModule.forChild(routes)],
 })
-export class ProfileModule { }
+export class ProfileModule {}
