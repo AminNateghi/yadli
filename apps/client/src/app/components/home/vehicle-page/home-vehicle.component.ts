@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
-import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoService } from '@jsverse/transloco';
+import { VehicleService } from '../../../shared/services/vehicle.service';
 import { IResponseUserVehicles } from '@yadli/domain';
 
 @Component({
@@ -15,6 +15,7 @@ import { IResponseUserVehicles } from '@yadli/domain';
 export class HomeVehicleComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
+  currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
 
   constructor(
     private notify: ToastrService,
@@ -24,7 +25,7 @@ export class HomeVehicleComponent {
   ) {}
 
   handleSelectedVehicle(vehicle: IResponseUserVehicles) {
-    console.log(vehicle);
+    this.currentVehicle = vehicle;
   }
 
   saveClick() {
@@ -42,5 +43,9 @@ export class HomeVehicleComponent {
         this.notify.error(result.message);
       }
     });
+  }
+
+  handleFuel() {
+    this.router.navigate(['/vehicle/fuel'], { queryParams: { vehicleId: this.currentVehicle.id } });
   }
 }
