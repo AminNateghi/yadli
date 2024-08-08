@@ -112,7 +112,7 @@ model History {
 model HistoryFuel {
   id        String   @id @default(uuid())
   odometer  Int
-  dateTime  DateTime
+  dateTime  DateTime @default(now())
   price     Int
   liters    Int
   totalCost Int
@@ -132,7 +132,7 @@ model HistoryFuel {
 model HistoryService {
   id       String      @id @default(uuid())
   odometer Int
-  dateTime DateTime
+  dateTime DateTime    @default(now())
   price    Int
   type     ServiceType
   place    String?
@@ -150,7 +150,7 @@ model HistoryService {
 model HistoryExpense {
   id       String      @id @default(uuid())
   odometer Int
-  dateTime DateTime
+  dateTime DateTime    @default(now())
   price    Int
   type     ExpenseType
   place    String?
