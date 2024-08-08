@@ -80,7 +80,7 @@ model Vehicle {
   vin          String?
   fuelType     FuelType?
   tankCapacity Int?
-  description  String?
+  note         String?
   history      History[]
 
   user   User   @relation(fields: [userId], references: [id])
@@ -110,15 +110,15 @@ model History {
 }
 
 model HistoryFuel {
-  id          String   @id @default(uuid())
-  odometer    Int
-  dateTime    DateTime
-  price       Int
-  liters      Int
-  totalCost   Int
-  fillTank    Boolean
-  place       String
-  description String
+  id        String   @id @default(uuid())
+  odometer  Int
+  dateTime  DateTime
+  price     Int
+  liters    Int
+  totalCost Int
+  fullTank  Boolean  @default(false)
+  place     String?
+  note      String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -130,13 +130,13 @@ model HistoryFuel {
 }
 
 model HistoryService {
-  id          String      @id @default(uuid())
-  odometer    Int
-  dateTime    DateTime
-  price       Int
-  type        ServiceType
-  place       String
-  description String
+  id       String      @id @default(uuid())
+  odometer Int
+  dateTime DateTime
+  price    Int
+  type     ServiceType
+  place    String?
+  note     String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -153,8 +153,8 @@ model HistoryExpense {
   dateTime DateTime
   price    Int
   type     ExpenseType
-  place    String
-  notes    String
+  place    String?
+  note     String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
