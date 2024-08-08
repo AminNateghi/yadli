@@ -17,6 +17,7 @@
     "fillAllItem": "همه موارد فرم را وارد کنید.",
     "registerCompleted": "ثبت نام تکمیل شد، لطفاً وارد شوید.",
     "exitPrompt": "از حساب کاربری خود خارج می‌شوید؟",
+    "toastDone": "انجام شد",
     "toastUpdate": "ویرایش شد",
     "toastError": "با خطا مواجهه شدیم! ببخشید 😓",
     "fuelType-other": "سایر",
@@ -100,6 +101,7 @@
     "navbarTitleUpdate": "ویرایش بنزین",
     "pageNote": "هزینه و مقدار بزنین خریداری شده را بنویسید.",
     "sectionNumbers": "مقادیر",
+    "sectionOther": "سایر موارد",
     "odometer": "کیلومتر خودرو:",
     "odometerPlaceholder": "شماره کیلومتر کنونی",
     "liters": "لیتر:",
@@ -109,7 +111,9 @@
     "totalCost": "پرداختی:",
     "totalCostPlaceholder": "مبلغ کل پرداخت شده",
     "fuelTank": "باک خودرو پر کردید؟",
-    "note": "یادداشت:"
+    "note": "یادداشت:",
+    "date": "تاریخ:",
+    "datePlaceholder": "در تاریخ"
   },
   "profile": {
     "navbarTitle": "حساب کاربری",

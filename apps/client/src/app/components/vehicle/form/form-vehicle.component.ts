@@ -96,22 +96,24 @@ export class FormVehicleComponent implements OnInit {
     if (this.isEditMode) {
       const payload: IVehicleUpdate = { ...this.form.value, id: this.vehicleId };
       this.vehicleService.update(payload).subscribe(result => {
-        if (!result) return;
-        if (result && result.success) {
-          this.toastService.success('Vehicle edited.');
-          this.router.navigate(['/vehicle/home']);
-        } else if (result && !result.success) {
-          this.toastService.error(result.message);
+        if (result) {
+          if (result.success) {
+            this.toastService.success(this.translocoService.translate('app.toastUpdate'));
+            this.router.navigate(['/vehicle/home']);
+          } else {
+            this.toastService.success(this.translocoService.translate('app.toastError'));
+          }
         }
       });
     } else {
       this.vehicleService.create(this.form.value).subscribe(result => {
-        if (!result) return;
-        if (result && result.success) {
-          this.toastService.success(this.translocoService.translate('app.toastUpdate'));
-          this.router.navigate(['/vehicle/home']);
-        } else if (result && !result.success) {
-          this.toastService.success(this.translocoService.translate('app.toastError'));
+        if (result) {
+          if (result.success) {
+            this.toastService.success(this.translocoService.translate('app.toastDone'));
+            this.router.navigate(['/vehicle/home']);
+          } else {
+            this.toastService.success(this.translocoService.translate('app.toastError'));
+          }
         }
       });
     }

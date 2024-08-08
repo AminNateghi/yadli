@@ -17,6 +17,7 @@
     "fillAllItem": "فرم کامل پر نکردی!",
     "registerCompleted": "اکانتت ساخته شد، میتونی وارد بشی.",
     "exitPrompt": "مطمئنی می‌خوای بری؟",
+    "toastDone": "ذخیره شدش",
     "toastUpdate": "ذخیره شد",
     "toastError": "خطا خوردیم! شرمنده 😓",
     "fuelType-other": "هیچکدوم",
@@ -100,6 +101,7 @@
     "navbarTitleUpdate": "ویرایش بنزین",
     "pageNote": "چقدر بنزین زدی و چقدر هم پول دادی رو بنویس.",
     "sectionNumbers": "مشخصات پرداختی",
+    "sectionOther": "سایر چیزا",
     "odometer": "در کیلومتر:",
     "odometerPlaceholder": "کیلومتر ماشینت چنده؟",
     "liters": "لیتر:",
@@ -109,7 +111,9 @@
     "totalCost": "پرداختی:",
     "totalCostPlaceholder": "چقدر پول دادی؟",
     "fuelTank": "باک ماشین پر کردی؟",
-    "note": "یادداشت:"
+    "note": "یادداشت:",
+    "date": "تاریخ:",
+    "datePlaceholder": "کی بزنین زدی؟"
   },
   "profile": {
     "navbarTitle": "پروفایل",

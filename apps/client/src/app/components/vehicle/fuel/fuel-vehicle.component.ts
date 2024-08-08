@@ -7,6 +7,7 @@ import { KeyValue } from '@angular/common';
 import { SharedService } from '../../../shared/services/shared.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoService } from '@jsverse/transloco';
+import { FuelService } from '../../../shared/services/fuel.service';
 
 @Component({
   selector: 'app-add-fuel-vehicle',
@@ -20,13 +21,16 @@ export class FuelVehicleComponent implements OnInit {
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
 
+  dateValue = new FormControl();
+
+
   constructor(
     private formBuilder: UntypedFormBuilder,
     private sharedService: SharedService,
-    private notify: ToastrService,
+    private toastService: ToastrService,
     private router: Router,
     private activeRoute: ActivatedRoute,
-    private vehicleService: VehicleService,
+    private fuelService: FuelService,
     private translocoService: TranslocoService
   ) {}
 
@@ -51,23 +55,29 @@ export class FuelVehicleComponent implements OnInit {
       price: new FormControl(),
       totalCost: new FormControl(),
       note: new FormControl(),
+      dateTime: new FormControl(new Date()),
     });
   }
 
   saveClick() {
     if (!this.form.valid) {
-      this.notify.warning(this.translocoService.translate('app.fillAllItem'));
+      this.toastService.warning(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 
-    // this.vehicleService.create(this.form.value).subscribe(result => {
-    //   if (!result) return;
-    //   if (result && result.success) {
-    //     this.notify.success('Vehicle added.');
-    //     this.router.navigate(['']);
-    //   } else if (result && !result.success) {
-    //     this.notify.error(result.message);
-    //   }
-    // });
+    this.fuelService.create({ fuel: { ...this.form.value }, vehicleId: this.vehicleId }).subscribe(result => {
+      if (result) {
+        if (result.success) {
+          this.toastService.success(this.translocoService.translate('app.toastDone'));
+          this.router.navigate(['/vehicle/home']);
+        } else {
+          this.toastService.success(this.translocoService.translate('app.toastError'));
+        }
+      }
+    });
+  }
+
+  vv(ss: any) {
+    console.log(ss);
   }
 }

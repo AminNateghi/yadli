@@ -63,6 +63,25 @@
       </label>
     </div> -->
 
+    <div class="divider divider-start">{{ t('sectionOther') }}</div>
+
+    <label class="input input-bordered flex items-center gap-2">
+      <label class="input-placeholder">{{ t('date') }}</label>
+      <ng-persian-datepicker>
+        <input
+          dir="ltr"
+          type="number"
+          class="grow"
+          placeholder="{{ t('datePlaceholder') }}"
+          (change)="vv($event)"
+        />
+      </ng-persian-datepicker>
+    </label>
+
+    <ng-persian-datepicker>
+      <input type="text" [formControl]="dateValue" />
+    </ng-persian-datepicker>
+
     <textarea
       class="textarea textarea-bordered"
       placeholder="{{ t('note') }}"

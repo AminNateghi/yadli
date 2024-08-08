@@ -17,6 +17,7 @@
     "fillAllItem": "Fill all items.",
     "registerCompleted": "Registration is complete, Please login.",
     "exitPrompt": "Are you sure to sign-out?",
+    "toastDone": "Done",
     "toastUpdate": "Updated",
     "toastError": "We have an error! Sorry 😓",
     "fuelType-other": "Other",
@@ -100,6 +101,7 @@
     "navbarTitleUpdate": "Edit Fuel",
     "pageNote": "Write the amount of fuel and the cost you made.",
     "sectionNumbers": "Refueling",
+    "sectionOther": "Other",
     "odometer": "Odometer:",
     "odometerPlaceholder": "Current odometer",
     "liters": "Liters:",
@@ -109,7 +111,9 @@
     "totalCost": "Total const:",
     "totalCostPlaceholder": "Total const",
     "fuelTank": "Fuel tank?",
-    "note": "Note:"
+    "note": "Note:",
+    "date": "Date:",
+    "datePlaceholder": ""
   },
   "profile": {
     "navbarTitle": "Account",

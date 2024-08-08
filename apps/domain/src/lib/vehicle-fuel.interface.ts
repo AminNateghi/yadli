@@ -8,3 +8,8 @@ export interface IVehicleFuel {
   place?: string;
   note?: string;
 }
+
+export interface IRequestVehicleFuel {
+  fuel: IVehicleFuel;
+  vehicleId: string;
+}

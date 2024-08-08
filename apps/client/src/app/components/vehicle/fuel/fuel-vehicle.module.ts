@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FuelVehicleComponent } from './fuel-vehicle.component';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoModule } from '@jsverse/transloco';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgPersianDatepickerModule } from 'ng-persian-datepicker';
+import { FuelVehicleComponent } from './fuel-vehicle.component';
+import { VehicleService } from '../../../shared/services/vehicle.service';
+import { FuelService } from '../../../shared/services/fuel.service';
 
 const routes: Routes = [
   {
@@ -23,9 +25,11 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
+    NgPersianDatepickerModule
   ],
   providers: [
-    VehicleService
+    VehicleService,
+    FuelService
   ]
 })
 export class FuelVehicleModule { }
