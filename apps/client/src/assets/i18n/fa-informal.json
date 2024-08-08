@@ -95,6 +95,22 @@
     "add": "ثبت ماشین جدید",
     "list": "لیست ماشین‌ها"
   },
+  "vehicleFuel": {
+    "navbarTitleCreate": "ثبت بنزین",
+    "navbarTitleUpdate": "ویرایش بنزین",
+    "pageNote": "چقدر بنزین زدی و چقدر هم پول دادی رو بنویس.",
+    "sectionNumbers": "مشخصات پرداختی",
+    "odometer": "در کیلومتر:",
+    "odometerPlaceholder": "کیلومتر ماشینت چنده؟",
+    "liters": "لیتر:",
+    "litersPlaceholder": "چند لیتر زدی؟",
+    "price": "قیمت هر لیتر:",
+    "pricePlaceholder": "آزاد زدی یا سهمیه؟",
+    "totalCost": "پرداختی:",
+    "totalCostPlaceholder": "چقدر پول دادی؟",
+    "fuelTank": "باک ماشین پر کردی؟",
+    "description": "یادداشت:"
+  },
   "profile": {
     "navbarTitle": "پروفایل",
     "pageNote": "از این مشخصات فقط شماره موبایل می‌تونی خالی بزاری.",

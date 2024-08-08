@@ -95,6 +95,22 @@
     "add": "New Vehicle",
     "list": "List"
   },
+  "vehicleFuel": {
+    "navbarTitleCreate": "Add Fuel",
+    "navbarTitleUpdate": "Edit Fuel",
+    "pageNote": "Write the amount of fuel and the cost you made.",
+    "sectionNumbers": "Refueling",
+    "odometer": "Odometer:",
+    "odometerPlaceholder": "Current odometer",
+    "liters": "Liters:",
+    "litersPlaceholder": "Liters count",
+    "price": "Price/L:",
+    "pricePlaceholder": "Price per liters",
+    "totalCost": "Total const:",
+    "totalCostPlaceholder": "Total const",
+    "fuelTank": "Fuel tank?",
+    "description": "Note:"
+  },
   "profile": {
     "navbarTitle": "Account",
     "pageNote": "All fields except mobile number are mandatory",

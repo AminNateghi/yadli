@@ -95,6 +95,22 @@
     "add": "ثبت خودرو جدید",
     "list": "فهرست"
   },
+  "vehicleFuel": {
+    "navbarTitleCreate": "ثبت بزنین",
+    "navbarTitleUpdate": "ویرایش بنزین",
+    "pageNote": "هزینه و مقدار بزنین خریداری شده را بنویسید.",
+    "sectionNumbers": "مقادیر",
+    "odometer": "کیلومتر خودرو:",
+    "odometerPlaceholder": "شماره کیلومتر کنونی",
+    "liters": "لیتر:",
+    "litersPlaceholder": "مقدار به لیتر",
+    "price": "قیمت هر لیتر:",
+    "pricePlaceholder": "قیمت هر لیتر",
+    "totalCost": "پرداختی:",
+    "totalCostPlaceholder": "مبلغ کل پرداخت شده",
+    "fuelTank": "باک خودرو پر کردید؟",
+    "description": "یادداشت:"
+  },
   "profile": {
     "navbarTitle": "حساب کاربری",
     "pageNote": "همه موارد بجز شماره موبایل اجباری است",
