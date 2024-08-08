@@ -26,9 +26,15 @@ import { LayoutMainModule } from './infrastructure/layouts/layout-main/layout-ma
     NgxSpinnerModule,
     TranslocoRootModule,
     ToastrModule.forRoot({
-      timeOut: 7000,
+      timeOut: 5000,
       positionClass: 'toast-bottom-center',
       preventDuplicates: true,
+      iconClasses: {
+        success: 'app-toast-success',
+        error: 'app-toast-error',
+        info: 'app-toast-info',
+        warning: 'app-toast-warning',
+      }
     }),
     LayoutMainModule,
     LayoutFormModule,

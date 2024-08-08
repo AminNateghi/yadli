@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-
+import { Jalali } from 'jalali-ts';
 import { KeyValue } from '@angular/common';
+import { IVehicleFuel } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
-import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { FuelService } from '../../../shared/services/fuel.service';
+import { IActiveDate } from '../../../shared/modules/persian-datepicker/interface';
 
 @Component({
   selector: 'app-add-fuel-vehicle',
@@ -18,14 +19,15 @@ export class FuelVehicleComponent implements OnInit {
   isEditMode = false;
   fuelId = '';
   vehicleId = '';
-  form: UntypedFormGroup = new UntypedFormGroup({});
+  form: FormGroup = new FormGroup({});
   fuelType: KeyValue<string, string>[] = [];
 
-  dateValue = new FormControl();
-
+  controlDate = new FormControl();
+  maxDate = Jalali.now().valueOf();
+  selectedDate: IActiveDate | null = null;
 
   constructor(
-    private formBuilder: UntypedFormBuilder,
+    private formBuilder: FormBuilder,
     private sharedService: SharedService,
     private toastService: ToastrService,
     private router: Router,
@@ -59,25 +61,27 @@ export class FuelVehicleComponent implements OnInit {
     });
   }
 
+  selectDate(value: IActiveDate) {
+    this.selectedDate = value;
+  }
+
   saveClick() {
-    if (!this.form.valid) {
+    if (!this.form.valid || !this.selectedDate) {
       this.toastService.warning(this.translocoService.translate('app.fillAllItem'));
       return;
     }
 
-    this.fuelService.create({ fuel: { ...this.form.value }, vehicleId: this.vehicleId }).subscribe(result => {
+    const payload = { ...this.form.value } as IVehicleFuel;
+    payload.dateTime = new Date(this.selectedDate?.gregorian).toISOString();
+    this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId }).subscribe(result => {
       if (result) {
         if (result.success) {
           this.toastService.success(this.translocoService.translate('app.toastDone'));
-          this.router.navigate(['/vehicle/home']);
+          this.router.navigate(['/home/vehicles']);
         } else {
           this.toastService.success(this.translocoService.translate('app.toastError'));
         }
       }
     });
-  }
-
-  vv(ss: any) {
-    console.log(ss);
   }
 }
