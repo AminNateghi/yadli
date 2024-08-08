@@ -25,7 +25,7 @@ export interface IVehicle {
   tankCapacity: number | null;
   licenseNo: string | null;
   vin: string | null;
-  description: string | null;
+  note: string | null;
 }
 
 export interface IVehicleUpdate extends IVehicle {

@@ -87,7 +87,7 @@
     "tankCapacity": "ظرفیت باک:",
     "licenseNo": "پلاکش:",
     "vin": "VIN:",
-    "description": "یادداشت:",
+    "note": "یادداشت:",
     "pageNote": "مشخصات ماشینت بنویس. از این گزینه‌ها فقط اسم اجباریه، بقیه رو می‌تونی خالی بذاری."
   },
   "vehicleList": {
@@ -109,7 +109,7 @@
     "totalCost": "پرداختی:",
     "totalCostPlaceholder": "چقدر پول دادی؟",
     "fuelTank": "باک ماشین پر کردی؟",
-    "description": "یادداشت:"
+    "note": "یادداشت:"
   },
   "profile": {
     "navbarTitle": "پروفایل",

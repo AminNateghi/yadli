@@ -6,5 +6,5 @@ export interface IVehicleFuel {
   totalCost: number;
   fullTank: boolean;
   place?: string;
-  description?: string;
+  note?: string;
 }

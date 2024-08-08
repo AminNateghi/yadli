@@ -45,7 +45,7 @@ export class VehicleService {
         vin: true,
         fuelType: true,
         tankCapacity: true,
-        description: true,
+        note: true,
       },
     });
 

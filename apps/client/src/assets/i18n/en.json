@@ -87,7 +87,7 @@
     "tankCapacity": "Tank capacity:",
     "licenseNo": "License No:",
     "vin": "VIN:",
-    "description": "Note:",
+    "note": "Note:",
     "pageNote": "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank."
   },
   "vehicleList": {
@@ -109,7 +109,7 @@
     "totalCost": "Total const:",
     "totalCostPlaceholder": "Total const",
     "fuelTank": "Fuel tank?",
-    "description": "Note:"
+    "note": "Note:"
   },
   "profile": {
     "navbarTitle": "Account",

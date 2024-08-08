@@ -54,7 +54,7 @@ export class FormVehicleComponent implements OnInit {
       tankCapacity: new FormControl(),
       licenseNo: new FormControl(),
       vin: new FormControl(),
-      description: new FormControl(),
+      note: new FormControl(),
     });
 
     this.fuelType.push({ key: 'Other', value: this.translocoService.translate('app.fuelType-other') });
@@ -79,7 +79,7 @@ export class FormVehicleComponent implements OnInit {
               tankCapacity: result.data?.tankCapacity,
               licenseNo: result.data?.licenseNo,
               vin: result.data?.vin,
-              description: result.data?.description,
+              note: result.data?.note,
             });
           }
         },
