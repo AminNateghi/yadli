@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { IconStyle } from './icon.directive';
 
 @Component({
   selector: 'app-icon-report',
   standalone: true,
   template: `
-   <svg
+    <svg
       xmlns="http://www.w3.org/2000/svg"
       class="h-5 w-5"
       fill="none"
@@ -12,6 +13,7 @@ import { Component } from '@angular/core';
       stroke="currentColor"
     >
       <path
+        [attr.stroke]="color"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
@@ -20,4 +22,4 @@ import { Component } from '@angular/core';
     </svg>
   `,
 })
-export class IconReportComponent {}
+export class IconReportComponent extends IconStyle {}

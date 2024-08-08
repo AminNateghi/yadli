@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { IconStyle } from './icon.directive';
 
 @Component({
   selector: 'app-icon-language',
@@ -12,11 +13,11 @@ import { Component } from '@angular/core';
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        fill="#000"
+        [attr.fill]="color"
         d="M154.3,518l17.8-45H279l17.5,45h66.3l-103-244.4h-63.9L90.5,518H154.3z M225.9,335.5l34.9,90.4h-70.5L225.9,335.5z"
       />
       <path
-        fill="#000"
+        [attr.fill]="color"
         d="M717.6,98.4H100.2c-50.3,0-91.3,41-91.3,91.3V627c0,50.4,41,91.4,91.3,91.4h617.3c50.4,0,91.3-41,91.3-91.3V189.7
 		C808.9,139.4,767.9,98.4,717.6,98.4z M408.9,670.4H100.2c-23.9,0-43.3-19.4-43.3-43.3V189.7c0-23.9,19.4-43.3,43.3-43.3h308.7
 		V670.4z M560.1,513.5l36.3-36.3l36.3,36.3l-36.3,36.3L560.1,513.5z M636.9,609.2l-36.3-36.3l36.3-36.1l36.3,36.1L636.9,609.2z
@@ -27,4 +28,4 @@ import { Component } from '@angular/core';
     </svg>
   `,
 })
-export class IconLanguageComponent {}
+export class IconLanguageComponent extends IconStyle {}

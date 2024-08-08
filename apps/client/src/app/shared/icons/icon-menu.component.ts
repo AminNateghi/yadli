@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { IconStyle } from './icon.directive';
 
 @Component({
   selector: 'app-icon-menu',
@@ -13,7 +14,7 @@ import { Component } from '@angular/core';
     >
       <path
         d="M3 12H21M3 6H21M3 18H21"
-        stroke="#000000"
+        [attr.stroke]="color"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -21,4 +22,4 @@ import { Component } from '@angular/core';
     </svg>
   `,
 })
-export class IconMenuComponent {}
+export class IconMenuComponent  extends IconStyle {}

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { IconStyle } from './icon.directive';
 
 @Component({
   selector: 'app-icon-close',
@@ -13,7 +14,7 @@ import { Component } from '@angular/core';
     >
       <path
         d="M18 6L6 18M6 6L18 18"
-        stroke="#000000"
+        [attr.stroke]="color"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -21,4 +22,4 @@ import { Component } from '@angular/core';
     </svg>
   `,
 })
-export class IconCloseComponent {}
+export class IconCloseComponent extends IconStyle {}

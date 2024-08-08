@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { IconStyle } from './icon.directive';
 
 @Component({
   selector: 'app-icon-plus',
@@ -12,6 +13,7 @@ import { Component } from '@angular/core';
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
+        [attr.stroke]="color"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
@@ -20,4 +22,4 @@ import { Component } from '@angular/core';
     </svg>
   `,
 })
-export class IconPlusComponent {}
+export class IconPlusComponent extends IconStyle {}
