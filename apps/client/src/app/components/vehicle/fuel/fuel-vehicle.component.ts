@@ -4,9 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Jalali } from 'jalali-ts';
 import { KeyValue } from '@angular/common';
+import { TranslocoService } from '@jsverse/transloco';
 import { IVehicleFuel } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
-import { TranslocoService } from '@jsverse/transloco';
 import { FuelService } from '../../../shared/services/fuel.service';
 import { IActiveDate } from '../../../shared/modules/persian-datepicker/interface';
 
@@ -24,7 +24,7 @@ export class FuelVehicleComponent implements OnInit {
 
   controlDate = new FormControl();
   maxDate = Jalali.now().valueOf();
-  selectedDate: IActiveDate | null = null;
+  selectedDate = new Date().toISOString();
 
   constructor(
     private formBuilder: FormBuilder,
@@ -56,13 +56,14 @@ export class FuelVehicleComponent implements OnInit {
       liters: new FormControl(),
       price: new FormControl(),
       totalCost: new FormControl(),
-      note: new FormControl(),
+      fullTank: new FormControl(),
       dateTime: new FormControl(new Date()),
+      note: new FormControl(),
     });
   }
 
   selectDate(value: IActiveDate) {
-    this.selectedDate = value;
+    this.selectedDate = new Date(value.gregorian).toISOString();
   }
 
   saveClick() {
@@ -72,7 +73,7 @@ export class FuelVehicleComponent implements OnInit {
     }
 
     const payload = { ...this.form.value } as IVehicleFuel;
-    payload.dateTime = new Date(this.selectedDate?.gregorian).toISOString();
+    payload.dateTime = this.selectedDate;
     this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId }).subscribe(result => {
       if (result) {
         if (result.success) {
