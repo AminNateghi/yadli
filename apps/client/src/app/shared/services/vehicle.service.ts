@@ -9,7 +9,7 @@ export class VehicleService {
   constructor(private http: HttpClient) {}
 
   list() {
-    return this.http.get<IResponseBaseWithData<IResponseUserVehicles[] | null>>(`${this.api}/list`);
+    return this.http.get<IResponseBaseWithData<IResponseUserVehicles[]>>(`${this.api}/list`);
   }
 
   create(model: IVehicle) {

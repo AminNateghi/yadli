@@ -14,7 +14,7 @@ interface Themes {
   styleUrls: ['./select-vehicle.component.scss'],
 })
 export class UiSelectVehicleComponent {
-  @Input() showEdit  = false;
+  @Input() showEdit = false;
   @Output() valueChange = new EventEmitter<IResponseUserVehicles>();
 
   selectedVehicle: IResponseUserVehicles | undefined;
@@ -30,11 +30,11 @@ export class UiSelectVehicleComponent {
     this.vehicleService
       .list()
       .subscribe(result => {
-        if (result.success) {
+        if (result.success && result.data) {
           this.vehicles = result.data ?? [];
 
           if (result.data?.length === 1) {
-            const id = result.data?.at(0);
+            const id = result?.data[0];
             this.selectedVehicle = id;
             this.valueChange.emit(id);
           }

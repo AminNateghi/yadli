@@ -26,7 +26,7 @@ export class VehicleService {
         brandName: true,
       },
     });
-    return { success: true, data: result };
+    return { success: true, data: result ?? [] };
   }
 
   async findById(payload: IVehicleView, userEmail: string): Promise<IResponseBaseWithData<IResponseVehicle>> {

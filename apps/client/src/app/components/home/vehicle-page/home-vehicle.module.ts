@@ -3,9 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HomeVehicleComponent } from './home-vehicle.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { YlTextBoxModule } from '../../../shared/modules/yl-text-box/text-box.module';
-import { YlSelectBoxModule } from '../../../shared/modules/yl-select-box/select-box.module';
-import { YlHeadingModule } from '../../../shared/modules/yl-heading/heading.module';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoModule } from '@jsverse/transloco';
 import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
@@ -30,9 +27,6 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
-    YlTextBoxModule,
-    YlSelectBoxModule,
-    YlHeadingModule,
     IconFuelComponent,
     IconToolsComponent,
     IconCostComponent,

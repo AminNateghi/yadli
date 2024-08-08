@@ -16,6 +16,7 @@ import { TranslocoService } from '@jsverse/transloco';
 export class FuelVehicleComponent implements OnInit {
   isEditMode = false;
   fuelId = '';
+  vehicleId = '';
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
 
@@ -37,6 +38,7 @@ export class FuelVehicleComponent implements OnInit {
     });
 
     this.fuelId = this.activeRoute.snapshot.queryParams['id'];
+    this.vehicleId = this.activeRoute.snapshot.queryParams['vehicleId'];
     this.isEditMode = Boolean(this.fuelId);
 
     this.initFields();
@@ -48,6 +50,7 @@ export class FuelVehicleComponent implements OnInit {
       liters: new FormControl(),
       price: new FormControl(),
       totalCost: new FormControl(),
+      note: new FormControl(),
     });
   }
 
