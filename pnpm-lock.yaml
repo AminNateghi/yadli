@@ -59,6 +59,9 @@ importers:
       bcrypt:
         specifier: ^5.1.1
         version: 5.1.1(encoding@0.1.13)
+      jalali-ts:
+        specifier: ^2.0.5
+        version: 2.0.5
       ngx-spinner:
         specifier: ^17.0.0
         version: 17.0.0(@angular/animations@18.0.7(@angular/core@18.0.7(rxjs@7.8.1)(zone.js@0.14.7)))(@angular/common@18.0.7(@angular/core@18.0.7(rxjs@7.8.1)(zone.js@0.14.7))(rxjs@7.8.1))(@angular/core@18.0.7(rxjs@7.8.1)(zone.js@0.14.7))
@@ -4574,6 +4577,9 @@ packages:
     resolution: {integrity: sha512-61btcOHNnLnsOdtLgA5efqQWjnSi/vow5HbI7HMdKKWqvrKR1bLK3BPlJn9gcSaP2ewuamUSMB5XEy76KUIS2w==}
     engines: {node: '>=10'}
     hasBin: true
+
+  jalali-ts@2.0.5:
+    resolution: {integrity: sha512-Uy9D9c5sFrjVmJrSZ0UP/bP07kA8LOLe3x759KR9PRjJqNeCfLpmrb0nVWbrY06vroQGG36YqBRruJKfwNLsmw==}
 
   jest-changed-files@29.7.0:
     resolution: {integrity: sha512-fEArFiwf1BpQ+4bXSprcDc3/x4HSzL4al2tozwVpDFpsxALjLYdyiIK4e5Vz66GQJIbXJ82+35PtysofptNX2w==}
@@ -13194,6 +13200,8 @@ snapshots:
       chalk: 4.1.2
       filelist: 1.0.4
       minimatch: 3.1.2
+
+  jalali-ts@2.0.5: {}
 
   jest-changed-files@29.7.0:
     dependencies:

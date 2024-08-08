@@ -25,6 +25,7 @@
     "@prisma/client": "^5.16.2",
     "axios": "^1.7.2",
     "bcrypt": "^5.1.1",
+    "jalali-ts": "^2.0.5",
     "ngx-spinner": "^17.0.0",
     "ngx-toastr": "^19.0.0",
     "reflect-metadata": "^0.1.14",
