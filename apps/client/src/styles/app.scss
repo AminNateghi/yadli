@@ -11,8 +11,7 @@ html {
 
 @font-face {
   font-family: 'vazirmatn';
-  src: url('vazirmatn.woff2') format('woff2 supports variations'),
-    url('vazirmatn.woff2') format('woff2-variations');
+  src: url('vazirmatn.woff2') format('woff2 supports variations'), url('vazirmatn.woff2') format('woff2-variations');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -37,6 +36,21 @@ body {
   height: 64px !important;
 }
 
-.input-placeholder{
+.input-placeholder {
   font-size: small;
+}
+
+/* toast style */
+.app-toast-success {
+  background-color: oklch(var(--su));
+  color: #fff;
+}
+.app-toast-warning {
+  background-color: oklch(var(--wa));
+}
+.app-toast-error {
+  background-color: oklch(var(--er));
+}
+.app-toast-info {
+  background-color: oklch(var(--in));
 }
