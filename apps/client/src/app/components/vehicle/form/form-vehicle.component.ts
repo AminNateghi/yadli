@@ -99,7 +99,7 @@ export class FormVehicleComponent implements OnInit {
         if (result) {
           if (result.success) {
             this.toastService.success(this.translocoService.translate('app.toastUpdate'));
-            this.router.navigate(['/vehicle/home']);
+            this.router.navigate(['/home/vehicles']);
           } else {
             this.toastService.success(this.translocoService.translate('app.toastError'));
           }
@@ -110,7 +110,7 @@ export class FormVehicleComponent implements OnInit {
         if (result) {
           if (result.success) {
             this.toastService.success(this.translocoService.translate('app.toastDone'));
-            this.router.navigate(['/vehicle/home']);
+            this.router.navigate(['/home/vehicles']);
           } else {
             this.toastService.success(this.translocoService.translate('app.toastError'));
           }
