@@ -8,11 +8,11 @@ import { VehicleService } from '../../../shared/services/vehicle.service';
 import { IResponseUserVehicles } from '@yadli/domain';
 
 @Component({
-  selector: 'app-home-vehicle',
-  templateUrl: './home-vehicle.component.html',
-  styleUrls: ['./home-vehicle.component.scss'],
+  selector: 'app-vehicle-page',
+  templateUrl: './vehicle-page.component.html',
+  styleUrls: ['./vehicle-page.component.scss'],
 })
-export class HomeVehicleComponent {
+export class VehiclePageComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
   currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };

@@ -9,7 +9,7 @@ const routes: Routes = [
   },
   {
     path: 'vehicles',
-    loadChildren: () => import('./vehicle-page/home-vehicle.module').then(m => m.HomeVehicleModule),
+    loadChildren: () => import('./vehicle-page/vehicle-page.module').then(m => m.HomeVehicleModule),
   },
 ];
 

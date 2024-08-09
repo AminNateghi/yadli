@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { HomeVehicleComponent } from './home-vehicle.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoModule } from '@jsverse/transloco';
+import { VehiclePageComponent } from './vehicle-page.component';
+import { VehicleService } from '../../../shared/services/vehicle.service';
 import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
 import { IconToolsComponent } from "../../../shared/icons/icon-tools.component";
 import { IconCostComponent } from "../../../shared/icons/icon-cost.component";
@@ -13,13 +13,13 @@ import { UiSelectVehicleModule } from "../../../shared/modules/select-vehicle/se
 const routes: Routes = [
   {
     path: '',
-    component: HomeVehicleComponent
+    component: VehiclePageComponent
   },
 ];
 
 @NgModule({
   declarations: [
-    HomeVehicleComponent,
+    VehiclePageComponent,
   ],
   imports: [
     CommonModule,
