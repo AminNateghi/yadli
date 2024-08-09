@@ -1,15 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { IResponseUserVehicles } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
-import { IResponseUserVehicles } from '@yadli/domain';
 
 @Component({
-  selector: 'app-home-page',
-  templateUrl: './home-page.component.html',
-  styleUrls: ['./home-page.component.scss'],
+  selector: 'app-dashboard-page',
+  templateUrl: './dashboard-page.component.html',
+  styleUrls: ['./dashboard-page.component.scss'],
 })
-export class HomeComponent implements OnInit {
+export class DashboardPageComponent implements OnInit {
   isLoading = false;
   vehicles: IResponseUserVehicles[] = [];
 
