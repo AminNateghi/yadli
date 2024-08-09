@@ -14,7 +14,10 @@
       <app-icon-vehicle />
       <span class="btm-nav-label">{{ t('add') }}</span>
     </button>
-    <button class="{{ activePage('/statics') }}">
+    <button
+      (click)="gotoClick(['/home/statics'])"
+      class="{{ activePage('/home/statics') }}"
+    >
       <app-icon-report />
       <span class="btm-nav-label">{{ t('statics') }}</span>
     </button>

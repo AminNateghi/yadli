@@ -28,4 +28,4 @@ const routes: Routes = [
     VehicleService
   ]
 })
-export class HomeVehicleModule { }
+export class StaticsPageModule { }

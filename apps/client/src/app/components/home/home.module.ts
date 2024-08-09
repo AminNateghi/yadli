@@ -11,6 +11,10 @@ const routes: Routes = [
     path: 'vehicles',
     loadChildren: () => import('./vehicle-page/vehicle-page.module').then(m => m.HomeVehicleModule),
   },
+  {
+    path: 'statics',
+    loadChildren: () => import('./statics-page/statics-page.module').then(m => m.StaticsPageModule),
+  },
 ];
 
 @NgModule({
