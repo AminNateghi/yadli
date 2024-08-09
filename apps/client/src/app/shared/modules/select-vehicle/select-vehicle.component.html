@@ -1,9 +1,20 @@
+@if(vehicles.length <= 0 ) {
+<ng-container *transloco="let t; prefix: 'vehicleList'">
+  <button
+    class="btn btn-secondary btn-block"
+    (click)="handleAdd()"
+  >
+    {{ t('add') }}
+  </button>
+</ng-container>
+}
+
 <div class="vehicle-buttons">
   <button
     class="btn btn-secondary btn-name"
     onclick="select_vehicle_modal.showModal()"
   >
-    {{ selectedVehicle?.name }}
+    {{ selectedVehicleName }}
   </button>
 
   @if (showEdit) {
@@ -32,7 +43,7 @@
           type="radio"
           [value]="item.id"
           class="radio"
-          [checked]="item.id === selectedVehicle?.id"
+          [checked]="item.id === selectedVehicleId"
           (change)="handleChange($event)"
         />
       </label>
@@ -41,12 +52,18 @@
 
     <ng-container *transloco="let t; prefix: 'app'">
       <div class="modal-action">
-        <form method="dialog">
+        <form
+          method="dialog"
+          class="flex gap-2"
+        >
           <button
             class="btn btn-primary"
-            (click)="handleSelect()"
+            (click)="handleOk()"
           >
-            {{ t('save') }}
+            {{ t('select') }}
+          </button>
+          <button class="btn">
+            {{ t('cancel') }}
           </button>
         </form>
       </div>
