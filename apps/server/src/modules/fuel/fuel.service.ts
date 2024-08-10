@@ -66,7 +66,7 @@ export class FuelService {
     const result = await this.prisma.history.create({
       data: {
         historyType: 'Fuel',
-        fuels: {
+        fuel: {
           create: {
             ...payload.fuel,
           },

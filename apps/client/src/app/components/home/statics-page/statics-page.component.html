@@ -1,4 +1,4 @@
-<ng-container *transloco="let t; prefix: 'vehicleHome'">
+<ng-container *transloco="let t; prefix: 'statics'">
   <div
     role="alert"
     class="alert"
@@ -6,5 +6,36 @@
     <small>{{ t('pageNote') }}</small>
   </div>
 
+  <ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
+    @for (item of data; track $index) {
+    <li>
+      <div class="timeline-middle">
+        @if (item.historyType === 'Fuel') {
+        <app-icon-fuel />
+        }
+      </div>
+      <div class="timeline-start mb-10 md:text-end">
+        <time class="font-mono italic">{{ item.fuel?.odometer }}</time>
+        <div class="text-lg font-black">{{ item.fuel?.liters }}</div>
+        توضیحات
+      </div>
+      <hr />
+    </li>
+    }
 
+    <li>
+      <div class="timeline-middle">
+        <app-icon-fuel />
+      </div>
+      <div class="timeline-start mb-10 md:text-end">
+        <time class="font-mono italic">1984</time>
+        <div class="text-lg font-black">First Macintosh computer</div>
+        The Apple Macintosh—later rebranded as the Macintosh 128K—is the original Apple Macintosh personal computer. It
+        played a pivotal role in establishing desktop publishing as a general office function. The motherboard, a 9 in
+        (23 cm) CRT monitor, and a floppy drive were housed in a beige case with integrated carrying handle; it came
+        with a keyboard and single-button mouse.
+      </div>
+      <hr />
+    </li>
+  </ul>
 </ng-container>

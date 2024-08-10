@@ -4,8 +4,8 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
-import { VehicleService } from '../../../shared/services/vehicle.service';
-import { IResponseUserVehicles } from '@yadli/domain';
+import { IHistory, IResponseUserVehicles } from '@yadli/domain';
+import { HistoryService } from '../../../shared/services/history.service';
 
 @Component({
   selector: 'app-statics-page',
@@ -17,12 +17,28 @@ export class StaticsPageComponent {
   fuelType: KeyValue<string, string>[] = [];
   currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
 
+  data: IHistory[] = [];
+
   constructor(
     private notify: ToastrService,
     private router: Router,
-    private vehicleService: VehicleService,
+    private historyService: HistoryService,
     private translocoService: TranslocoService
-  ) {}
+  ) {
+    this.initData();
+  }
+
+  initData() {
+    this.historyService.list().subscribe({
+      next: result => {
+        if (result) {
+          if (result.success && result.data) {
+            this.data = result.data;
+          }
+        }
+      },
+    });
+  }
 
   handleSelectedVehicle(vehicle: IResponseUserVehicles) {
     this.currentVehicle = vehicle;
@@ -34,15 +50,15 @@ export class StaticsPageComponent {
       return;
     }
 
-    this.vehicleService.create(this.form.value).subscribe(result => {
-      if (!result) return;
-      if (result && result.success) {
-        this.notify.success('Vehicle added.');
-        this.router.navigate(['']);
-      } else if (result && !result.success) {
-        this.notify.error(result.message);
-      }
-    });
+    // this.vehicleService.create(this.form.value).subscribe(result => {
+    //   if (!result) return;
+    //   if (result && result.success) {
+    //     this.notify.success('Vehicle added.');
+    //     this.router.navigate(['']);
+    //   } else if (result && !result.success) {
+    //     this.notify.error(result.message);
+    //   }
+    // });
   }
 
   handleFuel() {

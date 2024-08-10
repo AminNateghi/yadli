@@ -4,7 +4,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoModule } from '@jsverse/transloco';
 import { StaticsPageComponent } from './statics-page.component';
-import { VehicleService } from '../../../shared/services/vehicle.service';
+import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
+import { HistoryService } from '../../../shared/services/history.service';
 
 const routes: Routes = [
   {
@@ -23,9 +24,10 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
+    IconFuelComponent
 ],
   providers: [
-    VehicleService
+    HistoryService
   ]
 })
 export class StaticsPageModule { }

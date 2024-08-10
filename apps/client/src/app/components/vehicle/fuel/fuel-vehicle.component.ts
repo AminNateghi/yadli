@@ -56,7 +56,7 @@ export class FuelVehicleComponent implements OnInit {
       liters: new FormControl(),
       price: new FormControl(),
       totalCost: new FormControl(),
-      fullTank: new FormControl(),
+      fullTank: new FormControl(false),
       dateTime: new FormControl(new Date()),
       note: new FormControl(),
     });
@@ -73,7 +73,7 @@ export class FuelVehicleComponent implements OnInit {
     }
 
     const payload = { ...this.form.value } as IVehicleFuel;
-    payload.dateTime = this.selectedDate;
+    payload.dateTime = new Date(this.selectedDate);
     this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId }).subscribe(result => {
       if (result) {
         if (result.success) {
