@@ -102,9 +102,12 @@ model History {
   Vehicle   Vehicle? @relation(fields: [vehicleId], references: [id])
   vehicleId String?
 
-  fuels    HistoryFuel[]
-  services HistoryService[]
-  expenses HistoryExpense[]
+  fuel             HistoryFuel?    @relation(fields: [historyFuelId], references: [id])
+  service          HistoryService? @relation(fields: [historyServiceId], references: [id])
+  expense          HistoryExpense? @relation(fields: [historyExpenseId], references: [id])
+  historyFuelId    String?
+  historyServiceId String?
+  historyExpenseId String?
 
   @@map("history")
 }
@@ -120,11 +123,9 @@ model HistoryFuel {
   place     String?
   note      String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  History   History? @relation(fields: [historyId], references: [id])
-  historyId String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  History   History[]
 
   @@map("history_fuel")
 }
@@ -138,11 +139,9 @@ model HistoryService {
   place    String?
   note     String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  History   History? @relation(fields: [historyId], references: [id])
-  historyId String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  History   History[]
 
   @@map("history_service")
 }
@@ -156,11 +155,9 @@ model HistoryExpense {
   place    String?
   note     String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  History   History? @relation(fields: [historyId], references: [id])
-  historyId String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  History   History[]
 
   @@map("history_expense")
 }

@@ -1,6 +1,6 @@
 export interface IVehicleFuel {
   odometer: number;
-  dateTime: string;
+  dateTime: Date;
   price: number;
   liters: number;
   totalCost: number;

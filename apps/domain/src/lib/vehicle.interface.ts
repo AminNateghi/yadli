@@ -1,4 +1,4 @@
-export const FuelTypeEnum: {
+const FuelTypeEnum: {
   Other: 'Other';
   Petrol: 'Petrol';
   Electric: 'Electric';
@@ -13,7 +13,6 @@ export const FuelTypeEnum: {
   Gaseous: 'Gaseous',
   Hybrid: 'Hybrid',
 };
-
 export type FuelTypeEnum = (typeof FuelTypeEnum)[keyof typeof FuelTypeEnum];
 
 export interface IVehicle {
