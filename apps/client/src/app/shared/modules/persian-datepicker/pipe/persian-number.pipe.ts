@@ -4,12 +4,16 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'PersianNumber',
 })
 export class PersianNumberPipe implements PipeTransform {
-  transform(value: number) {
+  transform(value: number | string, separator? : boolean): string {
     if (!value) {
       return '';
     }
 
-    return PersianNumber(value.toString());
+    let result = value.toString()
+    if(separator) result = result.replace(/\B(?=(\d{3})+(?!\d))/g, "٬");
+    result = PersianNumber(result.toString());
+
+    return result
   }
 }
 

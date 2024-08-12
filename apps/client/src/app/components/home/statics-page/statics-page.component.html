@@ -21,12 +21,12 @@
       <div class="timeline-end timeline-box flex justify-between flex-row w-full">
         <div>
           {{ item.dateTime | DateFromNow : 'caption' }}
-          <strong>{{ item.fuel?.liters! | PersianNumber }}</strong>
+          <strong>{{ item.fuel.liters | PersianNumber }}</strong>
           لیتر
         </div>
         <div class="flex flex-row items-center gap-1">
           <strong>
-            {{ item.fuel?.price! | PersianNumber }}
+            {{ item.fuel.totalCost | PersianNumber:true }}
           </strong>
           <app-icon-toman [size]="{ width: '1rem', height: '1rem' }" />
         </div>

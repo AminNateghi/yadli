@@ -43,6 +43,9 @@ export class HistoryService {
         },
       },
       take: 100,
+      orderBy: {
+        dateTime: 'desc',
+      },
     });
 
     return {

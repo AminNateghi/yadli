@@ -16,7 +16,7 @@ export interface IHistory {
   id: string;
   historyType: HistoryTypeEnum;
   dateTime: Date;
-  fuel?: IVehicleFuel;
+  fuel: IVehicleFuel;
 }
 
 export interface IResponseHistory {

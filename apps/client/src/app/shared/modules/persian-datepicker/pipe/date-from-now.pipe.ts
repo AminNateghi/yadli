@@ -10,7 +10,6 @@ export class DateFromNowPipe implements PipeTransform {
   transform(dateTime: Date, format: DateFromNowType) {
     if (!dateTime) return '-';
 
-    // Ensure dates are Date objects
     const startDate = new Date(dateTime);
     const endDate = new Date();
 
@@ -31,10 +30,14 @@ export class DateFromNowPipe implements PipeTransform {
         result = 'امروز';
       } else if (days === 1) {
         result = 'دیروز';
-      } else if (days <= 7) {
+      } else if (days <= 15) {
         result = `${days} روز پیش`;
+      } else if (days <= 30) {
+        result = `${weeks} هفته پیش`;
+      } else if (months < 12) {
+        result = `${weeks} ماه پیش`;
       } else {
-        result = `${Math.floor(days / 7)} هفته پیش`;
+        result = `${years} سال پیش`;
       }
 
       return PersianNumber(result);
