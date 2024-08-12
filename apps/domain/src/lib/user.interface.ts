@@ -11,6 +11,10 @@ export interface IUser {
   mobile: string;
 }
 
+export interface IResponseUser extends IUser {
+  createdAt: Date;
+}
+
 export interface IUserCreate extends IUser {
   password: string;
 }

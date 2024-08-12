@@ -42,6 +42,7 @@ export class HistoryService {
           },
         },
       },
+      take: 100,
     });
 
     return {

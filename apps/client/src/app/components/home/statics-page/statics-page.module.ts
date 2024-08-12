@@ -6,6 +6,7 @@ import { TranslocoModule } from '@jsverse/transloco';
 import { StaticsPageComponent } from './statics-page.component';
 import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
 import { HistoryService } from '../../../shared/services/history.service';
+import { UserService } from '../../../shared/services/user.service';
 import { IconUserComponent } from "../../../shared/icons/icon-user.component";
 import { PersianDatePipe } from '../../../shared/modules/persian-datepicker/pipe/jalali.pipe';
 import { DateFromNowPipe } from '../../../shared/modules/persian-datepicker/pipe/date-from-now.pipe';
@@ -41,6 +42,7 @@ const routes: Routes = [
     IconDollarComponent
 ],
   providers: [
+    UserService,
     HistoryService
   ]
 })

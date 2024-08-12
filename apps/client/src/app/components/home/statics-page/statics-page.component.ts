@@ -4,8 +4,9 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
-import { IResponseHistory, IResponseUserVehicles } from '@yadli/domain';
+import { IResponseHistory, IResponseUser, IResponseUserVehicles, IUser } from '@yadli/domain';
 import { HistoryService } from '../../../shared/services/history.service';
+import { UserService } from '../../../shared/services/user.service';
 
 @Component({
   selector: 'app-statics-page',
@@ -17,6 +18,14 @@ export class StaticsPageComponent {
   fuelType: KeyValue<string, string>[] = [];
   currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
 
+  userData: IResponseUser = {
+    displayName: '',
+    firstName: '',
+    lastName: '',
+    email: '',
+    mobile: '',
+    createdAt: new Date(),
+  };
   data: IResponseHistory = {
     vehicle: null,
     histories: [],
@@ -25,6 +34,7 @@ export class StaticsPageComponent {
   constructor(
     private notify: ToastrService,
     private router: Router,
+    private userService: UserService,
     private historyService: HistoryService,
     private translocoService: TranslocoService
   ) {
@@ -32,6 +42,16 @@ export class StaticsPageComponent {
   }
 
   initData() {
+    this.userService.info().subscribe({
+      next: result => {
+        if (result) {
+          if (result.success && result.data) {
+            this.userData = result.data;
+          }
+        }
+      },
+    });
+
     this.historyService.list().subscribe({
       next: result => {
         if (result) {

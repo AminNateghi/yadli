@@ -1,13 +1,21 @@
 import { Injectable } from '@nestjs/common';
-import { IChangePassword, ILogin, IResponseBase, IResponseBaseWithData, IUser, IUserCreate } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
+import {
+  IChangePassword,
+  ILogin,
+  IResponseBase,
+  IResponseBaseWithData,
+  IResponseUser,
+  IUser,
+  IUserCreate,
+} from '@yadli/domain';
 import { HashingService } from '../auth/jwt/hashing.service';
 
 @Injectable()
 export class UsersService {
   constructor(private prisma: PrismaService, private readonly hashingService: HashingService) {}
 
-  async info(userEmail: string): Promise<IResponseBaseWithData<IUser>> {
+  async info(userEmail: string): Promise<IResponseBaseWithData<IResponseUser>> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
@@ -21,6 +29,7 @@ export class UsersService {
           lastName: user.lastName,
           email: user.email,
           mobile: user.mobile,
+          createdAt: user.createdAt,
         },
       };
     } else {
