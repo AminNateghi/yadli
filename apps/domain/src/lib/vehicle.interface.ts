@@ -31,7 +31,7 @@ export interface IVehicleUpdate extends IVehicle {
   id: string;
 }
 
-export interface IVehicleView {
+export interface IRequestVehicle {
   id: string;
 }
 

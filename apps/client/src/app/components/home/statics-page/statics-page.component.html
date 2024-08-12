@@ -3,11 +3,11 @@
     role="alert"
     class="alert"
   >
-    <small>خط زمانی هزینه‌های خودرو فلان</small>
+    <small>خط زمانی هزینه‌های خودرو {{ data.vehicle?.name }}</small>
   </div>
 
   <ul class="timeline timeline-vertical timeline-compact">
-    @for (item of data; track $index) {
+    @for (item of data.histories; track $index) {
     <li>
       @if ($index !== 0) {
 
@@ -21,7 +21,7 @@
       <div class="timeline-end timeline-box flex justify-between flex-row w-full">
         <div>{{ item.fuel?.dateTime! | DateFromNow : 'caption' }} {{ item.fuel?.liters! | PersianNumber }} لیتر</div>
         <div class="flex flex-row items-center gap-1">
-          {{ item.fuel?.price | number }}
+          {{ item.fuel?.price! | PersianNumber }}
 
           <app-icon-toman [size]="{ width: '1rem', height: '1rem' }" />
         </div>
@@ -33,77 +33,9 @@
     <li>
       <hr />
       <div class="timeline-middle">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class="h-5 w-5"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-            clip-rule="evenodd"
-          />
-        </svg>
+        <app-icon-user />
       </div>
-      <div class="timeline-end timeline-box">iMac</div>
-      <hr />
-    </li>
-    <li>
-      <hr />
-      <div class="timeline-middle">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class="h-5 w-5"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      </div>
-      <div class="timeline-end timeline-box">iPod</div>
-      <hr />
-    </li>
-    <li>
-      <hr />
-      <div class="timeline-middle">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class="h-5 w-5"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      </div>
-      <div class="timeline-end timeline-box">iPhone</div>
-      <hr />
-    </li>
-    <li>
-      <hr />
-      <div class="timeline-middle">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class="h-5 w-5"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      </div>
-      <div class="timeline-end timeline-box">Apple Watch</div>
+      <div class="timeline-end timeline-box">عضو یادلی شدی</div>
     </li>
   </ul>
 </ng-container>

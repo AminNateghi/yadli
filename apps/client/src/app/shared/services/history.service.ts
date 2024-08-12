@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { IHistory, IResponseBaseWithData } from '@yadli/domain';
+import { IResponseBaseWithData, IResponseHistory } from '@yadli/domain';
 
 @Injectable()
 export class HistoryService {
@@ -9,6 +9,6 @@ export class HistoryService {
   constructor(private http: HttpClient) {}
 
   list() {
-    return this.http.get<IResponseBaseWithData<IHistory[]>>(`${this.api}/list`);
+    return this.http.get<IResponseBaseWithData<IResponseHistory>>(`${this.api}/list`);
   }
 }

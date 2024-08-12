@@ -1,4 +1,5 @@
 import { IVehicleFuel } from './vehicle-fuel.interface';
+import { IResponseVehicle } from './vehicle.interface';
 
 const HistoryTypeEnum: {
   Fuel: 'Fuel';
@@ -15,4 +16,9 @@ export interface IHistory {
   id: string;
   historyType: HistoryTypeEnum;
   fuel?: IVehicleFuel;
+}
+
+export interface IResponseHistory {
+  histories: IHistory[] | null
+  vehicle: IResponseVehicle | null;
 }

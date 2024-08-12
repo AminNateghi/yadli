@@ -4,7 +4,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'PersianNumber',
 })
 export class PersianNumberPipe implements PipeTransform {
-  transform(value: string | number) {
+  transform(value: number) {
     if (!value) {
       return '';
     }

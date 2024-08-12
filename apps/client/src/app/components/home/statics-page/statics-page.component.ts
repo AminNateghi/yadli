@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
-import { IHistory, IResponseUserVehicles } from '@yadli/domain';
+import { IResponseHistory, IResponseUserVehicles } from '@yadli/domain';
 import { HistoryService } from '../../../shared/services/history.service';
 
 @Component({
@@ -17,7 +17,10 @@ export class StaticsPageComponent {
   fuelType: KeyValue<string, string>[] = [];
   currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
 
-  data: IHistory[] = [];
+  data: IResponseHistory = {
+    vehicle: null,
+    histories: [],
+  };
 
   constructor(
     private notify: ToastrService,

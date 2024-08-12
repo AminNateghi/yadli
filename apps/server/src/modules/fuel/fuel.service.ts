@@ -6,7 +6,7 @@ import {
   IResponseUserVehicles,
   IResponseVehicle,
   IVehicleUpdate,
-  IVehicleView,
+  IRequestVehicle,
 } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
@@ -39,7 +39,7 @@ export class FuelService {
     return { success: true, data: result ?? [] };
   }
 
-  async findById(payload: IVehicleView, userEmail: string): Promise<IResponseBaseWithData<IResponseVehicle>> {
+  async findById(payload: IRequestVehicle, userEmail: string): Promise<IResponseBaseWithData<IResponseVehicle>> {
     const user = await this.checkUser(userEmail);
     const result = await this.prisma.vehicle.findFirst({
       where: { id: payload.id, userId: user.id },
@@ -71,7 +71,7 @@ export class FuelService {
             ...payload.fuel,
           },
         },
-        Vehicle: {
+        vehicle: {
           connect: {
             id: payload.vehicleId,
           },

@@ -1,10 +1,11 @@
 import { PrismaService } from '@yadli/prisma';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { IHistory, IResponseBaseWithData } from '@yadli/domain';
+import { IResponseBaseWithData, IResponseHistory } from '@yadli/domain';
+import { VehicleService } from '../vehicle/vehicle.service';
 
 @Injectable()
 export class HistoryService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService, private vehicleService: VehicleService) {}
 
   private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({
@@ -18,9 +19,11 @@ export class HistoryService {
     return user;
   }
 
-  async list(vehicleId: string, userEmail: string): Promise<IResponseBaseWithData<IHistory[]>> {
+  async list(vehicleId: string, userEmail: string): Promise<IResponseBaseWithData<IResponseHistory>> {
     await this.checkUser(userEmail);
-    const result = await this.prisma.history.findMany({
+    const vehicle = await this.vehicleService.findById({ id: vehicleId }, userEmail);
+
+    const histories = await this.prisma.history.findMany({
       where: { vehicleId },
       select: {
         id: true,
@@ -40,6 +43,13 @@ export class HistoryService {
         },
       },
     });
-    return { success: true, data: result ?? [] };
+
+    return {
+      success: true,
+      data: {
+        vehicle: vehicle.data,
+        histories: histories,
+      },
+    };
   }
 }

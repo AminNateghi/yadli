@@ -99,7 +99,7 @@ model History {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  Vehicle   Vehicle? @relation(fields: [vehicleId], references: [id])
+  vehicle   Vehicle? @relation(fields: [vehicleId], references: [id])
   vehicleId String?
 
   fuel             HistoryFuel?    @relation(fields: [historyFuelId], references: [id])
@@ -125,7 +125,7 @@ model HistoryFuel {
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
-  History   History[]
+  history   History[]
 
   @@map("history_fuel")
 }
@@ -141,7 +141,7 @@ model HistoryService {
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
-  History   History[]
+  history   History[]
 
   @@map("history_service")
 }
@@ -157,7 +157,7 @@ model HistoryExpense {
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
-  History   History[]
+  history   History[]
 
   @@map("history_expense")
 }
