@@ -1,7 +1,7 @@
 import { Jalali } from 'jalali-ts';
 import { Subscription } from 'rxjs';
 import { defaultTheme } from './theme';
-import { faWeekDays, faMonths, enMonths, enWeekDays } from './pipe/locale';
+import { faWeekDays, faMonths, enMonths, enWeekDays } from './const/locale';
 import { IActiveDate, IDay, IMonth, IYear, IDatepickerTheme } from './interface';
 import {
   Component,

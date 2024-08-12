@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IconStyle } from './icon.directive';
+import { IconProps } from './icon.directive';
 
 @Component({
   selector: 'app-icon-cost',
@@ -22,4 +22,4 @@ import { IconStyle } from './icon.directive';
     </svg>
   `,
 })
-export class IconCostComponent extends IconStyle {}
+export class IconCostComponent extends IconProps {}

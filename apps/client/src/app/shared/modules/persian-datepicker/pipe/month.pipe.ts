@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { enMonths, faMonths } from './locale';
+import { enMonths, faMonths } from '../const/locale';
 
 @Pipe({
   name: 'month'

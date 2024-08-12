@@ -7,7 +7,12 @@ import { StaticsPageComponent } from './statics-page.component';
 import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
 import { HistoryService } from '../../../shared/services/history.service';
 import { IconUserComponent } from "../../../shared/icons/icon-user.component";
-import { DateFromNowPipe, PersianDatePipe } from '../../../shared/modules/persian-datepicker/pipe/jalali.pipe';
+import { PersianDatePipe } from '../../../shared/modules/persian-datepicker/pipe/jalali.pipe';
+import { DateFromNowPipe } from '../../../shared/modules/persian-datepicker/pipe/date-from-now.pipe';
+import { IconTomanComponent } from "../../../shared/icons/icon-toman.component";
+import { IconRialComponent } from "../../../shared/icons/icon-rial.component";
+import { IconDollarComponent } from "../../../shared/icons/icon-dollar.component";
+import { PersianNumberPipe } from '../../../shared/modules/persian-datepicker/pipe/persian-number.pipe';
 
 const routes: Routes = [
   {
@@ -20,7 +25,8 @@ const routes: Routes = [
   declarations: [
     StaticsPageComponent,
     PersianDatePipe,
-    DateFromNowPipe
+    PersianNumberPipe,
+    DateFromNowPipe,
   ],
   imports: [
     CommonModule,
@@ -30,7 +36,10 @@ const routes: Routes = [
     TranslocoModule,
     IconFuelComponent,
     IconUserComponent,
-  ],
+    IconTomanComponent,
+    IconRialComponent,
+    IconDollarComponent
+],
   providers: [
     HistoryService
   ]

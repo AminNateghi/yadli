@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { IconStyle } from './icon.directive';
+import { IconProps } from './icon.directive';
 
 type Direction = 'left' | 'right' | 'top' | 'bottom';
 
@@ -38,7 +38,7 @@ type Direction = 'left' | 'right' | 'top' | 'bottom';
     </svg>
   `,
 })
-export class IconArrowComponent extends IconStyle implements OnInit {
+export class IconArrowComponent extends IconProps implements OnInit {
   @Input() direction: Direction = 'left';
 
   rotate = 'rotateLeft';

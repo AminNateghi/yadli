@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IconStyle } from './icon.directive';
+import { IconProps } from './icon.directive';
 
 @Component({
   selector: 'app-icon-sign-out',
@@ -23,4 +23,4 @@ import { IconStyle } from './icon.directive';
     </svg>
   `,
 })
-export class IconSignOutComponent extends IconStyle {}
+export class IconSignOutComponent extends IconProps {}
