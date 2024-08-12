@@ -1,6 +1,5 @@
 export interface IVehicleFuel {
   odometer: number;
-  dateTime: Date;
   price: number;
   liters: number;
   totalCost: number;
@@ -12,4 +11,5 @@ export interface IVehicleFuel {
 export interface IRequestVehicleFuel {
   fuel: IVehicleFuel;
   vehicleId: string;
+  dateTime: Date;
 }

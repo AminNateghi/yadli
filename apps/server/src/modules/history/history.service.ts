@@ -28,11 +28,11 @@ export class HistoryService {
       select: {
         id: true,
         historyType: true,
+        dateTime: true,
         fuel: {
           select: {
             id: true,
             odometer: true,
-            dateTime: true,
             price: true,
             liters: true,
             totalCost: true,

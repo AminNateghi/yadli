@@ -8,6 +8,8 @@ type DateFromNowType = 'seconds' | 'minutes' | 'hours' | 'days' | 'weeks' | 'mon
 })
 export class DateFromNowPipe implements PipeTransform {
   transform(dateTime: Date, format: DateFromNowType) {
+    if (!dateTime) return '-';
+
     // Ensure dates are Date objects
     const startDate = new Date(dateTime);
     const endDate = new Date();

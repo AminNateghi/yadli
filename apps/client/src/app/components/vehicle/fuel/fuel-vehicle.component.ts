@@ -72,17 +72,20 @@ export class FuelVehicleComponent implements OnInit {
       return;
     }
 
-    const payload = { ...this.form.value } as IVehicleFuel;
-    payload.dateTime = new Date(this.selectedDate);
-    this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId }).subscribe(result => {
-      if (result) {
-        if (result.success) {
-          this.toastService.success(this.translocoService.translate('app.toastDone'));
-          this.router.navigate(['/home/vehicles']);
-        } else {
-          this.toastService.success(this.translocoService.translate('app.toastError'));
+    const payload = { ...this.form.value };
+    delete payload['dateTime'];
+
+    this.fuelService
+      .create({ fuel: payload, vehicleId: this.vehicleId, dateTime: new Date(this.selectedDate) })
+      .subscribe(result => {
+        if (result) {
+          if (result.success) {
+            this.toastService.success(this.translocoService.translate('app.toastDone'));
+            this.router.navigate(['/home/vehicles']);
+          } else {
+            this.toastService.success(this.translocoService.translate('app.toastError'));
+          }
         }
-      }
-    });
+      });
   }
 }

@@ -15,10 +15,11 @@ export type HistoryTypeEnum = (typeof HistoryTypeEnum)[keyof typeof HistoryTypeE
 export interface IHistory {
   id: string;
   historyType: HistoryTypeEnum;
+  dateTime: Date;
   fuel?: IVehicleFuel;
 }
 
 export interface IResponseHistory {
-  histories: IHistory[] | null
+  histories: IHistory[] | null;
   vehicle: IResponseVehicle | null;
 }

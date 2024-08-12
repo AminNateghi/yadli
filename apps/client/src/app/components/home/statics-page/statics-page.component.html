@@ -20,7 +20,7 @@
       </div>
       <div class="timeline-end timeline-box flex justify-between flex-row w-full">
         <div>
-          {{ item.fuel?.dateTime! | DateFromNow : 'caption' }}
+          {{ item.dateTime | DateFromNow : 'caption' }}
           <strong>{{ item.fuel?.liters! | PersianNumber }}</strong>
           لیتر
         </div>
