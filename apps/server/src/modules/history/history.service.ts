@@ -25,7 +25,19 @@ export class HistoryService {
       select: {
         id: true,
         historyType: true,
-        fuel: true,
+        fuel: {
+          select: {
+            id: true,
+            odometer: true,
+            dateTime: true,
+            price: true,
+            liters: true,
+            totalCost: true,
+            fullTank: true,
+            place: false,
+            note: true,
+          },
+        },
       },
     });
     return { success: true, data: result ?? [] };

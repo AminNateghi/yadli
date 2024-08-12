@@ -6,6 +6,8 @@ import { TranslocoModule } from '@jsverse/transloco';
 import { StaticsPageComponent } from './statics-page.component';
 import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
 import { HistoryService } from '../../../shared/services/history.service';
+import { IconUserComponent } from "../../../shared/icons/icon-user.component";
+import { DateFromNowPipe, PersianDatePipe } from '../../../shared/modules/persian-datepicker/pipe/jalali.pipe';
 
 const routes: Routes = [
   {
@@ -17,6 +19,8 @@ const routes: Routes = [
 @NgModule({
   declarations: [
     StaticsPageComponent,
+    PersianDatePipe,
+    DateFromNowPipe
   ],
   imports: [
     CommonModule,
@@ -24,8 +28,9 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
-    IconFuelComponent
-],
+    IconFuelComponent,
+    IconUserComponent,
+  ],
   providers: [
     HistoryService
   ]

@@ -3,7 +3,7 @@
     role="alert"
     class="alert"
   >
-    <small>{{ t('pageNote') }}</small>
+    <small>خط زمانی هزینه‌های خودرو فلان</small>
   </div>
 
   <ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
@@ -14,10 +14,18 @@
         <app-icon-fuel />
         }
       </div>
-      <div class="timeline-start mb-10 md:text-end">
-        <time class="font-mono italic">{{ item.fuel?.odometer }}</time>
-        <div class="text-lg font-black">{{ item.fuel?.liters }}</div>
-        توضیحات
+      <div class="timeline-end mb-10">
+        <div class="mx-1 mt-1 flex">
+          <div class="font-black text-lg">{{ item.fuel?.liters }} لیتر</div>
+        </div>
+        <div class="font-bold text-sm">{{ item.fuel?.totalCost }} تومان</div>
+        {{ item.fuel?.dateTime! | DateFromNow : 'caption' }} شما {{ item.fuel?.liters }} لیتر با قیمت هر لیتر
+        {{ item.fuel?.price }} پرداخت کردید
+        <br />
+        @if(item.fuel?.note) {
+        <small>یادداشت:</small>
+        {{ item.fuel?.note }}
+        }
       </div>
       <hr />
     </li>
@@ -25,15 +33,10 @@
 
     <li>
       <div class="timeline-middle">
-        <app-icon-fuel />
+        <app-icon-user />
       </div>
-      <div class="timeline-start mb-10 md:text-end">
-        <time class="font-mono italic">1984</time>
-        <div class="text-lg font-black">First Macintosh computer</div>
-        The Apple Macintosh—later rebranded as the Macintosh 128K—is the original Apple Macintosh personal computer. It
-        played a pivotal role in establishing desktop publishing as a general office function. The motherboard, a 9 in
-        (23 cm) CRT monitor, and a floppy drive were housed in a beige case with integrated carrying handle; it came
-        with a keyboard and single-button mouse.
+      <div class="timeline-end">
+        <div class="font-bold italic">شما به جمع یادلی اضافه شدید</div>
       </div>
       <hr />
     </li>
