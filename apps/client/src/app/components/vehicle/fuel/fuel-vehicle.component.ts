@@ -1,15 +1,12 @@
-import { AfterContentInit, AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Jalali } from 'jalali-ts';
 import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
-import { IVehicleFuel } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 import { FuelService } from '../../../shared/services/fuel.service';
-import { IActiveDate } from '../../../shared/modules/persian-datepicker/interface';
-import { OnModuleInit } from '@nestjs/common';
 
 @Component({
   selector: 'app-add-fuel-vehicle',
@@ -22,10 +19,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
   vehicleId = '';
   form: FormGroup = new FormGroup({});
   fuelType: KeyValue<string, string>[] = [];
-
-  // controlDate = new FormControl();
   maxDate = Jalali.now().valueOf();
-  // selectedDate = new Date().toISOString();
 
   constructor(
     private formBuilder: FormBuilder,
