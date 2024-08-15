@@ -75,35 +75,36 @@ export class FuelService {
     }
   }
 
-  async create(payload: IRequestFormVehicleFuel, userEmail: string): Promise<IResponseBase> {
-    await this.checkUser(userEmail);
-
-    const result = await this.prisma.history.create({
-      data: {
-        dateTime: payload.dateTime,
-        historyType: 'Fuel',
-        fuel: {
-          create: {
-            ...payload.fuel,
+  async create(payload: IRequestFormVehicleFuel, userEmail: string): Promise<HttpStatus> {
+    try {
+      await this.checkUser(userEmail);
+      await this.prisma.history.create({
+        data: {
+          dateTime: payload.dateTime,
+          historyType: 'Fuel',
+          fuel: {
+            create: {
+              ...payload.fuel,
+            },
+          },
+          vehicle: {
+            connect: {
+              id: payload.vehicleId,
+            },
           },
         },
-        vehicle: {
-          connect: {
-            id: payload.vehicleId,
-          },
-        },
-      },
-      select: { id: true },
-    });
+        select: { id: true },
+      });
 
-    return { success: Boolean(result.id) };
+      return HttpStatus.OK;
+    } catch (error) {
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
   async update(payload: IRequestUpdateVehicleFuel, userEmail: string): Promise<HttpStatus> {
-    const user = await this.prisma.user.findFirst({
-      where: { email: userEmail },
-    });
-    if (user) {
+    try {
+      await this.checkUser(userEmail);
       await this.prisma.history.update({
         where: {
           id: payload.id,
@@ -121,7 +122,7 @@ export class FuelService {
       });
 
       return HttpStatus.OK;
-    } else {
+    } catch (error) {
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }

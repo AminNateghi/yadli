@@ -4,7 +4,6 @@ import {
   IRequestById,
   IRequestFormVehicleFuel,
   IRequestUpdateVehicleFuel,
-  IResponseBase,
   IResponseFormVehicleFuel,
 } from '@yadli/domain';
 
@@ -15,11 +14,11 @@ export class FuelService {
   constructor(private http: HttpClient) {}
 
   create(payload: IRequestFormVehicleFuel) {
-    return this.http.post<IResponseBase>(`${this.api}/create`, payload);
+    return this.http.post<HttpResponseBase>(`${this.api}/create`, payload, { observe: 'response' });
   }
 
   update(payload: IRequestUpdateVehicleFuel) {
-    return this.http.patch<HttpResponseBase>(`${this.api}/update`, payload, {  observe: 'response' });
+    return this.http.patch<HttpResponseBase>(`${this.api}/update`, payload, { observe: 'response' });
   }
 
   view(payload: IRequestById) {

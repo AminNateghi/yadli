@@ -95,29 +95,34 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     delete payload.dateTime;
 
     if (this.isEditMode) {
-      this.fuelService.update({ id: this.fuelId, fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime }).subscribe({
+      this.fuelService
+        .update({ id: this.fuelId, fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime })
+        .subscribe({
+          next: result => {
+            if (result.ok) {
+              this.toastService.success(this.translocoService.translate('app.toastDone'));
+              this.router.navigate(['/home/vehicles']);
+            } else {
+              this.toastService.error(this.translocoService.translate('app.toastError'));
+            }
+          },
+          error: () => {
+            this.toastService.error(this.translocoService.translate('app.toastError'));
+          },
+        });
+    } else {
+      this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime }).subscribe({
         next: result => {
           if (result.ok) {
             this.toastService.success(this.translocoService.translate('app.toastDone'));
             this.router.navigate(['/home/vehicles']);
           } else {
-            this.toastService.success(this.translocoService.translate('app.toastError'));
+            this.toastService.error(this.translocoService.translate('app.toastError'));
           }
         },
         error: () => {
-          this.toastService.success(this.translocoService.translate('app.toastError'));
+          this.toastService.error(this.translocoService.translate('app.toastError'));
         },
-      });
-    } else {
-      this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime }).subscribe(result => {
-        if (result) {
-          if (result.success) {
-            this.toastService.success(this.translocoService.translate('app.toastDone'));
-            this.router.navigate(['/home/vehicles']);
-          } else {
-            this.toastService.success(this.translocoService.translate('app.toastError'));
-          }
-        }
       });
     }
   }
