@@ -89,12 +89,6 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     }
   }
 
-  // handleSelectDate(value: IActiveDate) {
-  //   console.log(new Date(value.gregorian).toISOString());
-
-  //   // this.form.patchValue({ dateTime: new Date(value.gregorian).toISOString() });
-  // }
-
   saveClick() {
     if (!this.form.valid) {
       this.toastService.warning(this.translocoService.translate('app.fillAllItem'));
@@ -103,11 +97,11 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
 
     const payload = { ...this.form.value };
 
-    const d = new Date(Jalali.parse(payload.dateTime).gregorian('YYYY-MM-DD HH:mm:ss.SSS'));
+    const dateTime = new Date(Jalali.parse(payload.dateTime).gregorian('YYYY-MM-DD HH:mm:ss.SSS'));
     delete payload.dateTime;
 
     if (this.isEditMode) {
-      this.fuelService.update({ id: this.fuelId, fuel: payload, vehicleId: this.vehicleId, dateTime: d }).subscribe({
+      this.fuelService.update({ id: this.fuelId, fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime }).subscribe({
         next: result => {
           if (result.ok) {
             this.toastService.success(this.translocoService.translate('app.toastDone'));
@@ -121,7 +115,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
         },
       });
     } else {
-      this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId, dateTime: d }).subscribe(result => {
+      this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime }).subscribe(result => {
         if (result) {
           if (result.success) {
             this.toastService.success(this.translocoService.translate('app.toastDone'));

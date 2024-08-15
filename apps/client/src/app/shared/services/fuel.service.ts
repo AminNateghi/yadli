@@ -19,7 +19,7 @@ export class FuelService {
   }
 
   update(payload: IRequestUpdateVehicleFuel) {
-    return this.http.patch<HttpResponseBase>(`${this.api}/update`, payload);
+    return this.http.patch<HttpResponseBase>(`${this.api}/update`, payload, {  observe: 'response' });
   }
 
   view(payload: IRequestById) {
