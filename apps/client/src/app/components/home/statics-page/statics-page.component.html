@@ -8,9 +8,8 @@
 
   <ul class="timeline timeline-vertical timeline-compact">
     @for (item of data.histories; track $index) {
-    <li>
+    <li class="cursor-pointer" (click)="handleEdit(item.id)">
       @if ($index !== 0) {
-
       <hr />
       }
       <div class="timeline-middle">
@@ -26,7 +25,7 @@
         </div>
         <div class="flex flex-row items-center gap-1">
           <strong>
-            {{ item.fuel.totalCost | PersianNumber:true }}
+            {{ item.fuel.totalCost | PersianNumber : true }}
           </strong>
           <app-icon-toman [size]="{ width: '1rem', height: '1rem' }" />
         </div>

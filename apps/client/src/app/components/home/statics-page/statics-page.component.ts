@@ -15,7 +15,6 @@ import { UserService } from '../../../shared/services/user.service';
 })
 export class StaticsPageComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
-  fuelType: KeyValue<string, string>[] = [];
   currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
 
   userData: IResponseUser = {
@@ -57,34 +56,18 @@ export class StaticsPageComponent {
         if (result) {
           if (result.success && result.data) {
             this.data = result.data;
+            this.currentVehicle = {
+              id: String(result.data?.vehicle?.id),
+              name: String(result.data?.vehicle?.name),
+              brandName: String(result.data?.vehicle?.brandName),
+            };
           }
         }
       },
     });
   }
 
-  handleSelectedVehicle(vehicle: IResponseUserVehicles) {
-    this.currentVehicle = vehicle;
-  }
-
-  saveClick() {
-    if (!this.form.valid) {
-      this.notify.warning(this.translocoService.translate('app.fillAllItem'));
-      return;
-    }
-
-    // this.vehicleService.create(this.form.value).subscribe(result => {
-    //   if (!result) return;
-    //   if (result && result.success) {
-    //     this.notify.success('Vehicle added.');
-    //     this.router.navigate(['']);
-    //   } else if (result && !result.success) {
-    //     this.notify.error(result.message);
-    //   }
-    // });
-  }
-
-  handleFuel() {
-    this.router.navigate(['/vehicle/fuel'], { queryParams: { vehicleId: this.currentVehicle.id } });
+  handleEdit(id: string) {
+    this.router.navigate(['/vehicle/fuel'], { queryParams: { id, vehicleId: this.currentVehicle.id } });
   }
 }

@@ -112,6 +112,8 @@
     "totalCost": "Total const:",
     "totalCostPlaceholder": "Total const",
     "fuelTank": "Fuel tank?",
+    "place": "Place:",
+    "placePlaceholder": "Where did you get gas?",
     "note": "Note:",
     "date": "Date:",
     "datePlaceholder": ""

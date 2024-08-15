@@ -66,7 +66,6 @@
     <div class="divider divider-start">{{ t('sectionOther') }}</div>
 
     <app-persian-datepicker
-      (dateOnSelect)="selectDate($event)"
       [_dateMax]="maxDate"
     >
       <label class="input input-bordered flex items-center gap-2">
@@ -76,10 +75,20 @@
           type="string"
           class="grow"
           placeholder="{{ t('datePlaceholder') }}"
-          [formControl]="controlDate"
+          formControlName="dateTime"
         />
       </label>
     </app-persian-datepicker>
+
+    <label class="input input-bordered flex items-center gap-2">
+      <label class="input-placeholder">{{ t('place') }}</label>
+      <input
+        type="text"
+        class="grow"
+        placeholder="{{ t('placePlaceholder') }}"
+        formControlName="place"
+      />
+    </label>
 
     <textarea
       class="textarea textarea-bordered"

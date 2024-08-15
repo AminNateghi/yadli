@@ -1,4 +1,6 @@
-export interface IVehicleFuel {
+import { ID } from './base.interface';
+
+export interface IVehicleFuel extends ID {
   odometer: number;
   price: number;
   liters: number;
@@ -8,8 +10,16 @@ export interface IVehicleFuel {
   note?: string;
 }
 
-export interface IRequestVehicleFuel {
+export interface IRequestFormVehicleFuel {
   fuel: IVehicleFuel;
   vehicleId: string;
   dateTime: Date;
+}
+
+export interface IRequestUpdateVehicleFuel extends IRequestFormVehicleFuel, ID {}
+
+export interface IResponseFormVehicleFuel {
+  fuel: IVehicleFuel;
+  vehicleId: string;
+  dateTime: string;
 }

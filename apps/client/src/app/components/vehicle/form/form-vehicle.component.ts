@@ -67,7 +67,7 @@ export class FormVehicleComponent implements OnInit {
 
   initEdit() {
     if (this.isEditMode) {
-      this.vehicleService.getById({ id: this.vehicleId }).subscribe({
+      this.vehicleService.view({ id: this.vehicleId }).subscribe({
         next: result => {
           if (result.success) {
             this.form.setValue({

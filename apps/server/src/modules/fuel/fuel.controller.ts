@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Patch, Post, Query, Request } from '@nestjs/common';
 import { FuelService } from './fuel.service';
-import { IRequestVehicleFuel, IVehicleUpdate, IRequestVehicle } from '@yadli/domain';
+import { IRequestById, IRequestFormVehicleFuel, IRequestUpdateVehicleFuel, IVehicleUpdate } from '@yadli/domain';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
 
 @AuthGuard(AuthType.Bearer)
@@ -14,17 +14,17 @@ export class FuelController {
   }
 
   @Post('create')
-  create(@Request() req, @Body() payload: IRequestVehicleFuel) {
+  create(@Request() req, @Body() payload: IRequestFormVehicleFuel) {
     return this.fuelService.create(payload, req.user.sub);
   }
 
   @Patch('update')
-  update(@Request() req, @Body() payload: IVehicleUpdate) {
+  update(@Request() req, @Body() payload: IRequestUpdateVehicleFuel) {
     return this.fuelService.update(payload, req.user.sub);
   }
 
   @Get('view')
-  view(@Request() req, @Query() payload: IRequestVehicle) {
+  view(@Request() req, @Query() payload: IRequestById) {
     return this.fuelService.findById(payload, req.user.sub);
   }
 }

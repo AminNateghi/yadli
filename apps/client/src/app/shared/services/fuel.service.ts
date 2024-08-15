@@ -1,6 +1,12 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { IRequestVehicleFuel, IResponseBase } from '@yadli/domain';
+import { HttpClient, HttpParams, HttpResponseBase } from '@angular/common/http';
+import {
+  IRequestById,
+  IRequestFormVehicleFuel,
+  IRequestUpdateVehicleFuel,
+  IResponseBase,
+  IResponseFormVehicleFuel,
+} from '@yadli/domain';
 
 @Injectable()
 export class FuelService {
@@ -8,7 +14,17 @@ export class FuelService {
 
   constructor(private http: HttpClient) {}
 
-  create(model: IRequestVehicleFuel) {
-    return this.http.post<IResponseBase>(`${this.api}/create`, model);
+  create(payload: IRequestFormVehicleFuel) {
+    return this.http.post<IResponseBase>(`${this.api}/create`, payload);
+  }
+
+  update(payload: IRequestUpdateVehicleFuel) {
+    return this.http.patch<HttpResponseBase>(`${this.api}/update`, payload);
+  }
+
+  view(payload: IRequestById) {
+    let params = new HttpParams();
+    params = params.append('id', payload.id);
+    return this.http.get<IResponseFormVehicleFuel>(`${this.api}/view`, { params });
   }
 }

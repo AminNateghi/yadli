@@ -37,7 +37,7 @@ export class HistoryService {
             liters: true,
             totalCost: true,
             fullTank: true,
-            place: false,
+            place: true,
             note: true,
           },
         },

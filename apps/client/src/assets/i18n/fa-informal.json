@@ -112,6 +112,8 @@
     "totalCost": "پرداختی:",
     "totalCostPlaceholder": "چقدر پول دادی؟",
     "fuelTank": "باک ماشین پر کردی؟",
+    "place": "کجا:",
+    "placePlaceholder": "کجا بنزین زدی؟",
     "note": "یادداشت:",
     "date": "تاریخ:",
     "datePlaceholder": "کی بزنین زدی؟"

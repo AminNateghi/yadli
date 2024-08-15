@@ -20,7 +20,7 @@ export class VehicleService {
     return this.http.patch<IResponseBase>(`${this.api}/update`, model);
   }
 
-  getById(payload: IRequestVehicle) {
+  view(payload: IRequestVehicle) {
     let params = new HttpParams();
     params = params.append('id', payload.id);
     return this.http.get<IResponseBaseWithData<IVehicle>>(`${this.api}/view`, { params });
