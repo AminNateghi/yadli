@@ -13,7 +13,7 @@ import { DateFromNowPipe } from '../../../shared/modules/persian-datepicker/pipe
 import { IconTomanComponent } from "../../../shared/icons/icon-toman.component";
 import { IconRialComponent } from "../../../shared/icons/icon-rial.component";
 import { IconDollarComponent } from "../../../shared/icons/icon-dollar.component";
-import { PersianNumberPipe } from '../../../shared/modules/persian-datepicker/pipe/persian-number.pipe';
+import { PersianDatePickerModule } from '../../../shared/modules/persian-datepicker/persian-datepicker.module';
 
 const routes: Routes = [
   {
@@ -26,7 +26,6 @@ const routes: Routes = [
   declarations: [
     StaticsPageComponent,
     PersianDatePipe,
-    PersianNumberPipe,
     DateFromNowPipe,
   ],
   imports: [
@@ -39,7 +38,8 @@ const routes: Routes = [
     IconUserComponent,
     IconTomanComponent,
     IconRialComponent,
-    IconDollarComponent
+    IconDollarComponent,
+    PersianDatePickerModule
 ],
   providers: [
     UserService,

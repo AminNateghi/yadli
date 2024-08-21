@@ -8,6 +8,7 @@ import {
   IResponseFormVehicleFuel,
   IResponseUserVehicles,
 } from '@yadli/domain';
+import { HistoryType } from '@prisma/client';
 
 @Injectable()
 export class FuelService {
@@ -121,6 +122,21 @@ export class FuelService {
       });
 
       return HttpStatus.OK;
+    } catch (error) {
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  async lastOdometer(userEmail: string): Promise<number> {
+    try {
+      await this.checkUser(userEmail);
+      const result = await this.prisma.historyFuel.aggregate({
+        _max: {
+          odometer: true,
+        },
+      });
+
+      return result._max.odometer;
     } catch (error) {
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }

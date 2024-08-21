@@ -117,7 +117,9 @@
     "placePlaceholder": "کجا بنزین زدید؟",
     "note": "یادداشت:",
     "date": "تاریخ:",
-    "datePlaceholder": "در تاریخ"
+    "lastOdometer": "آخرین کیلومتر ثبت شده: ",
+    "datePlaceholder": "در تاریخ",
+    "messageOdometer": "کیلومتر وارد شده از کیلومتر قبلی ثبت شده کمتر است!"
   },
   "profile": {
     "navbarTitle": "حساب کاربری",

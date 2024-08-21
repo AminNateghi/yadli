@@ -8,7 +8,7 @@
 
   <form
     [formGroup]="form"
-    class="form flex flex-col"
+    class="form flex flex-col gap-2"
   >
     <div class="divider divider-start">{{ t('sectionNumbers') }}</div>
     <label class="input input-bordered input-accent flex items-center gap-2">
@@ -21,6 +21,12 @@
         formControlName="odometer"
       />
     </label>
+    @if(lastOdometer > 0) {
+    <div class="flex flex-row justify-between mt-0 mb-3 mx-2">
+      <span class="label-text-alt">{{ t('lastOdometer') }} {{ lastOdometer | PersianNumber : true }}</span>
+    </div>
+    }
+
     <label class="input input-bordered flex items-center gap-2">
       <label class="input-placeholder">{{ t('liters') }}</label>
       <input
@@ -65,9 +71,7 @@
 
     <div class="divider divider-start">{{ t('sectionOther') }}</div>
 
-    <app-persian-datepicker
-      [_dateMax]="maxDate"
-    >
+    <app-persian-datepicker [_dateMax]="maxDate">
       <label class="input input-bordered flex items-center gap-2">
         <label class="input-placeholder">{{ t('date') }}</label>
         <input

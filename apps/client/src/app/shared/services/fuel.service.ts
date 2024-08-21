@@ -26,4 +26,8 @@ export class FuelService {
     params = params.append('id', payload.id);
     return this.http.get<IResponseFormVehicleFuel>(`${this.api}/view`, { params });
   }
+
+  lastOdometer() {
+    return this.http.get<number>(`${this.api}/lastOdometer`);
+  }
 }

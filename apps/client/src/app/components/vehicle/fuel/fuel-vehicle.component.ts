@@ -1,10 +1,10 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { Jalali } from 'jalali-ts';
 import { KeyValue } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
+import { Jalali } from 'jalali-ts';
 import { SharedService } from '../../../shared/services/shared.service';
 import { FuelService } from '../../../shared/services/fuel.service';
 
@@ -20,6 +20,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
   form: FormGroup = new FormGroup({});
   fuelType: KeyValue<string, string>[] = [];
   maxDate = Jalali.now().valueOf();
+  lastOdometer = 0;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -60,6 +61,12 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
       note: new FormControl(),
       dateTime: new FormControl(Jalali.timestamp(new Date().getTime()).format('YYYY/MM/DD')),
     });
+
+    this.fuelService.lastOdometer().subscribe({
+      next: result => {
+        this.lastOdometer = result;
+      },
+    });
   }
 
   initEdit() {
@@ -86,6 +93,11 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
   saveClick() {
     if (!this.form.valid) {
       this.toastService.warning(this.translocoService.translate('app.fillAllItem'));
+      return;
+    }
+
+    if (this.form.value.odometer < this.lastOdometer) {
+      this.toastService.error(this.translocoService.translate('vehicleFuel.messageOdometer'));
       return;
     }
 

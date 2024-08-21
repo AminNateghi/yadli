@@ -11,25 +11,20 @@ import { PersianDatePickerModule } from '../../../shared/modules/persian-datepic
 const routes: Routes = [
   {
     path: '',
-    component: FuelVehicleComponent
+    component: FuelVehicleComponent,
   },
 ];
 
 @NgModule({
-  declarations: [
-    FuelVehicleComponent,
-  ],
+  declarations: [FuelVehicleComponent],
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
-    PersianDatePickerModule
+    PersianDatePickerModule,
   ],
-  providers: [
-    VehicleService,
-    FuelService
-  ]
+  providers: [VehicleService, FuelService],
 })
-export class FuelVehicleModule { }
+export class FuelVehicleModule {}

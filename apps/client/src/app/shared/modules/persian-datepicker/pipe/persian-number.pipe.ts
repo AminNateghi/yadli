@@ -1,19 +1,22 @@
 import { Pipe, PipeTransform } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Pipe({
   name: 'PersianNumber',
 })
 export class PersianNumberPipe implements PipeTransform {
-  transform(value: number | string, separator? : boolean): string {
+  constructor(private translocoService: TranslocoService) {}
+
+  transform(value: number | string, separator?: boolean): string {
     if (!value) {
       return '';
     }
 
-    let result = value.toString()
-    if(separator) result = result.replace(/\B(?=(\d{3})+(?!\d))/g, "٬");
-    result = PersianNumber(result.toString());
+    let result = value.toString();
+    if (separator) result = result.replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+    if (this.translocoService.getActiveLang() != 'en') result = PersianNumber(result.toString());
 
-    return result
+    return result;
   }
 }
 

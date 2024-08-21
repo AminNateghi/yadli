@@ -117,7 +117,9 @@
     "placePlaceholder": "Where did you get gas?",
     "note": "Note:",
     "date": "Date:",
-    "datePlaceholder": ""
+    "lastOdometer": "Last odometer: ",
+    "datePlaceholder": "",
+    "messageOdometer": "The entered odometer is smaller than the previous one!"
   },
   "profile": {
     "navbarTitle": "Account",

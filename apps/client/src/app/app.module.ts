@@ -34,7 +34,7 @@ import { LayoutMainModule } from './infrastructure/layouts/layout-main/layout-ma
         error: 'app-toast-error',
         info: 'app-toast-info',
         warning: 'app-toast-warning',
-      }
+      },
     }),
     LayoutMainModule,
     LayoutFormModule,

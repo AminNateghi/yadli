@@ -22,10 +22,7 @@ export class UiNavbarFormComponent {
     }
 
     effect(() => {
-      const t = this.sharedService.toolbarTitle();
-      console.log(t);
-
-      this.title = t
+      this.title = this.sharedService.toolbarTitle();
     });
   }
 
