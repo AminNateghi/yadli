@@ -24,7 +24,7 @@ export class EditProfileComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.toolbarState.next({ title: this.translocoService.translate('profile.navbarTitle') });
+    this.sharedService.toolbarTitle.set(this.translocoService.translate('profile.navbarTitle'));
     this.initFields();
     this.initEdit();
   }

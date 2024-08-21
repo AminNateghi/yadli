@@ -25,7 +25,7 @@ export class ChangePasswordComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.toolbarState.next({ title: this.translocoService.translate('changePassword.navbarTitle') });
+    this.sharedService.toolbarTitle.set(this.translocoService.translate('changePassword.navbarTitle'));
     this.initFields();
   }
 

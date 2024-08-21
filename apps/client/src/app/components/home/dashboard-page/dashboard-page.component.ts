@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { IResponseUserVehicles } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
@@ -16,11 +17,12 @@ export class DashboardPageComponent implements OnInit {
   constructor(
     private router: Router,
     private sharedService: SharedService,
+    private translocoService: TranslocoService,
     private vehicleService: VehicleService
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.toolbarState.next({ title: 'YADLI' });
+    this.sharedService.toolbarTitle.set(this.translocoService.translate('app.name'));
     this.getData();
   }
 

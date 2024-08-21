@@ -20,11 +20,7 @@ export class UiNavbarComponent {
     if (url.includes('home')) {
       this.title = this.translocoService.translate('app.name');
     } else {
-      this.sharedService.toolbarState.subscribe(result => {
-        setTimeout(() => {
-          this.title = result.title;
-        }, 50);
-      });
+      this.title = this.sharedService.toolbarTitle();
     }
   }
 }

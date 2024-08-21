@@ -1,26 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { Toolbar } from '../../interfaces/toolbar';
+import { Component } from '@angular/core';
 import { SharedService } from '../../services/shared.service';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+  styleUrls: ['./header.component.scss'],
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent {
+  title = '';
 
-  toolbarState = new Toolbar;
-
-  constructor(
-    private sharedService: SharedService
-  ) { }
-
-  ngOnInit(): void {
-    this.sharedService.toolbarState.subscribe(result => {
-      setTimeout(() => {
-        this.toolbarState = result;
-      }, 50);
-    });
+  constructor(private sharedService: SharedService) {
+    this.title = this.sharedService.toolbarTitle();
   }
-
 }

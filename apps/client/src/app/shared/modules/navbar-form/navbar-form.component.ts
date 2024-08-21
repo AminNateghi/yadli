@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { SharedService } from '../../services/shared.service';
@@ -19,16 +19,17 @@ export class UiNavbarFormComponent {
     const url = this.router.url;
     if (url.includes('home')) {
       this.title = this.translocoService.translate('app.name');
-    } else {
-      this.sharedService.toolbarState.subscribe(result => {
-        setTimeout(() => {
-          this.title = result.title;
-        }, 50);
-      });
     }
+
+    effect(() => {
+      const t = this.sharedService.toolbarTitle();
+      console.log(t);
+
+      this.title = t
+    });
   }
 
   handleBack() {
-    this.router.navigate(['']);
+    window.history.back();
   }
 }

@@ -1,10 +1,6 @@
-import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs';
-import { Toolbar } from '../interfaces/toolbar';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class SharedService {
-
-  toolbarState = new Subject<Toolbar>();
-
+  toolbarTitle = signal<string>('-');
 }

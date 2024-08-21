@@ -7,21 +7,43 @@
   </div>
 
   <div class="divider divider-start">{{ t('selectVehicle') }}</div>
-  <app-ui-select-vehicle [showEdit]="true" (valueChange)="handleSelectedVehicle($event)" />
+  <app-ui-select-vehicle
+    [showEdit]="true"
+    (valueChange)="handleSelectedVehicle($event)"
+  />
 
   <div class="divider divider-start">{{ t('selectService') }}</div>
   <div class="content-buttons">
-    <button class="btn btn-block" (click)="handleFuel()">
+    <button
+      class="btn btn-block"
+      (click)="handleFuel()"
+    >
       <app-icon-fuel />
       {{ t('btnFuel') }}
     </button>
-    <button class="btn btn-block">
-      <app-icon-tools />
-      {{ t('btnService') }}
-    </button>
-    <button class="btn btn-block">
-      <app-icon-cost />
-      {{ t('btnExpense') }}
-    </button>
+    <div
+      class="tooltip"
+      [attr.data-tip]="t('comingSoon')"
+    >
+      <button
+        class="btn btn-block"
+        disabled
+      >
+        <app-icon-tools />
+        {{ t('btnService') }}
+      </button>
+    </div>
+    <div
+      class="tooltip"
+      [attr.data-tip]="t('comingSoon')"
+    >
+      <button
+        class="btn btn-block"
+        disabled
+      >
+        <app-icon-cost />
+        {{ t('btnExpense') }}
+      </button>
+    </div>
   </div>
 </ng-container>

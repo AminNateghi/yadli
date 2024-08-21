@@ -30,8 +30,8 @@ export class UiMenuLanguageComponent implements OnInit {
   }
 
   changeLanguage(lang: string) {
-    this.translocoService.setActiveLang(this.selectedLang);
-    this.translocoService.selectTranslate('app.name').subscribe({
+    this.translocoService.setActiveLang(lang);
+    this.translocoService.selectTranslate('app.name', {}, lang).subscribe({
       next: result => {
         this.titleService.setTitle(result);
       },

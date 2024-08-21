@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { SharedService } from '../../../shared/services/shared.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoService } from '@jsverse/transloco';
@@ -21,9 +21,7 @@ export class ListVehicleComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.toolbarState.next({
-      title: this.translocoService.translate('vehicleList.navbarTitle'),
-    });
+    this.sharedService.toolbarTitle.set(this.translocoService.translate('vehicleList.navbarTitle'));
 
     this.initData();
   }
