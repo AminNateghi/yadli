@@ -90,7 +90,6 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     }
 
     const payload = { ...this.form.value };
-
     const dateTime = new Date(Jalali.parse(payload.dateTime).gregorian('YYYY-MM-DD HH:mm:ss.SSS'));
     delete payload.dateTime;
 

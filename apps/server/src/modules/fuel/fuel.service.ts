@@ -4,7 +4,6 @@ import {
   IRequestById,
   IRequestFormVehicleFuel,
   IRequestUpdateVehicleFuel,
-  IResponseBase,
   IResponseBaseWithData,
   IResponseFormVehicleFuel,
   IResponseUserVehicles,
