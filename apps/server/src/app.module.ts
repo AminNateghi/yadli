@@ -6,6 +6,7 @@ import { VehicleModule } from './modules/vehicle/vehicle.module';
 import { UsersModule } from './modules/users/users.module';
 import { FuelModule } from './modules/fuel/fuel.module';
 import { HistoryModule } from './modules/history/history.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -18,7 +19,8 @@ import { HistoryModule } from './modules/history/history.module';
     VehicleModule,
     UsersModule,
     FuelModule,
-    HistoryModule
+    HistoryModule,
+    DashboardModule
   ],
 })
 export class AppModule {}
