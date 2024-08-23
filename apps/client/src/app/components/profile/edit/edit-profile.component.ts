@@ -40,11 +40,12 @@ export class EditProfileComponent implements OnInit {
   }
 
   initEdit() {
-    this.userService.info().subscribe(result => {
-      if (!result) return;
-      if (result.success && result.data) {
-        this.form.patchValue(result.data);
-      }
+    this.userService.view().subscribe({
+      next: result => {
+        if (result) {
+          this.form.patchValue(result);
+        }
+      },
     });
   }
 

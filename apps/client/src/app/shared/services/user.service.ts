@@ -1,6 +1,13 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { IChangePassword, IResponseBase, IResponseBaseWithData, IResponseUser, IUser } from '@yadli/domain';
+import { HttpClient, HttpResponseBase } from '@angular/common/http';
+import {
+  IChangePassword,
+  IRequestUserDefault,
+  IResponseBase,
+  IResponseBaseWithData,
+  IResponseUser,
+  IUser,
+} from '@yadli/domain';
 
 @Injectable()
 export class UserService {
@@ -8,8 +15,8 @@ export class UserService {
 
   constructor(private http: HttpClient) {}
 
-  info() {
-    return this.http.get<IResponseBaseWithData<IResponseUser>>(`${this.api}/info`);
+  view() {
+    return this.http.get<IResponseUser>(`${this.api}/view`);
   }
 
   update(payload: IUser) {
@@ -18,5 +25,9 @@ export class UserService {
 
   changePassword(payload: IChangePassword) {
     return this.http.post<IResponseBase>(`${this.api}/changePassword`, payload);
+  }
+
+  updateDefaults(payload: IRequestUserDefault) {
+    return this.http.patch<HttpResponseBase>(`${this.api}/defaults`, payload);
   }
 }

@@ -1,6 +1,8 @@
-export * from './lib/base.interface';
-export * from './lib/user.interface';
-export * from './lib/vehicle.interface';
-export * from './lib/vehicle-fuel.interface';
-export * from './lib/history.interface';
-export * from './lib/dashboard.interface';
+export * from './constant/global.constant';
+export * from './interface/base.interface';
+export * from './interface/user.interface';
+export * from './interface/vehicle.interface';
+export * from './interface/vehicle-fuel.interface';
+export * from './interface/history.interface';
+export * from './interface/dashboard.interface';
+

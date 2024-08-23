@@ -17,14 +17,7 @@ export class StaticsPageComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
   currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
 
-  userData: IResponseUser = {
-    displayName: '',
-    firstName: '',
-    lastName: '',
-    email: '',
-    mobile: '',
-    createdAt: new Date(),
-  };
+  userData: IResponseUser | undefined;
   data: IResponseHistory = {
     vehicle: null,
     histories: [],
@@ -41,13 +34,9 @@ export class StaticsPageComponent {
   }
 
   initData() {
-    this.userService.info().subscribe({
+    this.userService.view().subscribe({
       next: result => {
-        if (result) {
-          if (result.success && result.data) {
-            this.userData = result.data;
-          }
-        }
+        this.userData = result;
       },
     });
 

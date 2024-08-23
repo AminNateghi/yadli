@@ -13,6 +13,9 @@ export interface IUser {
 
 export interface IResponseUser extends IUser {
   createdAt: Date;
+  defaultLanguage: string;
+  defaultTheme: string;
+  defaultVehicle: string;
 }
 
 export interface IUserCreate extends IUser {
@@ -42,4 +45,10 @@ export interface IResponseToken {
   user: {
     email: string;
   };
+}
+
+export interface IRequestUserDefault {
+  language?: string;
+  theme?: string;
+  vehicle?: string;
 }

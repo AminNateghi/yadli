@@ -8,7 +8,10 @@
 
   <ul class="timeline timeline-vertical timeline-compact">
     @for (item of data.histories; track $index) {
-    <li class="cursor-pointer" (click)="handleEdit(item.id)">
+    <li
+      class="cursor-pointer"
+      (click)="handleEdit(item.id)"
+    >
       @if ($index !== 0) {
       <hr />
       }
@@ -32,8 +35,8 @@
       </div>
       <hr />
     </li>
-    }
 
+  } @if(userData) {
     <li>
       <hr />
       <div class="timeline-middle">
@@ -41,5 +44,6 @@
       </div>
       <div class="timeline-end timeline-box">{{ userData.createdAt | DateFromNow : 'caption' }} شما عضو یادلی شدید</div>
     </li>
+    }
   </ul>
 </ng-container>

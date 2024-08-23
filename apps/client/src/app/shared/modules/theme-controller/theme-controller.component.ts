@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject, Input } from '@angular/core';
+import { UserService } from '../../services/user.service';
 
 type ButtonType = 'icon' | 'buttonWithIcon';
 
@@ -28,7 +29,7 @@ export class UiThemeControllerComponent {
     { id: 'night', isDark: true },
   ];
 
-  constructor(@Inject(DOCUMENT) private document: Document) {
+  constructor(@Inject(DOCUMENT) private document: Document, private userService: UserService) {
     const userThemeSelected = localStorage.getItem('theme');
     if (!userThemeSelected) localStorage.setItem('theme', this.selectedTheme);
     this.selectedTheme = userThemeSelected ?? 'retro';
@@ -37,6 +38,7 @@ export class UiThemeControllerComponent {
 
   changeTheme(theme: string) {
     this.document.documentElement.setAttribute('data-theme', theme);
+    this.userService.updateDefaults({ theme }).subscribe();
   }
 
   handleChangeTheme(event: any) {
@@ -44,7 +46,8 @@ export class UiThemeControllerComponent {
   }
 
   handleSave() {
-    localStorage.setItem('theme', this.selectedTheme);
-    this.changeTheme(this.selectedTheme);
+    const themeName = this.selectedTheme;
+    localStorage.setItem('theme', themeName);
+    this.changeTheme(themeName);
   }
 }

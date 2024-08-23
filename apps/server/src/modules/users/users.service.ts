@@ -1,8 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
   IChangePassword,
   ILogin,
+  IRequestUserDefault,
   IResponseBase,
   IResponseBaseWithData,
   IResponseUser,
@@ -15,29 +16,36 @@ import { HashingService } from '../auth/jwt/hashing.service';
 export class UsersService {
   constructor(private prisma: PrismaService, private readonly hashingService: HashingService) {}
 
-  async info(userEmail: string): Promise<IResponseBaseWithData<IResponseUser>> {
+  private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
 
+    if (!user) {
+      throw new UnauthorizedException('access denied!');
+    }
+
+    return user;
+  }
+
+  async view(userEmail: string): Promise<IResponseUser> {
+    const user = await this.checkUser(userEmail);
+
     if (user) {
       return {
-        success: true,
-        data: {
-          displayName: user.displayName,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          email: user.email,
-          mobile: user.mobile,
-          createdAt: user.createdAt,
-        },
-      };
-    } else {
-      return {
-        success: false,
-        message: 'user not found!',
+        displayName: user.displayName,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        mobile: user.mobile,
+        createdAt: user.createdAt,
+        defaultLanguage: user.defaultLanguage,
+        defaultTheme: user.defaultTheme,
+        defaultVehicle: user.defaultVehicle,
       };
     }
+
+    throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
   }
 
   async create(user: IUserCreate): Promise<IResponseBase> {
@@ -125,5 +133,27 @@ export class UsersService {
 
   async delete(id: string): Promise<string> {
     return '👍';
+  }
+
+  async updateDefaults(payload: IRequestUserDefault, userEmail: string): Promise<HttpStatus> {
+    const user = await this.checkUser(userEmail);
+
+    if (user) {
+      await this.prisma.user.update({
+        where: {
+          email: userEmail,
+        },
+        data: {
+          defaultLanguage: payload.language,
+          defaultTheme: payload.theme,
+          defaultVehicle: payload.vehicle,
+        },
+        select: { email: true },
+      });
+
+      return HttpStatus.OK;
+    } else {
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 }
