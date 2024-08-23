@@ -1,6 +1,6 @@
 import { PrismaService } from '@yadli/prisma';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { IDashboard, IRequestStats } from '@yadli/domain';
+import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import { IStats, IRequestStats } from '@yadli/domain';
 
 @Injectable()
 export class DashboardService {
@@ -18,8 +18,12 @@ export class DashboardService {
     return user;
   }
 
-  async stats(payload: IRequestStats, userEmail: string): Promise<IDashboard> {
+  async stats(payload: IRequestStats, userEmail: string): Promise<IStats> {
     await this.checkUser(userEmail);
+
+    if(!payload.vehicleId) {
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR)
+    }
 
     const data = await this.prisma.history.findMany({
       where: { vehicleId: payload.vehicleId, historyType: 'Fuel' },

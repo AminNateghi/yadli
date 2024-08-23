@@ -4,7 +4,7 @@ export interface IRequestStats {
   endDate?: string;
 }
 
-export interface IDashboard {
+export interface IStats {
   totalCost: number; // هزینه کل
   totalDistance: number; // مسافت کل طی شده
   totalFillUps: number; // تعداد باک پر شده

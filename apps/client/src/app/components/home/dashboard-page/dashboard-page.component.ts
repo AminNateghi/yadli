@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { IResponseUserVehicles } from '@yadli/domain';
+import { IResponseUserVehicles, IStats } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
+import { DashboardService } from '../../../shared/services/dashboard.service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -12,14 +13,19 @@ import { VehicleService } from '../../../shared/services/vehicle.service';
 })
 export class DashboardPageComponent implements OnInit {
   isLoading = false;
+  stats: IStats | undefined;
   vehicles: IResponseUserVehicles[] = [];
+  currentVehicleId: string | null = '';
 
   constructor(
     private router: Router,
     private sharedService: SharedService,
     private translocoService: TranslocoService,
+    private dashboardService: DashboardService,
     private vehicleService: VehicleService
-  ) {}
+  ) {
+    this.currentVehicleId = localStorage.getItem('vehicle');
+  }
 
   ngOnInit(): void {
     this.sharedService.toolbarTitle.set(this.translocoService.translate('app.name'));
@@ -28,16 +34,26 @@ export class DashboardPageComponent implements OnInit {
 
   getData() {
     this.isLoading = true;
-    this.vehicleService
-      .list()
-      .subscribe(result => {
-        if (result.success) {
-          this.vehicles = result.data ?? [];
+    this.vehicleService.list().subscribe({
+      next: result => {
+        if (result.success && result.data) {
+          this.vehicles = result.data;
+
+          // load stats after fetched user-vehicles
+          this.dashboardService.stats({ vehicleId: this.currentVehicleId! }).subscribe({
+            next: result => {
+              this.stats = result;
+            },
+            complete: () => {
+              this.isLoading = false;
+            },
+            error: () => {
+              this.isLoading = false;
+            },
+          });
         }
-      })
-      .add(() => {
-        this.isLoading = false;
-      });
+      },
+    });
   }
 
   addVehicleClick() {

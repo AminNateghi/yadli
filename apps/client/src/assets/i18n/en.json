@@ -151,5 +151,19 @@
     "dashboard": "Dashboard",
     "add": "Add",
     "statics": "Statics"
+  },
+  "dashboard": {
+    "totalCost": "Total Cost",
+    "totalDistance": "Total Distance",
+    "totalFillUps": "Total Fill-Up",
+    "totalFillQuality": "Total Fill Quality",
+    "totalFuelFill": "Total Fuel Fill",
+    "totalCostKm": "Total Cost/Km",
+    "fuelAverage": "Fuel Average",
+    "fuelCostAverageDay": "Fuel Cost Average/Day",
+    "fuelCostAverageMonth": "Fuel Cost Average/Month",
+    "fuelCostAverageKm": "Fuel Cost Average/Km",
+    "lastFuelCost": "Last Fuel Cost",
+    "lastFuelQuality": "Last Fuel Quality"
   }
 }

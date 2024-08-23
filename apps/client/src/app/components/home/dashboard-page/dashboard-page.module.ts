@@ -3,10 +3,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoModule } from '@jsverse/transloco';
-import { VehicleService } from '../../../shared/services/vehicle.service';
+import { DashboardPageComponent } from './dashboard-page.component';
 import { LoadingModule } from '../../../shared/modules/loading/loading.module';
 import { YlSliderModule } from '../../../shared/modules/yl-slider/slider.module';
-import { DashboardPageComponent } from './dashboard-page.component';
+import { DashboardService } from '../../../shared/services/dashboard.service';
+import { VehicleService } from '../../../shared/services/vehicle.service';
 
 const routes: Routes = [
   {
@@ -26,6 +27,6 @@ const routes: Routes = [
     YlSliderModule,
     TranslocoModule,
   ],
-  providers: [VehicleService],
+  providers: [VehicleService, DashboardService],
 })
 export class DashboardPageModule {}

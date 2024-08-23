@@ -1,37 +1,80 @@
-<app-loading *ngIf="isLoading"></app-loading>
-
-<app-slider></app-slider>
+@if(isLoading){
+<app-loading></app-loading>
+}@else {
+<!-- <app-slider></app-slider> -->
 
 <ng-container *transloco="let t; prefix: 'home'">
-  <div *ngIf="!isLoading">
-    <ng-template [ngIf]="vehicles.length === 0">
-      <div class="card">
-        <img
-          alt=""
-          src="/assets/images/vehicle.png"
-        />
-        <p>{{ t('listEmpty') }}</p>
+  <div class="content-buttons">
+    @if(vehicles.length <= 0){
+    <div class="card">
+      <img
+        alt=""
+        src="/assets/images/vehicle.png"
+      />
+      <p>{{ t('listEmpty') }}</p>
+    </div>
+
+    <button
+      class="btn btn-block"
+      (click)="addVehicleClick()"
+    >
+      {{ t('addVehicle') }}
+    </button>
+    }
+  </div>
+
+  <div class="flex w-full flex-col border-opacity-50">
+    <div class="divider">آمار کل</div>
+    <div class="card bg-base-300 rounded-box px-5 py-2">
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('totalCost') }}</span>
+        <span>{{ stats?.totalCost }}</span>
       </div>
-    </ng-template>
-
-    <div class="content-buttons">
-      <button
-        class="btn btn-block"
-        (click)="addVehicleClick()"
-      >
-        {{ t('addVehicle') }}
-      </button>
-
-      <div class="divider divider-start">{{t('selectVehicleTitle')}}</div>
-
-      <ng-template [ngIf]="vehicles.length > 0">
-        <button
-          class="btn btn-primary btn-block"
-          *ngFor="let item of vehicles"
-        >
-          {{ item.name }}
-        </button>
-      </ng-template>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('totalDistance') }}</span>
+        <span>{{ stats?.totalDistance }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('totalFillUps') }}</span>
+        <span>{{ stats?.totalFillUps }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('totalFillQuality') }}</span>
+        <span>{{ stats?.totalFillQuality }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('totalFuelFill') }}</span>
+        <span>{{ stats?.totalFuelFill }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('totalCostKm') }}</span>
+        <span>{{ stats?.totalCostKm }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('fuelAverage') }}</span>
+        <span>{{ stats?.fuelAverage }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('fuelCostAverageDay') }}</span>
+        <span>{{ stats?.fuelCostAverageDay }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('fuelCostAverageMonth') }}</span>
+        <span>{{ stats?.fuelCostAverageMonth }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('fuelCostAverageKm') }}</span>
+        <span>{{ stats?.fuelCostAverageKm }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('lastFuelCost') }}</span>
+        <span>{{ stats?.lastFuelCost }}</span>
+      </div>
+      <div class="flex flex-row items-center justify-between w-full">
+        <span>{{ t('lastFuelQuality') }}</span>
+        <span>{{ stats?.lastFuelQuality }}</span>
+      </div>
     </div>
   </div>
 </ng-container>
+}
