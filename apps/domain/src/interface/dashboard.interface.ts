@@ -1,3 +1,5 @@
+import { IResponseVehicle } from "./vehicle.interface";
+
 export interface IRequestStats {
   vehicleId: string;
   startDate?: string;
@@ -5,6 +7,7 @@ export interface IRequestStats {
 }
 
 export interface IStats {
+  vehicle: IResponseVehicle;
   totalCost: number; // هزینه کل
   totalDistance: number; // مسافت کل طی شده
   totalFillUps: number; // تعداد باک پر شده

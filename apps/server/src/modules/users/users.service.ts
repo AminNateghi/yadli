@@ -5,7 +5,6 @@ import {
   ILogin,
   IRequestUserDefault,
   IResponseBase,
-  IResponseBaseWithData,
   IResponseUser,
   IUser,
   IUserCreate,
@@ -30,6 +29,14 @@ export class UsersService {
 
   async view(userEmail: string): Promise<IResponseUser> {
     const user = await this.checkUser(userEmail);
+    const vehicles = await this.prisma.vehicle.findMany({
+      where: { userId: user.id },
+      select: {
+        id: true,
+        name: true,
+        brandName: true,
+      },
+    });
 
     if (user) {
       return {
@@ -41,7 +48,7 @@ export class UsersService {
         createdAt: user.createdAt,
         defaultLanguage: user.defaultLanguage,
         defaultTheme: user.defaultTheme,
-        defaultVehicle: user.defaultVehicle,
+        defaultVehicle: user.defaultVehicle ?? vehicles.at(0).id,
       };
     }
 

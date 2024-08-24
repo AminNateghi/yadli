@@ -3,7 +3,7 @@
 }@else {
 <!-- <app-slider></app-slider> -->
 
-<ng-container *transloco="let t; prefix: 'home'">
+<ng-container *transloco="let t; prefix: 'dashboard'">
   <div class="content-buttons">
     @if(vehicles.length <= 0){
     <div class="card">
@@ -24,7 +24,7 @@
   </div>
 
   <div class="flex w-full flex-col border-opacity-50">
-    <div class="divider">آمار کل</div>
+    <div class="divider">آمار کل خودرو {{ stats?.vehicle?.name}}</div>
     <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('totalCost') }}</span>
@@ -50,6 +50,10 @@
         <span>{{ t('totalCostKm') }}</span>
         <span>{{ stats?.totalCostKm }}</span>
       </div>
+    </div>
+
+    <div class="divider mt-12">آمار سوخت خودرو {{ stats?.vehicle?.name}}</div>
+    <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelAverage') }}</span>
         <span>{{ stats?.fuelAverage }}</span>
@@ -66,6 +70,10 @@
         <span>{{ t('fuelCostAverageKm') }}</span>
         <span>{{ stats?.fuelCostAverageKm }}</span>
       </div>
+    </div>
+
+    <div class="divider mt-12">آخرین تراکنش خودرو {{ stats?.vehicle?.name}}</div>
+    <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('lastFuelCost') }}</span>
         <span>{{ stats?.lastFuelCost }}</span>

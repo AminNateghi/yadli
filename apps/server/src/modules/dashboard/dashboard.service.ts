@@ -1,10 +1,11 @@
 import { PrismaService } from '@yadli/prisma';
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { IStats, IRequestStats } from '@yadli/domain';
+import { VehicleService } from '../vehicle/vehicle.service';
 
 @Injectable()
 export class DashboardService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService, private vehicleService: VehicleService) {}
 
   private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({
@@ -21,9 +22,10 @@ export class DashboardService {
   async stats(payload: IRequestStats, userEmail: string): Promise<IStats> {
     await this.checkUser(userEmail);
 
-    if(!payload.vehicleId) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR)
+    if (!payload.vehicleId) {
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }
+    const vehicle = await this.vehicleService.findById({ id: payload.vehicleId }, userEmail);
 
     const data = await this.prisma.history.findMany({
       where: { vehicleId: payload.vehicleId, historyType: 'Fuel' },
@@ -76,16 +78,17 @@ export class DashboardService {
     });
 
     totalFuelFill = length;
-    fuelAverage = fuelAverage / length;
-    fuelCostAverageDay = Math.round(fuelCostAverageDay / length);
-    fuelCostAverageMonth = Math.round(fuelCostAverageMonth / 30);
+    fuelAverage = Number((fuelAverage / length).toFixed(1));
+    fuelCostAverageDay = Number((fuelCostAverageDay / length).toFixed(1));
+    fuelCostAverageMonth = Number((fuelCostAverageMonth / 30).toFixed(1));
     totalDistance = distance._max.odometer - distance._min.odometer;
     totalCostKm = Math.floor(totalCost / totalDistance);
-    fuelCostAverageKm = Math.round(fuelAverage / totalDistance);
+    fuelCostAverageKm = Number((fuelAverage / totalDistance).toFixed(1));
     lastFuelCost = data.at(0).fuel.totalCost;
     lastFuelQuality = data.at(0).fuel.liters;
 
     return {
+      vehicle: vehicle.data,
       totalCost,
       totalDistance,
       totalFillUps,

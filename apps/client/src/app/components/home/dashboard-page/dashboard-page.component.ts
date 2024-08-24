@@ -5,6 +5,7 @@ import { IResponseUserVehicles, IStats } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { DashboardService } from '../../../shared/services/dashboard.service';
+import { UserService } from '../../../shared/services/user.service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -22,7 +23,8 @@ export class DashboardPageComponent implements OnInit {
     private sharedService: SharedService,
     private translocoService: TranslocoService,
     private dashboardService: DashboardService,
-    private vehicleService: VehicleService
+    private vehicleService: VehicleService,
+    private userService: UserService
   ) {
     this.currentVehicleId = localStorage.getItem('vehicle');
   }
@@ -34,8 +36,18 @@ export class DashboardPageComponent implements OnInit {
 
   getData() {
     this.isLoading = true;
+
+    this.userService.view().subscribe({
+      next: result => {
+        console.log(1);
+
+        this.currentVehicleId = result.defaultVehicle;
+      },
+    });
+
     this.vehicleService.list().subscribe({
       next: result => {
+        console.log(2);
         if (result.success && result.data) {
           this.vehicles = result.data;
 
