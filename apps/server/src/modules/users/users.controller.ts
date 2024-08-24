@@ -25,8 +25,6 @@ export class UsersController {
 
   @Patch('defaults')
   defaults(@Request() req, @Body() payload: IRequestUserDefault) {
-    console.log(payload);
-
     return this.userService.updateDefaults(payload, req.user.sub);
   }
 }

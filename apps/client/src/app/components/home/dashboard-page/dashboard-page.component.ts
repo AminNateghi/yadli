@@ -39,15 +39,12 @@ export class DashboardPageComponent implements OnInit {
 
     this.userService.view().subscribe({
       next: result => {
-        console.log(1);
-
         this.currentVehicleId = result.defaultVehicle;
       },
     });
 
     this.vehicleService.list().subscribe({
       next: result => {
-        console.log(2);
         if (result.success && result.data) {
           this.vehicles = result.data;
 
