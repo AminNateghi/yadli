@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject, Input } from '@angular/core';
 import { UserService } from '../../services/user.service';
+import { IResponseUser } from '@yadli/domain';
 
 type ButtonType = 'icon' | 'buttonWithIcon';
 
@@ -17,7 +18,9 @@ interface Themes {
 export class UiThemeControllerComponent {
   @Input() type: ButtonType = 'icon';
 
+  userDefaults: IResponseUser | undefined;
   selectedTheme = 'retro';
+  defaultTheme = '';
   themes: Themes[] = [
     { id: 'cupcake', isDark: false },
     { id: 'retro', isDark: false },
@@ -30,10 +33,25 @@ export class UiThemeControllerComponent {
   ];
 
   constructor(@Inject(DOCUMENT) private document: Document, private userService: UserService) {
-    const userThemeSelected = localStorage.getItem('theme');
-    if (!userThemeSelected) localStorage.setItem('theme', this.selectedTheme);
-    this.selectedTheme = userThemeSelected ?? 'retro';
-    this.changeTheme(this.selectedTheme);
+    this.getUserDefaults();
+  }
+
+  getUserDefaults() {
+    this.userService.view().subscribe({
+      next: result => {
+        const theme = result.defaultTheme;
+        if (theme) {
+          localStorage.setItem('theme', theme);
+          this.selectedTheme = theme;
+          this.changeTheme(theme);
+        } else {
+          const userThemeSelected = localStorage.getItem('theme');
+          if (!userThemeSelected) localStorage.setItem('theme', this.selectedTheme);
+          this.selectedTheme = userThemeSelected ?? 'retro';
+          this.changeTheme(this.selectedTheme);
+        }
+      },
+    });
   }
 
   changeTheme(theme: string) {
