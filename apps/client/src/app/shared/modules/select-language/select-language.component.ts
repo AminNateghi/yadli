@@ -6,11 +6,11 @@ import { Title } from '@angular/platform-browser';
 type ButtonType = 'icon' | 'buttonWithIcon';
 
 @Component({
-  selector: 'app-ui-menu-language',
-  templateUrl: './menu-language.component.html',
-  styleUrls: ['./menu-language.component.scss'],
+  selector: 'app-ui-select-language',
+  templateUrl: './select-language.component.html',
+  styleUrls: ['./select-language.component.scss'],
 })
-export class UiMenuLanguageComponent implements OnInit {
+export class UiSelectLanguageComponent implements OnInit {
   @Input() type: ButtonType = 'icon';
 
   selectedLang = 'fa-formal';

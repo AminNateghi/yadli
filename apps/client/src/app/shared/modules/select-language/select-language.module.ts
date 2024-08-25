@@ -1,12 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UiMenuLanguageComponent } from './menu-language.component';
+import { UiSelectLanguageComponent } from './select-language.component';
 import { TranslocoModule } from '@jsverse/transloco';
 import { IconLanguageComponent } from "../../icons/icon-language.component";
 
 @NgModule({
   declarations: [
-    UiMenuLanguageComponent,
+    UiSelectLanguageComponent,
   ],
   imports: [
     CommonModule,
@@ -14,7 +14,7 @@ import { IconLanguageComponent } from "../../icons/icon-language.component";
     IconLanguageComponent
 ],
   exports: [
-    UiMenuLanguageComponent
+    UiSelectLanguageComponent
   ]
 })
-export class UiMenuLanguageModule { }
+export class UiSelectLanguageModule { }

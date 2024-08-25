@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslocoModule } from '@jsverse/transloco';
 import { UiNavbarAuthComponent } from './navbar-auth.component';
-import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
+import { UiSelectLanguageModule } from '../select-language/select-language.module';
 import { UiSelectThemeModule } from '../select-theme/theme-controller.module';
 
 @NgModule({
@@ -13,7 +13,7 @@ import { UiSelectThemeModule } from '../select-theme/theme-controller.module';
     CommonModule,
     TranslocoModule,
     UiSelectThemeModule,
-    UiMenuLanguageModule
+    UiSelectLanguageModule
   ],
   exports: [
     UiNavbarAuthComponent

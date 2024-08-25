@@ -8,7 +8,7 @@ import { IconUserComponent } from '../../icons/icon-user.component';
 import { IconSignOutComponent } from '../../icons/icon-signout.component';
 import { IconCloseComponent } from '../../icons/icon-close.component';
 import { UiSelectThemeModule } from '../select-theme/theme-controller.module';
-import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
+import { UiSelectLanguageModule } from '../select-language/select-language.module';
 import { IconVehicleComponent } from "../../icons/icon-vehicle.component";
 
 @NgModule({
@@ -21,7 +21,7 @@ import { IconVehicleComponent } from "../../icons/icon-vehicle.component";
     IconSignOutComponent,
     IconCloseComponent,
     UiSelectThemeModule,
-    UiMenuLanguageModule,
+    UiSelectLanguageModule,
     IconVehicleComponent
 ],
   exports: [DrawerMenuComponent],

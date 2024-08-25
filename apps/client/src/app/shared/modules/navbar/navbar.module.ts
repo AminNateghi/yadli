@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslocoModule } from '@jsverse/transloco';
 import { UiNavbarComponent } from './navbar.component';
-import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
+import { UiSelectLanguageModule } from '../select-language/select-language.module';
 import { IconMenuComponent } from '../../icons/icon-menu.component';
 import { DrawerMenuModule } from '../drawer-menu/drawer-menu.module';
 import { UiSelectVehicleModule } from '../select-vehicle/select-vehicle.module';
@@ -12,7 +12,7 @@ import { UiSelectVehicleModule } from '../select-vehicle/select-vehicle.module';
   imports: [
     CommonModule,
     TranslocoModule,
-    UiMenuLanguageModule,
+    UiSelectLanguageModule,
     IconMenuComponent,
     DrawerMenuModule,
     UiSelectVehicleModule,
