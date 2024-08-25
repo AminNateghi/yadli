@@ -1,7 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import {
   IResponseBase,
-  IResponseBaseWithData,
   IResponseUserVehicles,
   IResponseVehicle,
   IVehicle,
@@ -26,7 +25,7 @@ export class VehicleService {
     return user;
   }
 
-  async userVehicles(userEmail: string): Promise<IResponseBaseWithData<IResponseUserVehicles[]>> {
+  async userVehicles(userEmail: string): Promise<IResponseUserVehicles[]> {
     const user = await this.checkUser(userEmail);
     const result = await this.prisma.vehicle.findMany({
       where: { userId: user.id },
@@ -36,7 +35,7 @@ export class VehicleService {
         brandName: true,
       },
     });
-    return { success: true, data: result ?? [] };
+    return result ?? [];
   }
 
   async findById(payload: IRequestVehicle, userEmail: string): Promise<IResponseVehicle> {

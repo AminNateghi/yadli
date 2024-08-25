@@ -43,9 +43,7 @@ export class UiSelectVehicleComponent {
 
   getUserVehicles() {
     this.vehicleService.list().subscribe(result => {
-      if (result.success && result.data) {
-        this.vehicles = result.data ?? [];
-      }
+      this.vehicles = result ?? [];
     });
   }
 

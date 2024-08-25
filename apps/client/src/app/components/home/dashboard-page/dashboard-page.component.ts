@@ -45,22 +45,20 @@ export class DashboardPageComponent implements OnInit {
 
     this.vehicleService.list().subscribe({
       next: result => {
-        if (result.success && result.data) {
-          this.vehicles = result.data;
+        this.vehicles = result;
 
-          // load stats after fetched user-vehicles
-          this.dashboardService.stats({ vehicleId: this.currentVehicleId! }).subscribe({
-            next: result => {
-              this.stats = result;
-            },
-            complete: () => {
-              this.isLoading = false;
-            },
-            error: () => {
-              this.isLoading = false;
-            },
-          });
-        }
+        // load stats after fetched user-vehicles
+        this.dashboardService.stats({ vehicleId: this.currentVehicleId! }).subscribe({
+          next: result => {
+            this.stats = result;
+          },
+          complete: () => {
+            this.isLoading = false;
+          },
+          error: () => {
+            this.isLoading = false;
+          },
+        });
       },
     });
   }

@@ -4,7 +4,6 @@ import {
   IChangePassword,
   IRequestUserDefault,
   IResponseBase,
-  IResponseBaseWithData,
   IResponseUser,
   IUser,
 } from '@yadli/domain';

@@ -11,6 +11,4 @@ export interface IResponseBase {
   message?: string;
 }
 
-export interface IResponseBaseWithData<T> extends IResponseBase {
-  data?: T;
-}
+

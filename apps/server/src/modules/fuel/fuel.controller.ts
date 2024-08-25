@@ -8,11 +8,6 @@ import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
 export class FuelController {
   constructor(private fuelService: FuelService) {}
 
-  @Get('list')
-  vehicles(@Request() req) {
-    return this.fuelService.userVehicles(req.user.sub);
-  }
-
   @Post('create')
   create(@Request() req, @Body() payload: IRequestFormVehicleFuel) {
     return this.fuelService.create(payload, req.user.sub);

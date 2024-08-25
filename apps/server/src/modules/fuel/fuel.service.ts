@@ -4,11 +4,8 @@ import {
   IRequestById,
   IRequestFormVehicleFuel,
   IRequestUpdateVehicleFuel,
-  IResponseBaseWithData,
   IResponseFormVehicleFuel,
-  IResponseUserVehicles,
 } from '@yadli/domain';
-import { HistoryType } from '@prisma/client';
 
 @Injectable()
 export class FuelService {
@@ -24,24 +21,6 @@ export class FuelService {
     }
 
     return user;
-  }
-
-  async userVehicles(userEmail: string): Promise<IResponseBaseWithData<IResponseUserVehicles[]>> {
-    try {
-      const user = await this.checkUser(userEmail);
-
-      const result = await this.prisma.vehicle.findMany({
-        where: { userId: user.id },
-        select: {
-          id: true,
-          name: true,
-          brandName: true,
-        },
-      });
-      return { success: true, data: result ?? [] };
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
   }
 
   async findById(payload: IRequestById, userEmail: string): Promise<IResponseFormVehicleFuel> {

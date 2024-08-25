@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import {
   IResponseBase,
-  IResponseBaseWithData,
   IResponseUserVehicles,
   IVehicle,
   IVehicleUpdate,
@@ -16,7 +15,7 @@ export class VehicleService {
   constructor(private http: HttpClient) {}
 
   list() {
-    return this.http.get<IResponseBaseWithData<IResponseUserVehicles[]>>(`${this.api}/list`);
+    return this.http.get<IResponseUserVehicles[]>(`${this.api}/list`);
   }
 
   create(model: IVehicle) {

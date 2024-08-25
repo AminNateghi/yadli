@@ -7,7 +7,6 @@ import {
   IResponseBase,
   IResponseUser,
   IResponseUserVehicles,
-  IResponseVehicle,
   IUser,
   IUserCreate,
 } from '@yadli/domain';

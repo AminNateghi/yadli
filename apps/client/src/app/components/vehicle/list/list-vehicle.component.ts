@@ -29,9 +29,7 @@ export class ListVehicleComponent implements OnInit {
   initData() {
     this.vehicleService.list().subscribe({
       next: response => {
-        if (response.success && response.data) {
-          this.vehicles = response?.data;
-        }
+        this.vehicles = response;
       },
     });
   }
