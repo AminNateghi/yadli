@@ -26,7 +26,13 @@
     "fuelType-electric": "برقی",
     "fuelType-diesel": "گازوئیل",
     "fuelType-gaseous": "گازسوز",
-    "fuelType-hybrid": "هیبریدی"
+    "fuelType-hybrid": "هیبریدی",
+    "today": "امروز",
+    "yesterday": "دیروز",
+    "daysAgo": "{{value}} روز پیش",
+    "weeksAgo": "{{value}} هفته پیش",
+    "monthsAgo": "{{value}} ماه پیش",
+    "yearsAgo": "{{value}} سال پیش"
   },
   "menu": {
     "account": "پروفایل",
@@ -165,5 +171,9 @@
     "fuelCostAverageKm": "میانگین هزینه به ازای هر کیلومتر",
     "lastFuelCost": "هزینه اخرین بزنین",
     "lastFuelQuality": "مقدار آخرین بنزین"
+  },
+  "statics": {
+    "emptyList": "هیچ چیزی ثبت نکردی!",
+    "joinTime": "{{value}} عضوی از ما شدی."
   }
 }

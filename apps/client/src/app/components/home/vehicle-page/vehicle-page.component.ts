@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
 import { VehicleService } from '../../../shared/services/vehicle.service';
-import { IResponseUserVehicles } from '@yadli/domain';
+import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
   selector: 'app-vehicle-page',
@@ -15,17 +15,18 @@ import { IResponseUserVehicles } from '@yadli/domain';
 export class VehiclePageComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
-  currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
+  currentVehicleId = '';
 
   constructor(
     private notify: ToastrService,
     private router: Router,
+    private sharedService: SharedService,
     private vehicleService: VehicleService,
     private translocoService: TranslocoService
-  ) {}
-
-  handleSelectedVehicle(vehicle: IResponseUserVehicles) {
-    this.currentVehicle = vehicle;
+  ) {
+    effect(() => {
+      this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
+    });
   }
 
   saveClick() {
@@ -46,6 +47,6 @@ export class VehiclePageComponent {
   }
 
   handleFuel() {
-    this.router.navigate(['/vehicle/fuel'], { queryParams: { vehicleId: this.currentVehicle.id } });
+    this.router.navigate(['/vehicle/fuel'], { queryParams: { vehicleId: this.currentVehicleId } });
   }
 }

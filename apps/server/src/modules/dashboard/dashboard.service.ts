@@ -88,7 +88,7 @@ export class DashboardService {
     lastFuelQuality = data.at(0).fuel.liters;
 
     return {
-      vehicle: vehicle.data,
+      vehicle: vehicle,
       totalCost,
       totalDistance,
       totalFillUps,

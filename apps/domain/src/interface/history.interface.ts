@@ -19,6 +19,10 @@ export interface IHistory {
   fuel: IVehicleFuel;
 }
 
+export interface IRequestHistory {
+  vehicleId: string;
+}
+
 export interface IResponseHistory {
   histories: IHistory[] | null;
   vehicle: IResponseVehicle | null;

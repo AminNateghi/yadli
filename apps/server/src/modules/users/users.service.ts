@@ -6,6 +6,8 @@ import {
   IRequestUserDefault,
   IResponseBase,
   IResponseUser,
+  IResponseUserVehicles,
+  IResponseVehicle,
   IUser,
   IUserCreate,
 } from '@yadli/domain';
@@ -29,14 +31,34 @@ export class UsersService {
 
   async view(userEmail: string): Promise<IResponseUser> {
     const user = await this.checkUser(userEmail);
-    const vehicles = await this.prisma.vehicle.findMany({
-      where: { userId: user.id },
-      select: {
-        id: true,
-        name: true,
-        brandName: true,
-      },
-    });
+
+    let vehicle: IResponseUserVehicles;
+    if (user.defaultVehicle) {
+      vehicle = await this.prisma.vehicle.findFirst({
+        where: { id: user.defaultVehicle },
+        select: {
+          id: true,
+          name: true,
+          brandName: true,
+        },
+      });
+    } else {
+      const userVehicles = await this.prisma.vehicle.findMany({
+        where: { userId: user.id },
+        select: {
+          id: true,
+          name: true,
+          brandName: true,
+        },
+      });
+      if (userVehicles?.length > 0) {
+        vehicle = {
+          id: userVehicles.at(0).id,
+          name: userVehicles.at(0).name,
+          brandName: userVehicles.at(0).brandName,
+        };
+      }
+    }
 
     if (user) {
       return {
@@ -48,7 +70,7 @@ export class UsersService {
         createdAt: user.createdAt,
         defaultLanguage: user.defaultLanguage,
         defaultTheme: user.defaultTheme,
-        defaultVehicle: user.defaultVehicle ?? vehicles.at(0).id,
+        defaultVehicle: vehicle,
       };
     }
 

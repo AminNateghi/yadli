@@ -36,13 +36,24 @@
       <hr />
     </li>
 
-  } @if(userData) {
+    } @empty {
+    <li>
+      <div class="timeline-middle">
+        <app-icon-info />
+      </div>
+      <div class="timeline-end timeline-box flex justify-between flex-row w-full">{{ t('emptyList') }}</div>
+      <hr />
+    </li>
+
+    } @if(userData) {
     <li>
       <hr />
       <div class="timeline-middle">
         <app-icon-user />
       </div>
-      <div class="timeline-end timeline-box">{{ userData.createdAt | DateFromNow : 'caption' }} شما عضو یادلی شدید</div>
+      <div class="timeline-end timeline-box">
+        {{ t('joinTime', { value: userData.createdAt | DateFromNow : 'caption' }) }}
+      </div>
     </li>
     }
   </ul>

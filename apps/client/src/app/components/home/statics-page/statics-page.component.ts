@@ -1,12 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
-import { IResponseHistory, IResponseUser, IResponseUserVehicles, IUser } from '@yadli/domain';
+import { IResponseHistory, IResponseUser } from '@yadli/domain';
 import { HistoryService } from '../../../shared/services/history.service';
 import { UserService } from '../../../shared/services/user.service';
+import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
   selector: 'app-statics-page',
@@ -15,7 +14,7 @@ import { UserService } from '../../../shared/services/user.service';
 })
 export class StaticsPageComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
-  currentVehicle: IResponseUserVehicles = { id: '', brandName: '', name: '' };
+  currentVehicleId = '';
 
   userData: IResponseUser | undefined;
   data: IResponseHistory = {
@@ -24,13 +23,18 @@ export class StaticsPageComponent {
   };
 
   constructor(
-    private notify: ToastrService,
     private router: Router,
     private userService: UserService,
     private historyService: HistoryService,
+    private sharedService: SharedService,
     private translocoService: TranslocoService
   ) {
-    this.initData();
+    effect(() => {
+      console.log(this.sharedService.selectedVehicle()?.id);
+
+      this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
+      this.initData();
+    });
   }
 
   initData() {
@@ -40,23 +44,14 @@ export class StaticsPageComponent {
       },
     });
 
-    this.historyService.list().subscribe({
+    this.historyService.list({ vehicleId: this.currentVehicleId }).subscribe({
       next: result => {
-        if (result) {
-          if (result.success && result.data) {
-            this.data = result.data;
-            this.currentVehicle = {
-              id: String(result.data?.vehicle?.id),
-              name: String(result.data?.vehicle?.name),
-              brandName: String(result.data?.vehicle?.brandName),
-            };
-          }
-        }
+        this.data = result;
       },
     });
   }
 
   handleEdit(id: string) {
-    this.router.navigate(['/vehicle/fuel'], { queryParams: { id, vehicleId: this.currentVehicle.id } });
+    this.router.navigate(['/vehicle/fuel'], { queryParams: { id, vehicleId: this.currentVehicleId } });
   }
 }

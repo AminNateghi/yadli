@@ -2,12 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-
 import { KeyValue } from '@angular/common';
-import { SharedService } from '../../../shared/services/shared.service';
-import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { IVehicleUpdate } from '@yadli/domain';
+import { SharedService } from '../../../shared/services/shared.service';
+import { VehicleService } from '../../../shared/services/vehicle.service';
 
 @Component({
   selector: 'app-form-vehicle',
@@ -69,19 +68,17 @@ export class FormVehicleComponent implements OnInit {
     if (this.isEditMode) {
       this.vehicleService.view({ id: this.vehicleId }).subscribe({
         next: result => {
-          if (result.success) {
-            this.form.setValue({
-              name: result.data?.name,
-              brandName: result.data?.brandName,
-              modelName: result.data?.modelName,
-              year: result.data?.year,
-              fuelType: result.data?.fuelType,
-              tankCapacity: result.data?.tankCapacity,
-              licenseNo: result.data?.licenseNo,
-              vin: result.data?.vin,
-              note: result.data?.note,
-            });
-          }
+          this.form.setValue({
+            name: result?.name,
+            brandName: result?.brandName,
+            modelName: result?.modelName,
+            year: result?.year,
+            fuelType: result?.fuelType,
+            tankCapacity: result?.tankCapacity,
+            licenseNo: result?.licenseNo,
+            vin: result?.vin,
+            note: result?.note,
+          });
         },
       });
     }

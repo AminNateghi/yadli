@@ -6,6 +6,7 @@ import { UiThemeControllerModule } from '../theme-controller/theme-controller.mo
 import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
 import { IconMenuComponent } from "../../icons/icon-menu.component";
 import { DrawerMenuModule } from "../drawer-menu/drawer-menu.module";
+import { UiSelectVehicleModule } from "../select-vehicle/select-vehicle.module";
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { DrawerMenuModule } from "../drawer-menu/drawer-menu.module";
     UiThemeControllerModule,
     UiMenuLanguageModule,
     IconMenuComponent,
-    DrawerMenuModule
+    DrawerMenuModule,
+    UiSelectVehicleModule
 ],
   exports: [
     UiNavbarComponent

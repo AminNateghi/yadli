@@ -26,7 +26,13 @@
     "fuelType-electric": "Electric",
     "fuelType-diesel": "Diesel",
     "fuelType-gaseous": "Gaseous",
-    "fuelType-hybrid": "Hybrid"
+    "fuelType-hybrid": "Hybrid",
+    "today": "today",
+    "yesterday": "yesterday",
+    "daysAgo": "{{value}} days ago",
+    "weeksAgo": "{{value}} weeks ago",
+    "monthsAgo": "{{value}} months ago",
+    "yearsAgo": "{{value}} years ago"
   },
   "menu": {
     "account": "Account",
@@ -165,5 +171,9 @@
     "fuelCostAverageKm": "Fuel Cost Average/Km",
     "lastFuelCost": "Last Fuel Cost",
     "lastFuelQuality": "Last Fuel Quality"
+  },
+  "statics": {
+    "emptyList": "Empty list",
+    "joinTime": "{{value}} you became a member."
   }
 }

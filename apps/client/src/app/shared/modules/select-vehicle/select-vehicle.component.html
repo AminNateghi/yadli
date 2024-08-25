@@ -1,7 +1,7 @@
 @if(vehicles.length <= 0 ) {
 <ng-container *transloco="let t; prefix: 'vehicleList'">
   <button
-    class="btn btn-secondary btn-block"
+    class="btn btn-ghost btn-sm"
     (click)="handleAdd()"
   >
     {{ t('add') }}
@@ -11,21 +11,11 @@
 
 <div class="vehicle-buttons">
   <button
-    class="btn btn-secondary btn-name"
+    class="btn btn-ghost btn-sm btn-name"
     onclick="select_vehicle_modal.showModal()"
   >
     {{ selectedVehicleName }}
   </button>
-
-  @if (showEdit) {
-  <button
-    class="btn btn-square"
-    (click)="handleEdit()"
-    aria-label="edit"
-  >
-    <app-icon-edit />
-  </button>
-  }
 </div>
 
 <dialog
@@ -59,7 +49,7 @@
         >
           <button
             class="btn btn-primary"
-            (click)="handleOk()"
+            (click)="handleSave()"
           >
             {{ t('select') }}
           </button>

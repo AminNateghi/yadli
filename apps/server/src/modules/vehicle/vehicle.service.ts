@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import {
   IResponseBase,
   IResponseBaseWithData,
@@ -14,10 +14,20 @@ import { PrismaService } from '@yadli/prisma';
 export class VehicleService {
   constructor(private prisma: PrismaService) {}
 
-  async userVehicles(userEmail: string): Promise<IResponseBaseWithData<IResponseUserVehicles[]>> {
+  private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
+
+    if (!user) {
+      throw new UnauthorizedException('access denied!');
+    }
+
+    return user;
+  }
+
+  async userVehicles(userEmail: string): Promise<IResponseBaseWithData<IResponseUserVehicles[]>> {
+    const user = await this.checkUser(userEmail);
     const result = await this.prisma.vehicle.findMany({
       where: { userId: user.id },
       select: {
@@ -29,10 +39,8 @@ export class VehicleService {
     return { success: true, data: result ?? [] };
   }
 
-  async findById(payload: IRequestVehicle, userEmail: string): Promise<IResponseBaseWithData<IResponseVehicle>> {
-    const user = await this.prisma.user.findFirst({
-      where: { email: userEmail },
-    });
+  async findById(payload: IRequestVehicle, userEmail: string): Promise<IResponseVehicle> {
+    const user = await this.checkUser(userEmail);
     const result = await this.prisma.vehicle.findFirst({
       where: { id: payload.id, userId: user.id },
       select: {
@@ -49,7 +57,7 @@ export class VehicleService {
       },
     });
 
-    return { success: Boolean(result.id), data: result };
+    return result;
   }
 
   async create(payload: IVehicle, userEmail: string): Promise<IResponseBase> {

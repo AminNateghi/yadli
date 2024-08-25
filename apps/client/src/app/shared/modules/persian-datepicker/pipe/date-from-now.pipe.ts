@@ -1,5 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { PersianNumber } from './persian-number.pipe';
+import { TranslocoService } from '@jsverse/transloco';
 
 type DateFromNowType = 'seconds' | 'minutes' | 'hours' | 'days' | 'weeks' | 'months' | 'years' | 'caption';
 
@@ -7,6 +8,8 @@ type DateFromNowType = 'seconds' | 'minutes' | 'hours' | 'days' | 'weeks' | 'mon
   name: 'DateFromNow',
 })
 export class DateFromNowPipe implements PipeTransform {
+  constructor(private translocoService: TranslocoService) {}
+
   transform(dateTime: Date, format: DateFromNowType) {
     if (!dateTime) return '-';
 
@@ -27,20 +30,20 @@ export class DateFromNowPipe implements PipeTransform {
     const getDayCaption = (days: number) => {
       let result = '';
       if (days === 0) {
-        result = 'امروز';
+        result = this.translocoService.translate('app.today');
       } else if (days === 1) {
-        result = 'دیروز';
+        result = this.translocoService.translate('app.yesterday');
       } else if (days <= 15) {
-        result = `${days} روز پیش`;
+        result = this.translocoService.translate('app.daysAgo', { value: days });
       } else if (days <= 30) {
-        result = `${weeks} هفته پیش`;
+        result = this.translocoService.translate('app.weeksAgo', { value: weeks });
       } else if (months < 12) {
-        result = `${weeks} ماه پیش`;
+        result = this.translocoService.translate('app.monthsAgo', { value: months });
       } else {
-        result = `${years} سال پیش`;
+        result = this.translocoService.translate('app.yearsAgo', { value: years });
       }
 
-      return PersianNumber(result);
+      return this.translocoService.getActiveLang() == 'en' ? result : PersianNumber(result);
     };
 
     if (format == 'caption') return getDayCaption(days);

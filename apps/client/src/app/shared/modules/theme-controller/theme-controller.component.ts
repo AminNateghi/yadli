@@ -45,9 +45,9 @@ export class UiThemeControllerComponent {
           this.selectedTheme = theme;
           this.changeTheme(theme);
         } else {
-          const userThemeSelected = localStorage.getItem('theme');
-          if (!userThemeSelected) localStorage.setItem('theme', this.selectedTheme);
-          this.selectedTheme = userThemeSelected ?? 'retro';
+          const userSelectedTheme = localStorage.getItem('theme');
+          if (!userSelectedTheme) localStorage.setItem('theme', this.selectedTheme);
+          this.selectedTheme = userSelectedTheme ?? 'retro';
           this.changeTheme(this.selectedTheme);
         }
       },

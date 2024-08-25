@@ -1,3 +1,5 @@
+import { IResponseUserVehicles } from "./vehicle.interface";
+
 export interface ILogin {
   email: string;
   password: string;
@@ -15,7 +17,7 @@ export interface IResponseUser extends IUser {
   createdAt: Date;
   defaultLanguage: string;
   defaultTheme: string;
-  defaultVehicle: string;
+  defaultVehicle: IResponseUserVehicles;
 }
 
 export interface IUserCreate extends IUser {
