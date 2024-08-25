@@ -56,7 +56,12 @@ export class FuelService {
 
   async create(payload: IRequestFormVehicleFuel, userEmail: string): Promise<HttpStatus> {
     try {
-      await this.checkUser(userEmail);
+      const user = await this.checkUser(userEmail);
+
+      if (!payload.vehicleId) {
+        payload.vehicleId = user.defaultVehicle;
+      }
+
       await this.prisma.history.create({
         data: {
           dateTime: payload.dateTime,
@@ -84,6 +89,7 @@ export class FuelService {
   async update(payload: IRequestUpdateVehicleFuel, userEmail: string): Promise<HttpStatus> {
     try {
       await this.checkUser(userEmail);
+
       await this.prisma.history.update({
         where: {
           id: payload.id,

@@ -21,28 +21,10 @@ export class VehiclePageComponent {
     private notify: ToastrService,
     private router: Router,
     private sharedService: SharedService,
-    private vehicleService: VehicleService,
     private translocoService: TranslocoService
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
-    });
-  }
-
-  saveClick() {
-    if (!this.form.valid) {
-      this.notify.warning(this.translocoService.translate('app.fillAllItem'));
-      return;
-    }
-
-    this.vehicleService.create(this.form.value).subscribe(result => {
-      if (!result) return;
-      if (result && result.success) {
-        this.notify.success('Vehicle added.');
-        this.router.navigate(['']);
-      } else if (result && !result.success) {
-        this.notify.error(result.message);
-      }
     });
   }
 

@@ -4,23 +4,20 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoModule } from '@jsverse/transloco';
 import { VehiclePageComponent } from './vehicle-page.component';
-import { VehicleService } from '../../../shared/services/vehicle.service';
-import { IconFuelComponent } from "../../../shared/icons/icon-fuel.component";
-import { IconToolsComponent } from "../../../shared/icons/icon-tools.component";
-import { IconCostComponent } from "../../../shared/icons/icon-cost.component";
-import { UiSelectVehicleModule } from "../../../shared/modules/select-vehicle/select-vehicle.module";
+import { IconFuelComponent } from '../../../shared/icons/icon-fuel.component';
+import { IconToolsComponent } from '../../../shared/icons/icon-tools.component';
+import { IconCostComponent } from '../../../shared/icons/icon-cost.component';
+import { UiSelectVehicleModule } from '../../../shared/modules/select-vehicle/select-vehicle.module';
 
 const routes: Routes = [
   {
     path: '',
-    component: VehiclePageComponent
+    component: VehiclePageComponent,
   },
 ];
 
 @NgModule({
-  declarations: [
-    VehiclePageComponent,
-  ],
+  declarations: [VehiclePageComponent],
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
@@ -30,10 +27,7 @@ const routes: Routes = [
     IconFuelComponent,
     IconToolsComponent,
     IconCostComponent,
-    UiSelectVehicleModule
-],
-  providers: [
-    VehicleService
-  ]
+    UiSelectVehicleModule,
+  ],
 })
-export class HomeVehicleModule { }
+export class HomeVehicleModule {}
