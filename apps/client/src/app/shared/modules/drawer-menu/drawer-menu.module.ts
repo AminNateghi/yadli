@@ -7,7 +7,7 @@ import { UserService } from '../../services/user.service';
 import { IconUserComponent } from '../../icons/icon-user.component';
 import { IconSignOutComponent } from '../../icons/icon-signout.component';
 import { IconCloseComponent } from '../../icons/icon-close.component';
-import { UiThemeControllerModule } from '../theme-controller/theme-controller.module';
+import { UiSelectThemeModule } from '../select-theme/theme-controller.module';
 import { UiMenuLanguageModule } from '../menu-language/menu-language.module';
 import { IconVehicleComponent } from "../../icons/icon-vehicle.component";
 
@@ -20,7 +20,7 @@ import { IconVehicleComponent } from "../../icons/icon-vehicle.component";
     IconUserComponent,
     IconSignOutComponent,
     IconCloseComponent,
-    UiThemeControllerModule,
+    UiSelectThemeModule,
     UiMenuLanguageModule,
     IconVehicleComponent
 ],

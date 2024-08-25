@@ -11,11 +11,11 @@ interface Themes {
 }
 
 @Component({
-  selector: 'app-ui-theme-controller',
-  templateUrl: './theme-controller.component.html',
-  styleUrls: ['./theme-controller.component.scss'],
+  selector: 'app-ui-select-theme',
+  templateUrl: './select-theme.component.html',
+  styleUrls: ['./select-theme.component.scss'],
 })
-export class UiThemeControllerComponent {
+export class UiSelectThemeComponent {
   @Input() type: ButtonType = 'icon';
 
   userDefaults: IResponseUser | undefined;
