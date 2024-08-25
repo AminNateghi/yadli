@@ -2,7 +2,9 @@ import { DOCUMENT } from '@angular/common';
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { Title } from '@angular/platform-browser';
+import { UserService } from '../../services/user.service';
 
+const keyLanguage = 'lang';
 type ButtonType = 'icon' | 'buttonWithIcon';
 
 @Component({
@@ -19,14 +21,35 @@ export class UiSelectLanguageComponent implements OnInit {
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private translocoService: TranslocoService,
-    private titleService: Title
-  ) {}
+    private titleService: Title,
+    private userService: UserService
+  ) {
+    this.getUserDefaults();
+  }
 
   ngOnInit(): void {
-    const userLanguageSelected = localStorage.getItem('lang');
-    if (!userLanguageSelected) localStorage.setItem('lang', this.selectedLang);
+    const userLanguageSelected = localStorage.getItem(keyLanguage);
+    if (!userLanguageSelected) localStorage.setItem(keyLanguage, this.selectedLang);
     this.selectedLang = userLanguageSelected ?? this.translocoService.getActiveLang();
     this.changeLanguage(this.selectedLang);
+  }
+
+  getUserDefaults() {
+    this.userService.view().subscribe({
+      next: result => {
+        const lang = result.defaultLanguage;
+        if (lang) {
+          localStorage.setItem(keyLanguage, lang);
+          this.selectedLang = lang;
+          this.changeLanguage(lang);
+        } else {
+          const userSelectedTheme = localStorage.getItem(keyLanguage);
+          if (!userSelectedTheme) localStorage.setItem(keyLanguage, this.selectedLang);
+          this.selectedLang = userSelectedTheme ?? 'fa-formal';
+          this.changeLanguage(this.selectedLang);
+        }
+      },
+    });
   }
 
   changeLanguage(lang: string) {
@@ -44,6 +67,8 @@ export class UiSelectLanguageComponent implements OnInit {
       this.document.documentElement.lang = 'fa';
       this.document.documentElement.dir = 'rtl';
     }
+
+    this.userService.updateDefaults({ language: lang }).subscribe();
   }
 
   handleChooseLang(value: any) {
@@ -51,7 +76,7 @@ export class UiSelectLanguageComponent implements OnInit {
   }
 
   handleSaveLanguage() {
-    localStorage.setItem('lang', this.selectedLang);
+    localStorage.setItem(keyLanguage, this.selectedLang);
     this.changeLanguage(this.selectedLang);
   }
 }
