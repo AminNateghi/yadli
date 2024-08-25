@@ -13,6 +13,7 @@ const keyVehicle = 'vehicle';
   styleUrls: ['./select-vehicle.component.scss'],
 })
 export class UiSelectVehicleComponent {
+  tmpSelectedVehicleId = '';
   selectedVehicleId = '';
   selectedVehicleName = '';
   vehicles: IResponseUserVehicles[] = [];
@@ -33,6 +34,7 @@ export class UiSelectVehicleComponent {
         const vehicle = result.defaultVehicle;
         if (vehicle) {
           localStorage.setItem(keyVehicle, JSON.stringify(vehicle));
+          this.tmpSelectedVehicleId = vehicle.id;
           this.selectedVehicleId = vehicle.id;
           this.selectedVehicleName = vehicle.name;
           this.changeVehicle(vehicle.id);
@@ -57,19 +59,21 @@ export class UiSelectVehicleComponent {
 
   handleChange(event: Event) {
     const element = event.target as HTMLInputElement;
-    const item = this.vehicles.find(i => i.id == element.value);
-    if (item) {
-      this.selectedVehicleId = item?.id;
-      this.selectedVehicleName = item?.name;
-    }
+    // const item = this.vehicles.find(i => i.id == element.value);
+    this.tmpSelectedVehicleId = element.value;
+    // if (item) {
+    // this.selectedVehicleName = item?.name;
+    // }
   }
 
   handleSave() {
-    const item = this.vehicles.find(i => i.id == this.selectedVehicleId);
+    const item = this.vehicles.find(i => i.id == this.tmpSelectedVehicleId);
 
     if (item) {
-      this.userService.updateDefaults({ vehicle: this.selectedVehicleId }).subscribe();
+      this.userService.updateDefaults({ vehicle: this.tmpSelectedVehicleId }).subscribe();
       this.shareService.selectedVehicle.set(item);
+      this.selectedVehicleId = item.id;
+      this.selectedVehicleName = item.name;
     }
   }
 }

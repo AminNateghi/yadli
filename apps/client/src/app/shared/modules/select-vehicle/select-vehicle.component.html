@@ -34,7 +34,7 @@
           type="radio"
           [value]="item.id"
           class="radio"
-          [checked]="item.id === selectedVehicleId"
+          [checked]="item.id === tmpSelectedVehicleId"
           (change)="handleChange($event)"
         />
       </label>
