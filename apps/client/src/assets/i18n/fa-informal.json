@@ -159,6 +159,9 @@
     "statics": "آمار"
   },
   "dashboard": {
+    "titleGeneral": "آمار کلی",
+    "titleVehicle": "آمار بنزین‌ها",
+    "titleFuel": "آمار آخرین بنزین که زدی",
     "totalCost": "هزینه کل",
     "totalDistance": "مسافت کل طی شده",
     "totalFillUps": "تعداد باک پر شده",
@@ -169,7 +172,7 @@
     "fuelCostAverageDay": "میانگین هزینه روزانه",
     "fuelCostAverageMonth": "میانگین هزینه ماهیانه",
     "fuelCostAverageKm": "میانگین هزینه به ازای هر کیلومتر",
-    "lastFuelCost": "هزینه اخرین بزنین",
+    "lastFuelCost": "هزینه آخرین بزنین",
     "lastFuelQuality": "مقدار آخرین بنزین"
   },
   "statics": {

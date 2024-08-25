@@ -159,6 +159,9 @@
     "statics": "Statics"
   },
   "dashboard": {
+    "titleGeneral": "Total Stats",
+    "titleVehicle": "Average Fuel Stats",
+    "titleFuel": "Last Fuel Stats",
     "totalCost": "Total Cost",
     "totalDistance": "Total Distance",
     "totalFillUps": "Total Fill-Up",

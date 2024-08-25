@@ -24,7 +24,7 @@
   </div>
 
   <div class="flex w-full flex-col border-opacity-50">
-    <div class="divider">آمار کل خودرو {{ stats?.vehicle?.name}}</div>
+    <div class="divider">{{ t('titleGeneral') }}</div>
     <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('totalCost') }}</span>
@@ -52,7 +52,7 @@
       </div>
     </div>
 
-    <div class="divider mt-12">آمار سوخت خودرو {{ stats?.vehicle?.name}}</div>
+    <div class="divider mt-12">{{ t('titleVehicle') }}</div>
     <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelAverage') }}</span>
@@ -72,7 +72,7 @@
       </div>
     </div>
 
-    <div class="divider mt-12">آخرین تراکنش خودرو {{ stats?.vehicle?.name}}</div>
+    <div class="divider mt-12">{{ t('titleFuel  ') }}</div>
     <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('lastFuelCost') }}</span>

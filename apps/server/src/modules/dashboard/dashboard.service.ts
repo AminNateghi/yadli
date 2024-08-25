@@ -20,10 +20,10 @@ export class DashboardService {
   }
 
   async stats(payload: IRequestStats, userEmail: string): Promise<IStats> {
-    await this.checkUser(userEmail);
+    const user = await this.checkUser(userEmail);
 
     if (!payload.vehicleId) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+      payload.vehicleId = user.defaultVehicle;
     }
     const vehicle = await this.vehicleService.findById({ id: payload.vehicleId }, userEmail);
 

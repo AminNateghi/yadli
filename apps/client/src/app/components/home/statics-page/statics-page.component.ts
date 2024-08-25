@@ -30,8 +30,6 @@ export class StaticsPageComponent {
     private translocoService: TranslocoService
   ) {
     effect(() => {
-      console.log(this.sharedService.selectedVehicle()?.id);
-
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
       this.initData();
     });

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, effect, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { IResponseUserVehicles, IStats } from '@yadli/domain';
@@ -16,7 +16,7 @@ export class DashboardPageComponent implements OnInit {
   isLoading = false;
   stats: IStats | undefined;
   vehicles: IResponseUserVehicles[] = [];
-  currentVehicleId: string | null = '';
+  currentVehicleId = '';
 
   constructor(
     private router: Router,
@@ -26,29 +26,25 @@ export class DashboardPageComponent implements OnInit {
     private vehicleService: VehicleService,
     private userService: UserService
   ) {
-    this.currentVehicleId = localStorage.getItem('vehicle');
+    effect(() => {
+      this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
+      this.getData();
+    });
   }
 
   ngOnInit(): void {
     this.sharedService.toolbarTitle.set(this.translocoService.translate('app.name'));
-    this.getData();
   }
 
   getData() {
     this.isLoading = true;
-
-    this.userService.view().subscribe({
-      next: result => {
-        this.currentVehicleId = result.defaultVehicle.id;
-      },
-    });
 
     this.vehicleService.list().subscribe({
       next: result => {
         this.vehicles = result;
 
         // load stats after fetched user-vehicles
-        this.dashboardService.stats({ vehicleId: this.currentVehicleId! }).subscribe({
+        this.dashboardService.stats({ vehicleId: this.currentVehicleId }).subscribe({
           next: result => {
             this.stats = result;
           },
