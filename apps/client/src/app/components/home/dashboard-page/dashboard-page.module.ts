@@ -8,6 +8,11 @@ import { LoadingModule } from '../../../shared/modules/loading/loading.module';
 import { YlSliderModule } from '../../../shared/modules/yl-slider/slider.module';
 import { DashboardService } from '../../../shared/services/dashboard.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
+import { IconKmComponent } from '../../../shared/icons/icon-km.component';
+import { IconTomanComponent } from '../../../shared/icons/icon-toman.component';
+import { IconGallonComponent } from '../../../shared/icons/icon-gallon.component';
+import { IconFuelComponent } from '../../../shared/icons/icon-fuel.component';
+import { PersianNumberPipe } from '../../../shared/modules/persian-datepicker/pipe/persian-number.pipe';
 
 const routes: Routes = [
   {
@@ -17,7 +22,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [DashboardPageComponent],
+  declarations: [DashboardPageComponent, PersianNumberPipe],
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
@@ -26,6 +31,10 @@ const routes: Routes = [
     LoadingModule,
     YlSliderModule,
     TranslocoModule,
+    IconKmComponent,
+    IconTomanComponent,
+    IconGallonComponent,
+    IconFuelComponent,
   ],
   providers: [VehicleService, DashboardService],
 })

@@ -27,28 +27,46 @@
     <div class="divider">{{ t('titleGeneral') }}</div>
     <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
-        <span>{{ t('totalCost') }}</span>
-        <span>{{ stats?.totalCost }}</span>
+        <span class="flex-1">{{ t('totalCost') }}</span>
+        <span class="flex flex-row">
+          {{ stats?.totalCost! | PersianNumber : true }}
+          <app-icon-toman class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('totalDistance') }}</span>
-        <span>{{ stats?.totalDistance }}</span>
+        <span class="flex flex-row">
+          {{ stats?.totalDistance! | PersianNumber : true }}
+          <app-icon-km class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('totalFillUps') }}</span>
-        <span>{{ stats?.totalFillUps }}</span>
+        <span class="flex flex-row">
+          {{ stats?.totalFillUps! | PersianNumber : true }}
+          <app-icon-gallon class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('totalFillQuality') }}</span>
-        <span>{{ stats?.totalFillQuality }}</span>
+        <span class="flex flex-row">
+          {{ stats?.totalFillQuality! | PersianNumber : true }}
+          <app-icon-gallon class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('totalFuelFill') }}</span>
-        <span>{{ stats?.totalFuelFill }}</span>
+        <span class="flex flex-row">
+          {{ stats?.totalFuelFill! | PersianNumber : true }}
+          <app-icon-fuel class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('totalCostKm') }}</span>
-        <span>{{ stats?.totalCostKm }}</span>
+        <span class="flex flex-row">
+          {{ stats?.totalCostKm! | PersianNumber : true }}
+          <app-icon-toman class="pr-2" />
+        </span>
       </div>
     </div>
 
@@ -56,31 +74,49 @@
     <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelAverage') }}</span>
-        <span>{{ stats?.fuelAverage }}</span>
+        <span class="flex flex-row">
+          {{ stats?.fuelAverage! | PersianNumber : true }}
+          <app-icon-gallon class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelCostAverageDay') }}</span>
-        <span>{{ stats?.fuelCostAverageDay }}</span>
+        <span class="flex flex-row">
+          {{ stats?.fuelCostAverageDay! | PersianNumber : true }}
+          <app-icon-toman class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelCostAverageMonth') }}</span>
-        <span>{{ stats?.fuelCostAverageMonth }}</span>
+        <span class="flex flex-row">
+          {{ stats?.fuelCostAverageMonth! | PersianNumber : true }}
+          <app-icon-toman class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelCostAverageKm') }}</span>
-        <span>{{ stats?.fuelCostAverageKm }}</span>
+        <span class="flex flex-row">
+          {{ stats?.fuelCostAverageKm! | PersianNumber : true }}
+          <app-icon-toman class="pr-2" />
+        </span>
       </div>
     </div>
 
-    <div class="divider mt-12">{{ t('titleFuel  ') }}</div>
+    <div class="divider mt-12">{{ t('titleFuel') }}</div>
     <div class="card bg-base-300 rounded-box px-5 py-2">
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('lastFuelCost') }}</span>
-        <span>{{ stats?.lastFuelCost }}</span>
+        <span class="flex flex-row">
+          {{ stats?.lastFuelCost! | PersianNumber : true }}
+          <app-icon-toman class="pr-2" />
+        </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('lastFuelQuality') }}</span>
-        <span>{{ stats?.lastFuelQuality }}</span>
+        <span class="flex flex-row">
+          {{ stats?.lastFuelQuality! | PersianNumber : true }}
+          <app-icon-gallon class="pr-2" />
+        </span>
       </div>
     </div>
   </div>

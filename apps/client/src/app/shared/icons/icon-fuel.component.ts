@@ -6,35 +6,36 @@ import { IconProps } from './icon.directive';
   standalone: true,
   template: `
     <svg
-      class="w-6 h-6"
+      xmlns="http://www.w3.org/2000/svg"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size.width"
+      [attr.height]="size.height"
     >
       <path
-        d="M4 5C4 4.44772 4.44772 4 5 4H12C12.5523 4 13 4.44772 13 5V21H4V5Z"
+        d="M5.2,6.47a.86.86,0,0,1,.85-.85h6a.86.86,0,0,1,.85.85v13.6H5.2Z"
         [attr.stroke]="color"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
       <path
-        d="M13 11.5H18V19C18 20.1046 18.8954 21 20 21V21C21.1046 21 22 20.1046 22 19V9M17.5 2L20.5 4.66667M20.5 4.66667L22 6V9M20.5 4.66667V9H22"
+        d="M12.85,12H17.1v6.38a1.7,1.7,0,0,0,1.7,1.69h0a1.7,1.7,0,0,0,1.7-1.69V9.88m-3.82-6,2.55,2.26m0,0L20.5,7.32V9.88M19.23,6.19V9.88H20.5"
         [attr.stroke]="color"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
       <path
-        d="M15 21L2 21"
+        d="M14.55,20.07H3.5"
         [attr.stroke]="color"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
       <path
-        d="M10 8L7 8"
+        d="M10.3,9H7.75"
         [attr.stroke]="color"
         stroke-width="2"
         stroke-linecap="round"

@@ -22,11 +22,11 @@ type Direction = 'left' | 'right' | 'top' | 'bottom';
   `,
   template: `
     <svg
-      class="w-6 h-6 {{ rotate }}"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      [attr.width]="size.width"
+      [attr.height]="size.height"
+      [attr.class]="rotate"
     >
       <path
         d="M19 12H5M5 12L12 19M5 12L12 5"

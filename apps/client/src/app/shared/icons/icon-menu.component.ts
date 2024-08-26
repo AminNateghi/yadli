@@ -6,14 +6,15 @@ import { IconProps } from './icon.directive';
   standalone: true,
   template: `
     <svg
-      class="w-6 h-6"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size.width"
+      [attr.height]="size.height"
     >
       <path
-        d="M3 12H21M3 6H21M3 18H21"
+        d="M4,12H20M4,6.67H20M4,17.33H20"
         [attr.stroke]="color"
         stroke-width="2"
         stroke-linecap="round"
@@ -22,4 +23,4 @@ import { IconProps } from './icon.directive';
     </svg>
   `,
 })
-export class IconMenuComponent  extends IconProps {}
+export class IconMenuComponent extends IconProps {}

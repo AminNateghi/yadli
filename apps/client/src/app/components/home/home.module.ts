@@ -15,6 +15,10 @@ const routes: Routes = [
     path: 'statics',
     loadChildren: () => import('./statics-page/statics-page.module').then(m => m.StaticsPageModule),
   },
+  {
+    path: 'ui',
+    loadChildren: () => import('./ui-page/ui-page.module').then(m => m.UiPageModule),
+  },
 ];
 
 @NgModule({

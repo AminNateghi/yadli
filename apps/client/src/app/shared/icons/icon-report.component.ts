@@ -7,17 +7,18 @@ import { IconProps } from './icon.directive';
   template: `
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      class="h-5 w-5"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
+      [attr.width]="size.width"
+      [attr.height]="size.height"
     >
       <path
         [attr.stroke]="color"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
-        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+        d="M9.33,11.11v8m0-8H5.42a2.1,2.1,0,0,0-.93.1.82.82,0,0,0-.39.39,2.13,2.13,0,0,0-.1.93v6.58H9.33m0-8V6.31a2.15,2.15,0,0,1,.1-.94A.89.89,0,0,1,9.82,5a2.15,2.15,0,0,1,.94-.1h2.48a2.15,2.15,0,0,1,.94.1.89.89,0,0,1,.39.38,2.15,2.15,0,0,1,.1.94V8.44M9.33,19.11h5.34m0,0H20V9.87a2.15,2.15,0,0,0-.1-.94.89.89,0,0,0-.38-.39,2.15,2.15,0,0,0-.94-.1H14.67m0,10.67V8.44"
       />
     </svg>
   `,
