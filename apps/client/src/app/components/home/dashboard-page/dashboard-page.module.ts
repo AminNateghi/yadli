@@ -12,7 +12,7 @@ import { IconKmComponent } from '../../../shared/icons/icon-km.component';
 import { IconTomanComponent } from '../../../shared/icons/icon-toman.component';
 import { IconGallonComponent } from '../../../shared/icons/icon-gallon.component';
 import { IconFuelComponent } from '../../../shared/icons/icon-fuel.component';
-import { PersianNumberPipe } from '../../../shared/modules/persian-datepicker/pipe/persian-number.pipe';
+import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 
 const routes: Routes = [
   {
@@ -22,7 +22,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [DashboardPageComponent, PersianNumberPipe],
+  declarations: [DashboardPageComponent, ],
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
@@ -31,6 +31,7 @@ const routes: Routes = [
     LoadingModule,
     YlSliderModule,
     TranslocoModule,
+    SharedPipeModule,
     IconKmComponent,
     IconTomanComponent,
     IconGallonComponent,

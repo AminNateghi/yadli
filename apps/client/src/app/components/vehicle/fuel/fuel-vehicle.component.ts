@@ -30,7 +30,9 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     private activeRoute: ActivatedRoute,
     private fuelService: FuelService,
     private translocoService: TranslocoService
-  ) {}
+  ) {
+    console.log(this.maxDate);
+  }
 
   ngAfterViewInit(): void {
     this.initEdit();

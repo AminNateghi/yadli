@@ -7,6 +7,7 @@ import { FuelVehicleComponent } from './fuel-vehicle.component';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { FuelService } from '../../../shared/services/fuel.service';
 import { PersianDatePickerModule } from '../../../shared/modules/persian-datepicker/persian-datepicker.module';
+import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 
 const routes: Routes = [
   {
@@ -24,6 +25,7 @@ const routes: Routes = [
     ReactiveFormsModule,
     TranslocoModule,
     PersianDatePickerModule,
+    SharedPipeModule
   ],
   providers: [VehicleService, FuelService],
 })
