@@ -12,7 +12,7 @@ export class UiSelectDatePickerComponent {
   @Input() value = '';
   @Output() eventSelectedDate = new EventEmitter<string>();
 
-  calendarIsGregorian = true;
+  calendarIsGregorian = false;
   maxDate = Jalali.now().valueOf();
   selectedDate: Date = new Date();
 
