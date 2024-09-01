@@ -161,7 +161,7 @@
   "dashboard": {
     "titleGeneral": "آمار کل",
     "titleVehicle": "آمار سوخت",
-    "titleFuel": "آمار آخرین سوخت زده شده",
+    "titleFuel": "آمار آخرین سوختگیری",
     "totalCost": "هزینه کل",
     "totalDistance": "مسافت کل طی شده",
     "totalFillUps": "تعداد باک پر شده",
