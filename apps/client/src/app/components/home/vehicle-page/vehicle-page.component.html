@@ -23,7 +23,7 @@
         class="btn btn-block"
         disabled
       >
-        <app-icon-tools />
+        <app-icon-tools [color]="'var(--fallback-bc,oklch(var(--bc)/var(--tw-text-opacity)))'" />
         {{ t('btnService') }}
       </button>
     </div>
@@ -35,7 +35,7 @@
         class="btn btn-block"
         disabled
       >
-        <app-icon-cost />
+        <app-icon-cost [color]="'var(--fallback-bc,oklch(var(--bc)/var(--tw-text-opacity)))'" />
         {{ t('btnExpense') }}
       </button>
     </div>

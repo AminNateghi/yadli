@@ -71,18 +71,7 @@
 
     <div class="divider">{{ t('sectionOther') }}</div>
 
-    <app-persian-datepicker [_dateMax]="maxDate">
-      <label class="input input-bordered flex items-center gap-2">
-        <label class="input-placeholder">{{ t('date') }}</label>
-        <input
-          dir="ltr"
-          type="string"
-          class="grow"
-          placeholder="{{ t('datePlaceholder') }}"
-          formControlName="dateTime"
-        />
-      </label>
-    </app-persian-datepicker>
+    <app-ui-select-datepicker  />
 
     <label class="input input-bordered flex items-center gap-2">
       <label class="input-placeholder">{{ t('place') }}</label>

@@ -177,6 +177,12 @@
   },
   "statics": {
     "emptyList": "هیچ چیزی ثبت نکردی!",
-    "joinTime": "{{value}} عضوی از ما شدی."
+    "joinTime": "{{value}} عضوی از یادلی شدی."
+  },
+  "datePicker": {
+    "label": "تاریخ:",
+    "placeholder": "چه تاریخی؟",
+    "selectedDate": "تاریخی که انتخاب کردی:",
+    "chooseDate": "از تقویم بالا یک روز را انتخاب کن"
   }
 }

@@ -1,36 +1,23 @@
 import { Jalali } from 'jalali-ts';
-import { Subscription } from 'rxjs';
 import { defaultTheme } from './theme';
 import { faWeekDays, faMonths, enMonths, enWeekDays } from './const/locale';
 import { IActiveDate, IDay, IMonth, IYear, IDatepickerTheme } from './interface';
-import {
-  Component,
-  ContentChild,
-  ElementRef,
-  EventEmitter,
-  HostListener,
-  Input,
-  OnDestroy,
-  OnInit,
-  Output,
-} from '@angular/core';
-import { FormControl, FormControlDirective, FormControlName } from '@angular/forms';
+import { Component, ElementRef, EventEmitter, HostListener, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { FormControl } from '@angular/forms';
 
 @Component({
-  selector: 'app-persian-datepicker',
-  templateUrl: './persian-datepicker.component.html',
-  styleUrls: ['./persian-datepicker.component.scss'],
+  selector: 'app-ui-persian-calendar',
+  templateUrl: './persian-calendar.component.html',
+  styleUrls: ['./persian-calendar.component.scss'],
 })
-export class PersianDatePickerComponent implements OnInit, OnDestroy {
-  constructor(private elementRef: ElementRef<HTMLElement | null>) {
-    // this.setToday();
-  }
+export class PersianCalendarComponent implements OnInit {
+  constructor(private elementRef: ElementRef<HTMLElement | null>) {}
 
-  private input?: HTMLInputElement;
-  private inputEventFocusListener?: () => void;
+  // private input?: HTMLInputElement;
+  // private inputEventFocusListener?: () => void;
 
-  private formControl?: FormControl<string | number | null | undefined>;
-  private formControlValueChanges?: Subscription;
+  // private formControl?: FormControl<string | number | null | undefined>;
+  // private formControlValueChanges?: Subscription;
 
   private dateValue?: number;
   private lastEmittedDateValue?: number;
@@ -61,15 +48,15 @@ export class PersianDatePickerComponent implements OnInit, OnDestroy {
 
   /** @ReactiveForm */
 
-  @ContentChild(FormControlDirective, { static: false })
-  set _formControlDirective(value: FormControlDirective | undefined) {
-    this.setFormControl(value?.control);
-  }
+  // @ContentChild(FormControlDirective, { static: false })
+  // set _formControlDirective(value: FormControlDirective | undefined) {
+  //   this.setFormControl(value?.control);
+  // }
 
-  @ContentChild(FormControlName, { static: false })
-  set _formControlName(value: FormControlName | undefined) {
-    this.setFormControl(value?.control);
-  }
+  // @ContentChild(FormControlName, { static: false })
+  // set _formControlName(value: FormControlName | undefined) {
+  //   this.setFormControl(value?.control);
+  // }
 
   /** @Input */
 
@@ -187,74 +174,72 @@ export class PersianDatePickerComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.setViewModes();
     this.setInitViewMode();
-    this.setShowOnInputFocus();
-
-    this.setToday();
-    if (this.inputDateValue) this.setFormControl(this.inputDateValue);
+    // this.setShowOnInputFocus();
+    this.selectToday();
   }
 
-  ngOnDestroy(): void {
-    this.formControlValueChanges?.unsubscribe();
+  // ngOnDestroy(): void {
+  // this.formControlValueChanges?.unsubscribe();
 
-    if (this.input) {
-      this.input.removeEventListener('focus', this.inputEventFocusListener!);
-    }
-  }
+  // if (this.input) {
+  //   this.input.removeEventListener('focus', this.inputEventFocusListener!);
+  // }
+  // }
 
   dateValueDefined(): boolean {
     return typeof this.dateValue === 'number';
   }
 
-  setFormControl(value: FormControl | undefined): void {
-    if (!value) return;
+  // setFormControl(value: FormControl | undefined): void {
+  //   if (!value) return;
 
-    this.formControl = value;
+  //   this.formControl = value;
 
-    if (!this.dateValueDefined()) {
-      this.setDateInitValue(this.formControl?.value);
-      this.setSelectedDate(this.formControl?.value);
-      this.setViewDate();
-      this.setTime();
-      this.setFormControlValue();
-    }
+  //   if (!this.dateValueDefined()) {
+  //     this.setDateInitValue(this.formControl?.value);
+  //     this.setSelectedDate(this.formControl?.value);
+  //     this.setViewDate();
+  //     this.setTime();
+  //     this.setFormControlValue();
+  //   }
 
-    this.formControlValueChanges?.unsubscribe();
-    this.formControlValueChanges = this.formControl?.valueChanges?.subscribe({
-      next: (value: string | number | null | undefined) => {
-        if (
-          (typeof value === 'string' && !value.trim()) ||
-          (typeof value === 'number' && Number.isNaN(value)) ||
-          value === null ||
-          value === undefined
-        ) {
-          this.dateValue = undefined;
-          this.lastEmittedDateValue = undefined;
-          this.selectedDate = undefined;
-          this.setViewDate();
-          return;
-        }
+  //   this.formControlValueChanges?.unsubscribe();
+  //   this.formControlValueChanges = this.formControl?.valueChanges?.subscribe({
+  //     next: (value: string | number | null | undefined) => {
+  //       if (
+  //         (typeof value === 'string' && !value.trim()) ||
+  //         (typeof value === 'number' && Number.isNaN(value)) ||
+  //         value === null ||
+  //         value === undefined
+  //       ) {
+  //         this.dateValue = undefined;
+  //         this.lastEmittedDateValue = undefined;
+  //         this.selectedDate = undefined;
+  //         this.setViewDate();
+  //         return;
+  //       }
 
-        let valueOf: number | undefined = undefined;
-        try {
-          valueOf = this.valueOfDate(value);
-        } catch (e) {
-          return;
-        }
+  //       let valueOf: number | undefined = undefined;
+  //       try {
+  //         valueOf = this.valueOfDate(value);
+  //       } catch (e) {
+  //         return;
+  //       }
 
-        if (typeof valueOf === 'undefined' || valueOf === this.dateValue) {
-          return;
-        }
+  //       if (typeof valueOf === 'undefined' || valueOf === this.dateValue) {
+  //         return;
+  //       }
 
-        const date = Jalali.timestamp(valueOf, false);
-        if (!this.isDateInRange(date.valueOf(), false, false)) {
-          return;
-        }
+  //       const date = Jalali.timestamp(valueOf, false);
+  //       if (!this.isDateInRange(date.valueOf(), false, false)) {
+  //         return;
+  //       }
 
-        this.setTime(date);
-        this.changeSelectedDate(date, false);
-      },
-    });
-  }
+  //       this.setTime(date);
+  //       this.changeSelectedDate(date, false);
+  //     },
+  //   });
+  // }
 
   setToday(): void {
     const today = Jalali.now(false);
@@ -301,7 +286,7 @@ export class PersianDatePickerComponent implements OnInit, OnDestroy {
     this.selectedDate = Jalali.timestamp(this.dateValue, false);
     this.lastEmittedDateValue = +this.selectedDate;
     this.dateOnInit.next({
-      shamsi: String(this.selectedDate.format(this.dateFormat)),
+      jalali: String(this.selectedDate.format(this.dateFormat)),
       gregorian: String(this.selectedDate.gregorian(this.dateGregorianFormat)),
       timestamp: Number(this.selectedDate.valueOf()),
     });
@@ -550,34 +535,34 @@ export class PersianDatePickerComponent implements OnInit, OnDestroy {
     }
   }
 
-  setFormControlValue(): void {
-    if (!this.formControl) {
-      return;
-    }
+  // setFormControlValue(): void {
+  //   if (!this.formControl) {
+  //     return;
+  //   }
 
-    if (this.dateValueDefined()) {
-      this.formControl?.setValue(
-        Jalali.timestamp(this.dateValue!, false).format(this.dateFormat, this.calendarIsGregorian)
-      );
-    }
-  }
+  //   if (this.dateValueDefined()) {
+  //     this.formControl?.setValue(
+  //       Jalali.timestamp(this.dateValue!, false).format(this.dateFormat, this.calendarIsGregorian)
+  //     );
+  //   }
+  // }
 
-  setShowOnInputFocus(): void {
-    const input = this.elementRef.nativeElement?.querySelector('input') as HTMLInputElement | null;
+  // setShowOnInputFocus(): void {
+  //   const input = this.elementRef.nativeElement?.querySelector('input') as HTMLInputElement | null;
 
-    if (!input) {
-      return;
-    }
+  //   if (!input) {
+  //     return;
+  //   }
 
-    this.inputEventFocusListener = () => {
-      if (!this.uiIsVisible) {
-        this.setUiIsVisible(true);
-      }
-    };
+  //   this.inputEventFocusListener = () => {
+  //     if (!this.uiIsVisible) {
+  //       this.setUiIsVisible(true);
+  //     }
+  //   };
 
-    this.input = input;
-    this.input.addEventListener('focus', this.inputEventFocusListener);
-  }
+  //   this.input = input;
+  //   this.input.addEventListener('focus', this.inputEventFocusListener);
+  // }
 
   skipViewDate(skip: number, type: number): void {
     if (type === 1) {
@@ -764,11 +749,11 @@ export class PersianDatePickerComponent implements OnInit, OnDestroy {
   }
 
   onChangeSelectedDate(setInputValue: boolean): void {
-    if (this.timeEnable) {
-      this.selectedDate!.setHours(this.hour);
-      this.selectedDate!.setMinutes(this.minute);
-      this.selectedDate!.setSeconds(this.second);
-      this.selectedDate!.setMilliseconds(0);
+    if (this.timeEnable && this.selectedDate) {
+      this.selectedDate.setHours(this.hour);
+      this.selectedDate.setMinutes(this.minute);
+      this.selectedDate.setSeconds(this.second);
+      this.selectedDate.setMilliseconds(0);
     } else {
       this.selectedDate!.startOf('day');
     }
@@ -779,13 +764,13 @@ export class PersianDatePickerComponent implements OnInit, OnDestroy {
       this.preventClose = false;
     }
     if (this.lastEmittedDateValue === +this.selectedDate!) return;
-    if (setInputValue) {
-      this.setFormControlValue();
-    }
+    // if (setInputValue) {
+    //   this.setFormControlValue();
+    // }
     this.setViewDate();
     this.lastEmittedDateValue = +this.selectedDate!;
     this.dateOnSelect.next({
-      shamsi: String(this.selectedDate!.format(this.dateFormat)),
+      jalali: String(this.selectedDate!.format(this.dateFormat)),
       gregorian: String(this.selectedDate!.gregorian(this.dateGregorianFormat)),
       timestamp: Number(this.selectedDate!.valueOf()),
     });

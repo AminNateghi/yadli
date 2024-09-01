@@ -178,5 +178,11 @@
   "statics": {
     "emptyList": "هیچ موردی ثبت نکرده‌اید!",
     "joinTime": "{{value}} در برنامه ثبت نام کردید."
+  },
+  "datePicker": {
+    "label": "تاریخ:",
+    "placeholder": "چه تاریخی؟",
+    "selectedDate": "تاریخ انتخاب شده:",
+    "chooseDate": "از تقویم بالا یک روز را انتخاب کنید"
   }
 }

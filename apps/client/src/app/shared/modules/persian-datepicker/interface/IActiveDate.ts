@@ -1,5 +1,5 @@
-export interface IActiveDate {
-  shamsi: string;
+export interface IPersianCalendarResult {
+  jalali: string;
   gregorian: string;
   timestamp: number;
 }

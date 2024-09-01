@@ -178,5 +178,11 @@
   "statics": {
     "emptyList": "Empty list",
     "joinTime": "{{value}} you became a member."
+  },
+  "datePicker": {
+    "label": "Date:",
+    "placeholder": "Select a date",
+    "selectedDate": "Selected Date:",
+    "chooseDate": "Please select a date"
   }
 }
