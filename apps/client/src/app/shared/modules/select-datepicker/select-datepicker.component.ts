@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Jalali } from 'jalali-ts';
-import { IPersianCalendarResult } from '../persian-datepicker/interface/IActiveDate';
-import { TranslocoService } from '@jsverse/transloco';
 import { UserService } from '../../services/user.service';
+import { IPersianCalendarResult } from '../persian-calendar/interface/IActiveDate';
 
 @Component({
   selector: 'app-ui-select-datepicker',

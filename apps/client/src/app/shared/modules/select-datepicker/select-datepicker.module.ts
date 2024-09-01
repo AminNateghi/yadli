@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { UiSelectDatePickerComponent } from './select-datepicker.component';
 import { TranslocoModule } from '@jsverse/transloco';
 import { UserService } from '../../services/user.service';
-import { PersianCalendarModule } from '../persian-datepicker/persian-datepicker.module';
 import { SharedPipeModule } from '../../shared-pipe.module';
+import { PersianCalendarModule } from '../persian-calendar/persian-calendar.module';
 
 @NgModule({
   declarations: [

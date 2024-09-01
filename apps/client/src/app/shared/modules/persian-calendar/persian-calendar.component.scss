@@ -1,4 +1,4 @@
-@use "sass:math";
+/* @use "sass:math"; */
 
 .datepicker-outer-container {
   vertical-align: top;
@@ -12,7 +12,7 @@
   /* border-width: 1px; */
   border-style: solid;
 
-  &[dir="rtl"] {
+  &[dir='rtl'] {
     .datepicker-inner-container {
       .navigation-container {
         flex-direction: row;
@@ -20,7 +20,7 @@
     }
   }
 
-  &[dir="ltr"] {
+  &[dir='ltr'] {
     .datepicker-inner-container {
       .navigation-container {
         flex-direction: row-reverse;
@@ -37,7 +37,6 @@
   }
 
   .datepicker-inner-container {
-
     .horizontal-padding {
       padding-right: 5px;
       padding-left: 5px;
@@ -58,14 +57,17 @@
     .navigation-container {
       display: flex;
 
-      .go-forward, .switch-view, .go-back {
+      .go-forward,
+      .switch-view,
+      .go-back {
         display: inline-block;
         vertical-align: top;
         height: 24px;
         cursor: pointer;
       }
 
-      .go-forward, .go-back {
+      .go-forward,
+      .go-back {
         width: 15%;
         position: relative;
         svg {
@@ -87,11 +89,27 @@
       }
     }
 
+    .years-container {
+      .years-view {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 1fr;
+        grid-column-gap: 0px;
+        grid-row-gap: 0px;
+      }
+    }
+    .months-container {
+      .month-view {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 1fr;
+        grid-column-gap: 0px;
+        grid-row-gap: 0px;
+      }
+    }
+
     .days-container {
       .day-col {
-        display: inline-block;
-        vertical-align: top;
-        width: math.div(100%, 7);
         padding: 1px;
 
         .dp-btn {
@@ -104,12 +122,22 @@
       }
 
       .week-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        grid-template-rows: 1fr;
+        grid-column-gap: 0px;
+        grid-row-gap: 0px;
         .day-col {
           font-weight: bold;
         }
       }
 
       .month-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        grid-template-rows: 1fr;
+        grid-column-gap: 0px;
+        grid-row-gap: 0px;
         .day-col {
           cursor: pointer;
         }
@@ -119,7 +147,8 @@
     .three-col-per-row {
       display: inline-block;
       vertical-align: top;
-      width: math.div(100%, 3);
+      /* width: math.div(100%, 3); */
+      width: 100%;
       padding: 1px;
       cursor: pointer;
 

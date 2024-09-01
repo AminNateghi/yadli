@@ -6,7 +6,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FuelVehicleComponent } from './fuel-vehicle.component';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { FuelService } from '../../../shared/services/fuel.service';
-import { PersianCalendarModule } from '../../../shared/modules/persian-datepicker/persian-datepicker.module';
+import { PersianCalendarModule } from '../../../shared/modules/persian-calendar/persian-calendar.module';
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 import { UiSelectDatePickerModule } from '../../../shared/modules/select-datepicker/select-datepicker.module';
 

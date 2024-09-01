@@ -25,7 +25,7 @@
         (dateOnSelect)="handleSelectedDate($event)"
       />
 
-      @if (selectedDate?.toLocaleString()?.length! > 0) {
+      @if (selectedDate) {
       <p class="py-0 my-0 text-sm">
         {{ t('selectedDate') }}
         <strong>
