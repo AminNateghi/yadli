@@ -6,8 +6,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FuelVehicleComponent } from './fuel-vehicle.component';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { FuelService } from '../../../shared/services/fuel.service';
-import { PersianDatePickerModule } from '../../../shared/modules/persian-datepicker/persian-datepicker.module';
+import { PersianCalendarModule } from '../../../shared/modules/persian-datepicker/persian-datepicker.module';
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
+import { UiSelectDatePickerModule } from '../../../shared/modules/select-datepicker/select-datepicker.module';
 
 const routes: Routes = [
   {
@@ -24,8 +25,9 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
-    PersianDatePickerModule,
-    SharedPipeModule
+    PersianCalendarModule,
+    SharedPipeModule,
+    UiSelectDatePickerModule
   ],
   providers: [VehicleService, FuelService],
 })

@@ -11,7 +11,7 @@ import { IconUserComponent } from "../../../shared/icons/icon-user.component";
 import { IconTomanComponent } from "../../../shared/icons/icon-toman.component";
 import { IconRialComponent } from "../../../shared/icons/icon-rial.component";
 import { IconDollarComponent } from "../../../shared/icons/icon-dollar.component";
-import { PersianDatePickerModule } from '../../../shared/modules/persian-datepicker/persian-datepicker.module';
+import { PersianCalendarModule } from '../../../shared/modules/persian-datepicker/persian-datepicker.module';
 import { IconInfoComponent } from "../../../shared/icons/icon-info.component";
 import { IconCloseComponent } from "../../../shared/icons/icon-close.component";
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
@@ -38,7 +38,7 @@ const routes: Routes = [
     IconTomanComponent,
     IconRialComponent,
     IconDollarComponent,
-    PersianDatePickerModule,
+    PersianCalendarModule,
     SharedPipeModule,
     IconInfoComponent,
     IconCloseComponent

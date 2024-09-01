@@ -1,0 +1,59 @@
+<ng-container *transloco="let t; prefix: 'datePicker'">
+  <label
+    class="input input-bordered flex items-center gap-2"
+    onclick="modal_date_picker.showModal()"
+  >
+    <label class="input-placeholder">{{ t('label') }}</label>
+    <input
+      dir="ltr"
+      type="text"
+      class="grow"
+      readonly="true"
+      placeholder="{{ t('placeholder') }}"
+      value="{{ selectedDate! |  PersianDate }}"
+    />
+  </label>
+
+  <dialog
+    id="modal_date_picker"
+    class="modal"
+  >
+    <div class="modal-box">
+      <app-ui-persian-calendar
+        [_dateMax]="maxDate"
+        [_calendarIsGregorian]="calendarIsGregorian"
+        (dateOnSelect)="handleSelectedDate($event)"
+      />
+
+      @if (selectedDate?.toLocaleString()?.length! > 0) {
+      <p class="py-0 my-0 text-sm">
+        {{ t('selectedDate') }}
+        <strong>
+          {{ selectedDate! | PersianDate }}
+        </strong>
+      </p>
+      } @else {
+      <p class="py-0 my-0 text-sm">{{ t('chooseDate') }}</p>
+      }
+
+      <ng-container *transloco="let tApp; prefix: 'app'">
+        <div class="modal-action">
+          <form
+            method="dialog"
+            class="flex gap-2"
+          >
+            <button
+              class="btn btn-primary"
+              (click)="handleSave()"
+            >
+              {{ tApp('select') }}
+            </button>
+            <button class="btn">
+              {{ tApp('cancel') }}
+            </button>
+          </form>
+        </div>
+      </ng-container>
+    </div>
+  </dialog>
+</ng-container>
