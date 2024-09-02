@@ -26,7 +26,7 @@
         "styles": ["apps/client/src/styles/styles.scss"],
         "scripts": [],
         "define": {
-          "process.env.API_URL": "'http://localhost:3000/api'"
+          "process.env.API_URL": "'https://yad.li/api'"
         }
       },
 
@@ -64,7 +64,12 @@
           "buildTarget": "client:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "options": {
+        "define": {
+          "process.env.API_URL": "'http://localhost:3000/api'"
+        }
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
