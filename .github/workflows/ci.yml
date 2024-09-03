@@ -1,23 +1,66 @@
-name: Yadli CI
-run-name: 🚀 testing github action
+name: Yadli CI/CD
 
 on:
   push:
-    branch:
+    branches:
       - main
 
 jobs:
-  Explore-GitHub-Actions:
+  deploy:
+    name: Deploy project
     runs-on: ubuntu-latest
+
+    # give permission to github
+    permissions:
+      deployments: write
+
     steps:
-      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
-      - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
-      - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
-      - name: Check out repository code
-        uses: actions/checkout@v4
-      - run: echo "💡 The ${{ github.repository }} repository has been cloned to the runner."
-      - run: echo "🖥️ The workflow is now ready to test your code on the runner."
-      - name: List files in the repository
-        run: |
-          ls ${{ github.workspace }}
-      - run: echo "🍏 This job's status is ${{ job.status }}."
+      - name: Checkout Repository
+        uses: 'actions/checkout@v4'
+        with:
+          ref: main
+          token: ${{ secrets.VPS_KEY }}
+
+      - name: Create GitHub deployment
+        uses: chrnorm/deployment-action@v2
+        id: deployment
+        with:
+          token: '${{ github.VPS_KEY }}'
+          environment-url: ${{ vars.APP_URL }}
+          environment: production
+
+      - name: Set up SSH Key and Deploy on Server
+        uses: appleboy/ssh-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.VPS_KEY }}
+        with:
+          host: ${{ secrets.VPS_IP }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_KEY }}
+          port: 22
+          script_stop: true   # Stop script after first failure
+          script: |
+            cd ~/home/yadli
+            git pull origin main
+            git status
+            npm install --omit=dev
+            npm run
+            pm2 restart api.yad.li
+
+      - name: Update deployment Status (success)
+        if: success()
+        uses: chrnorm/deployment-status@v2
+        with:
+          token: '${{ github.VPS_KEY }}'
+          environment-url: ${{ vars.APP_URL }}
+          state: 'success'
+          deployment-id: ${{ steps.deployment.outputs.deployment_id }}
+
+      - name: Update deployment status (failure)
+        if: failure()
+        uses: chrnorm/deployment-status@v2
+        with:
+          token: '${{ github.VPS_KEY }}'
+          environment-url: ${{ vars.APP_URL }}
+          state: 'failure'
+          deployment-id: ${{ steps.deployment.outputs.deployment_id }}
