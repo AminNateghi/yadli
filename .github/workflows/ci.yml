@@ -30,7 +30,7 @@ jobs:
           environment: production
 
       - name: Set up SSH Key and Deploy on Server
-        uses: appleboy/ssh-action@v1
+        uses: appleboy/ssh-action@master
         env:
           GITHUB_TOKEN: ${{ secrets.VPS_KEY }}
         with:
