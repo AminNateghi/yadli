@@ -43,9 +43,9 @@ jobs:
             cd ~/yadli_src/yadli
             git pull
             git status
-            npm install --omit=dev
-            npm run nx build client
-            npm run nx build server
+            pnpm install
+            pnpm nx build client
+            pnpm nx build server
             pm2 restart api.yad.li
 
       - name: Update deployment Status (success)
