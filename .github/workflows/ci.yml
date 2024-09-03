@@ -25,14 +25,14 @@ jobs:
         uses: chrnorm/deployment-action@v2
         id: deployment
         with:
-          token: '${{ github.VPS_KEY }}'
+          token: '${{ github.token }}'
           environment-url: ${{ vars.APP_URL }}
           environment: production
 
       - name: Set up SSH Key and Deploy on Server
         uses: appleboy/ssh-action@master
         env:
-          GITHUB_TOKEN: ${{ secrets.VPS_KEY }}
+          GITHUB_TOKEN: ${{ secrets.REPO_PAT }}
         with:
           host: ${{ secrets.VPS_IP }}
           username: ${{ secrets.VPS_USERNAME }}
