@@ -40,7 +40,7 @@ jobs:
           port: 22
           script_stop: true   # Stop script after first failure
           script: |
-            cd ~/home/yadli
+            cd ~/yadli_src
             git pull origin main
             git status
             npm install --omit=dev
