@@ -12,7 +12,7 @@ jobs:
 
     # give permission to github
     permissions:
-      deployments: write
+      deployments: read
 
     steps:
       - name: Checkout Repository
