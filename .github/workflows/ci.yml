@@ -44,6 +44,7 @@ jobs:
             git pull
             git status
             pnpm install
+            pnpm nx reset
             pnpm nx build client
             pnpm nx build server
             pm2 restart api.yad.li
