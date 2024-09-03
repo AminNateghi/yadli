@@ -12,14 +12,14 @@ jobs:
 
     # give permission to github
     permissions:
-      deployments: read
+      deployments: write
 
     steps:
       - name: Checkout Repository
         uses: 'actions/checkout@v4'
         with:
           ref: main
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.REPO_PAT }}
 
       - name: Create GitHub deployment
         uses: chrnorm/deployment-action@v2
