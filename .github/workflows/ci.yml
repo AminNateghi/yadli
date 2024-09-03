@@ -42,11 +42,9 @@ jobs:
           script: |
             cd ~/yadli_src/yadli
             git pull
-            git status
             pnpm install
             pnpm nx reset
-            pnpm nx build client
-            pnpm nx build server
+            pnpm exec nx run-many -t build
             pm2 restart api.yad.li
 
       - name: Update deployment Status (success)
