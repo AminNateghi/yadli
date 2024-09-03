@@ -30,7 +30,7 @@ jobs:
           environment: production
 
       - name: Set up SSH Key and Deploy on Server
-        uses: appleboy/ssh-action@master
+        uses: appleboy/ssh-action@v1.0.3
         env:
           GITHUB_TOKEN: ${{ secrets.REPO_PAT }}
         with:
@@ -40,9 +40,8 @@ jobs:
           port: 22
           script_stop: true   # Stop script after first failure
           script: |
-            git config --global url."https://${{ secrets.REPO_PAT }}:@github.com".insteadOf "https://github.com"
-            cd ~/yadli_src
-            git pull origin main
+            cd ~/yadli_src/yadli
+            git pull
             git status
             npm install --omit=dev
             npm run nx build client
