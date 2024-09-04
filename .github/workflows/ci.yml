@@ -29,6 +29,11 @@ jobs:
           environment-url: ${{ vars.APP_URL }}
           environment: production
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+            version: 9
+
       - name: Set up SSH Key and Deploy on Server
         uses: appleboy/ssh-action@v1.0.3
         env:
