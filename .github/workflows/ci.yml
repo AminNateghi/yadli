@@ -40,6 +40,9 @@ jobs:
           port: 22
           script_stop: true # Stop script after first failure
           script: |
+            export NVM_DIR=~/.nvm
+            source ~/.nvm/nvm.sh
+            npm --help
             cd ~/yadli_src/yadli/
             git pull
             git status
