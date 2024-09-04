@@ -40,6 +40,7 @@ jobs:
           key: ${{ secrets.VPS_KEY }}
           port: 22
           script_stop: true # Stop script after first failure
+          envs: DATABASE_URL
           script: |
             cd ~/yadli_src/yadli/
             export NVM_DIR=~/.nvm
