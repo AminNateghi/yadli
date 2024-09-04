@@ -40,12 +40,12 @@ jobs:
           port: 22
           script_stop: true   # Stop script after first failure
           script: |
-            cd ~/yadli_src/yadli
+            cd ~/yadli_src/yadli/
             git pull
             pnpm install
             pnpm nx reset
-            pnpm exec nx run-many -t build
-            pm2 restart api.yad.li
+            pnpm nx build client
+            pnpm nx build server
 
       - name: Update deployment Status (success)
         if: success()
