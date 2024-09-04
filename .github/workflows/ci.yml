@@ -33,19 +33,23 @@ jobs:
         uses: appleboy/ssh-action@v1.0.3
         env:
           GITHUB_TOKEN: ${{ secrets.REPO_PAT }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         with:
           host: ${{ secrets.VPS_IP }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_KEY }}
           port: 22
           script_stop: true # Stop script after first failure
-          envs: GITHUB_TOKEN, DATABASE_URL
+          env:
+            DATABASE_URL: ${{ secrets.DATABASE_URL }}
           script: |
             cd ~/yadli_src/yadli/
             export NVM_DIR=~/.nvm
-            export DATABASE_URL=$DATABASE_URL
+            export DATABASE_URL=${{ secrets.DATABASE_URL }}
+            echo $DATABASE_URL
             source ~/.nvm/nvm.sh
             git pull
             pnpm install
-            pnpm prisma migrate
+            pnpm prisma migrate dev
+            pnpm nx build client
+            pnpm nx build server
+
