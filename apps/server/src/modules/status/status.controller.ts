@@ -13,7 +13,7 @@ export class StatusController {
     const now = Date.now();
     return {
       success: true,
-      status: 'Online',
+      status: 'online',
       uptime: Number((now - this.startTime) / 1000).toFixed(0),
     };
   }

@@ -7,6 +7,7 @@ import { UsersModule } from './modules/users/users.module';
 import { FuelModule } from './modules/fuel/fuel.module';
 import { HistoryModule } from './modules/history/history.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { StatusModule } from './modules/status/status.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
       isGlobal: true,
     }),
     PrismaModule,
+    StatusModule,
     AuthModule,
     VehicleModule,
     UsersModule,
