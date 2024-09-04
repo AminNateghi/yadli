@@ -48,10 +48,6 @@ jobs:
             cd ~/yadli_src/yadli/
             git pull
             pnpm install
-            pnpm nx reset
-            pnpm nx build client
-            pnpm nx build server
-
 
       - name: Update deployment Status (success)
         if: success()

@@ -8,19 +8,28 @@
     "prisma": {
       "command": "prisma",
       "options": {
-        "cwd": "apps/prisma"
+        "cwd": "apps/prisma",
+        "define": {
+          "process.env.DATABASE_URL": "'https://yad.li/api'"
+        }
       }
     },
     "migrate": {
       "command": "prisma migrate dev",
       "options": {
-        "cwd": "apps/prisma"
+        "cwd": "apps/prisma",
+        "define": {
+          "process.env.DATABASE_URL": "'https://yad.li/api'"
+        }
       }
     },
     "generate-types": {
       "command": "prisma generate",
       "options": {
-        "cwd": "apps/prisma"
+        "cwd": "apps/prisma",
+        "define": {
+          "process.env.DATABASE_URL": "'https://yad.li/api'"
+        }
       }
     }
   }
