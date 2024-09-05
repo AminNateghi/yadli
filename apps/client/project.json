@@ -63,12 +63,7 @@
           "buildTarget": "client:build:development"
         }
       },
-      "defaultConfiguration": "development",
-      "options": {
-        "define": {
-          "process.env.API_URL": "'http://localhost:3000/api'"
-        }
-      }
+      "defaultConfiguration": "development"
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",

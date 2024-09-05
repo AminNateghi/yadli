@@ -1,16 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponseBase } from '@angular/common/http';
-import {
-  IChangePassword,
-  IRequestUserDefault,
-  IResponseBase,
-  IResponseUser,
-  IUser,
-} from '@yadli/domain';
+import { IChangePassword, IRequestUserDefault, IResponseBase, IResponseUser, IUser } from '@yadli/domain';
+import { environment } from './../../../environment/environment';
 
 @Injectable()
 export class UserService {
-  private api: string = process.env['API_URL'] + '/users';
+  private api: string = environment.apiUrl + '/users';
 
   constructor(private http: HttpClient) {}
 

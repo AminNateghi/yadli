@@ -9,8 +9,8 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  public async register(@Body() model: IUserCreate) {
-    return await this.authService.register(model);
+  public async register(@Body() payload: IUserCreate) {
+    return await this.authService.register(payload);
   }
 
   @Post('login')

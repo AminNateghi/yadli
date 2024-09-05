@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
@@ -53,16 +54,26 @@ export class SignUpComponent implements OnInit {
         mobile: this.form.controls['mobile'].value.trim(),
         password: this.form.controls['password'].value,
       })
-      .subscribe(result => {
-        if (result.success) {
-          this.notify.success(this.translocoService.translate('app.registerCompleted'));
-          this.router.navigate(['home']);
-        } else {
-          this.notify.info(result.message);
-        }
-      })
-      .add(() => {
-        this.spinner.hide();
+      .subscribe({
+        next: result => {
+          this.spinner.hide();
+          if (result.ok) {
+            this.notify.success(this.translocoService.translate('app.registerCompleted'));
+            this.router.navigate(['home']);
+          }
+        },
+        error: (err: HttpErrorResponse) => {
+          console.log(err);
+          if (err.status == 409) {
+            this.notify.info(this.translocoService.translate('app.registerDuplicate'));
+          } else {
+            this.notify.error('app.toastError');
+          }
+          this.spinner.hide();
+        },
+        complete: () => {
+          this.spinner.hide();
+        },
       });
   }
 

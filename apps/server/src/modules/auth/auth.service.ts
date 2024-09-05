@@ -1,4 +1,4 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigType } from '@nestjs/config';
 import {
@@ -30,33 +30,34 @@ export class AuthService {
   }
 
   async login(userDto: ILogin) {
-    const user = await this.usersService.findByEmail(userDto.email);
-    if (!user) {
-      throw new UnauthorizedException('User does not exists!');
-    }
+    try {
+      const user = await this.usersService.findByEmail(userDto.email);
+      if (!user) {
+        throw new UnauthorizedException('User does not exists!');
+      }
 
-    if (!userDto.password) {
-      throw new UnauthorizedException('Need password!');
-    }
+      if (!userDto.password) {
+        throw new UnauthorizedException('Need password!');
+      }
 
-    const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
-    if (!passwordIsValid) {
-      throw new UnauthorizedException('Authentication failed. Wrong password');
-    }
+      const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
+      if (!passwordIsValid) {
+        throw new UnauthorizedException('Authentication failed. Wrong password');
+      }
 
-    return await this.generateTokens(user);
+      return await this.generateTokens(user);
+    } catch (error) {
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
   async refreshTokens(refreshTokenDto: IRefreshToken) {
     try {
-      const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(
-        refreshTokenDto.refreshToken,
-        {
-          secret: this.jwtConfiguration.secret,
-          audience: this.jwtConfiguration.audience,
-          issuer: this.jwtConfiguration.issuer,
-        }
-      );
+      const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(refreshTokenDto.refreshToken, {
+        secret: this.jwtConfiguration.secret,
+        audience: this.jwtConfiguration.audience,
+        issuer: this.jwtConfiguration.issuer,
+      });
       const user = await this.usersService.findByEmail(email);
       return this.generateTokens(user);
     } catch (err) {

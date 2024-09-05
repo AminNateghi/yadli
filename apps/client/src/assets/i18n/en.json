@@ -17,6 +17,7 @@
     "userNotFound": "Email or password not found.",
     "fillAllItem": "Fill all items.",
     "registerCompleted": "Registration is complete, Please login.",
+    "registerDuplicate": "An account has already been created with this email.",
     "exitPrompt": "Are you sure to sign-out?",
     "toastDone": "Done",
     "toastUpdate": "Updated",

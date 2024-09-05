@@ -6,10 +6,11 @@ import {
   IRequestUpdateVehicleFuel,
   IResponseFormVehicleFuel,
 } from '@yadli/domain';
+import { environment } from './../../../environment/environment';
 
 @Injectable()
 export class FuelService {
-  private api: string = process.env['API_URL'] + '/fuel';
+  private api: string = environment.apiUrl + '/fuel';
 
   constructor(private http: HttpClient) {}
 

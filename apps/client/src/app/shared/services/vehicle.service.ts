@@ -1,16 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import {
-  IResponseBase,
-  IResponseUserVehicles,
-  IVehicle,
-  IVehicleUpdate,
-  IRequestVehicle,
-} from '@yadli/domain';
+import { IResponseBase, IResponseUserVehicles, IVehicle, IVehicleUpdate, IRequestVehicle } from '@yadli/domain';
+import { environment } from './../../../environment/environment';
 
 @Injectable()
 export class VehicleService {
-  private api: string = process.env['API_URL'] + '/vehicle';
+  private api: string = environment.apiUrl + '/vehicle';
 
   constructor(private http: HttpClient) {}
 

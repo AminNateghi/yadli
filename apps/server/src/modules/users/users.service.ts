@@ -76,7 +76,12 @@ export class UsersService {
     throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
   }
 
-  async create(user: IUserCreate): Promise<IResponseBase> {
+  async create(user: IUserCreate): Promise<HttpStatus> {
+    const userExist = this.checkUser(user.email);
+    if (userExist) {
+      throw new HttpException('', HttpStatus.CONFLICT);
+    }
+
     const result = await this.prisma.user.create({
       data: { ...user },
       select: {
@@ -84,7 +89,7 @@ export class UsersService {
       },
     });
 
-    return { success: Boolean(result.id) };
+    return result.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
   async update(payload: IUser, userEmail: string): Promise<IResponseBase> {

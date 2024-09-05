@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponseBase } from '@angular/common/http';
 import { ILogin, IResponseBase, IResponseToken, ITokenVerify, IUserCreate } from '@yadli/domain';
+import { environment } from './../../../environment/environment';
 
 @Injectable()
 export class AuthService {
-  private api: string = process.env['API_URL'] + '/auth';
+  private api: string = environment.apiUrl + '/auth';
 
   constructor(private http: HttpClient) {}
 
@@ -13,7 +14,7 @@ export class AuthService {
   }
 
   register(model: IUserCreate) {
-    return this.http.post<IResponseBase>(`${this.api}/register`, model);
+    return this.http.post<HttpResponseBase>(`${this.api}/register`, model);
   }
 
   verify(model: ITokenVerify) {

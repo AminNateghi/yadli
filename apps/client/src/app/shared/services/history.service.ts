@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { IRequestHistory, IResponseHistory } from '@yadli/domain';
+import { environment } from './../../../environment/environment';
 
 @Injectable()
 export class HistoryService {
-  private api: string = process.env['API_URL'] + '/history';
+  private api: string = environment.apiUrl + '/history';
 
   constructor(private http: HttpClient) {}
 
