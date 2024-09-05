@@ -1,13 +1,11 @@
-import { ConfigService, registerAs } from '@nestjs/config';
-
-const configService = new ConfigService();
+import { registerAs } from '@nestjs/config';
 
 export default registerAs('jwt', () => {
   return {
-    secret: configService.get<string>('JWT_SECRET_KEY'),
-    accessTokenTtl: parseInt(configService.get<string>('JWT_ACCESS_TOKEN_TTL') ?? '3600', 10),
-    refreshTokenTtl: parseInt(configService.get<string>('JWT_REFRESH_TOKEN_TTL') ?? '86400', 10),
-    audience: configService.get<string>('JWT_TOKEN_AUDIENCE'),
-    issuer: configService.get<string>('JWT_TOKEN_ISSUER'),
+    secret: process.env.JWT_SECRET_KEY,
+    accessTokenTtl: Number(process.env.JWT_ACCESS_TOKEN_TTL ?? 3600),
+    refreshTokenTtl: Number(process.env.JWT_REFRESH_TOKEN_TTL ?? 86400),
+    audience: process.env.JWT_TOKEN_AUDIENCE,
+    issuer: process.env.JWT_TOKEN_ISSUER,
   };
 });
