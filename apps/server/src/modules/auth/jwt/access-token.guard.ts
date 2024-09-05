@@ -1,25 +1,13 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  HttpStatus,
-  Inject,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
-import { ConfigType } from '@nestjs/config';
+import { CanActivate, ExecutionContext, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import jwtConfig from './jwt.config';
+import { JwtConfig } from './jwt.config';
 
 export const REQUEST_USER_KEY = 'user';
 export const TYPE_TOKEN_BEARER = 'Bearer';
 
 @Injectable()
 export class AccessTokenGuard implements CanActivate {
-  constructor(
-    private readonly jwtService: JwtService,
-    @Inject(jwtConfig.KEY)
-    private readonly jwtConfiguration: ConfigType<typeof jwtConfig>
-  ) {}
+  constructor(private readonly jwtService: JwtService, private jwtConfig: JwtConfig) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
@@ -29,7 +17,7 @@ export class AccessTokenGuard implements CanActivate {
     }
 
     try {
-      const payload = await this.jwtService.verifyAsync(token, this.jwtConfiguration);
+      const payload = await this.jwtService.verifyAsync(token, this.jwtConfig.values());
       request[REQUEST_USER_KEY] = payload;
     } catch (err) {
       throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, err);
