@@ -14,8 +14,8 @@ export class AuthController {
   }
 
   @Post('login')
-  public async login(@Body() model: ILogin) {
-    return await this.authService.login(model);
+  public async login(@Body() payload: ILogin) {
+    return await this.authService.login(payload);
   }
 
   @Post('refreshToken')

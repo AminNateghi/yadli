@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigType } from '@nestjs/config';
 import {
@@ -33,20 +33,27 @@ export class AuthService {
     try {
       const user = await this.usersService.findByEmail(userDto.email);
       if (!user) {
+        Logger.log('u not found:', userDto.email)
         throw new UnauthorizedException('User does not exists!');
       }
 
       if (!userDto.password) {
+        Logger.log('u no password!')
         throw new UnauthorizedException('Need password!');
       }
 
       const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
       if (!passwordIsValid) {
+        Logger.log('u incorrect password')
         throw new UnauthorizedException('Authentication failed. Wrong password');
       }
 
-      return await this.generateTokens(user);
+      const token = await this.generateTokens(user);
+      Logger.log('u token ok')
+      return token
     } catch (error) {
+      Logger.log('ERROR:')
+      Logger.error(error)
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }

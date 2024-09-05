@@ -77,10 +77,8 @@ export class UsersService {
   }
 
   async create(user: IUserCreate): Promise<HttpStatus> {
-    //do not user checkUser method this part!
-    const userExist = await this.prisma.user.findFirst({
-      where: { email: user.email },
-    });
+    const userExist = await this.findByEmail(user.email);
+
     if (userExist) {
       throw new HttpException('', HttpStatus.CONFLICT);
     }
