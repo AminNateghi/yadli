@@ -6,7 +6,7 @@ import {
   IRequestUpdateVehicleFuel,
   IResponseFormVehicleFuel,
 } from '@yadli/domain';
-import { environment } from './../../../environment/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable()
 export class FuelService {

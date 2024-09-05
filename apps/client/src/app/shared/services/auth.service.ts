@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponseBase } from '@angular/common/http';
 import { ILogin, IResponseBase, IResponseToken, ITokenVerify, IUserCreate } from '@yadli/domain';
-import { environment } from './../../../environment/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable()
 export class AuthService {

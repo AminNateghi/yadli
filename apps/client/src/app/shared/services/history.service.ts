@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { IRequestHistory, IResponseHistory } from '@yadli/domain';
-import { environment } from './../../../environment/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable()
 export class HistoryService {

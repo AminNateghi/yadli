@@ -24,13 +24,16 @@
           "apps/client/src/assets"
         ],
         "styles": ["apps/client/src/styles/styles.scss"],
-        "scripts": [],
-        "define": {
-          "process.env.API_URL": "'https://yad.li/api'"
-        }
+        "scripts": []
       },
       "configurations": {
         "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/client/src/environments/environment.ts",
+              "with": "apps/client/src/environments/environment.prod.ts"
+            }
+          ],
           "budgets": [
             {
               "type": "initial",
