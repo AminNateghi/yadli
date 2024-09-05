@@ -86,6 +86,8 @@ export class AuthService {
   }
 
   private async generateTokens(user: ILogin) {
+    Logger.log('token ttl:', this.jwtConfiguration.accessTokenTtl);
+
     const [accessToken, refreshToken] = await Promise.all([
       this.signToken<Partial<IJwtPayload>>(user.email, this.jwtConfiguration.accessTokenTtl),
       this.signToken(user.email, this.jwtConfiguration.refreshTokenTtl),
