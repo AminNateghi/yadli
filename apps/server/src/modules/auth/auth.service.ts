@@ -1,5 +1,6 @@
 import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import {
   IJwtPayload,
   ILogin,
@@ -11,11 +12,7 @@ import {
 } from '@yadli/domain';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
-import { ConfigService } from '@nestjs/config';
 import { Environment } from '../../environments/environment.interface';
-import environment from '../../environments/environment';
-// import { ConfigService } from '@nestjs/config';
-// import { environment  from '../../environments/environment';
 
 @Injectable()
 export class AuthService {
@@ -33,9 +30,6 @@ export class AuthService {
 
   async login(userDto: ILogin) {
     try {
-      Logger.log('env1: ' + this.configService.get('jwtTokenAudience'));
-      Logger.log('env2: ' + process.env.JWT_TOKEN_AUDIENCE);
-      Logger.log('env3: ' + environment().jwtTokenAudience);
       const user = await this.usersService.findByEmail(userDto.email);
       if (!user) {
         return HttpStatus.NOT_FOUND;
