@@ -12,13 +12,14 @@ import {
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { ConfigService } from '@nestjs/config';
+import { Environment } from '../../environments/environment.interface';
 // import { ConfigService } from '@nestjs/config';
 // import { environment  from '../../environments/environment';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly configService: ConfigService,
+    private readonly configService: ConfigService<Environment>,
     private readonly jwtService: JwtService,
     private readonly usersService: UsersService,
     private readonly hashingService: HashingService

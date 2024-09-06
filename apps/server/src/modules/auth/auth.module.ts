@@ -12,27 +12,20 @@ import { AccessTokenGuard } from './jwt/access-token.guard';
 // import jwtConfig from './jwt/jwt.config';
 import { UsersService } from '../users/users.service';
 import { PrismaModule } from '@yadli/prisma';
-import  environment  from '../../environments/environment';
-import { ConfigService } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import environment from '../../environments/environment';
+// import { ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule,
     PrismaModule,
-    // ConfigModule.forFeature(jwtConfig),
-    // JwtModule.registerAsync(jwtConfig.asProvider())
+    // ConfigModule.forFeature(environment),
+    // JwtModule.registerAsync(environment..asProvider())
     // JwtModule,
-    JwtModule.registerAsync({
-      useFactory: async (configService: ConfigService) => ({
-        secret: configService.get('jwtSecretKey'),
-        signOptions: {
-          expiresIn: configService.get('jwtAccessTokenTtl'),
-          audience: configService.get('jwtTokenAudience'),
-          issuer: configService.get('jwtTokenIssuer'),
-        },
-        verifyOptions: { audience: configService.get('jwtTokenAudience'), issuer: configService.get('jwtTokenIssuer') },
-      }),
-    }),
+
   ],
+  exports: [AuthService],
   providers: [
     AuthService,
     UsersService,
@@ -48,7 +41,6 @@ import { ConfigService } from '@nestjs/config';
     },
     AccessTokenGuard,
   ],
-  exports: [AuthService, JwtModule],
   controllers: [AuthController],
 })
 export class AuthModule {}
