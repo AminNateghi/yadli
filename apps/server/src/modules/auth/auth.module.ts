@@ -12,7 +12,6 @@ import { AccessTokenGuard } from './jwt/access-token.guard';
 // import jwtConfig from './jwt/jwt.config';
 import { UsersService } from '../users/users.service';
 import { PrismaModule } from '@yadli/prisma';
-import { JwtConfig } from './jwt/jwt.config';
 
 @Module({
   imports: [
@@ -20,12 +19,13 @@ import { JwtConfig } from './jwt/jwt.config';
     // ConfigModule.forFeature(jwtConfig),
     // JwtModule.registerAsync(jwtConfig.asProvider())
     // JwtModule,
+
   ],
   providers: [
     AuthService,
     UsersService,
-    JwtConfig,
     JwtService,
+
     {
       provide: HashingService,
       useClass: BcryptService,

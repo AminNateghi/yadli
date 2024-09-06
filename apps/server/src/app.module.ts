@@ -8,11 +8,12 @@ import { FuelModule } from './modules/fuel/fuel.module';
 import { HistoryModule } from './modules/history/history.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { StatusModule } from './modules/status/status.module';
+import { EnvironmentConfig } from './modules/auth/jwt/environment.config';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      // envFilePath: ['.env'],
+      load: [EnvironmentConfig],
       isGlobal: true,
     }),
     PrismaModule,
@@ -22,7 +23,7 @@ import { StatusModule } from './modules/status/status.module';
     UsersModule,
     FuelModule,
     HistoryModule,
-    DashboardModule
+    DashboardModule,
   ],
 })
 export class AppModule {}
