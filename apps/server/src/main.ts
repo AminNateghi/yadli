@@ -11,6 +11,7 @@ async function bootstrap() {
   app.enableCors({ origin: true, preflightContinue: false, methods: 'GET,HEAD,PUT,PATCH,POST,DELETE' });
   const port = configService.get('apiPort') || 3000;
   await app.listen(3000);
+  Logger.log('port env: ' + configService.get('apiPort'))
   Logger.log(`🚀 Server: http://localhost:${port}/${globalPrefix}`);
 }
 bootstrap();

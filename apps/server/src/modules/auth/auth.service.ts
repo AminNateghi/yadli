@@ -29,6 +29,10 @@ export class AuthService {
 
   async login(userDto: ILogin) {
     try {
+      const configService1 = this.configService.get('JWT_TOKEN_AUDIENCE');
+      const configService2 = this.configService.get('audience');
+      Logger.log('env: ' + configService1)
+      Logger.log('env: ' + configService2)
       const user = await this.usersService.findByEmail(userDto.email);
       if (!user) {
         return HttpStatus.NOT_FOUND;
