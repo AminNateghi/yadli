@@ -3,8 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './infrastructure/guard/auth.guard';
 import { LayoutAuthComponent } from './infrastructure/layouts/layout-auth/layout-auth.component';
 import { LayoutMainComponent } from './infrastructure/layouts/layout-main/layout-main.component';
-import { AuthService } from './shared/services/auth.service';
 import { LayoutFormComponent } from './infrastructure/layouts/layout-form/layout-form.component';
+import { AuthService } from './shared/services/auth.service';
 
 const routes: Routes = [
   {
