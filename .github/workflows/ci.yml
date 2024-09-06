@@ -48,6 +48,7 @@ jobs:
             source ~/.nvm/nvm.sh
             git pull
             pnpm install
+            pnpm nx reset
             pnpm prisma migrate dev
             pnpm nx build client
             pnpm nx build server
