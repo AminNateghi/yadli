@@ -1,17 +1,18 @@
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { ConfigService } from '@nestjs/config';
+// import { ConfigService } from '@nestjs/config';
+import { environment } from './environments/environment';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  const configService = app.get(ConfigService)
+  // const configService = app.get(ConfigService)
   const globalPrefix = 'api';
   app.setGlobalPrefix(globalPrefix);
   app.enableCors({ origin: true, preflightContinue: false, methods: 'GET,HEAD,PUT,PATCH,POST,DELETE' });
-  const port = configService.get('apiPort') || 3000;
+  const port = environment.nodeApiPort || 3000;
   await app.listen(3000);
-  Logger.log('port env: ' + configService.get('apiPort'))
+  Logger.log('port env: ' + environment.nodeApiPort)
   Logger.log(`🚀 Server: http://localhost:${port}/${globalPrefix}`);
 }
 bootstrap();
