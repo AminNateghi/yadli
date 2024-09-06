@@ -13,6 +13,7 @@ import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { ConfigService } from '@nestjs/config';
 import { Environment } from '../../environments/environment.interface';
+import environment from '../../environments/environment';
 // import { ConfigService } from '@nestjs/config';
 // import { environment  from '../../environments/environment';
 
@@ -32,10 +33,9 @@ export class AuthService {
 
   async login(userDto: ILogin) {
     try {
-      const configService1 = this.configService.get('jwtTokenAudience');
-      const configService2 = this.configService.get('jwtTokenAudience');
-      Logger.log('env: ' + configService1);
-      Logger.log('env: ' + configService2);
+      Logger.log('env1: ' + this.configService.get('jwtTokenAudience'));
+      Logger.log('env2: ' + process.env.JWT_TOKEN_AUDIENCE);
+      Logger.log('env3: ' + environment().jwtTokenAudience);
       const user = await this.usersService.findByEmail(userDto.email);
       if (!user) {
         return HttpStatus.NOT_FOUND;
