@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-// import { JwtModule } from '@nestjs/jwt';
+import { JwtModule, JwtService } from '@nestjs/jwt';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
@@ -12,15 +12,20 @@ import { AccessTokenGuard } from './jwt/access-token.guard';
 // import jwtConfig from './jwt/jwt.config';
 import { UsersService } from '../users/users.service';
 import { PrismaModule } from '@yadli/prisma';
+import { JwtConfig } from './jwt/jwt.config';
 
 @Module({
-  imports: [PrismaModule,
+  imports: [
+    PrismaModule,
     // ConfigModule.forFeature(jwtConfig),
     // JwtModule.registerAsync(jwtConfig.asProvider())
+    // JwtModule,
   ],
   providers: [
     AuthService,
     UsersService,
+    JwtConfig,
+    JwtService,
     {
       provide: HashingService,
       useClass: BcryptService,
