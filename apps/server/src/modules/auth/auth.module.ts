@@ -23,7 +23,19 @@ import environment from '../../environments/environment';
     // ConfigModule.forFeature(environment),
     // JwtModule.registerAsync(environment..asProvider())
     // JwtModule,
-
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (configService: ConfigService) => ({
+        secret: configService.get('jwtSecretKey'),
+        signOptions: {
+          expiresIn: configService.get('jwtAccessTokenTtl'),
+          audience: configService.get('jwtTokenAudience'),
+          issuer: configService.get('jwtTokenIssuer'),
+        },
+        verifyOptions: { audience: configService.get('jwtTokenAudience'), issuer: configService.get('jwtTokenIssuer') },
+      }),
+    }),
   ],
   exports: [AuthService],
   providers: [
