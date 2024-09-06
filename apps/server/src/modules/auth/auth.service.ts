@@ -11,12 +11,13 @@ import {
 } from '@yadli/domain';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
-import { ConfigService } from '@nestjs/config';
+// import { ConfigService } from '@nestjs/config';
+import { environment } from '../../environments/environment';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly configService: ConfigService,
+    // private readonly configService: ConfigService,
     private readonly jwtService: JwtService,
     private readonly usersService: UsersService,
     private readonly hashingService: HashingService
@@ -29,10 +30,10 @@ export class AuthService {
 
   async login(userDto: ILogin) {
     try {
-      const configService1 = this.configService.get('JWT_TOKEN_AUDIENCE');
-      const configService2 = this.configService.get('audience');
-      Logger.log('env: ' + configService1)
-      Logger.log('env: ' + configService2)
+      const configService1 = environment.jwtTokenAudience;
+      const configService2 = environment.jwtTokenAudience;
+      Logger.log('env: ' + configService1);
+      Logger.log('env: ' + configService2);
       const user = await this.usersService.findByEmail(userDto.email);
       if (!user) {
         return HttpStatus.NOT_FOUND;
@@ -57,9 +58,9 @@ export class AuthService {
   async refreshTokens(refreshTokenDto: IRefreshToken) {
     try {
       const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(refreshTokenDto.refreshToken, {
-        secret: this.configService.get('secret'),
-        audience: this.configService.get('audience'),
-        issuer: this.configService.get('issuer'),
+        secret: environment.jwtSecretKey,
+        audience: environment.jwtTokenAudience,
+        issuer: environment.jwtTokenIssuer,
       });
       const user = await this.usersService.findByEmail(email);
       return this.generateTokens(user);
@@ -69,7 +70,7 @@ export class AuthService {
   }
 
   async tokenVerify(model: ITokenVerify) {
-    return await this.jwtService.verifyAsync(model.token, { secret: this.configService.get('secret') }).then(
+    return await this.jwtService.verifyAsync(model.token, { secret: environment.jwtSecretKey }).then(
       result => {
         const response: IResponseBase = {
           success: true,
@@ -88,11 +89,11 @@ export class AuthService {
   }
 
   private async generateTokens(user: ILogin) {
-    Logger.log('token ttl:', this.configService.get('audience'));
+    Logger.log('token ttl:', environment.jwtTokenAudience);
 
     const [accessToken, refreshToken] = await Promise.all([
-      this.signToken<Partial<IJwtPayload>>(user.email, this.configService.get('accessTokenTtl')),
-      this.signToken(user.email, this.configService.get('refreshTokenTtl')),
+      this.signToken<Partial<IJwtPayload>>(user.email, environment.jwtAccessTokenTtl),
+      this.signToken(user.email, environment.jwtRefreshTokenTtl),
     ]);
     const response: IResponseToken = {
       accessToken,
@@ -111,9 +112,9 @@ export class AuthService {
         ...payload,
       },
       {
-        audience: this.configService.get('audience'),
-        issuer: this.configService.get('issuer'),
-        secret: this.configService.get('secret'),
+        audience: environment.jwtTokenAudience,
+        issuer: environment.jwtTokenIssuer,
+        secret: environment.jwtSecretKey,
         expiresIn,
       }
     );

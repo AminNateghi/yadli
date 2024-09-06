@@ -16,7 +16,13 @@
           "buildTarget": "server:build:development"
         },
         "production": {
-          "buildTarget": "server:build:production"
+          "buildTarget": "server:build:production",
+          "fileReplacements": [
+            {
+              "replace": "apps/server/src/environments/environment.ts",
+              "with": "apps/server/src/environments/environment.prod.ts"
+            }
+          ]
         }
       }
     }

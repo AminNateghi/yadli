@@ -12,6 +12,7 @@ import { AccessTokenGuard } from './jwt/access-token.guard';
 // import jwtConfig from './jwt/jwt.config';
 import { UsersService } from '../users/users.service';
 import { PrismaModule } from '@yadli/prisma';
+import { environment } from '../../environments/environment';
 
 @Module({
   imports: [
@@ -19,7 +20,17 @@ import { PrismaModule } from '@yadli/prisma';
     // ConfigModule.forFeature(jwtConfig),
     // JwtModule.registerAsync(jwtConfig.asProvider())
     // JwtModule,
-
+    JwtModule.registerAsync({
+      useFactory: async () => ({
+        secret: environment.jwtSecretKey,
+        signOptions: {
+          expiresIn: environment.jwtAccessTokenTtl,
+          audience: environment.jwtTokenAudience,
+          issuer: environment.jwtTokenIssuer,
+        },
+        verifyOptions: { audience: environment.jwtTokenAudience, issuer: environment.jwtTokenIssuer },
+      }),
+    }),
   ],
   providers: [
     AuthService,
@@ -36,10 +47,7 @@ import { PrismaModule } from '@yadli/prisma';
     },
     AccessTokenGuard,
   ],
-  exports: [
-    AuthService,
-    // JwtModule
-  ],
+  exports: [AuthService, JwtModule],
   controllers: [AuthController],
 })
 export class AuthModule {}
