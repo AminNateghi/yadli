@@ -1,0 +1,16 @@
+<ng-container *transloco="let t; prefix: 'withoutVehicle'">
+  <div
+    role="alert"
+    class="alert mb-3"
+  >
+    {{ t('listEmpty') }}
+    <small>{{t('subListEmpty')}}</small>
+  </div>
+
+  <button
+    class="btn btn-block btn-secondary"
+    (click)="handleAddVehicle()"
+  >
+    {{ t('addVehicle') }}
+  </button>
+</ng-container>

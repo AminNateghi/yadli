@@ -1,17 +1,6 @@
-@if(vehicles.length <= 0 ) {
-<ng-container *transloco="let t; prefix: 'vehicleList'">
-  <button
-    class="btn btn-ghost btn-sm"
-    (click)="handleAdd()"
-  >
-    {{ t('add') }}
-  </button>
-</ng-container>
-}
-
 <div class="vehicle-buttons">
   <button
-    class="btn btn-ghost btn-sm btn-name"
+    class="btn btn-ghost btn-sm"
     onclick="select_vehicle_modal.showModal()"
   >
     {{ selectedVehicleName }}

@@ -19,12 +19,9 @@ export class DashboardPageComponent implements OnInit {
   currentVehicleId = '';
 
   constructor(
-    private router: Router,
     private sharedService: SharedService,
     private translocoService: TranslocoService,
-    private dashboardService: DashboardService,
-    private vehicleService: VehicleService,
-    private userService: UserService
+    private dashboardService: DashboardService
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
@@ -39,27 +36,15 @@ export class DashboardPageComponent implements OnInit {
   getData() {
     this.isLoading = true;
 
-    this.vehicleService.list().subscribe({
-      next: result => {
-        this.vehicles = result;
-
-        // load stats after fetched user-vehicles
-        this.dashboardService.stats({ vehicleId: this.currentVehicleId }).subscribe({
-          next: result => {
-            this.stats = result;
-          },
-          complete: () => {
-            this.isLoading = false;
-          },
-          error: () => {
-            this.isLoading = false;
-          },
-        });
-      },
-    });
-  }
-
-  addVehicleClick() {
-    this.router.navigate(['vehicle', 'add']);
+    this.dashboardService
+      .stats({ vehicleId: this.currentVehicleId })
+      .subscribe({
+        next: result => {
+          this.stats = result;
+        },
+      })
+      .add(() => {
+        this.isLoading = false;
+      });
   }
 }

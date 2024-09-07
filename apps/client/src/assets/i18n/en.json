@@ -189,5 +189,10 @@
     "placeholder": "Select a date",
     "selectedDate": "Selected Date:",
     "chooseDate": "Please select a date"
+  },
+  "withoutVehicle": {
+    "listEmpty": "The car list is empty.",
+    "subListEmpty": "You need to register a car to see car statistics.",
+    "addVehicle": "Add vehicle"
   }
 }

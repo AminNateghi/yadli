@@ -7,12 +7,12 @@ import { DashboardPageComponent } from './dashboard-page.component';
 import { LoadingModule } from '../../../shared/modules/loading/loading.module';
 import { YlSliderModule } from '../../../shared/modules/yl-slider/slider.module';
 import { DashboardService } from '../../../shared/services/dashboard.service';
-import { VehicleService } from '../../../shared/services/vehicle.service';
 import { IconKmComponent } from '../../../shared/icons/icon-km.component';
 import { IconTomanComponent } from '../../../shared/icons/icon-toman.component';
 import { IconGallonComponent } from '../../../shared/icons/icon-gallon.component';
 import { IconFuelComponent } from '../../../shared/icons/icon-fuel.component';
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
+import { WithoutVehicleModule } from '../../../shared/modules/without-vehicle/without-vehicle.module';
 
 const routes: Routes = [
   {
@@ -32,11 +32,12 @@ const routes: Routes = [
     YlSliderModule,
     TranslocoModule,
     SharedPipeModule,
+    WithoutVehicleModule,
     IconKmComponent,
     IconTomanComponent,
     IconGallonComponent,
     IconFuelComponent,
   ],
-  providers: [VehicleService, DashboardService],
+  providers: [DashboardService],
 })
 export class DashboardPageModule {}

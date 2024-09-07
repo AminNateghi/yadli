@@ -1,28 +1,11 @@
 @if(isLoading){
-<app-loading></app-loading>
+<app-loading />
 }@else {
-<!-- <app-slider></app-slider> -->
 
+  <!-- <app-slider></app-slider> -->
+
+@if(currentVehicleId) {
 <ng-container *transloco="let t; prefix: 'dashboard'">
-  <div class="content-buttons">
-    @if(vehicles.length <= 0){
-    <div class="card">
-      <img
-        alt=""
-        src="/assets/images/vehicle.png"
-      />
-      <p>{{ t('listEmpty') }}</p>
-    </div>
-
-    <button
-      class="btn btn-block"
-      (click)="addVehicleClick()"
-    >
-      {{ t('addVehicle') }}
-    </button>
-    }
-  </div>
-
   <div class="flex w-full flex-col border-opacity-50">
     <div class="divider">{{ t('titleGeneral') }}</div>
     <div class="card bg-base-300 rounded-box px-5 py-2">
@@ -121,4 +104,6 @@
     </div>
   </div>
 </ng-container>
-}
+}@else {
+<app-without-vehicle />
+} }

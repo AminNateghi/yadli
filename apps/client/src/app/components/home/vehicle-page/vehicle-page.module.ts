@@ -8,6 +8,7 @@ import { IconFuelComponent } from '../../../shared/icons/icon-fuel.component';
 import { IconToolsComponent } from '../../../shared/icons/icon-tools.component';
 import { IconCostComponent } from '../../../shared/icons/icon-cost.component';
 import { UiSelectVehicleModule } from '../../../shared/modules/select-vehicle/select-vehicle.module';
+import { WithoutVehicleModule } from '../../../shared/modules/without-vehicle/without-vehicle.module';
 
 const routes: Routes = [
   {
@@ -28,6 +29,7 @@ const routes: Routes = [
     IconToolsComponent,
     IconCostComponent,
     UiSelectVehicleModule,
+    WithoutVehicleModule
   ],
 })
 export class HomeVehicleModule {}

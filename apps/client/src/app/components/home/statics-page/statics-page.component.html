@@ -1,3 +1,6 @@
+@if(currentVehicleId) {
+
+
 <ng-container *transloco="let t; prefix: 'statics'">
   <div
     role="alert"
@@ -58,3 +61,6 @@
     }
   </ul>
 </ng-container>
+} @else {
+  <app-without-vehicle />
+}
