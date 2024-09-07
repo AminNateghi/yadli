@@ -77,10 +77,14 @@ export class UsersService {
   }
 
   async create(user: IUserCreate): Promise<HttpStatus> {
-    const userExist = await this.findByEmail(user.email);
+    const userEmailExist = await this.findByEmail(user.email);
+    const userMobileExist = await this.findByMobile(user.mobile);
 
-    if (userExist) {
-      throw new HttpException('', HttpStatus.CONFLICT);
+    if (userEmailExist) {
+      throw new HttpException('message.emailConflict', HttpStatus.CONFLICT);
+    }
+    if (userMobileExist) {
+      throw new HttpException('message.mobileConflict', HttpStatus.CONFLICT);
     }
 
     const result = await this.prisma.user.create({
@@ -90,7 +94,7 @@ export class UsersService {
       },
     });
 
-    return result.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+    return result.id ?  HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
   async update(payload: IUser, userEmail: string): Promise<IResponseBase> {
@@ -162,6 +166,12 @@ export class UsersService {
   async findByEmail(email: string): Promise<ILogin> {
     return await this.prisma.user.findUnique({
       where: { email: email },
+    });
+  }
+
+  async findByMobile(mobile: string): Promise<ILogin> {
+    return await this.prisma.user.findUnique({
+      where: { mobile: mobile },
     });
   }
 

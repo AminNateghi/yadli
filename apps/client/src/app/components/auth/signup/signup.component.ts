@@ -57,15 +57,14 @@ export class SignUpComponent implements OnInit {
       .subscribe({
         next: result => {
           this.spinner.hide();
-          if (result.ok) {
+          if (result) {
             this.notify.success(this.translocoService.translate('app.registerCompleted'));
             this.router.navigate(['home']);
           }
         },
         error: (err: HttpErrorResponse) => {
-          console.log(err);
           if (err.status == 409) {
-            this.notify.info(this.translocoService.translate('app.registerDuplicate'));
+            this.notify.info(this.translocoService.translate(err.error.message));
           } else {
             this.notify.error('app.toastError');
           }

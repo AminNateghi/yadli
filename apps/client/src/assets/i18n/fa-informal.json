@@ -35,6 +35,10 @@
     "monthsAgo": "{{value}} ماه پیش",
     "yearsAgo": "{{value}} سال پیش"
   },
+  "message": {
+    "emailConflict": "این ایمیل قبلا ثبت شده!",
+    "mobileConflict": "این شماره موبایل قبلا ثبت شده!"
+  },
   "menu": {
     "account": "پروفایل",
     "signOut": "خروج از حسابم",

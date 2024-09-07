@@ -35,6 +35,10 @@
     "monthsAgo": "{{value}} months ago",
     "yearsAgo": "{{value}} years ago"
   },
+  "message": {
+    "emailConflict": "This email has already been registered",
+    "mobileConflict": "This mobile has already been registered"
+  },
   "menu": {
     "account": "Account",
     "signOut": "Sign-out",
