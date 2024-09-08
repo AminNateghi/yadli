@@ -32,7 +32,7 @@ export class StaticsPageComponent {
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
-      this.userVehicles = this.sharedService.userVehicles()
+      this.userVehicles = this.sharedService.userVehicles();
       this.initData();
     });
   }

@@ -15,7 +15,6 @@ export class DashboardPageComponent implements OnInit {
   userVehicles: IResponseUserVehicles[] = [];
   currentVehicleId = '';
 
-
   constructor(
     private sharedService: SharedService,
     private translocoService: TranslocoService,
@@ -23,7 +22,7 @@ export class DashboardPageComponent implements OnInit {
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
-      this.userVehicles  = this.sharedService.userVehicles();
+      this.userVehicles = this.sharedService.userVehicles();
       this.getData();
     });
   }
