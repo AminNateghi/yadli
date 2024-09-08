@@ -34,15 +34,16 @@ export class DashboardPageComponent implements OnInit {
   getData() {
     this.isLoading = true;
 
-    this.dashboardService
-      .stats({ vehicleId: this.currentVehicleId })
-      .subscribe({
-        next: result => {
-          this.stats = result;
-        },
-      })
-      .add(() => {
-        this.isLoading = false;
-      });
+    if (this.currentVehicleId)
+      this.dashboardService
+        .stats({ vehicleId: this.currentVehicleId })
+        .subscribe({
+          next: result => {
+            this.stats = result;
+          },
+        })
+        .add(() => {
+          this.isLoading = false;
+        });
   }
 }
