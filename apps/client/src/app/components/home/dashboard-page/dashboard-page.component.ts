@@ -45,5 +45,8 @@ export class DashboardPageComponent implements OnInit {
         .add(() => {
           this.isLoading = false;
         });
+    else {
+      this.isLoading = false;
+    }
   }
 }
