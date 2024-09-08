@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Component, Inject, Input } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { IResponseUser } from '@yadli/domain';
+import { Router } from '@angular/router';
 
 const keyTheme = 'theme';
 type ButtonType = 'icon' | 'buttonWithIcon';
@@ -32,8 +33,13 @@ export class UiSelectThemeComponent {
     { id: 'night', isDark: true },
   ];
 
-  constructor(@Inject(DOCUMENT) private document: Document, private userService: UserService) {
-    this.getUserDefaults();
+  constructor(@Inject(DOCUMENT) private document: Document, private userService: UserService, private router: Router) {
+    const url = ['/register', '/login'];
+    if (!url.includes(this.router.url)) {
+      console.log(url);
+
+      this.getUserDefaults();
+    }
   }
 
   getUserDefaults() {
@@ -56,7 +62,11 @@ export class UiSelectThemeComponent {
 
   changeTheme(theme: string) {
     this.document.documentElement.setAttribute('data-theme', theme);
-    this.userService.updateDefaults({ theme }).subscribe();
+
+    const url = ['/register', '/login'];
+    if (!url.includes(this.router.url)) {
+      this.userService.updateDefaults({ theme }).subscribe();
+    }
   }
 
   handleChangeTheme(event: any) {

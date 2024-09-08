@@ -3,6 +3,7 @@ import { Component, Inject, Input, OnInit } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { Title } from '@angular/platform-browser';
 import { UserService } from '../../services/user.service';
+import { Router } from '@angular/router';
 
 const keyLanguage = 'lang';
 type ButtonType = 'icon' | 'buttonWithIcon';
@@ -22,9 +23,13 @@ export class UiSelectLanguageComponent implements OnInit {
     @Inject(DOCUMENT) private document: Document,
     private translocoService: TranslocoService,
     private titleService: Title,
-    private userService: UserService
+    private userService: UserService,
+    private router: Router
   ) {
-    this.getUserDefaults();
+    const url = ['/register', '/login'];
+    if (!url.includes(this.router.url)) {
+      this.getUserDefaults();
+    }
   }
 
   ngOnInit(): void {
@@ -68,7 +73,10 @@ export class UiSelectLanguageComponent implements OnInit {
       this.document.documentElement.dir = 'rtl';
     }
 
-    this.userService.updateDefaults({ language: lang }).subscribe();
+    const url = ['/register', '/login'];
+    if (!url.includes(this.router.url)) {
+      this.userService.updateDefaults({ language: lang }).subscribe();
+    }
   }
 
   handleChooseLang(value: any) {
