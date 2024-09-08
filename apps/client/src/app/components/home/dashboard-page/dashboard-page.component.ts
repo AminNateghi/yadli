@@ -1,11 +1,8 @@
 import { Component, effect, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { IResponseUserVehicles, IStats } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
-import { VehicleService } from '../../../shared/services/vehicle.service';
 import { DashboardService } from '../../../shared/services/dashboard.service';
-import { UserService } from '../../../shared/services/user.service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -15,8 +12,9 @@ import { UserService } from '../../../shared/services/user.service';
 export class DashboardPageComponent implements OnInit {
   isLoading = false;
   stats: IStats | undefined;
-  vehicles: IResponseUserVehicles[] = [];
+  userVehicles: IResponseUserVehicles[] = [];
   currentVehicleId = '';
+
 
   constructor(
     private sharedService: SharedService,
@@ -25,6 +23,7 @@ export class DashboardPageComponent implements OnInit {
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
+      this.userVehicles  = this.sharedService.userVehicles();
       this.getData();
     });
   }

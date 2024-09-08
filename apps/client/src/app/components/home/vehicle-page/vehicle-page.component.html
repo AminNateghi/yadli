@@ -1,6 +1,4 @@
-@if(currentVehicleId) {
-
-
+@if(userVehicles . length > 0) {
 <ng-container *transloco="let t; prefix: 'vehicleHome'">
   <div
     role="alert"
@@ -45,5 +43,5 @@
   </div>
 </ng-container>
 } @else {
-  <app-without-vehicle />
+<app-without-vehicle />
 }

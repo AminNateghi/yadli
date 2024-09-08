@@ -4,7 +4,7 @@
 
   <!-- <app-slider></app-slider> -->
 
-@if(currentVehicleId) {
+@if(userVehicles.length > 0) {
 <ng-container *transloco="let t; prefix: 'dashboard'">
   <div class="flex w-full flex-col border-opacity-50">
     <div class="divider">{{ t('titleGeneral') }}</div>

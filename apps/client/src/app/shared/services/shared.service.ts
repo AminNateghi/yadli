@@ -10,4 +10,6 @@ export class SharedService {
     brandName: '',
     name: '',
   });
+
+  userVehicles = signal<IResponseUserVehicles[]>([]);
 }

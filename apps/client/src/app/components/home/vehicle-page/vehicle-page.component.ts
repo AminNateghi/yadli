@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
-import { VehicleService } from '../../../shared/services/vehicle.service';
+import { IResponseUserVehicles } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
@@ -15,6 +15,7 @@ import { SharedService } from '../../../shared/services/shared.service';
 export class VehiclePageComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
   fuelType: KeyValue<string, string>[] = [];
+  userVehicles: IResponseUserVehicles[] = [];
   currentVehicleId = '';
 
   constructor(
@@ -25,6 +26,7 @@ export class VehiclePageComponent {
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
+      this.userVehicles = this.sharedService.userVehicles();
     });
   }
 

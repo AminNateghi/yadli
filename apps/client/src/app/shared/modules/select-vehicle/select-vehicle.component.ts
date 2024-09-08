@@ -45,6 +45,7 @@ export class UiSelectVehicleComponent {
 
   getUserVehicles() {
     this.vehicleService.list().subscribe(result => {
+      this.shareService.userVehicles.set(result ?? [])
       this.vehicles = result ?? [];
     });
   }

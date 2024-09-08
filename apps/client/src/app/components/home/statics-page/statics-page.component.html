@@ -1,13 +1,5 @@
-@if(currentVehicleId) {
-
-
+@if(userVehicles.length > 0) {
 <ng-container *transloco="let t; prefix: 'statics'">
-  <div
-    role="alert"
-    class="alert"
-  >
-    <small>خط زمانی هزینه‌های خودرو {{ data.vehicle?.name }}</small>
-  </div>
 
   <ul class="timeline timeline-vertical timeline-compact">
     @for (item of data.histories; track $index) {
@@ -62,5 +54,5 @@
   </ul>
 </ng-container>
 } @else {
-  <app-without-vehicle />
+<app-without-vehicle />
 }
