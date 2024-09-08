@@ -1,5 +1,6 @@
 .login-page {
-  @apply flex items-center justify-center h-screen;
+  @apply flex items-center justify-center;
+  height: calc(100vh - 64px);
 
   &__content {
     @apply flex flex-col w-80 px-3 py-10;
@@ -18,5 +19,4 @@
       @apply flex flex-col gap-3 mt-6;
     }
   }
-
 }
