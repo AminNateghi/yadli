@@ -21,6 +21,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
   fuelType: KeyValue<string, string>[] = [];
   maxDate = Jalali.now().valueOf();
   lastOdometer = 0;
+  selectedDate = '';
 
   constructor(
     private formBuilder: FormBuilder,
@@ -30,8 +31,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     private activeRoute: ActivatedRoute,
     private fuelService: FuelService,
     private translocoService: TranslocoService
-  ) {
-  }
+  ) {}
 
   ngAfterViewInit(): void {
     this.initEdit();
@@ -85,6 +85,8 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
               note: result.fuel.note,
               dateTime: Jalali.timestamp(new Date(result.dateTime).getTime()).format('YYYY/MM/DD'),
             });
+
+            this.selectedDate = result.dateTime;
           }
         },
       });
@@ -103,12 +105,11 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     }
 
     const payload = { ...this.form.value };
-    const dateTime = new Date(Jalali.parse(payload.dateTime).gregorian('YYYY-MM-DD HH:mm:ss.SSS'));
     delete payload.dateTime;
 
     if (this.isEditMode) {
       this.fuelService
-        .update({ id: this.fuelId, fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime })
+        .update({ id: this.fuelId, fuel: payload, vehicleId: this.vehicleId, dateTime: new Date(this.selectedDate) })
         .subscribe({
           next: result => {
             if (result.ok) {
@@ -123,19 +124,25 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
           },
         });
     } else {
-      this.fuelService.create({ fuel: payload, vehicleId: this.vehicleId, dateTime: dateTime }).subscribe({
-        next: result => {
-          if (result.ok) {
-            this.toastService.success(this.translocoService.translate('app.toastDone'));
-            this.router.navigate(['/home/vehicles']);
-          } else {
+      this.fuelService
+        .create({ fuel: payload, vehicleId: this.vehicleId, dateTime: new Date(this.selectedDate) })
+        .subscribe({
+          next: result => {
+            if (result.ok) {
+              this.toastService.success(this.translocoService.translate('app.toastDone'));
+              this.router.navigate(['/home/vehicles']);
+            } else {
+              this.toastService.error(this.translocoService.translate('app.toastError'));
+            }
+          },
+          error: () => {
             this.toastService.error(this.translocoService.translate('app.toastError'));
-          }
-        },
-        error: () => {
-          this.toastService.error(this.translocoService.translate('app.toastError'));
-        },
-      });
+          },
+        });
     }
+  }
+
+  handleSelectedDate(value: string) {
+    this.selectedDate = value;
   }
 }

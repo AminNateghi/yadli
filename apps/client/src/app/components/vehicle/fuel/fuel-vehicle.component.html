@@ -71,7 +71,10 @@
 
     <div class="divider">{{ t('sectionOther') }}</div>
 
-    <app-ui-select-datepicker  />
+    <app-ui-select-datepicker
+      [value]="selectedDate"
+      (eventSelectedDate)="handleSelectedDate($event)"
+    />
 
     <label class="input input-bordered flex items-center gap-2">
       <label class="input-placeholder">{{ t('place') }}</label>

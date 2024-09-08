@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { Jalali } from 'jalali-ts';
 import { UserService } from '../../services/user.service';
 import { IPersianCalendarResult } from '../persian-calendar/interface/IActiveDate';
@@ -7,7 +7,7 @@ import { IPersianCalendarResult } from '../persian-calendar/interface/IActiveDat
   selector: 'app-ui-select-datepicker',
   templateUrl: './select-datepicker.component.html',
 })
-export class UiSelectDatePickerComponent {
+export class UiSelectDatePickerComponent implements OnChanges {
   @Input() value = '';
   @Output() eventSelectedDate = new EventEmitter<string>();
 
@@ -17,6 +17,11 @@ export class UiSelectDatePickerComponent {
 
   constructor(private userService: UserService) {
     this.getUserDefaults();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const v = changes['value'].currentValue;
+    if (v) this.selectedDate = new Date(v);
   }
 
   getUserDefaults() {
