@@ -28,29 +28,44 @@ export class UsersService {
     return user;
   }
 
-  async view(userEmail: string): Promise<IResponseUser> {
-    const user = await this.checkUser(userEmail);
-
+  private async userDefaultVehicle(
+    userId: string,
+    userEmail: string,
+    defaultVehicleId: string
+  ): Promise<IResponseUserVehicles> {
     let vehicle: IResponseUserVehicles;
-    if (user.defaultVehicle) {
-      vehicle = await this.prisma.vehicle.findFirst({
-        where: { id: user.defaultVehicle },
+
+    const userVehicles = await this.prisma.vehicle.findMany({
+      where: { userId: userId },
+      select: {
+        id: true,
+        name: true,
+        brandName: true,
+      },
+    });
+
+    if (defaultVehicleId) {
+      const vehicleInfo = await this.prisma.vehicle.findFirst({
+        where: { id: defaultVehicleId },
         select: {
           id: true,
           name: true,
           brandName: true,
         },
       });
+      if (vehicleInfo) {
+        vehicle = vehicleInfo;
+      } else if (userVehicles.length > 0) {
+        vehicle = {
+          id: userVehicles.at(0).id,
+          name: userVehicles.at(0).name,
+          brandName: userVehicles.at(0).brandName,
+        };
+      }
     } else {
-      const userVehicles = await this.prisma.vehicle.findMany({
-        where: { userId: user.id },
-        select: {
-          id: true,
-          name: true,
-          brandName: true,
-        },
-      });
+      // user not set default vehicle
       if (userVehicles?.length > 0) {
+        await this.updateDefaults({ vehicle: vehicle.id }, userEmail);
         vehicle = {
           id: userVehicles.at(0).id,
           name: userVehicles.at(0).name,
@@ -59,21 +74,26 @@ export class UsersService {
       }
     }
 
-    if (user) {
-      return {
-        displayName: user.displayName,
-        firstName: user.firstName,
-        lastName: user.lastName,
-        email: user.email,
-        mobile: user.mobile,
-        createdAt: user.createdAt,
-        defaultLanguage: user.defaultLanguage,
-        defaultTheme: user.defaultTheme,
-        defaultVehicle: vehicle,
-      };
-    }
+    return vehicle;
+  }
 
-    throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+  async view(userEmail: string): Promise<IResponseUser> {
+    const user = await this.checkUser(userEmail);
+    const vehicle = await this.userDefaultVehicle(user.id, user.email, user.defaultVehicle);
+
+    return {
+      displayName: user.displayName,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+      mobile: user.mobile,
+      createdAt: user.createdAt,
+      defaultLanguage: user.defaultLanguage,
+      defaultTheme: user.defaultTheme,
+      defaultVehicle: vehicle,
+    };
+
+    // throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
   }
 
   async create(user: IUserCreate): Promise<HttpStatus> {
@@ -94,7 +114,7 @@ export class UsersService {
       },
     });
 
-    return result.id ?  HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+    return result.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
   async update(payload: IUser, userEmail: string): Promise<IResponseBase> {

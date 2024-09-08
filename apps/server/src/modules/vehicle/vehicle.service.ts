@@ -1,4 +1,4 @@
-import { HttpCode, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import {
   IResponseBase,
   IResponseUserVehicles,
@@ -35,6 +35,18 @@ export class VehicleService {
         brandName: true,
       },
     });
+
+    if (!user.defaultVehicle && result.length > 0) {
+      await this.prisma.user.update({
+        where: {
+          email: userEmail,
+        },
+        data: {
+          defaultVehicle: result.at(0).id,
+        },
+        select: { email: true },
+      });
+    }
     return result ?? [];
   }
 

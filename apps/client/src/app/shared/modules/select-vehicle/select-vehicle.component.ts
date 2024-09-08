@@ -38,6 +38,7 @@ export class UiSelectVehicleComponent {
           this.selectedVehicleId = vehicle.id;
           this.selectedVehicleName = vehicle.name;
           this.changeVehicle(vehicle.id);
+          this.shareService.selectedVehicle.set(vehicle);
         }
       },
     });
@@ -45,7 +46,7 @@ export class UiSelectVehicleComponent {
 
   getUserVehicles() {
     this.vehicleService.list().subscribe(result => {
-      this.shareService.userVehicles.set(result ?? [])
+      this.shareService.userVehicles.set(result ?? []);
       this.vehicles = result ?? [];
     });
   }

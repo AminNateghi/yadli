@@ -1,12 +1,12 @@
-import { Module } from "@nestjs/common";
-import { VehicleController } from "./vehicle.controller";
-import { VehicleService } from "./vehicle.service";
-import { PrismaModule } from "@yadli/prisma";
+import { Module } from '@nestjs/common';
+import { VehicleController } from './vehicle.controller';
+import { VehicleService } from './vehicle.service';
+import { PrismaModule } from '@yadli/prisma';
 
 @Module({
   imports: [PrismaModule],
   controllers: [VehicleController],
   providers: [VehicleService],
-  exports: [VehicleService]
+  exports: [VehicleService],
 })
-export class VehicleModule { }
+export class VehicleModule {}
