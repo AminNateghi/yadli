@@ -14,6 +14,7 @@ import { FuelService } from '../../../shared/services/fuel.service';
   styleUrls: ['./fuel-vehicle.component.scss'],
 })
 export class FuelVehicleComponent implements OnInit, AfterViewInit {
+  isLoading = false;
   isEditMode = false;
   fuelId = '';
   vehicleId = '';
@@ -31,10 +32,13 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     private activeRoute: ActivatedRoute,
     private fuelService: FuelService,
     private translocoService: TranslocoService
-  ) {}
+  ) {
+    this.isLoading = true;
+  }
 
   ngAfterViewInit(): void {
     this.initEdit();
+    this.isLoading = false;
   }
 
   ngOnInit(): void {

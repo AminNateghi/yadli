@@ -1,3 +1,6 @@
+@if(isLoading){
+<app-loading />
+}@else {
 <ng-container *transloco="let t; prefix: 'vehicleFuel'">
   <div
     role="alert"
@@ -102,3 +105,4 @@
     </ng-container>
   </form>
 </ng-container>
+}

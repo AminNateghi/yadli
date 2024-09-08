@@ -9,6 +9,7 @@ import { FuelService } from '../../../shared/services/fuel.service';
 import { PersianCalendarModule } from '../../../shared/modules/persian-calendar/persian-calendar.module';
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 import { UiSelectDatePickerModule } from '../../../shared/modules/select-datepicker/select-datepicker.module';
+import { LoadingModule } from "../../../shared/modules/loading/loading.module";
 
 const routes: Routes = [
   {
@@ -27,8 +28,9 @@ const routes: Routes = [
     TranslocoModule,
     PersianCalendarModule,
     SharedPipeModule,
-    UiSelectDatePickerModule
-  ],
+    UiSelectDatePickerModule,
+    LoadingModule
+],
   providers: [VehicleService, FuelService],
 })
 export class FuelVehicleModule {}

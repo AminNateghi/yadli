@@ -28,7 +28,7 @@ export class StaticsPageComponent {
     private userService: UserService,
     private historyService: HistoryService,
     private sharedService: SharedService,
-    private translocoService: TranslocoService
+    private translocoService: TranslocoService,
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
