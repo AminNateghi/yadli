@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { TranslocoModule } from '@jsverse/transloco';
 import { ListVehicleComponent } from './list-vehicle.component';
 import { VehicleService } from '../../../shared/services/vehicle.service';
+import { IconEditComponent } from "../../../shared/icons/icon-edit.component";
 
 const routes: Routes = [
   {
@@ -20,6 +21,7 @@ const routes: Routes = [
     CommonModule,
     RouterModule.forChild(routes),
     TranslocoModule,
+    IconEditComponent
 ],
   providers: [
     VehicleService

@@ -5,6 +5,7 @@
   >
     {{ t('add') }}
   </button>
+  @if(vehicles.length > 0){
   <ul class="menu bg-base-200 rounded-box">
     <li class="menu-title flex flex-row justify-between">{{ t('list') }}</li>
     @for (item of vehicles; track $index) {
@@ -14,9 +15,11 @@
         (click)="handleEdit(item.id)"
       >
         {{ item.name }}
-        <small>{{ item.brandName }}</small>
+        <small class="flex-1">{{ item.brandName }}</small>
+        <app-icon-edit />
       </span>
     </li>
     }
   </ul>
+  }
 </ng-container>
