@@ -13,6 +13,7 @@
     "select": "Select",
     "submit": "Submit",
     "close": "Close",
+    "delete": "Delete",
     "pleaseWait": "Please wait...",
     "userNotFound": "Email or password not found.",
     "fillAllItem": "Fill all items.",
@@ -102,7 +103,9 @@
     "licenseNo": "License No:",
     "vin": "VIN:",
     "note": "Note:",
-    "pageNote": "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank."
+    "pageNote": "Enter the vehicle details. From the following, only the name option is mandatory, you can leave the rest blank.",
+    "deletePrompt": "Are you sure about removing the car?",
+    "deleteSubPrompt": "By deleting the car, all the fuels and services registered for it will also be deleted. It will not be possible to return them."
   },
   "vehicleList": {
     "navbarTitle": "Vehicles",

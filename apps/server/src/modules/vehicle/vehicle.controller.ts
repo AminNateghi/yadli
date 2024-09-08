@@ -1,4 +1,17 @@
-import { Body, Controller, Get, Param, Patch, Post, Query, Request } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Logger,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Request,
+} from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
 import { IVehicle, IVehicleUpdate, IRequestVehicle } from '@yadli/domain';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
@@ -26,5 +39,10 @@ export class VehicleController {
   @Get('view')
   view(@Request() req, @Query() payload: IRequestVehicle) {
     return this.vehicleService.findById(payload, req.user.sub);
+  }
+
+  @Delete('delete')
+  delete(@Request() req, @Query() payload: IRequestVehicle) {
+    return this.vehicleService.delete(payload, req.user.sub);
   }
 }

@@ -21,6 +21,12 @@ export class VehicleService {
     return this.http.patch<IResponseBase>(`${this.api}/update`, model);
   }
 
+  delete(payload: IRequestVehicle) {
+    let params = new HttpParams();
+    params = params.append('id', payload.id);
+    return this.http.delete<IResponseBase>(`${this.api}/delete`, { params });
+  }
+
   view(payload: IRequestVehicle) {
     let params = new HttpParams();
     params = params.append('id', payload.id);

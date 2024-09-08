@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpCode, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import {
   IResponseBase,
   IResponseUserVehicles,
@@ -97,5 +97,15 @@ export class VehicleService {
     } else {
       return { success: false, message: 'current user not permission to update!' };
     }
+  }
+
+  async delete(payload: IRequestVehicle, userEmail: string): Promise<HttpStatus> {
+    await this.checkUser(userEmail);
+
+    const result = await this.prisma.vehicle.delete({
+      where: { id: payload.id },
+    });
+
+    return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 }

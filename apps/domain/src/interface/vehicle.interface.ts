@@ -45,3 +45,4 @@ export interface IResponseUserVehicles {
 export interface IResponseVehicle extends IVehicle {
   id: string;
 }
+

@@ -115,4 +115,13 @@ export class FormVehicleComponent implements OnInit {
       });
     }
   }
+
+  deleteClick() {
+    this.vehicleService.delete({ id: this.vehicleId }).subscribe({
+      next: result => {
+        this.toastService.success(this.translocoService.translate('app.toastDone'));
+        this.router.navigate(['/vehicle/list']);
+      },
+    });
+  }
 }

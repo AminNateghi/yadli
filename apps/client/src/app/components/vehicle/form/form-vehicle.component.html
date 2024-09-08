@@ -117,6 +117,42 @@
       >
         {{ t('save') }}
       </button>
+      @if(isEditMode){
+      <button
+        class="btn"
+        onclick="modal_delete_vehicle.showModal()"
+      >
+        {{ t('delete') }}
+      </button>
+      }
     </ng-container>
   </form>
+
+  <dialog
+    id="modal_delete_vehicle"
+    class="modal"
+  >
+    <div class="modal-box">
+      <p>{{ t('deletePrompt') }}</p>
+      <small>{{ t('deleteSubPrompt') }}</small>
+      <div class="modal-action">
+        <ng-container *transloco="let t; prefix: 'app'">
+          <form
+            method="dialog"
+            class="flex gap-2"
+          >
+            <button
+              class="btn btn-secondary"
+              (click)="deleteClick()"
+            >
+              {{ t('yes') }}
+            </button>
+            <button class="btn">
+              {{ t('no') }}
+            </button>
+          </form>
+        </ng-container>
+      </div>
+    </div>
+  </dialog>
 </ng-container>
