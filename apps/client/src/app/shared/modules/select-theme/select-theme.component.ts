@@ -36,8 +36,6 @@ export class UiSelectThemeComponent {
   constructor(@Inject(DOCUMENT) private document: Document, private userService: UserService, private router: Router) {
     const url = ['/register', '/login'];
     if (!url.includes(this.router.url)) {
-      console.log(url);
-
       this.getUserDefaults();
     }
   }
