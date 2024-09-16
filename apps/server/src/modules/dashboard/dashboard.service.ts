@@ -83,7 +83,7 @@ export class DashboardService {
       });
 
       totalFuelFill = length;
-      fuelAverage = Number((fuelAverage / length).toFixed(1));
+      fuelAverage = Number(((fuelAverage * 100) / totalDistance).toFixed(1));
       fuelCostAverageDay = Number((fuelCostAverageDay / length).toFixed(1));
       fuelCostAverageMonth = Number((fuelCostAverageMonth / 30).toFixed(1));
       totalDistance = distance._max.odometer - distance._min.odometer;
