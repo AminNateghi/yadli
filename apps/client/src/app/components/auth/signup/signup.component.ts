@@ -50,7 +50,7 @@ export class SignUpComponent implements OnInit {
         firstName: this.form.controls['firstName'].value.trim(),
         lastName: this.form.controls['lastName'].value.trim(),
         displayName: this.form.controls['firstName'].value.trim() + ' ' + this.form.controls['lastName'].value.trim(),
-        email: this.form.controls['email'].value.trim(),
+        email: String(this.form.controls['email'].value).toLowerCase().trim(),
         mobile: this.form.controls['mobile'].value.trim(),
         password: this.form.controls['password'].value,
       })

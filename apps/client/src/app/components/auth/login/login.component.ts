@@ -40,9 +40,10 @@ export class LoginComponent implements OnInit {
     }
 
     this.spinner.show();
+
     this.authService
       .login({
-        email: this.form.controls['userName'].value.trim(),
+        email:  String(this.form.controls['userName'].value).toLowerCase().trim(),
         password: this.form.controls['password'].value,
       })
       .subscribe({
