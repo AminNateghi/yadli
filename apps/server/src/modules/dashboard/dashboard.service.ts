@@ -83,12 +83,12 @@ export class DashboardService {
       });
 
       totalFuelFill = length;
-      fuelAverage = Number(((fuelAverage * 100) / totalDistance).toFixed(1));
+      totalDistance = distance._max.odometer - distance._min.odometer;
+      fuelAverage = Number(((totalFillQuality / totalDistance) * 100).toFixed(1));
       fuelCostAverageDay = Number((fuelCostAverageDay / length).toFixed(1));
       fuelCostAverageMonth = Number((fuelCostAverageMonth / 30).toFixed(1));
-      totalDistance = distance._max.odometer - distance._min.odometer;
       totalCostKm = Math.floor(totalCost / totalDistance);
-      fuelCostAverageKm = Number((fuelAverage / totalDistance).toFixed(1));
+      fuelCostAverageKm = Number((totalDistance / totalCost).toFixed(1));
       lastFuelCost = data.at(0).fuel.totalCost;
       lastFuelQuality = data.at(0).fuel.liters;
 

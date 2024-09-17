@@ -7,12 +7,12 @@ import { TranslocoService } from '@jsverse/transloco';
 export class PersianNumberPipe implements PipeTransform {
   constructor(private translocoService: TranslocoService) {}
 
-  transform(value: number | string, separator?: boolean): string {
+  transform(value: number | string, separator?: boolean, decimal?: boolean): string {
     if (!value) {
       return '';
     }
 
-    let result = value.toString();
+    let result = decimal ? value.toString() : Math.floor(Number(value)).toString();
     if (separator) result = result.replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
     if (this.translocoService.getActiveLang() != 'en') result = PersianNumber(result.toString());
 

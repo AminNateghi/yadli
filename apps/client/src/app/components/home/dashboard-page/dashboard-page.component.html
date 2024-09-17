@@ -58,21 +58,21 @@
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelAverage') }}</span>
         <span class="flex flex-row">
-          {{ stats?.fuelAverage! | PersianNumber : true }}
+          {{ stats?.fuelAverage! | PersianNumber : true : true }}
           <app-icon-gallon class="pr-2" />
         </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelCostAverageDay') }}</span>
         <span class="flex flex-row">
-          {{ stats?.fuelCostAverageDay! | PersianNumber : true }}
+          {{ stats?.fuelCostAverageDay! | PersianNumber : true : false }}
           <app-icon-toman class="pr-2" />
         </span>
       </div>
       <div class="flex flex-row items-center justify-between w-full">
         <span>{{ t('fuelCostAverageMonth') }}</span>
         <span class="flex flex-row">
-          {{ stats?.fuelCostAverageMonth! | PersianNumber : true }}
+          {{ stats?.fuelCostAverageMonth! | PersianNumber : true : false }}
           <app-icon-toman class="pr-2" />
         </span>
       </div>
