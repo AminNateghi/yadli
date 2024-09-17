@@ -57,12 +57,12 @@ export class FormVehicleComponent implements OnInit {
       note: new FormControl(),
     });
 
-    this.fuelType.push({ key: 'Other', value: this.translocoService.translate('app.fuelType-other') });
     this.fuelType.push({ key: 'Petrol', value: this.translocoService.translate('app.fuelType-petrol') });
     this.fuelType.push({ key: 'Electric', value: this.translocoService.translate('app.fuelType-electric') });
     this.fuelType.push({ key: 'Diesel', value: this.translocoService.translate('app.fuelType-diesel') });
     this.fuelType.push({ key: 'Gaseous', value: this.translocoService.translate('app.fuelType-gaseous') });
     this.fuelType.push({ key: 'Hybrid', value: this.translocoService.translate('app.fuelType-hybrid') });
+    this.fuelType.push({ key: 'Other', value: this.translocoService.translate('app.fuelType-other') });
   }
 
   initEdit() {
