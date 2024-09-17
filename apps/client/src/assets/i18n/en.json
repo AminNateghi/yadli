@@ -133,7 +133,9 @@
     "date": "Date:",
     "lastOdometer": "Last odometer: ",
     "datePlaceholder": "",
-    "messageOdometer": "The entered odometer is smaller than the previous one!"
+    "messageOdometer": "The entered odometer is smaller than the previous one!",
+    "deletePrompt": "Are you sure about removing the car?",
+    "deleteSubPrompt": "By deleting the car, all the fuels and services registered for it will also be deleted. It will not be possible to return them."
   },
   "profile": {
     "navbarTitle": "Account",

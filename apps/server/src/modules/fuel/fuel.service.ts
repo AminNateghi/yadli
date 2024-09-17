@@ -1,6 +1,7 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
+  IHistory,
   IRequestById,
   IRequestFormVehicleFuel,
   IRequestUpdateVehicleFuel,
@@ -110,6 +111,28 @@ export class FuelService {
     } catch (error) {
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }
+  }
+
+  async delete(payload: IRequestById, userEmail: string): Promise<HttpStatus> {
+    await this.checkUser(userEmail);
+
+    // const fuel = await this.prisma.historyFuel.findFirst({
+    //   where: { id: payload.id },
+    // });
+    // let result;
+    // if (fuel) {
+    //   result = await this.prisma.history.delete({
+    //     where: { id: fuel.historyId },
+    //   });
+    // } else {
+    //   return HttpStatus.NOT_FOUND;
+    // }
+
+    const result = await this.prisma.history.delete({
+      where: { id: payload.id },
+    });
+
+    return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
   async lastOdometer(userEmail: string): Promise<number> {

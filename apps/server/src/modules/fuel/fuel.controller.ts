@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, Post, Query, Request } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post, Query, Request } from '@nestjs/common';
 import { FuelService } from './fuel.service';
 import { IRequestById, IRequestFormVehicleFuel, IRequestUpdateVehicleFuel } from '@yadli/domain';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
@@ -21,6 +21,11 @@ export class FuelController {
   @Get('view')
   view(@Request() req, @Query() payload: IRequestById) {
     return this.fuelService.findById(payload, req.user.sub);
+  }
+
+  @Delete('delete')
+  delete(@Request() req, @Query() payload: IRequestById) {
+    return this.fuelService.delete(payload, req.user.sub);
   }
 
   @Get('lastOdometer')

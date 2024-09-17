@@ -154,6 +154,21 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     }
   }
 
+  deleteClick() {
+    this.isLoadingSave = true;
+    this.fuelService
+      .delete({ id: this.fuelId })
+      .subscribe({
+        next: () => {
+          this.toastService.success(this.translocoService.translate('app.toastDone'));
+          this.router.navigate(['/home/timeline']);
+        },
+      })
+      .add(() => {
+        this.isLoadingSave = false;
+      });
+  }
+
   handleSelectedDate(value: string) {
     this.selectedDate = value;
   }

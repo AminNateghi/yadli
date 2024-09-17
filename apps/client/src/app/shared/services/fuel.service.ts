@@ -22,6 +22,12 @@ export class FuelService {
     return this.http.patch<HttpResponseBase>(`${this.api}/update`, payload, { observe: 'response' });
   }
 
+  delete(payload: IRequestById) {
+    let params = new HttpParams();
+    params = params.append('id', payload.id);
+    return this.http.delete<HttpResponseBase>(`${this.api}/delete`, { params });
+  }
+
   view(payload: IRequestById) {
     let params = new HttpParams();
     params = params.append('id', payload.id);
