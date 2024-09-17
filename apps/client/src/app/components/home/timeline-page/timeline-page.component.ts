@@ -8,11 +8,11 @@ import { UserService } from '../../../shared/services/user.service';
 import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
-  selector: 'app-statics-page',
-  templateUrl: './statics-page.component.html',
-  styleUrls: ['./statics-page.component.scss'],
+  selector: 'app-timeline-page',
+  templateUrl: './timeline-page.component.html',
+  styleUrls: ['./timeline-page.component.scss'],
 })
-export class StaticsPageComponent {
+export class TimelinePageComponent {
   form: UntypedFormGroup = new UntypedFormGroup({});
   userVehicles: IResponseUserVehicles[] = [];
   currentVehicleId = '';

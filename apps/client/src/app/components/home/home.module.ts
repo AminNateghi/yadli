@@ -12,8 +12,8 @@ const routes: Routes = [
     loadChildren: () => import('./vehicle-page/vehicle-page.module').then(m => m.HomeVehicleModule),
   },
   {
-    path: 'statics',
-    loadChildren: () => import('./statics-page/statics-page.module').then(m => m.StaticsPageModule),
+    path: 'timeline',
+    loadChildren: () => import('./timeline-page/timeline-page.module').then(m => m.TimelinePageModule),
   },
   {
     path: 'ui',

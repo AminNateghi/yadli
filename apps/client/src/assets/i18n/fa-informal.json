@@ -164,7 +164,7 @@
   "navbar": {
     "dashboard": "داشبورد",
     "add": "ماشین",
-    "statics": "آمار"
+    "timeline": "آمار"
   },
   "dashboard": {
     "titleGeneral": "آمار کلی",
@@ -183,7 +183,7 @@
     "lastFuelCost": "هزینه آخرین بزنین",
     "lastFuelQuality": "مقدار آخرین بنزین"
   },
-  "statics": {
+  "timeline": {
     "emptyList": "هیچ چیزی ثبت نکردی!",
     "joinTime": "{{value}} عضوی از یادلی شدی."
   },

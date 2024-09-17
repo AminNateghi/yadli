@@ -164,7 +164,7 @@
   "navbar": {
     "dashboard": "پیشخان",
     "add": "خودرو",
-    "statics": "آمار"
+    "timeline": "آمار"
   },
   "dashboard": {
     "titleGeneral": "آمار کل",
@@ -183,7 +183,7 @@
     "lastFuelCost": "هزینه آخرین بزنین",
     "lastFuelQuality": "مقدار آخرین بنزین"
   },
-  "statics": {
+  "timeline": {
     "emptyList": "هیچ موردی ثبت نکرده‌اید!",
     "joinTime": "{{value}} در برنامه ثبت نام کردید."
   },

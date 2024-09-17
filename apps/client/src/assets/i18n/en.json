@@ -164,7 +164,7 @@
   "navbar": {
     "dashboard": "Dashboard",
     "add": "Add",
-    "statics": "Statics"
+    "timeline": "Statics"
   },
   "dashboard": {
     "titleGeneral": "Total Stats",
@@ -183,7 +183,7 @@
     "lastFuelCost": "Last Fuel Cost",
     "lastFuelQuality": "Last Fuel Quality"
   },
-  "statics": {
+  "timeline": {
     "emptyList": "Empty list",
     "joinTime": "{{value}} you became a member."
   },

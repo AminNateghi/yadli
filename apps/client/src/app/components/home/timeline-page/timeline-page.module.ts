@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoModule } from '@jsverse/transloco';
-import { StaticsPageComponent } from './statics-page.component';
+import { TimelinePageComponent } from './timeline-page.component';
 import { IconFuelComponent } from '../../../shared/icons/icon-fuel.component';
 import { HistoryService } from '../../../shared/services/history.service';
 import { UserService } from '../../../shared/services/user.service';
@@ -20,12 +20,12 @@ import { WithoutVehicleModule } from '../../../shared/modules/without-vehicle/wi
 const routes: Routes = [
   {
     path: '',
-    component: StaticsPageComponent,
+    component: TimelinePageComponent,
   },
 ];
 
 @NgModule({
-  declarations: [StaticsPageComponent],
+  declarations: [TimelinePageComponent],
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
@@ -45,4 +45,4 @@ const routes: Routes = [
   ],
   providers: [UserService, HistoryService],
 })
-export class StaticsPageModule {}
+export class TimelinePageModule {}
