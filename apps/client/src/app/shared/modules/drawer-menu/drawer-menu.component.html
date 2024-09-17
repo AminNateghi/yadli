@@ -40,8 +40,18 @@
           </button>
         </li>
         <div class="divider"></div>
-        <li><app-ui-select-theme type="buttonWithIcon" /></li>
-        <li><app-ui-select-language type="buttonWithIcon" /></li>
+        <li>
+          <button onclick="theme_modal.showModal()">
+            <app-icon-sun />
+            {{ t('theme') }}
+          </button>
+        </li>
+        <li>
+          <button onclick="lang_modal.showModal()">
+            <app-icon-language />
+            {{ t('language') }}
+          </button>
+        </li>
         <div class="divider"></div>
         <li>
           <button onclick="modal_confirm_sign_out.showModal()">
@@ -78,3 +88,6 @@
     </div>
   </dialog>
 </ng-container>
+
+<app-ui-select-theme />
+<app-ui-select-language />

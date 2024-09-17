@@ -10,6 +10,8 @@ import { IconCloseComponent } from '../../icons/icon-close.component';
 import { UiSelectThemeModule } from '../select-theme/theme-controller.module';
 import { UiSelectLanguageModule } from '../select-language/select-language.module';
 import { IconVehicleComponent } from "../../icons/icon-vehicle.component";
+import { IconLanguageComponent } from "../../icons/icon-language.component";
+import { IconSunComponent } from "../../icons/icon-sun.component";
 
 @NgModule({
   declarations: [DrawerMenuComponent],
@@ -22,7 +24,9 @@ import { IconVehicleComponent } from "../../icons/icon-vehicle.component";
     IconCloseComponent,
     UiSelectThemeModule,
     UiSelectLanguageModule,
-    IconVehicleComponent
+    IconVehicleComponent,
+    IconLanguageComponent,
+    IconSunComponent
 ],
   exports: [DrawerMenuComponent],
   providers: [UserService],

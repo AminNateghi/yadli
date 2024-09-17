@@ -1,18 +1,18 @@
-<ng-container *transloco="let t; prefix: 'menu'">
+<!-- <ng-container *transloco="let t; prefix: 'menu'">
   @if (type === 'icon') {
-  <label onclick="lang_modal.showModal()">
+  <button onclick="lang_modal.showModal()">
     <app-icon-language />
-  </label>
+  </button>
   } @else {
-  <label
+  <button
     onclick="lang_modal.showModal()"
-    class="grid gap-2 grid-flow-col content-start items-center"
+    class="grid gap-2 grid-flow-col content-start items-center w-full"
   >
     <app-icon-language />
     {{ t('language') }}
-  </label>
+  </button>
   }
-</ng-container>
+</ng-container> -->
 
 <ng-container *transloco="let t; prefix: 'app'">
   <dialog
