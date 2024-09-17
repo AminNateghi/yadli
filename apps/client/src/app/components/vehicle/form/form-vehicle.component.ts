@@ -15,6 +15,7 @@ import { VehicleService } from '../../../shared/services/vehicle.service';
 })
 export class FormVehicleComponent implements OnInit {
   isEditMode = false;
+  isLoadingSave = false;
   vehicleId = '';
   form: FormGroup = new FormGroup({});
   fuelType: KeyValue<string, string>[] = [];
@@ -90,38 +91,56 @@ export class FormVehicleComponent implements OnInit {
       return;
     }
 
+    this.isLoadingSave = true;
+
     if (this.isEditMode) {
       const payload: IVehicleUpdate = { ...this.form.value, id: this.vehicleId };
-      this.vehicleService.update(payload).subscribe(result => {
-        if (result) {
-          if (result.success) {
-            this.toastService.success(this.translocoService.translate('app.toastUpdate'));
-            this.router.navigate(['/home/vehicles']);
-          } else {
-            this.toastService.success(this.translocoService.translate('app.toastError'));
+      this.vehicleService
+        .update(payload)
+        .subscribe(result => {
+          if (result) {
+            if (result.success) {
+              this.toastService.success(this.translocoService.translate('app.toastUpdate'));
+              this.router.navigate(['/home/vehicles']);
+            } else {
+              this.toastService.success(this.translocoService.translate('app.toastError'));
+            }
           }
-        }
-      });
+        })
+        .add(() => {
+          this.isLoadingSave = false;
+        });
     } else {
-      this.vehicleService.create(this.form.value).subscribe(result => {
-        if (result) {
-          if (result.success) {
-            this.toastService.success(this.translocoService.translate('app.toastDone'));
-            this.router.navigate(['/home/vehicles']);
-          } else {
-            this.toastService.success(this.translocoService.translate('app.toastError'));
+      this.vehicleService
+        .create(this.form.value)
+        .subscribe(result => {
+          if (result) {
+            if (result.success) {
+              this.toastService.success(this.translocoService.translate('app.toastDone'));
+              this.router.navigate(['/vehicle/list']);
+            } else {
+              this.toastService.success(this.translocoService.translate('app.toastError'));
+            }
           }
-        }
-      });
+        })
+        .add(() => {
+          this.isLoadingSave = false;
+        });
     }
   }
 
   deleteClick() {
-    this.vehicleService.delete({ id: this.vehicleId }).subscribe({
-      next: result => {
-        this.toastService.success(this.translocoService.translate('app.toastDone'));
-        this.router.navigate(['/vehicle/list']);
-      },
-    });
+    this.isLoadingSave = true;
+    this.vehicleService
+      .delete({ id: this.vehicleId })
+      .subscribe({
+        next: () => {
+          this.toastService.success(this.translocoService.translate('app.toastDone'));
+          this.router.navigate(['/vehicle/list']);
+        },
+      })
+      .add(() => {
+        this.isLoadingSave = false;
+      });
   }
 }

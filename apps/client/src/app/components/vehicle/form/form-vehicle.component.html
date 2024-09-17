@@ -114,15 +114,25 @@
       <button
         class="btn btn-primary"
         (click)="saveClick()"
+        [disabled]="isLoadingSave"
       >
+        @if(isLoadingSave){
+        <span class="loading loading-spinner loading-md"></span>
+        }@else {
         {{ t('save') }}
+        }
       </button>
       @if(isEditMode){
       <button
         class="btn"
         onclick="modal_delete_vehicle.showModal()"
+        [disabled]="isLoadingSave"
       >
+        @if(isLoadingSave){
+        <span class="loading loading-spinner loading-md"></span>
+        }@else {
         {{ t('delete') }}
+        }
       </button>
       }
     </ng-container>
