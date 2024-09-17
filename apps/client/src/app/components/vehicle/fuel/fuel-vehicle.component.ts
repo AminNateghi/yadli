@@ -15,6 +15,7 @@ import { FuelService } from '../../../shared/services/fuel.service';
 })
 export class FuelVehicleComponent implements OnInit, AfterViewInit {
   isLoading = false;
+  isLoadingSave = false;
   isEditMode = false;
   fuelId = '';
   vehicleId = '';
@@ -108,6 +109,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    this.isLoadingSave = true;
     const payload = { ...this.form.value };
     delete payload.dateTime;
 
@@ -126,6 +128,9 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
           error: () => {
             this.toastService.error(this.translocoService.translate('app.toastError'));
           },
+        })
+        .add(() => {
+          this.isLoadingSave = false;
         });
     } else {
       this.fuelService
@@ -142,6 +147,9 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
           error: () => {
             this.toastService.error(this.translocoService.translate('app.toastError'));
           },
+        })
+        .add(() => {
+          this.isLoadingSave = false;
         });
     }
   }

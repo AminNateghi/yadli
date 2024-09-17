@@ -99,8 +99,13 @@
       <button
         class="btn btn-primary"
         (click)="saveClick()"
+        [disabled]="isLoadingSave"
       >
+        @if(isLoadingSave) {
+        <span class="loading loading-spinner loading-md"></span>
+        }@else {
         {{ t('save') }}
+        }
       </button>
     </ng-container>
   </form>
