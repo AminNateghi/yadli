@@ -43,15 +43,16 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.sharedService.toolbarTitle.set(
-      this.translocoService.translate(
-        this.isEditMode ? 'vehicleFuel.navbarTitleUpdate' : 'vehicleFuel.navbarTitleUpdate'
-      )
-    );
-
     this.fuelId = this.activeRoute.snapshot.queryParams['id'];
     this.vehicleId = this.activeRoute.snapshot.queryParams['vehicleId'];
     this.isEditMode = Boolean(this.fuelId);
+
+    this.sharedService.toolbarTitle.set(
+      this.translocoService.translate(
+        this.isEditMode ? 'vehicleFuel.navbarTitleUpdate' : 'vehicleFuel.navbarTitleCreate'
+      )
+    );
+
 
     this.initFields();
   }
