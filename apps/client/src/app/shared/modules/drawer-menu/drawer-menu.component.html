@@ -20,7 +20,19 @@
         class="drawer-overlay"
       ></label>
       <ul class="menu bg-base-200 text-base-content min-h-full w-80 p-4">
-        <li style="display: flex; flex-direction: row; justify-content: flex-end">
+        <li
+          style="display: flex; flex-direction: row; margin-bottom: 1rem"
+          [style.justify-content]="isHomePage ? 'flex-end' : 'space-between'"
+        >
+          @if(!isHomePage){
+          <button
+            (click)="handleHomePage()"
+            class="flex-1"
+          >
+            <app-icon-home />
+            {{ t('homePage') }}
+          </button>
+          }
           <label for="drawer_menu">
             <app-icon-close />
           </label>

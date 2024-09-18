@@ -12,6 +12,7 @@ import { UiSelectLanguageModule } from '../select-language/select-language.modul
 import { IconVehicleComponent } from "../../icons/icon-vehicle.component";
 import { IconLanguageComponent } from "../../icons/icon-language.component";
 import { IconSunComponent } from "../../icons/icon-sun.component";
+import { IconHomeComponent } from "../../icons/icon-home.component";
 
 @NgModule({
   declarations: [DrawerMenuComponent],
@@ -26,7 +27,8 @@ import { IconSunComponent } from "../../icons/icon-sun.component";
     UiSelectLanguageModule,
     IconVehicleComponent,
     IconLanguageComponent,
-    IconSunComponent
+    IconSunComponent,
+    IconHomeComponent
 ],
   exports: [DrawerMenuComponent],
   providers: [UserService],

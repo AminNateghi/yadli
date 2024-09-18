@@ -41,6 +41,7 @@
     "mobileConflict": "This mobile has already been registered"
   },
   "menu": {
+    "homePage": "Home Page",
     "account": "Account",
     "signOut": "Sign-out",
     "theme": "Theme",

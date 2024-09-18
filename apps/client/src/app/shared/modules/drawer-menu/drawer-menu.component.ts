@@ -7,7 +7,12 @@ import { Router } from '@angular/router';
   styleUrls: ['./drawer-menu.component.scss'],
 })
 export class DrawerMenuComponent {
-  constructor(private router: Router) {}
+  isHomePage = false;
+
+  constructor(private router: Router) {
+    const page = this.router.url;
+    this.isHomePage = page.includes('/home');
+  }
 
   handleSignOut() {
     localStorage.removeItem('token');
@@ -20,5 +25,9 @@ export class DrawerMenuComponent {
 
   handleVehicles() {
     this.router.navigate(['vehicle/list']);
+  }
+
+  handleHomePage() {
+    this.router.navigate(['home']);
   }
 }
