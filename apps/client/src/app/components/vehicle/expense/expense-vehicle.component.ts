@@ -123,14 +123,13 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
 
     this.isLoadingSave = true;
     const payload: Form = { ...this.form.value };
-    // delete payload.dateTime;
 
     if (this.isEditMode) {
       this.expenseService
         .update({
           id: this.expenseId,
           expense: {
-            type: 'Rental',
+            type: payload.expenseType,
           },
           vehicleId: this.vehicleId,
           dateTime: new Date(this.selectedDate),
@@ -159,7 +158,7 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
       this.expenseService
         .create({
           expense: {
-            type: 'Rental',
+            type: payload.expenseType,
           },
           vehicleId: this.vehicleId,
           dateTime: new Date(this.selectedDate),

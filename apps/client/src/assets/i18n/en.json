@@ -141,8 +141,8 @@
     "lastOdometer": "Last odometer: ",
     "datePlaceholder": "",
     "messageOdometer": "The entered odometer is smaller than the previous one!",
-    "deletePrompt": "Are you sure about removing the car?",
-    "deleteSubPrompt": "By deleting the car, all the fuels and services registered for it will also be deleted. It will not be possible to return them."
+    "deletePrompt": "Are you sure about removing this record?",
+    "deleteSubPrompt": "By deleting this record, all the fuel info will be deleted. It will not be possible to return them."
   },
   "vehicleExpense": {
     "navbarTitleCreate": "Add Expense",
@@ -152,21 +152,18 @@
     "sectionOther": "Other",
     "odometer": "Odometer:",
     "odometerPlaceholder": "Current odometer",
-    "liters": "Liters:",
-    "litersPlaceholder": "Liters count",
+    "expenseType": "Expense Type:",
+    "expenseTypePlaceholder": "Select Expose Type",
     "price": "Price/L:",
     "pricePlaceholder": "Price per liters",
-    "totalCost": "Total const:",
-    "totalCostPlaceholder": "Total const",
-    "fuelTank": "Fuel tank?",
     "place": "Place:",
-    "placePlaceholder": "Where did you get gas?",
+    "placePlaceholder": "What city were you in?",
     "note": "Note:",
     "date": "Date:",
-    "lastOdometer": "Last odometer: ",
     "datePlaceholder": "",
+    "lastOdometer": "Last odometer: ",
     "messageOdometer": "The entered odometer is smaller than the previous one!",
-    "deletePrompt": "Are you sure about removing the car?",
+    "deletePrompt": "Are you sure?",
     "deleteSubPrompt": "By deleting the car, all the fuels and services registered for it will also be deleted. It will not be possible to return them."
   },
   "profile": {

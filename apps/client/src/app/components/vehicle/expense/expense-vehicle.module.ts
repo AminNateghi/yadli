@@ -10,6 +10,8 @@ import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 import { UiSelectDatePickerModule } from '../../../shared/modules/select-datepicker/select-datepicker.module';
 import { LoadingModule } from "../../../shared/modules/loading/loading.module";
 import { ExpenseService } from '../../../shared/services/expense.service';
+import { NgSelectModule } from '@ng-select/ng-select';
+
 
 const routes: Routes = [
   {
@@ -29,7 +31,8 @@ const routes: Routes = [
     PersianCalendarModule,
     SharedPipeModule,
     UiSelectDatePickerModule,
-    LoadingModule
+    LoadingModule,
+    NgSelectModule
 ],
   providers: [VehicleService, ExpenseService],
 })

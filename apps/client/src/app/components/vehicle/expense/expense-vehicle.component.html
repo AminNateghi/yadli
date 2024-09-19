@@ -30,31 +30,20 @@
     </div>
     }
 
-    <select
-      class="select select-bordered"
-      formControlName="expenseType"
-    >
-      <option
-        disabled
-        selected
-      >
-        {{ t('expenseType') }}
-      </option>
-      @for (item of expenseType; track $index) {
-      <option value="{{ item.key }}">{{ item.value }}</option>
-      }
-    </select>
-
     <label class="input input-bordered flex items-center gap-2">
-      <label class="input-placeholder">{{ t('liters') }}</label>
-      <input
-        dir="ltr"
-        type="number"
-        class="grow"
-        placeholder="{{ t('litersPlaceholder') }}"
-        formControlName="liters"
-      />
+      <label class="input-placeholder w-36">{{ t('expenseType') }}</label>
+      <ng-select
+        [items]="expenseType"
+        bindLabel="value"
+        bindValue="key"
+        [clearable]="false"
+        [searchable]="false"
+        [placeholder]="t('expenseTypePlaceholder')"
+        class="select-theme"
+        formControlName="expenseType"
+      ></ng-select>
     </label>
+
     <label class="input input-bordered flex items-center gap-2">
       <label class="input-placeholder">{{ t('price') }}</label>
       <input
@@ -65,17 +54,6 @@
         formControlName="price"
       />
     </label>
-    <label class="input input-bordered flex items-center gap-2">
-      <label class="input-placeholder">{{ t('totalCost') }}</label>
-      <input
-        dir="ltr"
-        type="number"
-        class="grow"
-        placeholder="{{ t('totalCostPlaceholder') }}"
-        formControlName="totalCost"
-      />
-    </label>
-
 
     <div class="divider">{{ t('sectionOther') }}</div>
 
