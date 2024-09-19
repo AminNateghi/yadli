@@ -10,12 +10,12 @@ import { UserService } from '../../../shared/services/user.service';
 import { IconUserComponent } from '../../../shared/icons/icon-user.component';
 import { IconTomanComponent } from '../../../shared/icons/icon-toman.component';
 import { IconRialComponent } from '../../../shared/icons/icon-rial.component';
-import { IconDollarComponent } from '../../../shared/icons/icon-dollar.component';
 import { PersianCalendarModule } from '../../../shared/modules/persian-calendar/persian-calendar.module';
 import { IconInfoComponent } from '../../../shared/icons/icon-info.component';
 import { IconCloseComponent } from '../../../shared/icons/icon-close.component';
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 import { WithoutVehicleModule } from '../../../shared/modules/without-vehicle/without-vehicle.module';
+import { IconCostComponent } from '../../../shared/icons/icon-cost.component';
 
 const routes: Routes = [
   {
@@ -36,12 +36,12 @@ const routes: Routes = [
     IconUserComponent,
     IconTomanComponent,
     IconRialComponent,
-    IconDollarComponent,
     PersianCalendarModule,
     SharedPipeModule,
     IconInfoComponent,
     IconCloseComponent,
     WithoutVehicleModule,
+    IconCostComponent,
   ],
   providers: [UserService, HistoryService],
 })

@@ -29,11 +29,11 @@
     "fuelType-diesel": "گازوئیل",
     "fuelType-gaseous": "گازسوز",
     "fuelType-hybrid": "هیبریدی",
-    "expenseType-fine": "جریمه‌ها",
+    "expenseType-fine": "جریمه",
     "expenseType-rental": "اجاره خودرو",
-    "expenseType-insurances": "بیمه‌ها",
+    "expenseType-insurances": "بیمه",
     "expenseType-parking": "پارکینگ",
-    "expenseType-tax": "مالیات‌ها",
+    "expenseType-tax": "مالیات",
     "expenseType-tolls": "عوارض",
     "today": "امروز",
     "yesterday": "دیروز",
@@ -216,7 +216,8 @@
   },
   "timeline": {
     "emptyList": "هیچ موردی ثبت نکرده‌اید!",
-    "joinTime": "{{value}} در برنامه ثبت نام کردید."
+    "joinTime": "{{value}} در برنامه ثبت نام کردید.",
+    "liter": "لیتر"
   },
   "datePicker": {
     "label": "تاریخ:",

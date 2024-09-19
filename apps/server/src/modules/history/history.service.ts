@@ -45,6 +45,11 @@ export class HistoryService {
             fullTank: true,
           },
         },
+        expense: {
+          select: {
+            type: true,
+          },
+        },
       },
       take: 100,
       orderBy: {

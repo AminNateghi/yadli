@@ -216,7 +216,8 @@
   },
   "timeline": {
     "emptyList": "Empty list",
-    "joinTime": "{{value}} you became a member."
+    "joinTime": "{{value}} you became a member.",
+    "liter": "Liter"
   },
   "datePicker": {
     "label": "Date:",

@@ -1,3 +1,4 @@
+import { IVehicleExpense } from './vehicle-expense.interface';
 import { IVehicleFuel } from './vehicle-fuel.interface';
 import { IResponseVehicle } from './vehicle.interface';
 
@@ -16,11 +17,12 @@ export interface IHistory {
   id: string;
   historyType: HistoryTypeEnum;
   dateTime: Date;
-  fuel: IVehicleFuel;
   odometer: number;
   price: number;
   place?: string;
   note?: string;
+  fuel: IVehicleFuel;
+  expense: IVehicleExpense;
 }
 
 export interface IRequestHistory {

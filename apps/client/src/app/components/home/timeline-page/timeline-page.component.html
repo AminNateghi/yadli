@@ -12,13 +12,21 @@
       <div class="timeline-middle">
         @if (item.historyType === 'Fuel') {
         <app-icon-fuel />
+        }@else if (item.historyType === 'Expense'){
+        <app-icon-cost />
         }
       </div>
       <div class="timeline-end timeline-box flex justify-between flex-row w-full">
         <div>
           {{ item.dateTime | DateFromNow : 'caption' }}
+          @if(item.historyType === 'Fuel'){
           <strong>{{ item.fuel.liters | PersianNumber }}</strong>
-          لیتر
+          <span class="px-1">{{ t('liter') }}</span>
+          } @else if (item.historyType === 'Expense'){
+          <ng-container *transloco="let t; prefix: 'app'">
+            {{ t('expenseType-' + item.expense.type.toLocaleLowerCase()) }}
+          </ng-container>
+          }
         </div>
         <div class="flex flex-row items-center gap-1">
           <strong>
