@@ -200,7 +200,7 @@
   "dashboard": {
     "titleGeneral": "Total Stats",
     "titleVehicle": "Average Fuel Stats",
-    "titleFuel": "Last Fuel Stats",
+    "titleExpense": "Expense Stats",
     "totalCost": "Total Cost",
     "totalDistance": "Total Distance",
     "totalFillUps": "Total Fill-Up",
@@ -212,7 +212,23 @@
     "fuelCostAverageMonth": "Fuel Cost Average/Month",
     "fuelCostAverageKm": "Fuel Cost Average/Km",
     "lastFuelCost": "Last Fuel Cost",
-    "lastFuelQuality": "Last Fuel Quality"
+    "lastFuelQuality": "Last Fuel Quality",
+    "expenseOtherCount": "Expense Other Count",
+    "expenseFineCount": "Expense Fine count",
+    "expenseReimbursementCount": "Expense Reimbursement count",
+    "expenseInsurancesCount": "Expense Insurances count",
+    "expenseParkingCount": "Expense Parking count",
+    "expenseTaxCount": "Expense Tax count",
+    "expenseTollsCount": "Expense Tolls count",
+    "expenseRegistrationCount": "Expense Registration count",
+    "expenseOtherTotalCost": "Expense Other total cost",
+    "expenseFineTotalCost": "Expense Fine total cost",
+    "expenseReimbursementTotalCost": "Expense Reimbursement total cost",
+    "expenseInsurancesTotalCost": "Expense Insurances total cost",
+    "expenseParkingTotalCost": "Expense Parking total cost",
+    "expenseTaxTotalCost": "Expense Tax total cost",
+    "expenseTollsTotalCost": "Expense Tolls total cost",
+    "expenseRegistrationTotalCost": "Expense Registration total cost"
   },
   "timeline": {
     "emptyList": "Empty list",

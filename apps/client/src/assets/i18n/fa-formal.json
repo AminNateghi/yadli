@@ -200,7 +200,7 @@
   "dashboard": {
     "titleGeneral": "آمار کل",
     "titleVehicle": "آمار سوخت",
-    "titleFuel": "آمار آخرین سوختگیری",
+    "titleExpense": "آمار هزینه‌ها",
     "totalCost": "هزینه کل",
     "totalDistance": "مسافت کل طی شده",
     "totalFillUps": "تعداد باک پر شده",
@@ -212,7 +212,23 @@
     "fuelCostAverageMonth": "میانگین هزینه ماهیانه",
     "fuelCostAverageKm": "میانگین هزینه به ازای هر کیلومتر",
     "lastFuelCost": "هزینه آخرین بزنین",
-    "lastFuelQuality": "مقدار آخرین بنزین"
+    "lastFuelQuality": "مقدار آخرین بنزین",
+    "expenseOtherCount": "تعداد سایر هزینه‌ها",
+    "expenseFineCount": "تعداد جریمه‌ها",
+    "expenseReimbursementCount": "تعداد قسط‌ها",
+    "expenseInsurancesCount": "تعداد بیمه‌ها",
+    "expenseParkingCount": "تعداد پارکینگ‌ها",
+    "expenseTaxCount": "تعداد مالیات‌ها",
+    "expenseTollsCount": "تعداد عوارض‌ها",
+    "expenseRegistrationCount": "تعداد هزینه‌های ثبت",
+    "expenseOtherTotalCost": "جمع کل سایر هزینه‌ها",
+    "expenseFineTotalCost": "جمع کل جریمه‌ها",
+    "expenseReimbursementTotalCost": "جمع کل قسط‌ها",
+    "expenseInsurancesTotalCost": "جمع کل بیمه‌ها",
+    "expenseParkingTotalCost": "جمع کل پارکینگ‌ها",
+    "expenseTaxTotalCost": "جمع کل مالیات‌ها",
+    "expenseTollsTotalCost": "جمع کل عوارض‌ها",
+    "expenseRegistrationTotalCost": "جمع کل هزینه‌های ثبت"
   },
   "timeline": {
     "emptyList": "هیچ موردی ثبت نکرده‌اید!",

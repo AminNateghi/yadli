@@ -1,19 +1,23 @@
 import { ID } from './base.interface';
 
 const ExpenseTypeEnum: {
+  Other: 'Other';
   Fine: 'Fine';
-  Rental: 'Rental';
+  Reimbursement: 'Reimbursement';
   Insurances: 'Insurances';
   Parking: 'Parking';
   Tax: 'Tax';
   Tolls: 'Tolls';
+  Registration: 'Registration';
 } = {
+  Other: 'Other',
   Fine: 'Fine',
-  Rental: 'Rental',
+  Reimbursement: 'Reimbursement',
   Insurances: 'Insurances',
   Parking: 'Parking',
   Tax: 'Tax',
   Tolls: 'Tolls',
+  Registration: 'Registration',
 };
 export type ExpenseTypeEnum = (typeof ExpenseTypeEnum)[keyof typeof ExpenseTypeEnum];
 

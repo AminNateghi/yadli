@@ -37,12 +37,14 @@ enum ServiceType {
 }
 
 enum ExpenseType {
-  Fine // جریمه ها
-  Rental // اجاره خودرو
-  Insurances // بیمه ها
+  Other // سایر موارد
+  Fine // جریمه
+  Reimbursement // پرداخت قسط
+  Insurances // بیمه
   Parking // پارکینگ
-  Tax // مالیات ها
-  Tolls // عوارض ها
+  Tax // مالیات
+  Tolls // عوارض
+  Registration // هزینه های ثبت
 }
 
 enum TimeType {
@@ -74,7 +76,7 @@ model User {
 }
 
 model Vehicle {
-  id           String    @id @default(uuid())
+  id           String           @id @default(uuid())
   name         String
   brandName    String?
   modelName    String?
@@ -124,7 +126,7 @@ model HistoryFuel {
   fullTank Boolean @default(false)
 
   history   HistoryVehicle? @relation(fields: [historyId], references: [id], onDelete: Cascade)
-  historyId String?  @unique
+  historyId String?         @unique
 
   @@map("history_fuel")
 }
@@ -134,7 +136,7 @@ model HistoryService {
   type ServiceType
 
   history   HistoryVehicle? @relation(fields: [historyId], references: [id], onDelete: Cascade)
-  historyId String?  @unique
+  historyId String?         @unique
 
   @@map("history_service")
 }
@@ -144,7 +146,7 @@ model HistoryExpense {
   type ExpenseType
 
   history   HistoryVehicle? @relation(fields: [historyId], references: [id], onDelete: Cascade)
-  historyId String?  @unique
+  historyId String?         @unique
 
   @@map("history_expense")
 }

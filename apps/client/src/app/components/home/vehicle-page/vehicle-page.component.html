@@ -16,6 +16,15 @@
       <app-icon-fuel />
       {{ t('btnFuel') }}
     </button>
+    <div class="tooltip">
+      <button
+        class="btn btn-block"
+        (click)="handleExpense()"
+      >
+        <app-icon-cost />
+        {{ t('btnExpense') }}
+      </button>
+    </div>
     <div
       class="tooltip"
       [attr.data-tip]="t('comingSoon')"
@@ -26,15 +35,6 @@
       >
         <app-icon-tools [color]="'var(--fallback-bc,oklch(var(--bc)/var(--tw-text-opacity)))'" />
         {{ t('btnService') }}
-      </button>
-    </div>
-    <div class="tooltip">
-      <button
-        class="btn btn-block"
-        (click)="handleExpense()"
-      >
-        <app-icon-cost />
-        {{ t('btnExpense') }}
       </button>
     </div>
   </div>

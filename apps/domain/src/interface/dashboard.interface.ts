@@ -1,4 +1,4 @@
-import { IResponseVehicle } from "./vehicle.interface";
+import { IResponseVehicle } from './vehicle.interface';
 
 export interface IRequestStats {
   vehicleId: string;
@@ -18,6 +18,22 @@ export interface IStats {
   fuelCostAverageDay: number; // میانگین هزینه روزانه
   fuelCostAverageMonth: number; // میانگین هزینه ماهبانه
   fuelCostAverageKm: number; // میانگین هزینه به ازای هر کیلومتر
-  lastFuelCost: number; // هزینه اخرین بزنین
-  lastFuelQuality: number; // مقدار آخرین بنزین
+
+  expenseOtherCount: number; // تعداد هزینه های سایر موارد
+  expenseFineCount: number; // تعداد جریمه ها
+  expenseReimbursementCount: number; // تعداد پرداخت های قسط
+  expenseInsurancesCount: number; // تعداد بیمه ها
+  expenseParkingCount: number; // تعداد پارکینگ ها
+  expenseTaxCount: number; // تعداد مالیات ها
+  expenseTollsCount: number; // تعداد عوارض ها
+  expenseRegistrationCount: number; // تعداد ثبت نام ها
+
+  expenseOtherTotalCost: number;
+  expenseFineTotalCost: number;
+  expenseReimbursementTotalCost: number;
+  expenseInsurancesTotalCost: number;
+  expenseParkingTotalCost: number;
+  expenseTaxTotalCost: number;
+  expenseTollsTotalCost: number;
+  expenseRegistrationTotalCost: number;
 }
