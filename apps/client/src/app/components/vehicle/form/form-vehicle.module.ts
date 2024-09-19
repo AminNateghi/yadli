@@ -5,6 +5,7 @@ import { FormVehicleComponent } from './form-vehicle.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoModule } from '@jsverse/transloco';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 const routes: Routes = [
   {
@@ -23,6 +24,7 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     TranslocoModule,
+    NgSelectModule
   ],
   providers: [
     VehicleService

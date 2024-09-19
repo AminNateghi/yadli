@@ -56,20 +56,18 @@
 
     <div class="divider">{{ t('title2') }}</div>
 
-    <select
-      class="select select-bordered"
-      formControlName="fuelType"
-    >
-      <option
-        disabled
-        selected
-      >
-        {{ t('fuelType') }}
-      </option>
-      @for (item of fuelType; track $index) {
-      <option value="{{ item.key }}">{{ item.value }}</option>
-      }
-    </select>
+    <label class="input input-bordered flex items-center gap-2">
+      <label class="input-placeholder w-36">{{ t('fuelType') }}</label>
+      <ng-select
+        [items]="fuelType"
+        bindLabel="value"
+        bindValue="key"
+        [clearable]="false"
+        [searchable]="false"
+        class="select-theme"
+        formControlName="fuelType"
+      ></ng-select>
+    </label>
 
     <label class="input input-bordered flex items-center gap-2">
       <label class="input-placeholder">
