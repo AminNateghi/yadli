@@ -16,7 +16,7 @@ import { WithoutVehicleModule } from '../../../shared/modules/without-vehicle/wi
 import { IconSharpComponent } from "../../../shared/icons/icon-sharp.component";
 import { IconDropComponent } from "../../../shared/icons/icon-drop.component";
 import { IconFineComponent } from "../../../shared/icons/icon-fine.component";
-import { IconReimbursementComponent } from "../../../shared/icons/icon-Reimbursement.component";
+import { IconReimbursementComponent } from "../../../shared/icons/icon-2reimbursement.component";
 import { IconUmbrellaComponent } from "../../../shared/icons/icon-umbrella.component";
 import { IconParkingComponent } from "../../../shared/icons/icon-parking.component";
 import { IconTollComponent } from "../../../shared/icons/icon-toll.component";
