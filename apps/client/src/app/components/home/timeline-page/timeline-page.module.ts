@@ -16,6 +16,14 @@ import { IconCloseComponent } from '../../../shared/icons/icon-close.component';
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 import { WithoutVehicleModule } from '../../../shared/modules/without-vehicle/without-vehicle.module';
 import { IconCostComponent } from '../../../shared/icons/icon-cost.component';
+import { IconTollComponent } from "../../../shared/icons/icon-toll.component";
+import { IconBoxComponent } from "../../../shared/icons/icon-box.component";
+import { IconFineComponent } from "../../../shared/icons/icon-fine.component";
+import { IconReimbursementComponent } from "../../../shared/icons/icon-Reimbursement.component";
+import { IconUmbrellaComponent } from "../../../shared/icons/icon-umbrella.component";
+import { IconParkingComponent } from "../../../shared/icons/icon-parking.component";
+import { IconPercentComponent } from "../../../shared/icons/icon-percent.component";
+import { IconIdentityComponent } from "../../../shared/icons/icon-identity.component";
 
 const routes: Routes = [
   {
@@ -42,7 +50,15 @@ const routes: Routes = [
     IconCloseComponent,
     WithoutVehicleModule,
     IconCostComponent,
-  ],
+    IconTollComponent,
+    IconBoxComponent,
+    IconFineComponent,
+    IconReimbursementComponent,
+    IconUmbrellaComponent,
+    IconParkingComponent,
+    IconPercentComponent,
+    IconIdentityComponent
+],
   providers: [UserService, HistoryService],
 })
 export class TimelinePageModule {}

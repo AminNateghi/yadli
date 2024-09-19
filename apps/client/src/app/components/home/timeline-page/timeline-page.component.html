@@ -12,8 +12,22 @@
       <div class="timeline-middle">
         @if (item.historyType === 'Fuel') {
         <app-icon-fuel />
-        }@else if (item.historyType === 'Expense'){
-        <app-icon-cost />
+        }@else if (item.expense.type === 'Other'){
+        <app-icon-box />
+        }@else if (item.expense.type === 'Fine'){
+        <app-icon-fine />
+        }@else if (item.expense.type === 'Reimbursement'){
+        <app-icon-reimbursement />
+        }@else if (item.expense.type === 'Insurances'){
+        <app-icon-umbrella />
+        }@else if (item.expense.type === 'Parking'){
+        <app-icon-parking />
+        }@else if (item.expense.type === 'Tax'){
+        <app-icon-percent />
+        }@else if (item.expense.type === 'Tolls'){
+        <app-icon-toll />
+        }@else if (item.expense.type === 'Registration'){
+        <app-icon-identity />
         }
       </div>
       <div class="timeline-end timeline-box flex justify-between flex-row w-full">
