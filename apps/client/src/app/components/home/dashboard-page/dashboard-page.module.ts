@@ -13,6 +13,16 @@ import { IconGallonComponent } from '../../../shared/icons/icon-gallon.component
 import { IconFuelComponent } from '../../../shared/icons/icon-fuel.component';
 import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 import { WithoutVehicleModule } from '../../../shared/modules/without-vehicle/without-vehicle.module';
+import { IconSharpComponent } from "../../../shared/icons/icon-sharp.component";
+import { IconDropComponent } from "../../../shared/icons/icon-drop.component";
+import { IconFineComponent } from "../../../shared/icons/icon-fine.component";
+import { IconReimbursementComponent } from "../../../shared/icons/icon-Reimbursement.component";
+import { IconUmbrellaComponent } from "../../../shared/icons/icon-umbrella.component";
+import { IconParkingComponent } from "../../../shared/icons/icon-parking.component";
+import { IconTollComponent } from "../../../shared/icons/icon-toll.component";
+import { IconIdentityComponent } from "../../../shared/icons/icon-identity.component";
+import { IconBoxComponent } from "../../../shared/icons/icon-box.component";
+import { IconPercentComponent } from "../../../shared/icons/icon-percent.component";
 
 const routes: Routes = [
   {
@@ -37,7 +47,17 @@ const routes: Routes = [
     IconTomanComponent,
     IconGallonComponent,
     IconFuelComponent,
-  ],
+    IconSharpComponent,
+    IconDropComponent,
+    IconFineComponent,
+    IconReimbursementComponent,
+    IconUmbrellaComponent,
+    IconParkingComponent,
+    IconTollComponent,
+    IconIdentityComponent,
+    IconBoxComponent,
+    IconPercentComponent
+],
   providers: [DashboardService],
 })
 export class DashboardPageModule {}

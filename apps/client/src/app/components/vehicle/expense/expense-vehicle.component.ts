@@ -83,11 +83,13 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
     });
 
     this.expenseType.push({ key: 'Fine', value: this.translocoService.translate('app.expenseType-fine') });
-    this.expenseType.push({ key: 'Rental', value: this.translocoService.translate('app.expenseType-rental') });
     this.expenseType.push({ key: 'Insurances', value: this.translocoService.translate('app.expenseType-insurances') });
     this.expenseType.push({ key: 'Parking', value: this.translocoService.translate('app.expenseType-parking') });
     this.expenseType.push({ key: 'Tax', value: this.translocoService.translate('app.expenseType-tax') });
     this.expenseType.push({ key: 'Tolls', value: this.translocoService.translate('app.expenseType-tolls') });
+    this.expenseType.push({ key: 'Registration', value: this.translocoService.translate('app.expenseType-registration') });
+    this.expenseType.push({ key: 'Reimbursement', value: this.translocoService.translate('app.expenseType-reimbursement') });
+    this.expenseType.push({ key: 'Other', value: this.translocoService.translate('app.expenseType-other') });
   }
 
   initEdit() {

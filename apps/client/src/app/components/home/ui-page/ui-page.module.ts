@@ -24,6 +24,16 @@ import { IconTomanComponent } from '../../../shared/icons/icon-toman.component';
 import { IconToolsComponent } from '../../../shared/icons/icon-tools.component';
 import { IconUserComponent } from '../../../shared/icons/icon-user.component';
 import { IconVehicleComponent } from '../../../shared/icons/icon-vehicle.component';
+import { IconPercentComponent } from "../../../shared/icons/icon-percent.component";
+import { IconSharpComponent } from "../../../shared/icons/icon-sharp.component";
+import { IconDropComponent } from "../../../shared/icons/icon-drop.component";
+import { IconFineComponent } from "../../../shared/icons/icon-fine.component";
+import { IconReimbursementComponent } from "../../../shared/icons/icon-Reimbursement.component";
+import { IconUmbrellaComponent } from "../../../shared/icons/icon-umbrella.component";
+import { IconParkingComponent } from "../../../shared/icons/icon-parking.component";
+import { IconTollComponent } from "../../../shared/icons/icon-toll.component";
+import { IconIdentityComponent } from "../../../shared/icons/icon-identity.component";
+import { IconBoxComponent } from "../../../shared/icons/icon-box.component";
 
 const routes: Routes = [
   {
@@ -59,6 +69,16 @@ const routes: Routes = [
     IconToolsComponent,
     IconUserComponent,
     IconVehicleComponent,
-  ],
+    IconPercentComponent,
+    IconSharpComponent,
+    IconDropComponent,
+    IconFineComponent,
+    IconReimbursementComponent,
+    IconUmbrellaComponent,
+    IconParkingComponent,
+    IconTollComponent,
+    IconIdentityComponent,
+    IconBoxComponent
+],
 })
 export class UiPageModule {}
