@@ -113,10 +113,10 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    if (this.form.value.odometer < this.lastOdometer) {
-      this.toastService.error(this.translocoService.translate('vehicleFuel.messageOdometer'));
-      return;
-    }
+    // if (this.form.value.odometer < this.lastOdometer) {
+    //   this.toastService.error(this.translocoService.translate('vehicleFuel.messageOdometer'));
+    //   return;
+    // }
 
     this.isLoadingSave = true;
     const payload: Form = { ...this.form.value };
