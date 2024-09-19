@@ -19,6 +19,10 @@ const routes: Routes = [
     path: 'expense',
     loadChildren: () => import('./expense/expense-vehicle.module').then(m => m.ExpenseVehicleModule),
   },
+  {
+    path: 'service',
+    loadChildren: () => import('./service/service-vehicle.module').then(m => m.ServiceVehicleModule),
+  },
 ];
 
 @NgModule({

@@ -19,10 +19,8 @@ export class VehiclePageComponent {
   currentVehicleId = '';
 
   constructor(
-    private notify: ToastrService,
     private router: Router,
     private sharedService: SharedService,
-    private translocoService: TranslocoService
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
@@ -36,5 +34,9 @@ export class VehiclePageComponent {
 
   handleExpense() {
     this.router.navigate(['/vehicle/expense'], { queryParams: { vehicleId: this.currentVehicleId } });
+  }
+
+  handleService() {
+    this.router.navigate(['/vehicle/service'], { queryParams: { vehicleId: this.currentVehicleId } });
   }
 }
