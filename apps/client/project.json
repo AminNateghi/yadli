@@ -24,7 +24,8 @@
           "apps/client/src/assets"
         ],
         "styles": ["apps/client/src/styles/styles.scss"],
-        "scripts": []
+        "scripts": [],
+        "allowedCommonJsDependencies": ["jalali-ts"]
       },
       "configurations": {
         "production": {
