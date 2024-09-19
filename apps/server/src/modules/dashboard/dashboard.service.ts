@@ -1,5 +1,5 @@
 import { PrismaService } from '@yadli/prisma';
-import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { IStats, IRequestStats } from '@yadli/domain';
 import { VehicleService } from '../vehicle/vehicle.service';
 
