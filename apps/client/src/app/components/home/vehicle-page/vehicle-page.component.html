@@ -28,15 +28,12 @@
         {{ t('btnService') }}
       </button>
     </div>
-    <div
-      class="tooltip"
-      [attr.data-tip]="t('comingSoon')"
-    >
+    <div class="tooltip">
       <button
         class="btn btn-block"
-        disabled
+        (click)="handleExpense()"
       >
-        <app-icon-cost [color]="'var(--fallback-bc,oklch(var(--bc)/var(--tw-text-opacity)))'" />
+        <app-icon-cost />
         {{ t('btnExpense') }}
       </button>
     </div>

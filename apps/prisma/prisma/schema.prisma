@@ -1,13 +1,10 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
 }
 
 enum FuelType {
@@ -48,6 +45,12 @@ enum ExpenseType {
   Tolls // عوارض ها
 }
 
+enum TimeType {
+  Day // روزانه
+  Month // ماهیانه
+  Year // سالیانه
+}
+
 model User {
   id              String    @id @default(uuid())
   firstName       String?
@@ -81,7 +84,7 @@ model Vehicle {
   fuelType     FuelType?
   tankCapacity Int?
   note         String?
-  history      History[]
+  history      HistoryVehicle[]
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String
@@ -92,10 +95,14 @@ model Vehicle {
   @@map("vehicle")
 }
 
-model History {
+model HistoryVehicle {
   id          String      @id @default(uuid())
   historyType HistoryType
   dateTime    DateTime    @default(now())
+  odometer    Int
+  price       Int
+  place       String?
+  note        String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -107,58 +114,53 @@ model History {
   service HistoryService?
   expense HistoryExpense?
 
-  @@map("history")
+  @@map("history_vehicle")
 }
 
 model HistoryFuel {
-  id        String  @id @default(uuid())
-  odometer  Int
-  price     Int
-  liters    Int
-  totalCost Int
-  fullTank  Boolean @default(false)
-  place     String?
-  note      String?
+  id       String  @id @default(uuid())
+  price    Int
+  liters   Int
+  fullTank Boolean @default(false)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  history   History? @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  history   HistoryVehicle? @relation(fields: [historyId], references: [id], onDelete: Cascade)
   historyId String?  @unique
 
   @@map("history_fuel")
 }
 
 model HistoryService {
-  id       String      @id @default(uuid())
-  odometer Int
-  price    Int
-  type     ServiceType
-  place    String?
-  note     String?
+  id   String      @id @default(uuid())
+  type ServiceType
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  history   History? @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  history   HistoryVehicle? @relation(fields: [historyId], references: [id], onDelete: Cascade)
   historyId String?  @unique
 
   @@map("history_service")
 }
 
 model HistoryExpense {
-  id       String      @id @default(uuid())
-  odometer Int
-  price    Int
-  type     ExpenseType
-  place    String?
-  note     String?
+  id   String      @id @default(uuid())
+  type ExpenseType
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  history   History? @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  history   HistoryVehicle? @relation(fields: [historyId], references: [id], onDelete: Cascade)
   historyId String?  @unique
 
   @@map("history_expense")
 }
+
+// model Reminder {
+//   id        String   @id @default(uuid())
+//   isOneTime Boolean  @default(true)
+//   isKm      Boolean
+//   isDate    Boolean
+//   km        Int
+//   date      DateTime
+//   timeCount Int
+//   timeType  TimeType
+
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+
+//   @@map("reminder")
+// }

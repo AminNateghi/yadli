@@ -17,6 +17,10 @@ export interface IHistory {
   historyType: HistoryTypeEnum;
   dateTime: Date;
   fuel: IVehicleFuel;
+  odometer: number;
+  price: number;
+  place?: string;
+  note?: string;
 }
 
 export interface IRequestHistory {

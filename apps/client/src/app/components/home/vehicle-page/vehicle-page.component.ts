@@ -33,4 +33,8 @@ export class VehiclePageComponent {
   handleFuel() {
     this.router.navigate(['/vehicle/fuel'], { queryParams: { vehicleId: this.currentVehicleId } });
   }
+
+  handleExpense() {
+    this.router.navigate(['/vehicle/expense'], { queryParams: { vehicleId: this.currentVehicleId } });
+  }
 }

@@ -4,10 +4,11 @@ import { PrismaModule } from '@yadli/prisma';
 import { AuthModule } from './modules/auth/auth.module';
 import { VehicleModule } from './modules/vehicle/vehicle.module';
 import { UsersModule } from './modules/users/users.module';
-import { FuelModule } from './modules/fuel/fuel.module';
 import { HistoryModule } from './modules/history/history.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { StatusModule } from './modules/status/status.module';
+import { FuelModule } from './modules/fuel/fuel.module';
+import { ExpenseModule } from './modules/expense/expense.module';
 import environment from './../src/environments/environment';
 
 @Module({
@@ -22,9 +23,10 @@ import environment from './../src/environments/environment';
     AuthModule,
     VehicleModule,
     UsersModule,
-    FuelModule,
-    HistoryModule,
     DashboardModule,
+    HistoryModule,
+    FuelModule,
+    ExpenseModule
   ],
 })
 export class AppModule {}

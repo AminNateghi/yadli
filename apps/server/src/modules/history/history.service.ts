@@ -1,5 +1,5 @@
 import { PrismaService } from '@yadli/prisma';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { IResponseHistory } from '@yadli/domain';
 import { VehicleService } from '../vehicle/vehicle.service';
 
@@ -27,22 +27,22 @@ export class HistoryService {
     }
     const vehicle = await this.vehicleService.findById({ id: vehicleId }, userEmail);
 
-    const histories = await this.prisma.history.findMany({
+    const histories = await this.prisma.historyVehicle.findMany({
       where: { vehicleId: vehicleId },
       select: {
         id: true,
         historyType: true,
         dateTime: true,
+        note: true,
+        place: true,
+        odometer: true,
+        price: true,
         fuel: {
           select: {
             id: true,
-            odometer: true,
             price: true,
             liters: true,
-            totalCost: true,
             fullTank: true,
-            place: true,
-            note: true,
           },
         },
       },
@@ -56,5 +56,20 @@ export class HistoryService {
       vehicle: vehicle,
       histories: histories,
     };
+  }
+
+  async lastOdometer(userEmail: string): Promise<number> {
+    try {
+      await this.checkUser(userEmail);
+      const result = await this.prisma.historyVehicle.aggregate({
+        _max: {
+          odometer: true,
+        },
+      });
+
+      return result._max.odometer;
+    } catch (error) {
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 }

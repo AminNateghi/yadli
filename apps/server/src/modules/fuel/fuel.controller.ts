@@ -28,8 +28,5 @@ export class FuelController {
     return this.fuelService.delete(payload, req.user.sub);
   }
 
-  @Get('lastOdometer')
-  lastOdometer(@Request() req) {
-    return this.fuelService.lastOdometer(req.user.sub);
-  }
+
 }

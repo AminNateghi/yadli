@@ -28,15 +28,15 @@ export class DashboardService {
 
       const vehicle = await this.vehicleService.findById({ id: payload.vehicleId }, userEmail);
 
-      const data = await this.prisma.history.findMany({
+      const data = await this.prisma.historyVehicle.findMany({
         where: { vehicleId: payload.vehicleId, historyType: 'Fuel' },
         select: {
           dateTime: true,
+          odometer: true,
+          price: true,
           fuel: {
             select: {
-              odometer: true,
               liters: true,
-              totalCost: true,
               fullTank: true,
             },
           },
@@ -63,7 +63,7 @@ export class DashboardService {
       let lastFuelQuality = 0;
       let totalFuelFill = 0;
 
-      const distance = await this.prisma.historyFuel.aggregate({
+      const distance = await this.prisma.historyVehicle.aggregate({
         _max: {
           odometer: true,
         },
@@ -74,12 +74,12 @@ export class DashboardService {
 
       const length = data.length;
       data.map(item => {
-        totalCost += item.fuel.totalCost;
+        totalCost += item.price;
         totalFillUps += item.fuel.fullTank ? 1 : 0;
         totalFillQuality += item.fuel.liters;
         fuelAverage += item.fuel.liters;
-        fuelCostAverageDay += item.fuel.totalCost;
-        fuelCostAverageMonth += item.fuel.totalCost;
+        fuelCostAverageDay += item.price;
+        fuelCostAverageMonth += item.price;
       });
 
       totalFuelFill = length;
@@ -89,7 +89,7 @@ export class DashboardService {
       fuelCostAverageMonth = Number((fuelCostAverageMonth / 30).toFixed(1));
       totalCostKm = Math.floor(totalCost / totalDistance);
       fuelCostAverageKm = Number((totalDistance / totalCost).toFixed(1));
-      lastFuelCost = data.at(0).fuel.totalCost;
+      lastFuelCost = data.at(0).price;
       lastFuelQuality = data.at(0).fuel.liters;
 
       return {

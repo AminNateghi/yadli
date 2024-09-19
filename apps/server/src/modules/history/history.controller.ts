@@ -12,4 +12,9 @@ export class HistoryController {
   histories(@Request() req, @Query() payload: IRequestHistory) {
     return this.historyService.list(payload.vehicleId, req.user.sub);
   }
+
+  @Get('lastOdometer')
+  lastOdometer(@Request() req) {
+    return this.historyService.lastOdometer(req.user.sub);
+  }
 }

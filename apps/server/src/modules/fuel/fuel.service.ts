@@ -1,7 +1,6 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
-  IHistory,
   IRequestById,
   IRequestFormVehicleFuel,
   IRequestUpdateVehicleFuel,
@@ -27,28 +26,34 @@ export class FuelService {
   async findById(payload: IRequestById, userEmail: string): Promise<IResponseFormVehicleFuel> {
     try {
       await this.checkUser(userEmail);
-      const result = await this.prisma.history.findFirst({
+      const result = await this.prisma.historyVehicle.findFirst({
         where: { id: payload.id },
-        include: {
+        select: {
+          odometer: true,
+          note: true,
+          place: true,
+          price: true,
+          dateTime: true,
+          vehicleId: true,
           fuel: {
             select: {
               id: true,
-              odometer: true,
               price: true,
               liters: true,
-              totalCost: true,
               fullTank: true,
-              place: true,
-              note: true,
             },
           },
         },
       });
 
       return {
+        fuel: result.fuel,
         dateTime: result.dateTime.toISOString(),
         vehicleId: result.vehicleId,
-        fuel: result.fuel,
+        odometer: result.odometer,
+        price: result.price,
+        note: result.note,
+        place: result.place,
       };
     } catch (error) {
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -63,10 +68,14 @@ export class FuelService {
         payload.vehicleId = user.defaultVehicle;
       }
 
-      await this.prisma.history.create({
+      await this.prisma.historyVehicle.create({
         data: {
-          dateTime: payload.dateTime,
           historyType: 'Fuel',
+          dateTime: payload.dateTime,
+          odometer: payload.odometer,
+          price: payload.price,
+          note: payload.note,
+          place: payload.place,
           fuel: {
             create: {
               ...payload.fuel,
@@ -91,12 +100,16 @@ export class FuelService {
     try {
       await this.checkUser(userEmail);
 
-      await this.prisma.history.update({
+      await this.prisma.historyVehicle.update({
         where: {
           id: payload.id,
         },
         data: {
           dateTime: payload.dateTime,
+          odometer: payload.odometer,
+          note: payload.note,
+          place: payload.place,
+          price: payload.price,
           fuel: {
             update: {
               data: {
@@ -116,37 +129,10 @@ export class FuelService {
   async delete(payload: IRequestById, userEmail: string): Promise<HttpStatus> {
     await this.checkUser(userEmail);
 
-    // const fuel = await this.prisma.historyFuel.findFirst({
-    //   where: { id: payload.id },
-    // });
-    // let result;
-    // if (fuel) {
-    //   result = await this.prisma.history.delete({
-    //     where: { id: fuel.historyId },
-    //   });
-    // } else {
-    //   return HttpStatus.NOT_FOUND;
-    // }
-
-    const result = await this.prisma.history.delete({
+    const result = await this.prisma.historyVehicle.delete({
       where: { id: payload.id },
     });
 
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
-  }
-
-  async lastOdometer(userEmail: string): Promise<number> {
-    try {
-      await this.checkUser(userEmail);
-      const result = await this.prisma.historyFuel.aggregate({
-        _max: {
-          odometer: true,
-        },
-      });
-
-      return result._max.odometer;
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
   }
 }
