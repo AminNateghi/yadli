@@ -19,7 +19,7 @@ import { IconCostComponent } from '../../../shared/icons/icon-cost.component';
 import { IconTollComponent } from "../../../shared/icons/icon-toll.component";
 import { IconBoxComponent } from "../../../shared/icons/icon-box.component";
 import { IconFineComponent } from "../../../shared/icons/icon-fine.component";
-import { IconReimbursementComponent } from "../../../shared/icons/icon-2reimbursement.component";
+import { IconReimbursementComponent } from "../../../shared/icons/icon-reimbursement.component";
 import { IconUmbrellaComponent } from "../../../shared/icons/icon-umbrella.component";
 import { IconParkingComponent } from "../../../shared/icons/icon-parking.component";
 import { IconPercentComponent } from "../../../shared/icons/icon-percent.component";
