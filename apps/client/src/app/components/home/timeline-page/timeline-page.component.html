@@ -4,7 +4,7 @@
     @for (item of data.histories; track $index) {
     <li
       class="cursor-pointer"
-      (click)="handleEdit(item.id)"
+      (click)="item.historyType === 'Fuel' ? handleEditFuel(item.id) : handleEditExpense(item.id)"
     >
       @if ($index !== 0) {
       <hr />
@@ -46,7 +46,7 @@
           <strong>
             {{ item.price | PersianNumber : true }}
           </strong>
-          <app-icon-toman [size]="{ width: '1rem', height: '1rem' }" />
+          <app-icon-toman />
         </div>
       </div>
       <hr />

@@ -103,6 +103,7 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
               place: result.place,
               note: result.note,
               dateTime: Jalali.timestamp(new Date(result.dateTime).getTime()).format('YYYY/MM/DD'),
+              expenseType: result.expense.type,
             });
 
             this.selectedDate = result.dateTime;
