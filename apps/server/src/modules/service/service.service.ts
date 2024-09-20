@@ -99,6 +99,10 @@ export class ServiceService {
         },
         data: {
           dateTime: payload.dateTime,
+          odometer: payload.odometer,
+          price: payload.price,
+          place: payload.place,
+          note: payload.note,
           service: {
             update: {
               data: {

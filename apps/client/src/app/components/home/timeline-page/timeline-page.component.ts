@@ -58,4 +58,8 @@ export class TimelinePageComponent {
   handleEditExpense(id: string) {
     this.router.navigate(['/vehicle/expense'], { queryParams: { id, vehicleId: this.currentVehicleId } });
   }
+
+  handleEditService(id: string) {
+    this.router.navigate(['/vehicle/service'], { queryParams: { id, vehicleId: this.currentVehicleId } });
+  }
 }

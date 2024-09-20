@@ -138,7 +138,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
           next: result => {
             if (result.ok) {
               this.toastService.success(this.translocoService.translate('app.toastDone'));
-              this.router.navigate(['/home/vehicles']);
+              this.router.navigate(['/home/timeline']);
             } else {
               this.toastService.error(this.translocoService.translate('app.toastError'));
             }

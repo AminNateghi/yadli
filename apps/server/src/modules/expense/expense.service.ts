@@ -98,6 +98,10 @@ export class ExpenseService {
         },
         data: {
           dateTime: payload.dateTime,
+          odometer: payload.odometer,
+          price: payload.price,
+          place: payload.place,
+          note: payload.note,
           expense: {
             update: {
               data: {

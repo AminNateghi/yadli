@@ -4,7 +4,15 @@
     @for (item of data.histories; track $index) {
     <li
       class="cursor-pointer"
-      (click)="item.historyType === 'Fuel' ? handleEditFuel(item.id) : handleEditExpense(item.id)"
+      (click)="
+        item.historyType === 'Fuel'
+          ? handleEditFuel(item.id)
+          : item.historyType === 'Service'
+          ? handleEditService(item.id)
+          : item.historyType === 'Expense'
+          ? handleEditExpense(item.id)
+          : null
+      "
     >
       @if ($index !== 0) {
       <hr />
