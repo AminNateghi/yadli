@@ -35,6 +35,7 @@ import { IconTemperatureComponent } from "../../../shared/icons/icon-temperature
 import { IconTireComponent } from "../../../shared/icons/icon-tire.component";
 import { IconTuningComponent } from "../../../shared/icons/icon-tuning.component";
 import { IconCarWashComponent } from "../../../shared/icons/icon-car-wash.component";
+import { LoadingModule } from "../../../shared/modules/loading/loading.module";
 
 const routes: Routes = [
   {
@@ -79,7 +80,8 @@ const routes: Routes = [
     IconTemperatureComponent,
     IconTireComponent,
     IconTuningComponent,
-    IconCarWashComponent
+    IconCarWashComponent,
+    LoadingModule
 ],
   providers: [UserService, HistoryService],
 })

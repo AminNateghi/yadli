@@ -13,6 +13,7 @@ import { SharedService } from '../../../shared/services/shared.service';
   styleUrls: ['./timeline-page.component.scss'],
 })
 export class TimelinePageComponent {
+  isLoading = false;
   form: UntypedFormGroup = new UntypedFormGroup({});
   userVehicles: IResponseUserVehicles[] = [];
   currentVehicleId = '';
@@ -28,7 +29,7 @@ export class TimelinePageComponent {
     private userService: UserService,
     private historyService: HistoryService,
     private sharedService: SharedService,
-    private translocoService: TranslocoService,
+    private translocoService: TranslocoService
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
@@ -38,17 +39,23 @@ export class TimelinePageComponent {
   }
 
   initData() {
+    this.isLoading = true;
     this.userService.view().subscribe({
       next: result => {
         this.userData = result;
       },
     });
 
-    this.historyService.list({ vehicleId: this.currentVehicleId }).subscribe({
-      next: result => {
-        this.data = result;
-      },
-    });
+    this.historyService
+      .list({ vehicleId: this.currentVehicleId })
+      .subscribe({
+        next: result => {
+          this.data = result;
+        },
+      })
+      .add(() => {
+        this.isLoading = false;
+      });
   }
 
   handleEditFuel(id: string) {
