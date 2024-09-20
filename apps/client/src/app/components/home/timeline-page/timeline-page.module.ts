@@ -24,6 +24,17 @@ import { IconUmbrellaComponent } from "../../../shared/icons/icon-umbrella.compo
 import { IconParkingComponent } from "../../../shared/icons/icon-parking.component";
 import { IconPercentComponent } from "../../../shared/icons/icon-percent.component";
 import { IconIdentityComponent } from "../../../shared/icons/icon-identity.component";
+import { IconToolsComponent } from "../../../shared/icons/icon-tools.component";
+import { IconSnowComponent } from "../../../shared/icons/icon-snow.component";
+import { IconEngineComponent } from "../../../shared/icons/icon-engine.component";
+import { IconBatteryComponent } from "../../../shared/icons/icon-battery.component";
+import { IconBreakSystemComponent } from "../../../shared/icons/icon-break-system.component";
+import { IconSuspensionSystemComponent } from "../../../shared/icons/icon-suspension-system.component";
+import { IconOilComponent } from "../../../shared/icons/icon-oil.component";
+import { IconTemperatureComponent } from "../../../shared/icons/icon-temperature.component";
+import { IconTireComponent } from "../../../shared/icons/icon-tire.component";
+import { IconTuningComponent } from "../../../shared/icons/icon-tuning.component";
+import { IconCarWashComponent } from "../../../shared/icons/icon-car-wash.component";
 
 const routes: Routes = [
   {
@@ -57,7 +68,18 @@ const routes: Routes = [
     IconUmbrellaComponent,
     IconParkingComponent,
     IconPercentComponent,
-    IconIdentityComponent
+    IconIdentityComponent,
+    IconToolsComponent,
+    IconSnowComponent,
+    IconEngineComponent,
+    IconBatteryComponent,
+    IconBreakSystemComponent,
+    IconSuspensionSystemComponent,
+    IconOilComponent,
+    IconTemperatureComponent,
+    IconTireComponent,
+    IconTuningComponent,
+    IconCarWashComponent
 ],
   providers: [UserService, HistoryService],
 })

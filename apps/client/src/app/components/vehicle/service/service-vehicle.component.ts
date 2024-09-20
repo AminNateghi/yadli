@@ -82,6 +82,7 @@ export class ServiceVehicleComponent implements OnInit, AfterViewInit {
       },
     });
 
+    this.serviceType.push({ key: 'Tuning', value: this.translocoService.translate('app.serviceType-tuning') });
     this.serviceType.push({ key: 'AirConditioning', value: this.translocoService.translate('app.serviceType-airconditioning') });
     this.serviceType.push({ key: 'Battery', value: this.translocoService.translate('app.serviceType-battery') });
     this.serviceType.push({ key: 'BreakSystem', value: this.translocoService.translate('app.serviceType-breaksystem') });

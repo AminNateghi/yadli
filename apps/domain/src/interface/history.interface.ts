@@ -1,5 +1,6 @@
 import { IVehicleExpense } from './vehicle-expense.interface';
 import { IVehicleFuel } from './vehicle-fuel.interface';
+import { IVehicleService } from './vehicle-service.interface';
 import { IResponseVehicle } from './vehicle.interface';
 
 const HistoryTypeEnum: {
@@ -23,6 +24,7 @@ export interface IHistory {
   note?: string;
   fuel: IVehicleFuel;
   expense: IVehicleExpense;
+  service: IVehicleService;
 }
 
 export interface IRequestHistory {

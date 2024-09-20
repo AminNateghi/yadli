@@ -50,6 +50,11 @@ export class HistoryService {
             type: true,
           },
         },
+        service: {
+          select: {
+            type: true,
+          },
+        },
       },
       take: 100,
       orderBy: {

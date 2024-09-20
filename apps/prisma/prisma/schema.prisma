@@ -34,6 +34,7 @@ enum ServiceType {
   SuspensionSystem // کمک فنر
   Engine // واشر سرسیلندر - تعمیرات - کلاچ - انژکتور - تسمه تایم
   Repair // انواع تعمیرات
+  Tuning // تیونینگ
 }
 
 enum ExpenseType {

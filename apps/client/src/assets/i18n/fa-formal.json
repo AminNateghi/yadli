@@ -48,6 +48,7 @@
     "serviceType-suspensionsystem": "سیستم تعلیق",
     "serviceType-engine": "موتور",
     "serviceType-repair": "تعمیرات",
+    "serviceType-tuning": "تیونینگ",
     "today": "امروز",
     "yesterday": "دیروز",
     "daysAgo": "{{value}} روز پیش",

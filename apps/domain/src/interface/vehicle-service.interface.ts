@@ -12,6 +12,7 @@ const ServiceTypeEnum: {
   SuspensionSystem: 'SuspensionSystem';
   Engine: 'Engine';
   Repair: 'Repair';
+  Tuning: 'Tuning',
 } = {
   Other: 'Other',
   AirConditioning: 'AirConditioning',
@@ -24,6 +25,7 @@ const ServiceTypeEnum: {
   SuspensionSystem: 'SuspensionSystem',
   Engine: 'Engine',
   Repair: 'Repair',
+  Tuning: 'Tuning',
 };
 export type ServiceTypeEnum = (typeof ServiceTypeEnum)[keyof typeof ServiceTypeEnum];
 

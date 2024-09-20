@@ -48,6 +48,7 @@
     "serviceType-suspensionsystem": "SuspensionSystem",
     "serviceType-engine": "Engine",
     "serviceType-repair": "Repair",
+    "serviceType-tuning": "Tuning",
     "today": "today",
     "yesterday": "yesterday",
     "daysAgo": "{{value}} days ago",
