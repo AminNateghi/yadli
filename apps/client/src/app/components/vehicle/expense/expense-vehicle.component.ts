@@ -8,6 +8,7 @@ import { Jalali } from 'jalali-ts';
 import { SharedService } from '../../../shared/services/shared.service';
 import { ExpenseService } from '../../../shared/services/expense.service';
 import { ExpenseTypeEnum } from '@yadli/domain';
+import { HistoryService } from '../../../shared/services/history.service';
 
 interface Form {
   odometer: number;
@@ -42,6 +43,7 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
     private router: Router,
     private activeRoute: ActivatedRoute,
     private expenseService: ExpenseService,
+    private historyService: HistoryService,
     private translocoService: TranslocoService
   ) {
     this.isLoading = true;
@@ -76,7 +78,7 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
       dateTime: new FormControl(Jalali.timestamp(new Date().getTime()).format('YYYY/MM/DD')),
     });
 
-    this.expenseService.lastOdometer().subscribe({
+    this.historyService.lastOdometer().subscribe({
       next: result => {
         this.lastOdometer = result;
       },
@@ -87,8 +89,14 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
     this.expenseType.push({ key: 'Parking', value: this.translocoService.translate('app.expenseType-parking') });
     this.expenseType.push({ key: 'Tax', value: this.translocoService.translate('app.expenseType-tax') });
     this.expenseType.push({ key: 'Tolls', value: this.translocoService.translate('app.expenseType-tolls') });
-    this.expenseType.push({ key: 'Registration', value: this.translocoService.translate('app.expenseType-registration') });
-    this.expenseType.push({ key: 'Reimbursement', value: this.translocoService.translate('app.expenseType-reimbursement') });
+    this.expenseType.push({
+      key: 'Registration',
+      value: this.translocoService.translate('app.expenseType-registration'),
+    });
+    this.expenseType.push({
+      key: 'Reimbursement',
+      value: this.translocoService.translate('app.expenseType-reimbursement'),
+    });
     this.expenseType.push({ key: 'Other', value: this.translocoService.translate('app.expenseType-other') });
   }
 

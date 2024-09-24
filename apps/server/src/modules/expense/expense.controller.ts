@@ -27,9 +27,4 @@ export class ExpenseController {
   delete(@Request() req, @Query() payload: IRequestById) {
     return this.expenseService.delete(payload, req.user.sub);
   }
-
-  @Get('lastOdometer')
-  lastOdometer(@Request() req) {
-    return this.expenseService.lastOdometer(req.user.sub);
-  }
 }

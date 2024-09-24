@@ -46,7 +46,6 @@ export class ServiceService {
         price: result.price,
         note: result.note,
         place: result.place,
-
       };
     } catch (error) {
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -127,20 +126,5 @@ export class ServiceService {
     });
 
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
-  }
-
-  async lastOdometer(userEmail: string): Promise<number> {
-    try {
-      await this.checkUser(userEmail);
-      const result = await this.prisma.historyVehicle.aggregate({
-        _max: {
-          odometer: true,
-        },
-      });
-
-      return result._max.odometer;
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
   }
 }

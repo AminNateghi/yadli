@@ -14,4 +14,8 @@ export class HistoryService {
     params = params.append('vehicleId', payload.vehicleId);
     return this.http.get<IResponseHistory>(`${this.api}/list`, { params });
   }
+
+  lastOdometer() {
+    return this.http.get<number>(`${this.api}/lastOdometer`);
+  }
 }

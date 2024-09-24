@@ -27,6 +27,4 @@ export class FuelController {
   delete(@Request() req, @Query() payload: IRequestById) {
     return this.fuelService.delete(payload, req.user.sub);
   }
-
-
 }

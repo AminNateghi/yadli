@@ -127,19 +127,4 @@ export class ExpenseService {
 
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
-
-  async lastOdometer(userEmail: string): Promise<number> {
-    try {
-      await this.checkUser(userEmail);
-      const result = await this.prisma.historyVehicle.aggregate({
-        _max: {
-          odometer: true,
-        },
-      });
-
-      return result._max.odometer;
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-  }
 }

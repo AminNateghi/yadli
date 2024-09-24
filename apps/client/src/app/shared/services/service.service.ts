@@ -33,8 +33,4 @@ export class ServiceService {
     params = params.append('id', payload.id);
     return this.http.get<IResponseFormVehicleService>(`${this.api}/view`, { params });
   }
-
-  lastOdometer() {
-    return this.http.get<number>(`${this.api}/lastOdometer`);
-  }
 }

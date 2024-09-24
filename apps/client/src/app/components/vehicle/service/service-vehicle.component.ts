@@ -8,6 +8,7 @@ import { Jalali } from 'jalali-ts';
 import { ServiceTypeEnum } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 import { ServiceService } from '../../../shared/services/service.service';
+import { HistoryService } from '../../../shared/services/history.service';
 
 interface Form {
   odometer: number;
@@ -42,6 +43,7 @@ export class ServiceVehicleComponent implements OnInit, AfterViewInit {
     private router: Router,
     private activeRoute: ActivatedRoute,
     private serviceService: ServiceService,
+    private historyService: HistoryService,
     private translocoService: TranslocoService
   ) {
     this.isLoading = true;
@@ -76,7 +78,7 @@ export class ServiceVehicleComponent implements OnInit, AfterViewInit {
       dateTime: new FormControl(Jalali.timestamp(new Date().getTime()).format('YYYY/MM/DD')),
     });
 
-    this.serviceService.lastOdometer().subscribe({
+    this.historyService.lastOdometer().subscribe({
       next: result => {
         this.lastOdometer = result;
       },

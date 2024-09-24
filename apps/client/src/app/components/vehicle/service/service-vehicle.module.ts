@@ -11,6 +11,7 @@ import { SharedPipeModule } from '../../../shared/shared-pipe.module';
 import { UiSelectDatePickerModule } from '../../../shared/modules/select-datepicker/select-datepicker.module';
 import { LoadingModule } from "../../../shared/modules/loading/loading.module";
 import { ServiceService } from '../../../shared/services/service.service';
+import { HistoryService } from '../../../shared/services/history.service';
 
 
 const routes: Routes = [
@@ -34,6 +35,6 @@ const routes: Routes = [
     LoadingModule,
     NgSelectModule
 ],
-  providers: [VehicleService, ServiceService],
+  providers: [VehicleService, ServiceService, HistoryService],
 })
 export class ServiceVehicleModule {}

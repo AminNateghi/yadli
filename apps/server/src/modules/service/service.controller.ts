@@ -27,9 +27,4 @@ export class ServiceController {
   delete(@Request() req, @Query() payload: IRequestById) {
     return this.serviceService.delete(payload, req.user.sub);
   }
-
-  @Get('lastOdometer')
-  lastOdometer(@Request() req) {
-    return this.serviceService.lastOdometer(req.user.sub);
-  }
 }

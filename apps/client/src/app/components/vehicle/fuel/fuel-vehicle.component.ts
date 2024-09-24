@@ -6,6 +6,7 @@ import { TranslocoService } from '@jsverse/transloco';
 import { Jalali } from 'jalali-ts';
 import { SharedService } from '../../../shared/services/shared.service';
 import { FuelService } from '../../../shared/services/fuel.service';
+import { HistoryService } from '../../../shared/services/history.service';
 
 interface Form {
   odometer: number;
@@ -41,6 +42,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     private router: Router,
     private activeRoute: ActivatedRoute,
     private fuelService: FuelService,
+    private historyService: HistoryService,
     private translocoService: TranslocoService
   ) {
     this.isLoading = true;
@@ -77,7 +79,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
       dateTime: new FormControl(Jalali.timestamp(new Date().getTime()).format('YYYY/MM/DD')),
     });
 
-    this.fuelService.lastOdometer().subscribe({
+    this.historyService.lastOdometer().subscribe({
       next: result => {
         this.lastOdometer = result;
       },
