@@ -5,13 +5,20 @@
     </div>
     <div class="flex-none">
       <ul class="menu menu-horizontal px-1">
+        <!-- <li>
+          <button onclick="theme_modal.showModal()">
+            <app-icon-sun />
+          </button>
+        </li> -->
         <li>
-          <app-ui-select-theme />
-        </li>
-        <li>
-          <app-ui-select-language />
+          <button onclick="lang_modal.showModal()">
+            <app-icon-language />
+          </button>
         </li>
       </ul>
     </div>
   </div>
 </ng-container>
+
+<app-ui-select-theme />
+<app-ui-select-language />

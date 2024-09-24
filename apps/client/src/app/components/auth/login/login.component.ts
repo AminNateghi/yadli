@@ -3,8 +3,10 @@ import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { AuthService } from '../../../shared/services/auth.service';
+import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { TranslocoService } from '@jsverse/transloco';
+import { UserService } from '../../../shared/services/user.service';
+import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
   selector: 'app-login',
@@ -18,7 +20,9 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
-    private authService: AuthService,
+    private authService: AuthenticationService,
+    private userService: UserService,
+    private sharedService: SharedService,
     private translocoService: TranslocoService
   ) {}
 
@@ -49,15 +53,17 @@ export class LoginComponent implements OnInit {
       .subscribe({
         next: result => {
           if (result.accessToken) {
-            localStorage.setItem('token', result.accessToken);
+            this.userService.view().subscribe();
             this.router.navigate(['home']);
           } else {
-            localStorage.removeItem('token');
+            this.sharedService.removeUser();
+            this.sharedService.removeToken();
             this.notify.info(this.translocoService.translate('app.userNotFound'));
           }
         },
         error: () => {
-          localStorage.removeItem('token');
+          this.sharedService.removeUser();
+          this.sharedService.removeToken();
           this.notify.info(this.translocoService.translate('app.userNotFound'));
         },
       })

@@ -1,21 +1,17 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { Title } from '@angular/platform-browser';
 import { UserService } from '../../services/user.service';
 import { Router } from '@angular/router';
-
-const keyLanguage = 'lang';
-type ButtonType = 'icon' | 'buttonWithIcon';
+import { SharedService } from '../../services/shared.service';
 
 @Component({
   selector: 'app-ui-select-language',
   templateUrl: './select-language.component.html',
   styleUrls: ['./select-language.component.scss'],
 })
-export class UiSelectLanguageComponent implements OnInit {
-  @Input() type: ButtonType = 'icon';
-
+export class UiSelectLanguageComponent {
   selectedLang = 'fa-formal';
   languages = ['en', 'fa-formal', 'fa-informal'];
 
@@ -24,6 +20,7 @@ export class UiSelectLanguageComponent implements OnInit {
     private translocoService: TranslocoService,
     private titleService: Title,
     private userService: UserService,
+    private sharedService: SharedService,
     private router: Router
   ) {
     const url = ['/register', '/login'];
@@ -32,29 +29,12 @@ export class UiSelectLanguageComponent implements OnInit {
     }
   }
 
-  ngOnInit(): void {
-    const userLanguageSelected = localStorage.getItem(keyLanguage);
-    if (!userLanguageSelected) localStorage.setItem(keyLanguage, this.selectedLang);
-    this.selectedLang = userLanguageSelected ?? this.translocoService.getActiveLang();
-    this.changeLanguage(this.selectedLang);
-  }
-
   getUserDefaults() {
-    this.userService.view().subscribe({
-      next: result => {
-        const lang = result.defaultLanguage;
-        if (lang) {
-          localStorage.setItem(keyLanguage, lang);
-          this.selectedLang = lang;
-          this.changeLanguage(lang);
-        } else {
-          const userSelectedTheme = localStorage.getItem(keyLanguage);
-          if (!userSelectedTheme) localStorage.setItem(keyLanguage, this.selectedLang);
-          this.selectedLang = userSelectedTheme ?? 'fa-formal';
-          this.changeLanguage(this.selectedLang);
-        }
-      },
-    });
+    const user = this.sharedService.getUser();
+    if (user?.email) {
+      this.selectedLang = user.defaultLanguage;
+      this.changeLanguage(this.selectedLang);
+    }
   }
 
   changeLanguage(lang: string) {
@@ -72,10 +52,15 @@ export class UiSelectLanguageComponent implements OnInit {
       this.document.documentElement.lang = 'fa';
       this.document.documentElement.dir = 'rtl';
     }
+  }
+
+  saveLanguage(lang: string) {
+    this.changeLanguage(lang);
 
     const url = ['/register', '/login'];
     if (!url.includes(this.router.url)) {
       this.userService.updateDefaults({ language: lang }).subscribe();
+      this.userService.view().subscribe();
     }
   }
 
@@ -84,7 +69,6 @@ export class UiSelectLanguageComponent implements OnInit {
   }
 
   handleSaveLanguage() {
-    localStorage.setItem(keyLanguage, this.selectedLang);
-    this.changeLanguage(this.selectedLang);
+    this.saveLanguage(this.selectedLang);
   }
 }

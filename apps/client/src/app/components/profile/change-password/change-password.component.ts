@@ -71,8 +71,9 @@ export class ChangePasswordComponent implements OnInit {
     this.userService.changePassword(this.form.value).subscribe(result => {
       if (result.success) {
         this.toastService.success(this.translocoService.translate('changePassword.changeSuccessfully'));
-        localStorage.removeItem('token');
-        this.router.navigate(['']);
+        this.sharedService.removeUser();
+        this.sharedService.removeToken();
+        this.router.navigate(['/login']);
       } else if (result.message == '401') {
         this.toastService.error(this.translocoService.translate('changePassword.errorWrongPassword'));
       } else if (result.message == '400') {

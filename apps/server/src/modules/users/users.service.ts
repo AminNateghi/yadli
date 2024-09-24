@@ -92,12 +92,10 @@ export class UsersService {
       defaultTheme: user.defaultTheme,
       defaultVehicle: vehicle,
     };
-
-    // throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
   }
 
   async create(user: IUserCreate): Promise<HttpStatus> {
-    const userEmailExist = await this.findByEmail(user.email);
+    const userEmailExist = await this.view(user.email);
     const userMobileExist = await this.findByMobile(user.mobile);
 
     if (userEmailExist) {
@@ -138,8 +136,17 @@ export class UsersService {
     }
   }
 
+  async viewWithPassword (userEmail) : Promise<ILogin>{
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
+      select: { password: true, email: true },
+    });
+
+    return user;
+  }
+
   async changePassword(payload: IChangePassword, userEmail: string): Promise<IResponseBase> {
-    const user = await this.findByEmail(userEmail);
+    const user = await this.viewWithPassword(userEmail)
     if (!user) {
       return { success: false, message: '404' };
     }
@@ -180,12 +187,6 @@ export class UsersService {
           { mobile: user.mobile },
         ],
       },
-    });
-  }
-
-  async findByEmail(email: string): Promise<ILogin> {
-    return await this.prisma.user.findUnique({
-      where: { email: email },
     });
   }
 

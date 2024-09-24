@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { TranslocoModule } from '@jsverse/transloco';
 import { SignUpComponent } from './signup.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { AuthService } from '../../../shared/services/auth.service';
+import { AuthenticationService } from '../../../shared/services/authentication.service';
 
 const routes: Routes = [
   {
@@ -23,6 +23,6 @@ const routes: Routes = [
     ReactiveFormsModule,
   ],
   exports: [],
-  providers: [AuthService],
+  providers: [AuthenticationService],
 })
 export class SignUpModule {}

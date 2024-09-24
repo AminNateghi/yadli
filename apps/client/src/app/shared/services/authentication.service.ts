@@ -1,16 +1,23 @@
+import { map } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponseBase } from '@angular/common/http';
 import { ILogin, IResponseBase, IResponseToken, ITokenVerify, IUserCreate } from '@yadli/domain';
 import { environment } from '../../../environments/environment';
+import { SharedService } from './shared.service';
 
 @Injectable()
-export class AuthService {
+export class AuthenticationService {
   private api: string = environment.apiUrl + '/auth';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private sharedService: SharedService) {}
 
   login(model: ILogin) {
-    return this.http.post<IResponseToken>(`${this.api}/login`, model);
+    return this.http.post<IResponseToken>(`${this.api}/login`, model).pipe(
+      map(result => {
+        this.sharedService.setToken(result);
+        return result;
+      })
+    );
   }
 
   register(model: IUserCreate) {

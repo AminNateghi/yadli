@@ -4,6 +4,7 @@ import { IResponseUserVehicles } from '@yadli/domain';
 import { VehicleService } from '../../services/vehicle.service';
 import { UserService } from '../../services/user.service';
 import { SharedService } from '../../services/shared.service';
+import { AuthenticationService } from '../../services/authentication.service';
 
 const keyVehicle = 'vehicle';
 
@@ -29,19 +30,13 @@ export class UiSelectVehicleComponent {
   }
 
   getUserDefaults() {
-    this.userService.view().subscribe({
-      next: result => {
-        const vehicle = result.defaultVehicle;
-        if (vehicle) {
-          localStorage.setItem(keyVehicle, JSON.stringify(vehicle));
-          this.tmpSelectedVehicleId = vehicle.id;
-          this.selectedVehicleId = vehicle.id;
-          this.selectedVehicleName = vehicle.name;
-          this.changeVehicle(vehicle.id);
-          this.shareService.selectedVehicle.set(vehicle);
-        }
-      },
-    });
+    const user = this.shareService.getUser();
+    if (user) {
+      this.tmpSelectedVehicleId = user.defaultVehicle.id;
+      this.selectedVehicleId = user.defaultVehicle.id;
+      this.selectedVehicleName = user.defaultVehicle.name;
+      this.shareService.selectedVehicle.set(user.defaultVehicle);
+    }
   }
 
   getUserVehicles() {

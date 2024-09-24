@@ -1,4 +1,4 @@
-import { IResponseUserVehicles } from "./vehicle.interface";
+import { IResponseUserVehicles } from './vehicle.interface';
 
 export interface ILogin {
   email: string;
@@ -44,9 +44,6 @@ export interface IRefreshToken {
 export interface IResponseToken {
   accessToken: string;
   refreshToken: string;
-  user: {
-    email: string;
-  };
 }
 
 export interface IRequestUserDefault {

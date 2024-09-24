@@ -1,11 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { IResponseUser } from '@yadli/domain';
 import { Router } from '@angular/router';
-
-const keyTheme = 'theme';
-type ButtonType = 'icon' | 'buttonWithIcon';
+import { SharedService } from '../../services/shared.service';
 
 interface Themes {
   id: string;
@@ -18,8 +16,6 @@ interface Themes {
   styleUrls: ['./select-theme.component.scss'],
 })
 export class UiSelectThemeComponent {
-  @Input() type: ButtonType = 'icon';
-
   userDefaults: IResponseUser | undefined;
   selectedTheme = 'retro';
   themes: Themes[] = [
@@ -33,7 +29,12 @@ export class UiSelectThemeComponent {
     { id: 'night', isDark: true },
   ];
 
-  constructor(@Inject(DOCUMENT) private document: Document, private userService: UserService, private router: Router) {
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private sharedService: SharedService,
+    private userService: UserService,
+    private router: Router
+  ) {
     const url = ['/register', '/login'];
     if (!url.includes(this.router.url)) {
       this.getUserDefaults();
@@ -41,29 +42,24 @@ export class UiSelectThemeComponent {
   }
 
   getUserDefaults() {
-    this.userService.view().subscribe({
-      next: result => {
-        const theme = result.defaultTheme;
-        if (theme) {
-          localStorage.setItem(keyTheme, theme);
-          this.selectedTheme = theme;
-          this.changeTheme(theme);
-        } else {
-          const userSelectedTheme = localStorage.getItem(keyTheme);
-          if (!userSelectedTheme) localStorage.setItem(keyTheme, this.selectedTheme);
-          this.selectedTheme = userSelectedTheme ?? 'retro';
-          this.changeTheme(this.selectedTheme);
-        }
-      },
-    });
+    const user = this.sharedService.getUser();
+    if (user) {
+      this.selectedTheme = user.defaultTheme;
+      this.changeTheme(this.selectedTheme);
+    }
   }
 
   changeTheme(theme: string) {
     this.document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  saveTheme(theme: string) {
+    this.changeTheme(theme);
 
     const url = ['/register', '/login'];
     if (!url.includes(this.router.url)) {
       this.userService.updateDefaults({ theme }).subscribe();
+      this.userService.view().subscribe();
     }
   }
 
@@ -72,8 +68,6 @@ export class UiSelectThemeComponent {
   }
 
   handleSave() {
-    const themeName = this.selectedTheme;
-    localStorage.setItem(keyTheme, themeName);
-    this.changeTheme(themeName);
+    this.saveTheme(this.selectedTheme);
   }
 }

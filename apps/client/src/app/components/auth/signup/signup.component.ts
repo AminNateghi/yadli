@@ -5,7 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
-import { AuthService } from '../../../shared/services/auth.service';
+import { AuthenticationService } from '../../../shared/services/authentication.service';
 
 @Component({
   selector: 'app-signup',
@@ -20,7 +20,7 @@ export class SignUpComponent implements OnInit {
     private router: Router,
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
-    private authService: AuthService,
+    private authService: AuthenticationService,
     private translocoService: TranslocoService
   ) {}
 

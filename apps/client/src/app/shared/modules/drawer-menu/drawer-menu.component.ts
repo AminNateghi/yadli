@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { SharedService } from '../../services/shared.service';
 
 @Component({
   selector: 'app-drawer-menu',
@@ -9,14 +10,15 @@ import { Router } from '@angular/router';
 export class DrawerMenuComponent {
   isHomePage = false;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private sharedService: SharedService) {
     const page = this.router.url;
     this.isHomePage = page.includes('/home');
   }
 
   handleSignOut() {
-    localStorage.removeItem('token');
-    window.location.reload();
+    this.sharedService.removeUser();
+    this.sharedService.removeToken();
+    this.router.navigate(['/login']);
   }
 
   handleProfile() {

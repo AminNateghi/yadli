@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { Jalali } from 'jalali-ts';
 import { UserService } from '../../services/user.service';
 import { IPersianCalendarResult } from '../persian-calendar/interface/IActiveDate';
+import { SharedService } from '../../services/shared.service';
 
 @Component({
   selector: 'app-ui-select-datepicker',
@@ -15,7 +16,7 @@ export class UiSelectDatePickerComponent implements OnChanges {
   maxDate = Jalali.now().valueOf();
   selectedDate: Date = new Date();
 
-  constructor(private userService: UserService) {
+  constructor(private userService: UserService, private sharedService: SharedService) {
     this.getUserDefaults();
   }
 
@@ -25,12 +26,10 @@ export class UiSelectDatePickerComponent implements OnChanges {
   }
 
   getUserDefaults() {
-    this.userService.view().subscribe({
-      next: result => {
-        const lang = result.defaultLanguage;
-        this.calendarIsGregorian = lang == 'en';
-      },
-    });
+    const user = this.sharedService.getUser();
+    if (user) {
+      this.calendarIsGregorian = user.defaultLanguage == 'en';
+    }
   }
 
   convertDate(value: string) {

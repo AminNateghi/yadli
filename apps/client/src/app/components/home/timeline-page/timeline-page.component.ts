@@ -6,6 +6,7 @@ import { IResponseHistory, IResponseUser, IResponseUserVehicles } from '@yadli/d
 import { HistoryService } from '../../../shared/services/history.service';
 import { UserService } from '../../../shared/services/user.service';
 import { SharedService } from '../../../shared/services/shared.service';
+import { AuthenticationService } from '../../../shared/services/authentication.service';
 
 @Component({
   selector: 'app-timeline-page',
@@ -40,11 +41,7 @@ export class TimelinePageComponent {
 
   initData() {
     this.isLoading = true;
-    this.userService.view().subscribe({
-      next: result => {
-        this.userData = result;
-      },
-    });
+    this.userData = this.sharedService.getUser() ?? undefined;
 
     this.historyService
       .list({ vehicleId: this.currentVehicleId })

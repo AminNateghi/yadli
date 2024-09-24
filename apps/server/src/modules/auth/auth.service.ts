@@ -7,6 +7,7 @@ import {
   IRefreshToken,
   IResponseBase,
   IResponseToken,
+  IResponseUser,
   ITokenVerify,
   IUserCreate,
 } from '@yadli/domain';
@@ -30,7 +31,7 @@ export class AuthService {
 
   async login(userDto: ILogin) {
     try {
-      const user = await this.usersService.findByEmail(userDto.email);
+      const user = await this.usersService.viewWithPassword(userDto.email);
       if (!user) {
         return HttpStatus.NOT_FOUND;
       }
@@ -44,7 +45,8 @@ export class AuthService {
         return HttpStatus.UNAUTHORIZED;
       }
 
-      return await this.generateTokens(user);
+      const userView = await this.usersService.view(userDto.email);
+      return await this.generateTokens(userView);
     } catch (error) {
       Logger.error(error);
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -58,7 +60,7 @@ export class AuthService {
         audience: this.configService.get('jwtTokenAudience'),
         issuer: this.configService.get('jwtTokenIssuer'),
       });
-      const user = await this.usersService.findByEmail(email);
+      const user = await this.usersService.view(email);
       return this.generateTokens(user);
     } catch (err) {
       throw new UnauthorizedException(err);
@@ -84,7 +86,7 @@ export class AuthService {
     );
   }
 
-  private async generateTokens(user: ILogin) {
+  private async generateTokens(user: IResponseUser) {
     const [accessToken, refreshToken] = await Promise.all([
       this.signToken<Partial<IJwtPayload>>(user.email, this.configService.get('jwtAccessTokenTtl')),
       this.signToken(user.email, this.configService.get('jwtRefreshTokenTtl')),
@@ -92,9 +94,6 @@ export class AuthService {
     const response: IResponseToken = {
       accessToken,
       refreshToken,
-      user: {
-        email: user.email,
-      },
     };
     return response;
   }
