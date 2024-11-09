@@ -3,6 +3,7 @@ import { PrismaService } from '@yadli/prisma';
 import {
   IChangePassword,
   ILogin,
+  ILoginCheck,
   IRequestUserDefault,
   IResponseBase,
   IResponseUser,
@@ -136,17 +137,17 @@ export class UsersService {
     }
   }
 
-  async viewWithPassword (userEmail) : Promise<ILogin>{
+  async viewWithPassword(userEmail: string): Promise<ILoginCheck> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
-      select: { password: true, email: true },
+      select: { password: true, email: true, emailConfirmed: true, mobileConfirmed: true, disabled: true },
     });
 
     return user;
   }
 
   async changePassword(payload: IChangePassword, userEmail: string): Promise<IResponseBase> {
-    const user = await this.viewWithPassword(userEmail)
+    const user = await this.viewWithPassword(userEmail);
     if (!user) {
       return { success: false, message: '404' };
     }

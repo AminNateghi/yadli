@@ -5,6 +5,12 @@ export interface ILogin {
   password: string;
 }
 
+export interface ILoginCheck extends ILogin {
+  emailConfirmed: boolean;
+  mobileConfirmed: boolean;
+  disabled: boolean;
+}
+
 export interface IUser {
   displayName: string;
   firstName: string;

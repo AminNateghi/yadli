@@ -7,6 +7,7 @@ import { AuthenticationService } from '../../../shared/services/authentication.s
 import { TranslocoService } from '@jsverse/transloco';
 import { UserService } from '../../../shared/services/user.service';
 import { SharedService } from '../../../shared/services/shared.service';
+import { HttpResponseBase } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -47,7 +48,7 @@ export class LoginComponent implements OnInit {
 
     this.authService
       .login({
-        email:  String(this.form.controls['userName'].value).toLowerCase().trim(),
+        email: String(this.form.controls['userName'].value).toLowerCase().trim(),
         password: this.form.controls['password'].value,
       })
       .subscribe({
@@ -56,9 +57,16 @@ export class LoginComponent implements OnInit {
             this.userService.view().subscribe();
             this.router.navigate(['home']);
           } else {
+            // first remove saved data in localStorage
             this.sharedService.removeUser();
             this.sharedService.removeToken();
-            this.notify.info(this.translocoService.translate('app.userNotFound'));
+
+            const res = Number(result);
+            if (res == 404) this.notify.info(this.translocoService.translate('app.userNotFound'));
+            else if (res == 403) this.notify.info(this.translocoService.translate('app.userForbidden'));
+            else if (res == 406) this.notify.info(this.translocoService.translate('app.userNotAcceptable'));
+            else if (res == 422) this.notify.info(this.translocoService.translate('app.userUnprocessableEntity'));
+            else this.notify.info(this.translocoService.translate('app.userNotFound'));
           }
         },
         error: () => {

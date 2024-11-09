@@ -35,6 +35,12 @@ export class AuthService {
       if (!user) {
         return HttpStatus.NOT_FOUND;
       }
+      if (user.disabled) {
+        return HttpStatus.FORBIDDEN;
+      }
+      if (!user.emailConfirmed) {
+        return HttpStatus.NOT_ACCEPTABLE;
+      }
 
       if (!userDto.password) {
         return HttpStatus.UNPROCESSABLE_ENTITY;
