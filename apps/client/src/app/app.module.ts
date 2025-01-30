@@ -1,4 +1,4 @@
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -22,7 +22,6 @@ import { LayoutMainModule } from './infrastructure/layouts/layout-main/layout-ma
     AppRoutingModule,
     RouterModule,
     BrowserAnimationsModule,
-    HttpClientModule,
     NgxSpinnerModule,
     TranslocoRootModule,
     ToastrModule.forRoot({
@@ -40,7 +39,7 @@ import { LayoutMainModule } from './infrastructure/layouts/layout-main/layout-ma
     LayoutFormModule,
     LayoutAuthModule,
   ],
-  providers: [{ provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }],
+  providers: [{ provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }, provideHttpClient()],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

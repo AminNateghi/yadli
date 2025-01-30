@@ -5,6 +5,7 @@ import { LayoutAuthComponent } from './infrastructure/layouts/layout-auth/layout
 import { LayoutMainComponent } from './infrastructure/layouts/layout-main/layout-main.component';
 import { LayoutFormComponent } from './infrastructure/layouts/layout-form/layout-form.component';
 import { AuthenticationService } from './shared/services/authentication.service';
+import { SharedService } from './shared/services/shared.service';
 
 const routes: Routes = [
   {
@@ -46,6 +47,6 @@ const routes: Routes = [
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule],
-  providers: [AuthenticationService],
+  providers: [AuthenticationService, SharedService],
 })
 export class AppRoutingModule {}
