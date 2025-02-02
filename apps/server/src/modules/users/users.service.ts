@@ -251,7 +251,7 @@ export class UsersService {
   }
 
   async findByEmailActivationToken(token: string): Promise<IUserEmailActivation> {
-    return await this.prisma.user.findUnique({
+    return await this.prisma.user.findFirst({
       where: { emailActivationToken: token },
     });
   }
