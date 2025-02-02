@@ -61,7 +61,7 @@ model User {
   displayName          String?
   email                String    @unique
   emailConfirmed       Boolean   @default(false)
-  emailActivationToken String?   @default(uuid())
+  emailActivationToken String   @default(uuid())
   mobile               String    @unique
   mobileConfirmed      Boolean   @default(false)
   password             String

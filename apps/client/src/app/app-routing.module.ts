@@ -14,6 +14,7 @@ const routes: Routes = [
     loadChildren: () => import('./components/home/home.module').then(m => m.HomeModule),
     canActivate: [AuthGuard],
   },
+
   {
     path: 'login',
     component: LayoutAuthComponent,
@@ -24,6 +25,12 @@ const routes: Routes = [
     component: LayoutAuthComponent,
     loadChildren: () => import('./components/auth/signup/signup.module').then(m => m.SignUpModule),
   },
+  {
+    path: 'activate-email',
+    loadChildren: () =>
+      import('./components/auth/activate-email/activate-email.module').then(m => m.ActivateEmailModule),
+  },
+
   {
     path: 'profile',
     component: LayoutFormComponent,

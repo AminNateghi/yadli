@@ -1,0 +1,26 @@
+<ng-container *transloco="let t; prefix: 'activate-email'">
+  <div class="activate-email-page">
+    <div class="activate-email-page__content">
+      <div class="activate-email-page__content--header">
+        <h1 class="title">{{ t('title') }}</h1>
+        <span class="subtitle">{{ t('subtitle') }}</span>
+      </div>
+
+      @if(isMessage){
+      <div
+        role="alert"
+        class="alert"
+      >
+        <span>{{ message }}</span>
+      </div>
+      }
+    </div>
+
+    <button
+      class="btn btn-primary"
+      (click)="loginClick()"
+    >
+      {{ t('signIn') }}
+    </button>
+  </div>
+</ng-container>

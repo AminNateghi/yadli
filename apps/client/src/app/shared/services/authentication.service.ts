@@ -2,6 +2,7 @@ import { map } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponseBase } from '@angular/common/http';
 import {
+  IActivateEmail,
   ILogin,
   IResendActivationEmail,
   IResponseBase,
@@ -37,5 +38,9 @@ export class AuthenticationService {
 
   resendActivationEmail(payload: IResendActivationEmail) {
     return this.http.post<HttpResponseBase>(`${this.api}/resendActivationEmail`, payload);
+  }
+
+  activateEmail(model: IActivateEmail) {
+    return this.http.post<HttpResponseBase>(`${this.api}/activateAccount`, model);
   }
 }

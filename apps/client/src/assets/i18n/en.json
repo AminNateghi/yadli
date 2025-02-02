@@ -92,7 +92,6 @@
     "noAccount": "No account?",
     "register": "Create one",
     "resendActivationEmail": "Resent Activation Email"
-
   },
   "signup": {
     "title": "Welcome",
@@ -287,6 +286,12 @@
     "listEmpty": "The car list is empty.",
     "subListEmpty": "You need to register a car to see car statistics.",
     "addVehicle": "Add vehicle"
+  },
+  "activate-email": {
+    "title": "Check your email status",
+    "subtitle": "Check the status of your email here:",
+    "tokenNotFound": "Activation code not found! Please check the email link again.",
+    "emailActivated": "Email activated successfully! You can now log in to your account.",
+    "errorOccurred": "An error occurred while activating the email."
   }
 }
-

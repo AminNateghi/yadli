@@ -15,6 +15,10 @@ export interface IResendActivationEmail {
   email: string;
 }
 
+export interface IActivateEmail {
+  token: string;
+}
+
 export interface IUser {
   displayName: string;
   firstName: string;

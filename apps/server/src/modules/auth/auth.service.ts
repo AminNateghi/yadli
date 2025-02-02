@@ -2,6 +2,7 @@ import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } 
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import {
+  IActivateEmail,
   IJwtPayload,
   ILogin,
   IRefreshToken,
@@ -116,8 +117,16 @@ export class AuthService {
         });
       }
     } catch (error) {
-      console.log(error);
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
 
+  async activateEmail(payload: IActivateEmail) {
+    try {
+      const user = await this.usersService.findByEmailActivationToken(payload.token);
+      if (user) await this.usersService.updateEmailConfirmed(user.email);
+      else throw new HttpException('', HttpStatus.NOT_FOUND);
+    } catch (error) {
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }

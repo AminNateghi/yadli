@@ -163,6 +163,27 @@ export class UsersService {
     }
   }
 
+  async updateEmailConfirmed(userEmail: string): Promise<IResponseBase> {
+    const user = await this.prisma.user.findFirst({
+      where: { email: userEmail },
+      select: { emailConfirmed: true },
+    });
+    if (user && !user.emailConfirmed) {
+      const result = await this.prisma.user.update({
+        where: {
+          email: userEmail,
+        },
+        data: {
+          emailConfirmed: true,
+        },
+        select: { emailConfirmed: true },
+      });
+      return { success: Boolean(result) };
+    } else {
+      return { success: false, message: 'email already confirmed!' };
+    }
+  }
+
   async viewWithPassword(userEmail: string): Promise<ILoginCheck> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
@@ -226,6 +247,12 @@ export class UsersService {
   async findByEmail(email: string): Promise<IUserEmailActivation> {
     return await this.prisma.user.findUnique({
       where: { email },
+    });
+  }
+
+  async findByEmailActivationToken(token: string): Promise<IUserEmailActivation> {
+    return await this.prisma.user.findUnique({
+      where: { emailActivationToken: token },
     });
   }
 
