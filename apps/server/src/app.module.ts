@@ -10,7 +10,7 @@ import { StatusModule } from './modules/status/status.module';
 import { FuelModule } from './modules/fuel/fuel.module';
 import { ExpenseModule } from './modules/expense/expense.module';
 import { ServiceModule } from './modules/service/service.module';
-import { MailerCustomModule } from './modules/mailer/mailer.module';
+import { MailerCustomModule } from './modules/notification/mailer.module';
 import environment from './../src/environments/environment';
 
 @Module({

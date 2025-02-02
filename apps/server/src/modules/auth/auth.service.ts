@@ -30,6 +30,7 @@ export class AuthService {
 
   async register(user: IUserCreate) {
     user.password = await this.hashingService.hash(user.password);
+    Logger.log('2:', user)
     return await this.usersService.create(user);
   }
 

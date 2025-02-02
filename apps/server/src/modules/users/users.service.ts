@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
   IChangePassword,
@@ -13,17 +13,17 @@ import {
   IUserEmailActivation,
 } from '@yadli/domain';
 import { HashingService } from '../auth/jwt/hashing.service';
-import { MailerService } from '@nestjs-modules/mailer';
 import { ConfigService } from '@nestjs/config';
 import { Environment } from '../../environments/environment.interface';
+import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
 export class UsersService {
   constructor(
     private prisma: PrismaService,
     private readonly hashingService: HashingService,
-    private readonly mailerService: MailerService,
-    private configService: ConfigService<Environment>
+    private configService: ConfigService<Environment>,
+    private notificationService: NotificationService
   ) {}
 
   private async checkUser(userEmail: string) {
@@ -105,8 +105,10 @@ export class UsersService {
   }
 
   async create(user: IUserCreate): Promise<HttpStatus> {
-    const userEmailExist = await this.view(user.email);
+    const userEmailExist = await this.findByEmail(user.email);
     const userMobileExist = await this.findByMobile(user.mobile);
+
+    Logger.log('31:', userEmailExist, userMobileExist);
 
     if (userEmailExist) {
       throw new HttpException('message.emailConflict', HttpStatus.CONFLICT);
@@ -114,6 +116,8 @@ export class UsersService {
     if (userMobileExist) {
       throw new HttpException('message.mobileConflict', HttpStatus.CONFLICT);
     }
+
+    Logger.log('3:', user);
 
     const result = await this.prisma.user.create({
       data: { ...user },
@@ -124,21 +128,24 @@ export class UsersService {
       },
     });
 
-    // Construct activation link
-    const activationLink = `${this.configService.get('host')}/activate-email?token=${result.emailActivationToken}`;
+    Logger.log('4:', result);
 
-    await this.mailerService.sendMail({
+    // Construct activation link
+    const host = this.configService.get('host');
+    const activationLink = `${host}/activate-email?token=${result.emailActivationToken}`;
+
+    Logger.log('5:', activationLink);
+
+    this.notificationService.sendEmail({
       to: user.email,
-      subject: 'Account Activation',
-      template: 'activation-email', // Name of your template
+      subject: 'Active Account',
+      template: 'activation-email',
+      language: 'fa-formal',
       context: {
-        // Data to pass to the template
         firstName: result.firstName,
-        host: this.configService.get('host'),
         activationLink,
       },
     });
-
     return result.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 

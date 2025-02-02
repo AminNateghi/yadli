@@ -1,10 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
-import { Title } from '@angular/platform-browser';
-import { UserService } from '../../services/user.service';
 import { Router } from '@angular/router';
+import { Component, Inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { TranslocoService } from '@jsverse/transloco';
+import { UserService } from '../../services/user.service';
 import { SharedService } from '../../services/shared.service';
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@yadli/domain';
 
 @Component({
   selector: 'app-ui-select-language',
@@ -12,8 +13,8 @@ import { SharedService } from '../../services/shared.service';
   styleUrls: ['./select-language.component.scss'],
 })
 export class UiSelectLanguageComponent {
-  selectedLang = 'fa-formal';
-  languages = ['en', 'fa-formal', 'fa-informal'];
+  selectedLang = DEFAULT_LANGUAGE;
+  languages = SUPPORTED_LANGUAGES;
 
   constructor(
     @Inject(DOCUMENT) private document: Document,

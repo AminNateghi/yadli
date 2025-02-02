@@ -11,6 +11,7 @@ import { UsersService } from '../users/users.service';
 import { PrismaModule } from '@yadli/prisma';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { Environment } from '../../environments/environment.interface';
+import { NotificationService } from '../notification/notification.service';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { Environment } from '../../environments/environment.interface';
     AuthService,
     UsersService,
     JwtService,
+    NotificationService,
 
     {
       provide: HashingService,
