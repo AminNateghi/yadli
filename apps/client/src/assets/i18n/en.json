@@ -20,8 +20,9 @@
     "userNotAcceptable": "Your email has not been verified or activated. Please check your email.",
     "userForbidden": "Your account has been disabled, contact support if you have any questions about this.",
     "fillAllItem": "Fill all items.",
-    "registerCompleted": "Registration is complete, Please login.",
+    "registerCompleted": "Registration is complete, Please check your email to confirm your email address.",
     "registerDuplicate": "An account has already been created with this email.",
+    "resendActivationEmail": "Activation email sended, please check your email.",
     "exitPrompt": "Are you sure to sign-out?",
     "toastDone": "Done",
     "toastUpdate": "Updated",
@@ -89,7 +90,9 @@
     "password": "Password",
     "signIn": "Sign in",
     "noAccount": "No account?",
-    "register": "Create one"
+    "register": "Create one",
+    "resendActivationEmail": "Resent Activation Email"
+
   },
   "signup": {
     "title": "Welcome",

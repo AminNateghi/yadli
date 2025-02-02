@@ -5,6 +5,7 @@ import {
   IJwtPayload,
   ILogin,
   IRefreshToken,
+  IResendActivationEmail,
   IResponseBase,
   IResponseToken,
   IResponseUser,
@@ -14,12 +15,14 @@ import {
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { Environment } from '../../environments/environment.interface';
+import { MailerService } from '@nestjs-modules/mailer';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly configService: ConfigService<Environment>,
     private readonly jwtService: JwtService,
+    private readonly mailerService: MailerService,
     private readonly usersService: UsersService,
     private readonly hashingService: HashingService
   ) {}
@@ -90,6 +93,33 @@ export class AuthService {
         return response;
       }
     );
+  }
+
+  async resendActivationEmail(payload: IResendActivationEmail) {
+    try {
+      const user = await this.usersService.findByEmail(payload.email);
+
+      if (user) {
+        // Construct activation link
+        const activationLink = `${this.configService.get('host')}/activate-email?token=${user.emailActivationToken}`;
+
+        await this.mailerService.sendMail({
+          to: user.email,
+          subject: 'Account Activation',
+          template: 'activation-email', // Name of your template
+          context: {
+            // Data to pass to the template
+            firstName: user.firstName,
+            host: this.configService.get('host'),
+            activationLink,
+          },
+        });
+      }
+    } catch (error) {
+      console.log(error);
+
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
   private async generateTokens(user: IResponseUser) {

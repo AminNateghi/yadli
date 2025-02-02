@@ -55,20 +55,21 @@ enum TimeType {
 }
 
 model User {
-  id              String    @id @default(uuid())
-  firstName       String?
-  lastName        String?
-  displayName     String?
-  email           String    @unique
-  emailConfirmed  Boolean   @default(false)
-  mobile          String    @unique
-  mobileConfirmed Boolean   @default(false)
-  password        String
-  disabled        Boolean   @default(false)
-  vehicles        Vehicle[]
-  defaultLanguage String?
-  defaultTheme    String?
-  defaultVehicle  String?
+  id                   String    @id @default(uuid())
+  firstName            String?
+  lastName             String?
+  displayName          String?
+  email                String    @unique
+  emailConfirmed       Boolean   @default(false)
+  emailActivationToken String?   @default(uuid())
+  mobile               String    @unique
+  mobileConfirmed      Boolean   @default(false)
+  password             String
+  disabled             Boolean   @default(false)
+  vehicles             Vehicle[]
+  defaultLanguage      String?
+  defaultTheme         String?
+  defaultVehicle       String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -11,11 +11,25 @@ export interface ILoginCheck extends ILogin {
   disabled: boolean;
 }
 
+export interface IResendActivationEmail {
+  email: string;
+}
+
 export interface IUser {
   displayName: string;
   firstName: string;
   lastName: string;
   email: string;
+  mobile: string;
+}
+
+export interface IUserEmailActivation {
+  displayName: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  emailConfirmed: boolean;
+  emailActivationToken: string;
   mobile: string;
 }
 

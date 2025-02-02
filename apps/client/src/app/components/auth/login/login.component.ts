@@ -7,7 +7,6 @@ import { AuthenticationService } from '../../../shared/services/authentication.s
 import { TranslocoService } from '@jsverse/transloco';
 import { UserService } from '../../../shared/services/user.service';
 import { SharedService } from '../../../shared/services/shared.service';
-import { HttpResponseBase } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -15,6 +14,7 @@ import { HttpResponseBase } from '@angular/common/http';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
+  resendEmailActivation = false;
   form: UntypedFormGroup = new UntypedFormGroup({});
 
   constructor(
@@ -64,8 +64,10 @@ export class LoginComponent implements OnInit {
             const res = Number(result);
             if (res == 404) this.notify.info(this.translocoService.translate('app.userNotFound'));
             else if (res == 403) this.notify.info(this.translocoService.translate('app.userForbidden'));
-            else if (res == 406) this.notify.info(this.translocoService.translate('app.userNotAcceptable'));
-            else if (res == 422) this.notify.info(this.translocoService.translate('app.userUnprocessableEntity'));
+            else if (res == 406) {
+              this.notify.info(this.translocoService.translate('app.userNotAcceptable'));
+              this.resendEmailActivation = true;
+            } else if (res == 422) this.notify.info(this.translocoService.translate('app.userUnprocessableEntity'));
             else this.notify.info(this.translocoService.translate('app.userNotFound'));
           }
         },
@@ -82,5 +84,13 @@ export class LoginComponent implements OnInit {
 
   registerClick() {
     this.router.navigate(['register']);
+  }
+
+  resendActivationEmailClick() {
+    this.authService.resendActivationEmail({ email: this.form.controls['userName'].value }).subscribe({
+      next: () => {
+        this.notify.success(this.translocoService.translate('resendActivationEmail'));
+      },
+    });
   }
 }

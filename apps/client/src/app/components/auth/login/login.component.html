@@ -41,6 +41,15 @@
           {{ t('noAccount') }}
           <strong>{{ t('register') }}</strong>
         </button>
+
+        @if (resendEmailActivation) {
+        <button
+          class="btn btn-neutral"
+          (click)="resendActivationEmailClick()"
+        >
+          {{ t('resendActivationEmail') }}
+        </button>
+        }
       </form>
     </div>
   </div>

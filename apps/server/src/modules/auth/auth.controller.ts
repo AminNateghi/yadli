@@ -1,6 +1,6 @@
 import { Controller, Post, Body, HttpStatus, HttpCode } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { ILogin, IRefreshToken, ITokenVerify, IUserCreate } from '@yadli/domain';
+import { ILogin, IRefreshToken, IResendActivationEmail, ITokenVerify, IUserCreate } from '@yadli/domain';
 import { AuthGuard, AuthType } from './jwt/auth-guard.decorator';
 
 @AuthGuard(AuthType.None)
@@ -27,5 +27,10 @@ export class AuthController {
   @Post('tokenVerify')
   public async tokenVerify(@Body() token: ITokenVerify) {
     return await this.authService.tokenVerify(token);
+  }
+
+  @Post('resendActivationEmail')
+  public async resendActivationEmail(@Body() payload: IResendActivationEmail) {
+    return await this.authService.resendActivationEmail(payload);
   }
 }

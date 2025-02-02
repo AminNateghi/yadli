@@ -10,12 +10,21 @@ import {
   IResponseUserVehicles,
   IUser,
   IUserCreate,
+  IUserEmailActivation,
 } from '@yadli/domain';
 import { HashingService } from '../auth/jwt/hashing.service';
+import { MailerService } from '@nestjs-modules/mailer';
+import { ConfigService } from '@nestjs/config';
+import { Environment } from '../../environments/environment.interface';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService, private readonly hashingService: HashingService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly hashingService: HashingService,
+    private readonly mailerService: MailerService,
+    private configService: ConfigService<Environment>
+  ) {}
 
   private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({
@@ -110,6 +119,23 @@ export class UsersService {
       data: { ...user },
       select: {
         id: true,
+        firstName: true,
+        emailActivationToken: true,
+      },
+    });
+
+    // Construct activation link
+    const activationLink = `${this.configService.get('host')}/activate-email?token=${result.emailActivationToken}`;
+
+    await this.mailerService.sendMail({
+      to: user.email,
+      subject: 'Account Activation',
+      template: 'activation-email', // Name of your template
+      context: {
+        // Data to pass to the template
+        firstName: result.firstName,
+        host: this.configService.get('host'),
+        activationLink,
       },
     });
 
@@ -194,6 +220,12 @@ export class UsersService {
   async findByMobile(mobile: string): Promise<ILogin> {
     return await this.prisma.user.findUnique({
       where: { mobile: mobile },
+    });
+  }
+
+  async findByEmail(email: string): Promise<IUserEmailActivation> {
+    return await this.prisma.user.findUnique({
+      where: { email },
     });
   }
 

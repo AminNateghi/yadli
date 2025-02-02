@@ -1,7 +1,13 @@
 import { map } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponseBase } from '@angular/common/http';
-import { IChangePassword, IRequestUserDefault, IResponseBase, IResponseUser, IUser } from '@yadli/domain';
+import {
+  IChangePassword,
+  IRequestUserDefault,
+  IResponseBase,
+  IResponseUser,
+  IUser,
+} from '@yadli/domain';
 import { environment } from '../../../environments/environment';
 import { SharedService } from './shared.service';
 
