@@ -186,6 +186,8 @@ export class UsersService {
         select: { emailConfirmed: true },
       });
       return { success: Boolean(result) };
+    } else if (user.emailConfirmed) {
+      return { success: true, message: 'email already confirmed!' };
     } else {
       return { success: false, message: 'email already confirmed!' };
     }

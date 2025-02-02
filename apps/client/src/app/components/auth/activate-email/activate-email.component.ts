@@ -1,14 +1,15 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { TranslocoService } from '@jsverse/transloco';
+import { HttpStatus } from '@nestjs/common';
 
 @Component({
   selector: 'app-activate-email',
   templateUrl: './activate-email.component.html',
   styleUrls: ['./activate-email.component.scss'],
 })
-export class ActivateEmailComponent implements AfterViewInit {
+export class ActivateEmailComponent implements OnInit {
   token = '';
   isMessage = false;
   message = '';
@@ -21,10 +22,10 @@ export class ActivateEmailComponent implements AfterViewInit {
     private translocoService: TranslocoService
   ) {}
 
-  ngAfterViewInit(): void {
+  ngOnInit(): void {
     this.token = this.activeRoute.snapshot.queryParams['token'];
 
-    if (this.token === '') {
+    if (this.token === '' || this.token === undefined) {
       this.message = this.translocoService.translate('tokenNotFound');
       this.isMessage = true;
     } else {
@@ -32,14 +33,18 @@ export class ActivateEmailComponent implements AfterViewInit {
       this.isLoading = true;
       this.authService.activateEmail({ token: this.token }).subscribe({
         next: result => {
-          if (result.ok) {
+          console.log(result);
+
+          this.isLoading = false;
+          if (result === 200) {
             this.isMessage = true;
-            this.message = this.translocoService.translate('emailActivated');
+            this.message = this.translocoService.translate('activateEmail.emailActivated');
           }
         },
         error: () => {
+          this.isLoading = false;
           this.isMessage = true;
-          this.message = this.translocoService.translate('errorOccurred');
+          this.message = this.translocoService.translate('activateEmail.errorOccurred');
         },
       });
     }

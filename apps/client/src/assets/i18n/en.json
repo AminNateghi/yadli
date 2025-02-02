@@ -287,7 +287,7 @@
     "subListEmpty": "You need to register a car to see car statistics.",
     "addVehicle": "Add vehicle"
   },
-  "activate-email": {
+  "activateEmail": {
     "title": "Check your email status",
     "subtitle": "Check the status of your email here:",
     "tokenNotFound": "Activation code not found! Please check the email link again.",

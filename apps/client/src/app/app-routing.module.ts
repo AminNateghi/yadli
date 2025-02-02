@@ -27,6 +27,7 @@ const routes: Routes = [
   },
   {
     path: 'activate-email',
+    component: LayoutAuthComponent,
     loadChildren: () =>
       import('./components/auth/activate-email/activate-email.module').then(m => m.ActivateEmailModule),
   },

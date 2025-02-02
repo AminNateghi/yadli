@@ -1,11 +1,13 @@
-<ng-container *transloco="let t; prefix: 'activate-email'">
-  <div class="activate-email-page">
-    <div class="activate-email-page__content">
+<div class="activate-email-page">
+  <div class="activate-email-page__content">
+    <ng-container *transloco="let t; prefix: 'activateEmail'">
       <div class="activate-email-page__content--header">
-        <h1 class="title">{{ t('title') }}</h1>
-        <span class="subtitle">{{ t('subtitle') }}</span>
+        <span class="subtitle">{{ t('title') }}</span>
       </div>
 
+      @if(isLoading){
+        <p>Loading...</p>
+      }
       @if(isMessage){
       <div
         role="alert"
@@ -14,13 +16,15 @@
         <span>{{ message }}</span>
       </div>
       }
-    </div>
+    </ng-container>
 
-    <button
-      class="btn btn-primary"
-      (click)="loginClick()"
-    >
-      {{ t('signIn') }}
-    </button>
+    <ng-container *transloco="let t; prefix: 'login'">
+      <button
+        class="btn btn-primary mt-3"
+        (click)="loginClick()"
+      >
+        {{ t('signIn') }}
+      </button>
+    </ng-container>
   </div>
-</ng-container>
+</div>

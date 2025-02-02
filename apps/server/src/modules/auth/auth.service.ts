@@ -30,7 +30,7 @@ export class AuthService {
 
   async register(user: IUserCreate) {
     user.password = await this.hashingService.hash(user.password);
-    Logger.log('2:', user)
+    Logger.log('2:', user);
     return await this.usersService.create(user);
   }
 
@@ -125,8 +125,10 @@ export class AuthService {
   async activateEmail(payload: IActivateEmail) {
     try {
       const user = await this.usersService.findByEmailActivationToken(payload.token);
-      if (user) await this.usersService.updateEmailConfirmed(user.email);
-      else throw new HttpException('', HttpStatus.NOT_FOUND);
+      if (user) {
+        const result = await this.usersService.updateEmailConfirmed(user.email);
+        return result.success ? HttpStatus.OK : HttpStatus.NOT_ACCEPTABLE;
+      } else throw new HttpException('', HttpStatus.NOT_FOUND);
     } catch (error) {
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }

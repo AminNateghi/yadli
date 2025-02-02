@@ -41,6 +41,6 @@ export class AuthenticationService {
   }
 
   activateEmail(model: IActivateEmail) {
-    return this.http.post<HttpResponseBase>(`${this.api}/activateAccount`, model);
+    return this.http.post<any>(`${this.api}/activateEmail`, model);
   }
 }
