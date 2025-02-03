@@ -19,11 +19,13 @@ export class NotificationService {
   async sendEmail(payload: INotificationEmail) {
     try {
       const domain = 'yad.li';
+      const template = `${payload.template}_${payload.language}`;
+
       await this.mailerService.sendMail({
         to: payload.to,
         from: `notifications@${domain}`,
         subject: payload.subject,
-        template: payload.template,
+        template: template,
         context: {
           ...payload.context,
         },

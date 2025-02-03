@@ -1,8 +1,8 @@
+import { join } from 'path';
 import { Module } from '@nestjs/common';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
-import { join } from 'path';
 import { Environment } from '../../environments/environment.interface';
 
 @Module({
@@ -21,7 +21,7 @@ import { Environment } from '../../environments/environment.interface';
           },
         },
         template: {
-          dir: join(__dirname, '..', '/client/browser/templates'), // Path email templates
+          dir: join(__dirname, '..', '/client/browser/assets/templates'), // Path email templates
           adapter: new HandlebarsAdapter(),
           options: {
             strict: true,
