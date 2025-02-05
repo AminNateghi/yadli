@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
   IChangePassword,
@@ -108,16 +108,12 @@ export class UsersService {
     const userEmailExist = await this.findByEmail(user.email);
     const userMobileExist = await this.findByMobile(user.mobile);
 
-    Logger.log('31:', userEmailExist, userMobileExist);
-
     if (userEmailExist) {
       throw new HttpException('message.emailConflict', HttpStatus.CONFLICT);
     }
     if (userMobileExist) {
       throw new HttpException('message.mobileConflict', HttpStatus.CONFLICT);
     }
-
-    Logger.log('3:', user);
 
     const result = await this.prisma.user.create({
       data: { ...user },
@@ -128,13 +124,9 @@ export class UsersService {
       },
     });
 
-    Logger.log('4:', result);
-
     // Construct activation link
     const host = this.configService.get('host');
     const activationLink = `${host}/activate-email?token=${result.emailActivationToken}`;
-
-    Logger.log('5:', activationLink);
 
     this.notificationService.sendEmail({
       to: user.email,

@@ -1,4 +1,4 @@
-import { Controller, Post, Body, HttpStatus, HttpCode, Logger } from '@nestjs/common';
+import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import {
   IActivateEmail,
@@ -17,8 +17,6 @@ export class AuthController {
 
   @Post('register')
   public async register(@Body() payload: IUserCreate) {
-    Logger.log('1:',payload);
-
     return await this.authService.register(payload);
   }
 
