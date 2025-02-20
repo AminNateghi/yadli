@@ -23,7 +23,7 @@ export class NotificationService {
 
       await this.mailerService.sendMail({
         to: payload.to,
-        from: `notifications@${domain}`,
+        from: `noreply@${domain}`,
         subject: payload.subject,
         template: template,
         context: {
