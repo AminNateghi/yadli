@@ -16,8 +16,8 @@ import { Environment } from '../../environments/environment.interface';
           port: configService.get('mailerPort'),
           secure: configService.get('mailerIsSecure'),
           auth: {
-            user: configService.get('mailerSmtpUser'),
-            pass: configService.get('mailerSmtpPassword'),
+            user: configService.get('mailerAuthUser'),
+            pass: configService.get('mailerAuthPassword'),
           },
         },
         template: {

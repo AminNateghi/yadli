@@ -15,6 +15,6 @@ export interface Environment {
   mailerHost: string;
   mailerPort: number;
   mailerIsSecure: boolean;
-  mailerSmtpUser: string;
-  mailerSmtpPassword: string;
+  mailerAuthUser: string;
+  mailerAuthPassword: string;
 }
