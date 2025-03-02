@@ -6,6 +6,7 @@ export type EmailTemplate = 'activation-email' | 'welcome-email';
 
 export interface INotificationEmail {
   to: string;
+  from: string;
   subject: string;
   template: EmailTemplate;
   language: LANGUAGE;
@@ -18,12 +19,11 @@ export class NotificationService {
 
   async sendEmail(payload: INotificationEmail) {
     try {
-      const domain = 'yad.li';
       const template = `${payload.template}_${payload.language}`;
 
       await this.mailerService.sendMail({
         to: payload.to,
-        from: `noreply@${domain}`,
+        from: `Yad.li <${payload.from}>`,
         subject: payload.subject,
         template: template,
         context: {
