@@ -31,7 +31,7 @@
         "production": {
           "index": {
             "input": "apps/client/src/index.prod.html",
-            "output": "apps/client/src/index.html"
+            "output": "index.html"
           },
           "fileReplacements": [
             {
