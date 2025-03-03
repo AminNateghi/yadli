@@ -6,16 +6,22 @@
       </div>
 
       @if(isLoading){
-        <p>Loading...</p>
-      }
-      @if(isMessage){
+      <app-loading />
+      } @if(isMessage){ @if(isFail) {
       <div
         role="alert"
-        class="alert"
+        class="alert alert-error alert-soft"
       >
         <span>{{ message }}</span>
       </div>
-      }
+      }@else {
+      <div
+        role="alert"
+        class="alert alert-success alert-soft"
+      >
+        <span>{{ message }}</span>
+      </div>
+      } }
     </ng-container>
 
     <ng-container *transloco="let t; prefix: 'login'">

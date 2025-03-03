@@ -9,9 +9,10 @@ import { HttpStatus } from '@nestjs/common';
   templateUrl: './activate-email.component.html',
   styleUrls: ['./activate-email.component.scss'],
 })
-export class ActivateEmailComponent implements OnInit {
+export class ActivateEmailComponent implements AfterViewInit {
   token = '';
   isMessage = false;
+  isFail = false;
   message = '';
   isLoading = false;
 
@@ -22,32 +23,38 @@ export class ActivateEmailComponent implements OnInit {
     private translocoService: TranslocoService
   ) {}
 
-  ngOnInit(): void {
-    this.token = this.activeRoute.snapshot.queryParams['token'];
-
+  ngAfterViewInit(): void {
     if (this.token === '' || this.token === undefined) {
       this.message = this.translocoService.translate('tokenNotFound');
       this.isMessage = true;
+      this.isFail = true;
     } else {
       // call service
       this.isLoading = true;
       this.authService.activateEmail({ token: this.token }).subscribe({
         next: result => {
-          console.log(result);
-
           this.isLoading = false;
           if (result === 200) {
             this.isMessage = true;
             this.message = this.translocoService.translate('activateEmail.emailActivated');
+          }else{
+            this.isMessage = true;
+            this.isFail = true;
+            this.message = this.translocoService.translate('activateEmail.errorOccurred');
           }
         },
         error: () => {
           this.isLoading = false;
           this.isMessage = true;
+          this.isFail = true;
           this.message = this.translocoService.translate('activateEmail.errorOccurred');
         },
       });
     }
+  }
+
+  ngOnInit(): void {
+    this.token = this.activeRoute.snapshot.queryParams['token'];
   }
 
   loginClick() {
