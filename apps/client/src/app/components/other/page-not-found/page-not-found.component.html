@@ -1,0 +1,25 @@
+<div class="page-not-found">
+  <div class="page-not-found__content">
+    <ng-container *transloco="let t; prefix: 'pageNotFound'">
+      <div class="page-not-found__content--header">
+        <span class="subtitle">{{ t('title') }}</span>
+      </div>
+
+      <div
+        role="alert"
+        class="alert"
+      >
+        <span>{{ t('message') }}</span>
+      </div>
+    </ng-container>
+
+    <ng-container *transloco="let t; prefix: 'app'">
+      <button
+        class="btn btn-primary mt-3"
+        (click)="loginClick()"
+      >
+        {{ t('backToHome') }}
+      </button>
+    </ng-container>
+  </div>
+</div>

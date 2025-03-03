@@ -45,6 +45,12 @@ const routes: Routes = [
     canActivate: [AuthGuard],
   },
 
+  {
+    path: 'page-not-found',
+    component: LayoutAuthComponent,
+    loadChildren: () => import('./components/other/page-not-found/page-not-found.module').then(m => m.PageNotFoundModule),
+  },
+
   // default page
   { path: '', redirectTo: '/home', pathMatch: 'full' },
 

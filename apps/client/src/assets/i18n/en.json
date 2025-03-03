@@ -14,6 +14,7 @@
     "submit": "Submit",
     "close": "Close",
     "delete": "Delete",
+    "backToHome": "Back to home page",
     "pleaseWait": "Please wait...",
     "userNotFound": "Email or password not found.",
     "userUnprocessableEntity": "Enter the login form completely.",
@@ -293,5 +294,9 @@
     "tokenNotFound": "Activation code not found! Please check the email link again.",
     "emailActivated": "Email activated successfully! You can now log in to your account.",
     "errorOccurred": "An error occurred while activating the email."
+  },
+  "pageNotFound": {
+    "title": "Page not found!",
+    "message": "The page you are looking for does not exist. Please check the URL and try again. If you continue to experience issues, please contact support."
   }
 }
