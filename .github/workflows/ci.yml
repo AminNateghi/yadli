@@ -62,6 +62,6 @@ jobs:
             pnpm nx reset
             pnpm prisma migrate dev
             pnpm nx build client
-            cp -a ~/yadli_src/yadli/dist/apps/client/browser/. /home/client/
             pnpm nx build server
+            cp -a ~/yadli_src/yadli/dist/apps/client/browser/. /var/www/html/client
 
