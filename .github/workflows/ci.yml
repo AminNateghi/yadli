@@ -64,6 +64,4 @@ jobs:
             pnpm nx build client
             cp -a ~/yadli_src/yadli/dist/apps/client/browser/. /home/client/
             pnpm nx build server
-            pm2 start ecosystem.config.js
-
 
