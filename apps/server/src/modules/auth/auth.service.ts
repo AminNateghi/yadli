@@ -17,13 +17,14 @@ import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { Environment } from '../../environments/environment.interface';
 import { MailerService } from '@nestjs-modules/mailer';
+import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly configService: ConfigService<Environment>,
     private readonly jwtService: JwtService,
-    private readonly mailerService: MailerService,
+    private readonly notificationService: NotificationService,
     private readonly usersService: UsersService,
     private readonly hashingService: HashingService
   ) {}
@@ -102,16 +103,17 @@ export class AuthService {
 
       if (user) {
         // Construct activation link
-        const activationLink = `${this.configService.get('host')}/activate-email?token=${user.emailActivationToken}`;
+        const host = this.configService.get('host');
+        const from = this.configService.get('mailerAuthUser');
+        const activationLink = `${host}/activate-email?token=${user.emailActivationToken}`;
 
-        await this.mailerService.sendMail({
+        this.notificationService.sendEmail({
           to: user.email,
-          subject: 'Account Activation',
-          template: 'activation-email', // Name of your template
+          from: `Yad.li <${from}>`,
+          subject: 'فعالسازی ایمیل',
+          template: 'activation-email',
+          language: 'fa-formal',
           context: {
-            // Data to pass to the template
-            firstName: user.firstName,
-            host: this.configService.get('host'),
             activationLink,
           },
         });
