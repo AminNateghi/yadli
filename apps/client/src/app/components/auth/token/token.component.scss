@@ -1,0 +1,22 @@
+.token-page {
+  @apply flex items-center justify-center;
+  height: calc(100vh - 64px);
+
+  &__content {
+    @apply flex flex-col w-80 px-3 py-10;
+
+    &--header {
+      .title {
+        @apply font-bold text-4xl;
+      }
+
+      .subtitle {
+        @apply font-bold text-2xl;
+      }
+    }
+
+    .token-form {
+      @apply flex flex-col gap-3 mt-6;
+    }
+  }
+}

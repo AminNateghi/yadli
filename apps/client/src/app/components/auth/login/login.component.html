@@ -18,15 +18,6 @@
           autofocus
           class="input input-bordered"
         />
-        <input
-          dir="ltr"
-          type="password"
-          autocomplete="true"
-          placeholder="{{ t('password') }}"
-          formControlName="password"
-          required
-          class="input input-bordered"
-        />
 
         <button
           class="btn btn-primary"
@@ -34,23 +25,6 @@
         >
           {{ t('signIn') }}
         </button>
-
-        <button
-          class="btn btn-default"
-          (click)="registerClick()"
-        >
-          {{ t('noAccount') }}
-          <strong>{{ t('register') }}</strong>
-        </button>
-
-        @if (resendEmailActivation) {
-        <button
-          class="btn btn-neutral"
-          (click)="resendActivationEmailClick()"
-        >
-          {{ t('resendActivationEmail') }}
-        </button>
-        }
       </form>
     </div>
   </div>

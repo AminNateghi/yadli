@@ -1,0 +1,40 @@
+<ng-container *transloco="let t; prefix: 'token'">
+  <div class="token-page">
+    <div class="token-page__content">
+      <div class="token-page__content--header">
+        <h1 class="title">{{ t('title') }}</h1>
+        <span class="subtitle">{{ t('subtitle') }}</span>
+      </div>
+      <form
+        [formGroup]="form"
+        class="token-form"
+      >
+        <input
+          dir="ltr"
+          type="text"
+          placeholder="{{ t('token') }}"
+          formControlName="token"
+          required
+          autofocus
+          class="input input-bordered"
+        />
+
+        <button
+          class="btn btn-primary"
+          (click)="loginClick()"
+        >
+          {{ t('signIn') }}
+        </button>
+
+        @if (resendToken) {
+        <button
+          class="btn btn-neutral"
+          (click)="resendActivationEmailClick()"
+        >
+          {{ t('resendToken') }}
+        </button>
+        }
+      </form>
+    </div>
+  </div>
+</ng-container>
