@@ -1,12 +1,9 @@
 import { Component, effect } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TranslocoService } from '@jsverse/transloco';
 import { IResponseHistory, IResponseUser, IResponseUserVehicles } from '@yadli/domain';
 import { HistoryService } from '../../../shared/services/history.service';
-import { UserService } from '../../../shared/services/user.service';
 import { SharedService } from '../../../shared/services/shared.service';
-import { AuthenticationService } from '../../../shared/services/authentication.service';
 
 @Component({
   selector: 'app-timeline-page',
@@ -27,11 +24,8 @@ export class TimelinePageComponent {
 
   constructor(
     private router: Router,
-    private userService: UserService,
     private historyService: HistoryService,
-    private sharedService: SharedService,
-    private translocoService: TranslocoService
-  ) {
+    private sharedService: SharedService  ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;
       this.userVehicles = this.sharedService.userVehicles();
