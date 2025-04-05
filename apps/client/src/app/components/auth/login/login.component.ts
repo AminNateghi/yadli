@@ -6,7 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { UserService } from '../../../shared/services/user.service';
-import { SharedService } from '../../../shared/services/shared.service';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +23,7 @@ export class LoginComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private authService: AuthenticationService,
     private userService: UserService,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private translocoService: TranslocoService
   ) {}
 

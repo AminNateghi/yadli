@@ -3,7 +3,7 @@ import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidatorFn, Vali
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
-import { SharedService } from '../../../shared/services/shared.service';
+import { AuthService } from '../../../shared/services/auth.service';
 import { UserService } from '../../../shared/services/user.service';
 
 @Component({
@@ -18,7 +18,7 @@ export class ChangePasswordComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private toastService: ToastrService,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private router: Router,
     private userService: UserService,
     private translocoService: TranslocoService

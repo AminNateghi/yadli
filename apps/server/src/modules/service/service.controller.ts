@@ -1,7 +1,8 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query, Request } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
 import { ServiceService } from './service.service';
 import { IRequestById, IRequestFormVehicleService, IRequestUpdateVehicleService } from '@yadli/domain';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { CurrentUser } from '../auth/jwt/user.decorator';
 
 @AuthGuard(AuthType.Bearer)
 @Controller('service')
@@ -9,22 +10,22 @@ export class ServiceController {
   constructor(private serviceService: ServiceService) {}
 
   @Post('create')
-  create(@Request() req, @Body() payload: IRequestFormVehicleService) {
-    return this.serviceService.create(payload, req.user.sub);
+  create(@CurrentUser() user: { email: string }, @Body() payload: IRequestFormVehicleService) {
+    return this.serviceService.create(payload, user.email);
   }
 
   @Patch('update')
-  update(@Request() req, @Body() payload: IRequestUpdateVehicleService) {
-    return this.serviceService.update(payload, req.user.sub);
+  update(@CurrentUser() user: { email: string }, @Body() payload: IRequestUpdateVehicleService) {
+    return this.serviceService.update(payload, user.email);
   }
 
   @Get('view')
-  view(@Request() req, @Query() payload: IRequestById) {
-    return this.serviceService.findById(payload, req.user.sub);
+  view(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+    return this.serviceService.findById(payload, user.email);
   }
 
   @Delete('delete')
-  delete(@Request() req, @Query() payload: IRequestById) {
-    return this.serviceService.delete(payload, req.user.sub);
+  delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+    return this.serviceService.delete(payload, user.email);
   }
 }

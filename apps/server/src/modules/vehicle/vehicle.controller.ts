@@ -1,20 +1,8 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  HttpCode,
-  HttpStatus,
-  Logger,
-  Param,
-  Patch,
-  Post,
-  Query,
-  Request,
-} from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
 import { IVehicle, IVehicleUpdate, IRequestVehicle } from '@yadli/domain';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { CurrentUser } from '../auth/jwt/user.decorator';
 
 @AuthGuard(AuthType.Bearer)
 @Controller('vehicle')
@@ -22,27 +10,27 @@ export class VehicleController {
   constructor(private vehicleService: VehicleService) {}
 
   @Get('list')
-  vehicles(@Request() req) {
-    return this.vehicleService.userVehicles(req.user.sub);
+  vehicles(@CurrentUser() user: { email: string }) {
+    return this.vehicleService.userVehicles(user.email);
   }
 
   @Post('create')
-  create(@Request() req, @Body() payload: IVehicle) {
-    return this.vehicleService.create(payload, req.user.sub);
+  create(@CurrentUser() user: { email: string }, @Body() payload: IVehicle) {
+    return this.vehicleService.create(payload, user.email);
   }
 
   @Patch('update')
-  update(@Request() req, @Body() payload: IVehicleUpdate) {
-    return this.vehicleService.update(payload, req.user.sub);
+  update(@CurrentUser() user: { email: string }, @Body() payload: IVehicleUpdate) {
+    return this.vehicleService.update(payload, user.email);
   }
 
   @Get('view')
-  view(@Request() req, @Query() payload: IRequestVehicle) {
-    return this.vehicleService.findById(payload, req.user.sub);
+  view(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+    return this.vehicleService.findById(payload, user.email);
   }
 
   @Delete('delete')
-  delete(@Request() req, @Query() payload: IRequestVehicle) {
-    return this.vehicleService.delete(payload, req.user.sub);
+  delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+    return this.vehicleService.delete(payload, user.email);
   }
 }

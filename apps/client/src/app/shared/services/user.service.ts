@@ -9,13 +9,13 @@ import {
   IUser,
 } from '@yadli/domain';
 import { environment } from '../../../environments/environment';
-import { SharedService } from './shared.service';
+import { AuthService } from './auth.service';
 
 @Injectable()
 export class UserService {
   private api: string = environment.apiUrl + '/users';
 
-  constructor(private http: HttpClient, private sharedService: SharedService) {}
+  constructor(private http: HttpClient, private sharedService: AuthService) {}
 
   view() {
     return this.http.get<IResponseUser>(`${this.api}/view`).pipe(

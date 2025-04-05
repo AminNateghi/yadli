@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { IResponseUserVehicles } from '@yadli/domain';
 import { VehicleService } from '../../services/vehicle.service';
 import { UserService } from '../../services/user.service';
-import { SharedService } from '../../services/shared.service';
+import { AuthService } from '../../services/auth.service';
 
 
 @Component({
@@ -21,7 +21,7 @@ export class UiSelectVehicleComponent {
     private router: Router,
     private vehicleService: VehicleService,
     private userService: UserService,
-    private shareService: SharedService
+    private shareService: AuthService
   ) {
     this.getUserDefaults();
     this.getUserVehicles();

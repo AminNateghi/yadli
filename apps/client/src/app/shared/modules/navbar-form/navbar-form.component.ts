@@ -1,7 +1,7 @@
 import { Component, effect } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { SharedService } from '../../services/shared.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-ui-navbar-form',
@@ -14,7 +14,7 @@ export class UiNavbarFormComponent {
   constructor(
     private router: Router,
     private translocoService: TranslocoService,
-    private sharedService: SharedService
+    private sharedService: AuthService
   ) {
     const url = this.router.url;
     if (url.includes('home')) {

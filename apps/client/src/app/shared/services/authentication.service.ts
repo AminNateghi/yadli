@@ -6,23 +6,23 @@ import {
   ILogin,
   IResendActivationEmail,
   IResponseBase,
-  IResponseToken,
+  ITokens,
   ITokenVerify,
   IUserCreate,
 } from '@yadli/domain';
 import { environment } from '../../../environments/environment';
-import { SharedService } from './shared.service';
+import { AuthService } from './auth.service';
 
 @Injectable()
 export class AuthenticationService {
   private api: string = environment.apiUrl + '/auth';
 
-  constructor(private http: HttpClient, private sharedService: SharedService) {}
+  constructor(private http: HttpClient, private sharedService: AuthService) {}
 
   login(model: ILogin) {
-    return this.http.post<IResponseToken>(`${this.api}/login`, model).pipe(
+    return this.http.post<ITokens>(`${this.api}/login`, model).pipe(
       map(result => {
-        this.sharedService.setToken(result);
+        this.sharedService.setTokens(result);
         return result;
       })
     );

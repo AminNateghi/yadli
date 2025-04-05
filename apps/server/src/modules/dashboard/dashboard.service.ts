@@ -1,5 +1,5 @@
 import { PrismaService } from '@yadli/prisma';
-import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { IStats, IRequestStats } from '@yadli/domain';
 import { VehicleService } from '../vehicle/vehicle.service';
 
@@ -131,7 +131,7 @@ export class DashboardService {
       });
 
       totalFuelFill = fuelCount;
-      totalDistance = distance._max.odometer - distance._min.odometer;
+      totalDistance = distance?._max?.odometer! - distance?._min?.odometer!;
       fuelAverage = Number(((totalFillQuality / totalDistance) * 100).toFixed(1));
       fuelCostAverageDay = Number((fuelCostAverageDay / length).toFixed(1));
       fuelCostAverageMonth = Number((fuelCostAverageMonth / 30).toFixed(1));
@@ -139,7 +139,7 @@ export class DashboardService {
       fuelCostAverageKm = Number((totalDistance / totalCost).toFixed(1));
 
       return {
-        vehicle,
+        vehicle: vehicle!,
         totalCost,
         totalDistance,
         totalFillUps,
@@ -170,8 +170,7 @@ export class DashboardService {
         expenseRegistrationTotalCost,
       };
     } catch (error) {
-      Logger.log(error);
-      throw new HttpException(error, HttpStatus.INTERNAL_SERVER_ERROR);
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
 }

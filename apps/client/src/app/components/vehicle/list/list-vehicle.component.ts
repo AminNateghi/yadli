@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { SharedService } from '../../../shared/services/shared.service';
+import { AuthService } from '../../../shared/services/auth.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { IResponseUserVehicles } from '@yadli/domain';
@@ -14,7 +14,7 @@ export class ListVehicleComponent implements OnInit {
   vehicles: IResponseUserVehicles[] = [];
 
   constructor(
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private router: Router,
     private vehicleService: VehicleService,
     private translocoService: TranslocoService

@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
 import { IVehicleUpdate } from '@yadli/domain';
-import { SharedService } from '../../../shared/services/shared.service';
+import { AuthService } from '../../../shared/services/auth.service';
 import { VehicleService } from '../../../shared/services/vehicle.service';
 
 @Component({
@@ -22,7 +22,7 @@ export class FormVehicleComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private toastService: ToastrService,
     private activeRoute: ActivatedRoute,
     private router: Router,

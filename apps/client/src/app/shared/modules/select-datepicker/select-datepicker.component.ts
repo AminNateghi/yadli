@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { Jalali } from 'jalali-ts';
 import { IPersianCalendarResult } from '../persian-calendar/interface/IActiveDate';
-import { SharedService } from '../../services/shared.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-ui-select-datepicker',
@@ -15,7 +15,7 @@ export class UiSelectDatePickerComponent implements OnChanges {
   maxDate = Jalali.now().valueOf();
   selectedDate: Date = new Date();
 
-  constructor(private sharedService: SharedService) {
+  constructor(private sharedService: AuthService) {
     this.getUserDefaults();
   }
 

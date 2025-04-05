@@ -4,7 +4,7 @@ import { Component, Inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { TranslocoService } from '@jsverse/transloco';
 import { UserService } from '../../services/user.service';
-import { SharedService } from '../../services/shared.service';
+import { AuthService } from '../../services/auth.service';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@yadli/domain';
 
 @Component({
@@ -21,7 +21,7 @@ export class UiSelectLanguageComponent {
     private translocoService: TranslocoService,
     private titleService: Title,
     private userService: UserService,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private router: Router
   ) {
     const url = ['/register', '/login'];

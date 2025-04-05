@@ -8,15 +8,14 @@ import {
   IRefreshToken,
   IResendActivationEmail,
   IResponseBase,
-  IResponseToken,
   IResponseUser,
+  ITokens,
   ITokenVerify,
   IUserCreate,
 } from '@yadli/domain';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { Environment } from '../../environments/environment.interface';
-import { MailerService } from '@nestjs-modules/mailer';
 import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
@@ -80,14 +79,14 @@ export class AuthService {
 
   async tokenVerify(model: ITokenVerify) {
     return await this.jwtService.verifyAsync(model.token, { secret: this.configService.get('jwtSecretKey') }).then(
-      result => {
+      () => {
         const response: IResponseBase = {
           success: true,
           message: 'token valid.',
         };
         return response;
       },
-      error => {
+      () => {
         const response: IResponseBase = {
           success: false,
           message: 'token invalid!',
@@ -137,10 +136,10 @@ export class AuthService {
 
   private async generateTokens(user: IResponseUser) {
     const [accessToken, refreshToken] = await Promise.all([
-      this.signToken<Partial<IJwtPayload>>(user.email, this.configService.get('jwtAccessTokenTtl')),
-      this.signToken(user.email, this.configService.get('jwtRefreshTokenTtl')),
+      this.signToken<Partial<IJwtPayload>>(user.email, this.configService.get('jwtAccessTokenTtl')!),
+      this.signToken(user.email, this.configService.get('jwtRefreshTokenTtl')!),
     ]);
-    const response: IResponseToken = {
+    const response: ITokens = {
       accessToken,
       refreshToken,
     };

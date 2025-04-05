@@ -62,10 +62,11 @@ export interface IJwtPayload {
 }
 
 export interface IRefreshToken {
+  accessToken: string;
   refreshToken: string;
 }
 
-export interface IResponseToken {
+export interface ITokens {
   accessToken: string;
   refreshToken: string;
 }

@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
 import { Jalali } from 'jalali-ts';
-import { SharedService } from '../../../shared/services/shared.service';
+import { AuthService } from '../../../shared/services/auth.service';
 import { FuelService } from '../../../shared/services/fuel.service';
 import { HistoryService } from '../../../shared/services/history.service';
 
@@ -37,7 +37,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private toastService: ToastrService,
     private router: Router,
     private activeRoute: ActivatedRoute,
