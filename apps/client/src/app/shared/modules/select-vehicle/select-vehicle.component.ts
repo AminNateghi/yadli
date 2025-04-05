@@ -4,9 +4,7 @@ import { IResponseUserVehicles } from '@yadli/domain';
 import { VehicleService } from '../../services/vehicle.service';
 import { UserService } from '../../services/user.service';
 import { SharedService } from '../../services/shared.service';
-import { AuthenticationService } from '../../services/authentication.service';
 
-const keyVehicle = 'vehicle';
 
 @Component({
   selector: 'app-ui-select-vehicle',
