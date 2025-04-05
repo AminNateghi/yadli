@@ -1,9 +1,7 @@
 import { Component, effect } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
-import { TranslocoService } from '@jsverse/transloco';
 import { IResponseUserVehicles } from '@yadli/domain';
 import { SharedService } from '../../../shared/services/shared.service';
 
