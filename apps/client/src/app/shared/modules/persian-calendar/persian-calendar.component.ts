@@ -2,7 +2,7 @@ import { Jalali } from 'jalali-ts';
 import { defaultTheme } from './theme';
 import { faWeekDays, faMonths, enMonths, enWeekDays } from './const/locale';
 import { IActiveDate, IDay, IMonth, IYear, IDatepickerTheme } from './interface';
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 
 @Component({
@@ -11,8 +11,6 @@ import { FormControl } from '@angular/forms';
   styleUrls: ['./persian-calendar.component.scss'],
 })
 export class PersianCalendarComponent implements OnInit {
-  constructor(private elementRef: ElementRef<HTMLElement | null>) {}
-
   // private input?: HTMLInputElement;
   // private inputEventFocusListener?: () => void;
 
@@ -106,7 +104,7 @@ export class PersianCalendarComponent implements OnInit {
   @Input()
   set _timeEnable(value: boolean) {
     this.timeEnable = value;
-    if (!this.timeEnable && this.dateValueDefined()) this.onChangeSelectedDate(true);
+    if (!this.timeEnable && this.dateValueDefined()) this.onChangeSelectedDate();
     this.setTime();
   }
 
@@ -743,12 +741,12 @@ export class PersianCalendarComponent implements OnInit {
     return !(result.indexOf(false) !== -1);
   }
 
-  changeSelectedDate(date: Jalali, setInputValue = true): void {
+  changeSelectedDate(date: Jalali): void {
     this.selectedDate = date.clone();
-    this.onChangeSelectedDate(setInputValue);
+    this.onChangeSelectedDate();
   }
 
-  onChangeSelectedDate(setInputValue: boolean): void {
+  onChangeSelectedDate(): void {
     if (this.timeEnable && this.selectedDate) {
       this.selectedDate.setHours(this.hour);
       this.selectedDate.setMinutes(this.minute);
