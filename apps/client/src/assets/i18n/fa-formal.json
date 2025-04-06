@@ -86,13 +86,22 @@
   },
   "login": {
     "title": "خوش آمدید",
-    "subtitle": "وارد شوید!",
+    "subtitle": "ایمیل خود را وارد کنید",
+    "description": "کد ورود برای شما ایمیل خواهد شد.",
     "email": "ایمیل",
     "password": "کلمه عبور",
     "signIn": "ورود",
     "noAccount": "حساب کاربری ندارید؟",
     "register": "ایجاد حساب",
     "resendActivationEmail": "ارسال دوباره ایمیل فعال سازی"
+  },
+  "verify": {
+    "subtitle": "کد ورود را وارد کنید",
+    "description": "کد ورود برای شما ایمیل شده است",
+    "signIn": "تایید و ورود",
+    "resendToken": "ارسال مجدد کد",
+    "notRecivedCode": "کد را دریافت نکردید؟",
+    "back": "برگشت به صفحه قبل"
   },
   "signup": {
     "title": "خوش آمدید",

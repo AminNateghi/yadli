@@ -33,8 +33,7 @@ export class LoginComponent implements OnInit {
 
   initField() {
     this.form = new UntypedFormGroup({
-      userName: new UntypedFormControl('', Validators.required),
-      password: new UntypedFormControl('', Validators.required),
+      email: new UntypedFormControl('', Validators.required),
     });
   }
 
@@ -46,20 +45,19 @@ export class LoginComponent implements OnInit {
 
     this.spinner.show();
 
+    const email = String(this.form.controls['userName'].value).toLowerCase().trim();
     this.authService
       .login({
-        email: String(this.form.controls['userName'].value).toLowerCase().trim(),
-        password: this.form.controls['password'].value,
+        email: email,
       })
       .subscribe({
         next: result => {
           if (result.accessToken) {
             this.userService.view().subscribe();
-            this.router.navigate(['home']);
+            this.router.navigate(['verify'], { queryParams: { email: atob(email) } });
           } else {
             // first remove saved data in localStorage
-            this.sharedService.removeUser();
-            this.sharedService.removeToken();
+            this.sharedService.logout();
 
             const res = Number(result);
             if (res == 404) this.notify.info(this.translocoService.translate('app.userNotFound'));
@@ -72,25 +70,12 @@ export class LoginComponent implements OnInit {
           }
         },
         error: () => {
-          this.sharedService.removeUser();
-          this.sharedService.removeToken();
+          this.sharedService.logout();
           this.notify.info(this.translocoService.translate('app.userNotFound'));
         },
       })
       .add(() => {
         this.spinner.hide();
       });
-  }
-
-  registerClick() {
-    this.router.navigate(['register']);
-  }
-
-  resendActivationEmailClick() {
-    this.authService.resendActivationEmail({ email: this.form.controls['userName'].value }).subscribe({
-      next: () => {
-        this.notify.success(this.translocoService.translate('resendActivationEmail'));
-      },
-    });
   }
 }

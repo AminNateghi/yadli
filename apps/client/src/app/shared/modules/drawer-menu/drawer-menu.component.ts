@@ -16,8 +16,7 @@ export class DrawerMenuComponent {
   }
 
   handleSignOut() {
-    this.sharedService.removeUser();
-    this.sharedService.removeToken();
+    this.sharedService.logout();
     this.router.navigate(['/login']);
   }
 

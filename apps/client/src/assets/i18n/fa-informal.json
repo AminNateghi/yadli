@@ -86,13 +86,22 @@
   },
   "login": {
     "title": "خوش برگشتی",
-    "subtitle": "مشخصاتت بزن",
+    "subtitle": "ایمیلت رو بزن",
+    "description" : "کد ورود برات ایمیل میشه.",
     "email": "ایمیلت",
     "password": "رمز عبورت",
     "signIn": "ورود",
     "noAccount": "اکانت نداری؟",
     "register": "ساختن اکانت",
     "resendActivationEmail": "ایمیل فعال سازی نرسید دستت؟"
+  },
+  "verify": {
+    "subtitle": "کد ورود بزن",
+    "description": "کد ورود برات ایمیل شده",
+    "signIn": "تایید و ورود",
+    "resendToken": "ارسال دوباره کد",
+    "notRecivedCode": "کد نگرفتی؟",
+    "back": "برگشت به پیج قبل"
   },
   "signup": {
     "title": "خوش اومدی",

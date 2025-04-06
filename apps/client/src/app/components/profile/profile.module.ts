@@ -12,10 +12,6 @@ const routes: Routes = [
     path: 'view',
     loadChildren: () => import('./edit/edit-profile.module').then(m => m.EditProfileModule),
   },
-  {
-    path: 'change-password',
-    loadChildren: () => import('./change-password/change-password.module').then(m => m.ChangePasswordModule),
-  },
 ];
 
 @NgModule({

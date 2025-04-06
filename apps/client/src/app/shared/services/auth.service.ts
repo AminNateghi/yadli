@@ -40,11 +40,8 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem(this.keyTokens);
-    this.accessTokensSubject.next(null);
-  }
-
-  removeUser() {
     localStorage.removeItem(this.keyUser);
+    this.accessTokensSubject.next(null);
   }
 
   getTokens(): ITokens | null {
@@ -75,10 +72,6 @@ export class AuthService {
   setTokens(token: ITokens) {
     localStorage.setItem(this.keyTokens, JSON.stringify(token));
     this.accessTokensSubject.next(token);
-  }
-
-  removeToken() {
-    localStorage.removeItem(this.keyTokens);
   }
 
   waitForTokenRefresh(): Observable<ITokens | null> {

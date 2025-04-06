@@ -4,6 +4,7 @@
       <div class="login-page__content--header">
         <h1 class="title">{{ t('title') }}</h1>
         <span class="subtitle">{{ t('subtitle') }}</span>
+        <p>{{ t('description') }}</p>
       </div>
       <form
         [formGroup]="form"
@@ -13,7 +14,7 @@
           dir="ltr"
           type="text"
           placeholder="{{ t('email') }}"
-          formControlName="userName"
+          formControlName="email"
           required
           autofocus
           class="input input-bordered"

@@ -21,15 +21,9 @@ const routes: Routes = [
     loadChildren: () => import('./components/auth/login/login.module').then(m => m.LoginModule),
   },
   {
-    path: 'register',
+    path: 'verify',
     component: LayoutAuthComponent,
-    loadChildren: () => import('./components/auth/signup/signup.module').then(m => m.SignUpModule),
-  },
-  {
-    path: 'activate-email',
-    component: LayoutAuthComponent,
-    loadChildren: () =>
-      import('./components/auth/activate-email/activate-email.module').then(m => m.ActivateEmailModule),
+    loadChildren: () => import('./components/auth/token/token.module').then(m => m.TokenModule),
   },
 
   {
@@ -48,7 +42,8 @@ const routes: Routes = [
   {
     path: 'page-not-found',
     component: LayoutAuthComponent,
-    loadChildren: () => import('./components/other/page-not-found/page-not-found.module').then(m => m.PageNotFoundModule),
+    loadChildren: () =>
+      import('./components/other/page-not-found/page-not-found.module').then(m => m.PageNotFoundModule),
   },
 
   // default page

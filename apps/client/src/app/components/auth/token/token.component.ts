@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -15,10 +15,12 @@ import { AuthService } from '../../../shared/services/auth.service';
 })
 export class TokenComponent implements OnInit {
   resendToken = false;
+  email = '';
   form: UntypedFormGroup = new UntypedFormGroup({});
 
   constructor(
     private router: Router,
+    private activeRoute: ActivatedRoute,
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
     private authService: AuthenticationService,
@@ -29,11 +31,13 @@ export class TokenComponent implements OnInit {
 
   ngOnInit(): void {
     this.initField();
+
+    this.email = btoa(this.activeRoute.snapshot.queryParams['email']);
   }
 
   initField() {
     this.form = new UntypedFormGroup({
-      token: new UntypedFormControl('', Validators.required),
+      code: new UntypedFormControl('', Validators.required),
     });
   }
 
@@ -46,30 +50,27 @@ export class TokenComponent implements OnInit {
     this.spinner.show();
 
     this.authService
-      .login({
+      .verifyCode({
         email: String(this.form.controls['userName'].value).toLowerCase().trim(),
-        password: this.form.controls['password'].value,
+        code: this.form.controls['code'].value,
       })
       .subscribe({
         next: result => {
-          if (result.accessToken) {
+          if (result.success) {
             this.userService.view().subscribe();
             this.router.navigate(['home']);
           } else {
             // first remove saved data in localStorage
-            this.sharedService.removeUser();
-            this.sharedService.removeToken();
+            this.sharedService.logout();
 
             const res = Number(result);
             if (res == 404) this.notify.info(this.translocoService.translate('app.userNotFound'));
             else if (res == 403) this.notify.info(this.translocoService.translate('app.userForbidden'));
-
             else this.notify.info(this.translocoService.translate('app.userNotFound'));
           }
         },
         error: () => {
-          this.sharedService.removeUser();
-          this.sharedService.removeToken();
+          this.sharedService.logout();
           this.notify.info(this.translocoService.translate('app.userNotFound'));
         },
       })
@@ -82,8 +83,8 @@ export class TokenComponent implements OnInit {
     this.router.navigate(['register']);
   }
 
-  resendActivationEmailClick() {
-    this.authService.resendActivationEmail({ email: this.form.controls['userName'].value }).subscribe({
+  resendEmailCodeClick() {
+    this.authService.login({ email: this.email }).subscribe({
       next: () => {
         this.notify.success(this.translocoService.translate('resendActivationEmail'));
       },
