@@ -44,11 +44,6 @@ Thumbs.db
 .angular
 .env
 
-# package managers lock file
-pnpm-lock.yaml
-yarn.lock
-package-lock.json
-
 # npm local comfig
 .npmrc
 

@@ -9,10 +9,10 @@
       "executor": "@nx/js:tsc",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/domain",
-        "main": "domain/src/index.ts",
-        "tsConfig": "domain/tsconfig.lib.json",
-        "assets": ["domain/*.md"]
+        "outputPath": "dist/apps/domain",
+        "main": "apps/domain/src/index.ts",
+        "tsConfig": "apps/domain/tsconfig.lib.json",
+        "assets": ["apps/domain/*.md"]
       }
     }
   }
