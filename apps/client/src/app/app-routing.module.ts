@@ -5,7 +5,7 @@ import { LayoutAuthComponent } from './infrastructure/layouts/layout-auth/layout
 import { LayoutMainComponent } from './infrastructure/layouts/layout-main/layout-main.component';
 import { LayoutFormComponent } from './infrastructure/layouts/layout-form/layout-form.component';
 import { AuthenticationService } from './shared/services/authentication.service';
-import { SharedService } from './shared/services/shared.service';
+import { AuthService } from './shared/services/auth.service';
 
 const routes: Routes = [
   {
@@ -21,15 +21,9 @@ const routes: Routes = [
     loadChildren: () => import('./components/auth/login/login.module').then(m => m.LoginModule),
   },
   {
-    path: 'register',
+    path: 'verify',
     component: LayoutAuthComponent,
-    loadChildren: () => import('./components/auth/signup/signup.module').then(m => m.SignUpModule),
-  },
-  {
-    path: 'activate-email',
-    component: LayoutAuthComponent,
-    loadChildren: () =>
-      import('./components/auth/activate-email/activate-email.module').then(m => m.ActivateEmailModule),
+    loadChildren: () => import('./components/auth/token/token.module').then(m => m.TokenModule),
   },
 
   {
@@ -48,7 +42,8 @@ const routes: Routes = [
   {
     path: 'page-not-found',
     component: LayoutAuthComponent,
-    loadChildren: () => import('./components/other/page-not-found/page-not-found.module').then(m => m.PageNotFoundModule),
+    loadChildren: () =>
+      import('./components/other/page-not-found/page-not-found.module').then(m => m.PageNotFoundModule),
   },
 
   // default page
@@ -61,6 +56,6 @@ const routes: Routes = [
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule],
-  providers: [AuthenticationService, SharedService],
+  providers: [AuthenticationService, AuthService],
 })
 export class AppRoutingModule {}

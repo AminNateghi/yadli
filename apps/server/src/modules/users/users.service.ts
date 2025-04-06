@@ -1,30 +1,20 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
-  IChangePassword,
   ILogin,
   ILoginCheck,
+  ILoginResponse,
   IRequestUserDefault,
   IResponseBase,
   IResponseUser,
   IResponseUserVehicles,
   IUser,
-  IUserCreate,
-  IUserEmailActivation,
+  IUserWithCode,
 } from '@yadli/domain';
-import { HashingService } from '../auth/jwt/hashing.service';
-import { ConfigService } from '@nestjs/config';
-import { Environment } from '../../environments/environment.interface';
-import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
 export class UsersService {
-  constructor(
-    private prisma: PrismaService,
-    private readonly hashingService: HashingService,
-    private configService: ConfigService<Environment>,
-    private notificationService: NotificationService
-  ) {}
+  constructor(private prisma: PrismaService) {}
 
   private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({
@@ -38,11 +28,7 @@ export class UsersService {
     return user;
   }
 
-  private async userDefaultVehicle(
-    userId: string,
-    userEmail: string,
-    defaultVehicleId: string
-  ): Promise<IResponseUserVehicles> {
+  private async userDefaultVehicle(userId: string, defaultVehicleId: string): Promise<IResponseUserVehicles> {
     let vehicle: IResponseUserVehicles;
 
     const userVehicles = await this.prisma.vehicle.findMany({
@@ -65,82 +51,108 @@ export class UsersService {
       });
       if (vehicleInfo) {
         vehicle = vehicleInfo;
-      } else if (userVehicles.length > 0) {
-        vehicle = {
-          id: userVehicles.at(0).id,
-          name: userVehicles.at(0).name,
-          brandName: userVehicles.at(0).brandName,
-        };
-      }
-    } else {
-      // user not set default vehicle
-      if (userVehicles?.length > 0) {
-        await this.updateDefaults({ vehicle: vehicle.id }, userEmail);
-        vehicle = {
-          id: userVehicles.at(0).id,
-          name: userVehicles.at(0).name,
-          brandName: userVehicles.at(0).brandName,
-        };
+      } else if (userVehicles && userVehicles?.length > 0) {
+        const firstVehicle = userVehicles.at(0);
+        if (firstVehicle) {
+          vehicle = {
+            id: firstVehicle.id,
+            name: firstVehicle.name,
+            brandName: firstVehicle.brandName,
+          };
+        }
       }
     }
+    // else {
+    // user not set default vehicle
+    // if (userVehicles?.length > 0 && vehicle ) {
+    //   await this.updateDefaults({ vehicle: vehicle.id }, userEmail);
+    //   vehicle = {
+    //     id: userVehicles.at(0).id,
+    //     name: userVehicles.at(0).name,
+    //     brandName: userVehicles.at(0).brandName,
+    //   };
+    // }
+    // }
 
-    return vehicle;
+    return vehicle!;
   }
 
   async view(userEmail: string): Promise<IResponseUser> {
     const user = await this.checkUser(userEmail);
-    const vehicle = await this.userDefaultVehicle(user.id, user.email, user.defaultVehicle);
+    const vehicle = await this.userDefaultVehicle(user.id, user.defaultVehicle!);
 
     return {
-      displayName: user.displayName,
-      firstName: user.firstName,
-      lastName: user.lastName,
+      displayName: user.displayName!,
+      firstName: user.firstName!,
+      lastName: user.lastName!,
       email: user.email,
-      mobile: user.mobile,
+      mobile: user.mobile!,
       createdAt: user.createdAt,
-      defaultLanguage: user.defaultLanguage,
-      defaultTheme: user.defaultTheme,
+      defaultLanguage: user.defaultLanguage!,
+      defaultTheme: user.defaultTheme!,
       defaultVehicle: vehicle,
     };
   }
 
-  async create(user: IUserCreate): Promise<HttpStatus> {
+  async updateEmailCode(user: IUserWithCode): Promise<ILoginResponse> {
     const userEmailExist = await this.findByEmail(user.email);
-    const userMobileExist = await this.findByMobile(user.mobile);
 
     if (userEmailExist) {
       throw new HttpException('message.emailConflict', HttpStatus.CONFLICT);
     }
-    if (userMobileExist) {
-      throw new HttpException('message.mobileConflict', HttpStatus.CONFLICT);
+
+    const result = await this.prisma.user.update({
+      where: { email: user.email },
+      data: { emailActivationToken: user.codeHashed },
+      select: { email: true },
+    });
+
+    // // email login code
+    // this.notificationService.sendEmail({
+    //   to: user.email,
+    //   subject: 'کد ورود',
+    //   template: 'login-code-email',
+    //   language: 'fa-formal',
+    //   context: {
+    //     code: user.code,
+    //   },
+    // });
+    return result;
+  }
+
+  async create(user: ILogin): Promise<ILoginResponse> {
+    const userEmailExist = await this.findByEmail(user.email);
+
+    if (userEmailExist) {
+      throw new HttpException('message.emailConflict', HttpStatus.CONFLICT);
     }
 
     const result = await this.prisma.user.create({
-      data: { ...user },
+      data: { email: user.email },
       select: {
         id: true,
-        firstName: true,
+        email: true,
         emailActivationToken: true,
       },
     });
 
-    // Construct activation link
-    const host = this.configService.get('host');
-    const from = this.configService.get('mailerAuthUser');
-    const activationLink = `${host}/activate-email?token=${result.emailActivationToken}`;
+    // // Construct activation link
+    // const host = this.configService.get('host');
+    // const from = this.configService.get('mailerAuthUser');
+    // const activationLink = `${host}/activate-email?token=${result.emailActivationToken}`;
 
-    this.notificationService.sendEmail({
-      to: user.email,
-      from: from,
-      subject: 'فعالسازی ایمیل',
-      template: 'activation-email',
-      language: 'fa-formal',
-      context: {
-        firstName: result.firstName,
-        activationLink,
-      },
-    });
-    return result.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+    // this.notificationService.sendEmail({
+    //   to: user.email,
+    //   from: from,
+    //   subject: 'فعالسازی ایمیل',
+    //   template: 'activation-email',
+    //   language: 'fa-formal',
+    //   context: {
+    //     firstName: result.firstName,
+    //     activationLink,
+    //   },
+    // });
+    return result;
   }
 
   async update(payload: IUser, userEmail: string): Promise<IResponseBase> {
@@ -180,87 +192,31 @@ export class UsersService {
         select: { emailConfirmed: true },
       });
       return { success: Boolean(result) };
-    } else if (user.emailConfirmed) {
+    } else if (user?.emailConfirmed) {
       return { success: true, message: 'email already confirmed!' };
     } else {
       return { success: false, message: 'email already confirmed!' };
     }
   }
 
-  async viewWithPassword(userEmail: string): Promise<ILoginCheck> {
+  async viewByEmail(userEmail: string): Promise<ILoginCheck | null> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
-      select: { password: true, email: true, emailConfirmed: true, mobileConfirmed: true, disabled: true },
+      select: {
+        email: true,
+        emailConfirmed: true,
+        mobileConfirmed: true,
+        disabled: true,
+        emailActivationToken: true,
+      },
     });
-
     return user;
   }
 
-  async changePassword(payload: IChangePassword, userEmail: string): Promise<IResponseBase> {
-    const user = await this.viewWithPassword(userEmail);
-    if (!user) {
-      return { success: false, message: '404' };
-    }
-
-    if (!payload.newPassword) {
-      return { success: false, message: '400' };
-    }
-
-    const passwordIsValid = await this.hashingService.compare(payload.currentPassword, user.password);
-    if (!passwordIsValid) {
-      return { success: false, message: '401' };
-    }
-
-    if (user) {
-      const hashNewPassword = await this.hashingService.hash(payload.newPassword);
-      const result = await this.prisma.user.update({
-        where: {
-          email: user.email,
-        },
-        data: {
-          password: hashNewPassword,
-        },
-        select: { email: true },
-      });
-
-      return { success: Boolean(result) };
-    }
-  }
-
-  async findOne(user: IUser): Promise<IUser> {
-    return await this.prisma.user.findFirst({
-      where: {
-        OR: [
-          { displayName: user.displayName },
-          { firstName: user.firstName },
-          { lastName: user.lastName },
-          { email: user.email },
-          { mobile: user.mobile },
-        ],
-      },
-    });
-  }
-
-  async findByMobile(mobile: string): Promise<ILogin> {
-    return await this.prisma.user.findUnique({
-      where: { mobile: mobile },
-    });
-  }
-
-  async findByEmail(email: string): Promise<IUserEmailActivation> {
+  async findByEmail(email: string) {
     return await this.prisma.user.findUnique({
       where: { email },
     });
-  }
-
-  async findByEmailActivationToken(token: string): Promise<IUserEmailActivation> {
-    return await this.prisma.user.findFirst({
-      where: { emailActivationToken: token },
-    });
-  }
-
-  async delete(id: string): Promise<string> {
-    return '👍';
   }
 
   async updateDefaults(payload: IRequestUserDefault, userEmail: string): Promise<HttpStatus> {

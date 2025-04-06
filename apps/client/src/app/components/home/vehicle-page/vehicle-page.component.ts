@@ -1,11 +1,9 @@
 import { Component, effect } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { KeyValue } from '@angular/common';
-import { TranslocoService } from '@jsverse/transloco';
 import { IResponseUserVehicles } from '@yadli/domain';
-import { SharedService } from '../../../shared/services/shared.service';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-vehicle-page',
@@ -20,7 +18,7 @@ export class VehiclePageComponent {
 
   constructor(
     private router: Router,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;

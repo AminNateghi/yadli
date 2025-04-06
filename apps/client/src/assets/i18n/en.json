@@ -86,13 +86,22 @@
   },
   "login": {
     "title": "Welcome back",
-    "subtitle": "Let's login!",
+    "subtitle": "Enter your email",
+    "description" : "The verification code will be emailed to you.",
     "email": "Email",
     "password": "Password",
     "signIn": "Sign in",
     "noAccount": "No account?",
     "register": "Create one",
     "resendActivationEmail": "Resent Activation Email"
+  },
+  "verify": {
+    "subtitle": "Enter your code",
+    "description": "The verification code will be emailed to you.",
+    "signIn": "Sign-in",
+    "resendToken": "Send again code",
+    "notRecivedCode": "You haven't code?",
+    "back": "Back"
   },
   "signup": {
     "title": "Welcome",

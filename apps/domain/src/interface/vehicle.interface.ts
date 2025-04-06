@@ -20,7 +20,7 @@ export interface IVehicle {
   brandName: string | null;
   modelName: string | null;
   year: string | null;
-  fuelType: FuelTypeEnum;
+  fuelType: FuelTypeEnum | null;
   tankCapacity: number | null;
   licenseNo: string | null;
   vin: string | null;
@@ -39,7 +39,7 @@ export interface IRequestVehicle {
 export interface IResponseUserVehicles {
   id: string;
   name: string;
-  brandName: string;
+  brandName: string | null;
 }
 
 export interface IResponseVehicle extends IVehicle {

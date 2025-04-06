@@ -2,13 +2,38 @@ import { IResponseUserVehicles } from './vehicle.interface';
 
 export interface ILogin {
   email: string;
-  password: string;
+  // defaultLanguage: string;
+}
+
+export interface IVerifyCode {
+  email: string;
+  code: number;
+}
+
+export interface ILoginResponse {
+  email: string;
+}
+
+export interface ILoginCodeResponse {
+  email: string;
+  code: number;
+}
+
+export interface ISentEmail {
+  emailSent: boolean;
 }
 
 export interface ILoginCheck extends ILogin {
+  email: string;
   emailConfirmed: boolean;
   mobileConfirmed: boolean;
+  emailActivationToken: string | null;
   disabled: boolean;
+}
+
+export interface ILoginVerify {
+  email: string;
+  emailActivationToken: string;
 }
 
 export interface IResendActivationEmail {
@@ -48,12 +73,13 @@ export interface IUserCreate extends IUser {
   password: string;
 }
 
-export interface IChangePassword {
-  currentPassword: string;
-  newPassword: string;
+export interface IUserWithCode {
+  email: string;
+  code: number;
+  codeHashed: string;
 }
 
-export interface ITokenVerify {
+export interface IVerifyToken {
   token: string;
 }
 
@@ -62,10 +88,11 @@ export interface IJwtPayload {
 }
 
 export interface IRefreshToken {
+  accessToken: string;
   refreshToken: string;
 }
 
-export interface IResponseToken {
+export interface ITokens {
   accessToken: string;
   refreshToken: string;
 }

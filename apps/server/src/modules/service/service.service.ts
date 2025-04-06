@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
   IRequestById,
@@ -9,122 +9,79 @@ import {
 
 @Injectable()
 export class ServiceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   private async checkUser(userEmail: string) {
-    const user = await this.prisma.user.findFirst({
-      where: { email: userEmail },
-    });
-
-    if (!user) {
-      throw new UnauthorizedException('access denied!');
-    }
-
+    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
+    if (!user) throw new UnauthorizedException('Access denied!');
     return user;
   }
 
-  async findById(payload: IRequestById, userEmail: string): Promise<IResponseFormVehicleService> {
-    try {
-      await this.checkUser(userEmail);
-      const result = await this.prisma.historyVehicle.findFirst({
-        where: { id: payload.id },
-        include: {
-          service: {
-            select: {
-              id: true,
-              type: true,
-            },
-          },
-        },
-      });
+  async findById(payload: IRequestById, userEmail: string): Promise<IResponseFormVehicleService | null> {
+    await this.checkUser(userEmail);
 
-      return {
-        dateTime: result.dateTime.toISOString(),
-        vehicleId: result.vehicleId,
-        service: result.service,
-        odometer: result.odometer,
-        price: result.price,
-        note: result.note,
-        place: result.place,
-      };
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
+    const resultHistory = await this.prisma.historyVehicle.findFirst({
+      where: { id: payload.id },
+      include: {
+        service: { select: { id: true, type: true } },
+      },
+    });
+
+    if (!resultHistory) return null;
+
+    return {
+      dateTime: resultHistory.dateTime.toISOString(),
+      vehicleId: resultHistory.vehicleId!,
+      service: resultHistory.service!,
+      odometer: resultHistory.odometer!,
+      price: resultHistory.price,
+      note: resultHistory.note!,
+      place: resultHistory.place!,
+    };
   }
 
   async create(payload: IRequestFormVehicleService, userEmail: string): Promise<HttpStatus> {
-    try {
-      const user = await this.checkUser(userEmail);
+    const user = await this.checkUser(userEmail);
+    const vehicleId = payload.vehicleId || user.defaultVehicle;
 
-      if (!payload.vehicleId) {
-        payload.vehicleId = user.defaultVehicle;
-      }
+    await this.prisma.historyVehicle.create({
+      data: {
+        dateTime: payload.dateTime,
+        historyType: 'Service',
+        odometer: payload.odometer,
+        price: payload.price,
+        note: payload.note,
+        place: payload.place,
+        service: { create: payload.service },
+        vehicle: { connect: { id: vehicleId! } },
+      },
+    });
 
-      await this.prisma.historyVehicle.create({
-        data: {
-          dateTime: payload.dateTime,
-          historyType: 'Service',
-          odometer: payload.odometer,
-          price: payload.price,
-          note: payload.note,
-          place: payload.place,
-          service: {
-            create: {
-              ...payload.service,
-            },
-          },
-          vehicle: {
-            connect: {
-              id: payload.vehicleId,
-            },
-          },
-        },
-        select: { id: true },
-      });
-
-      return HttpStatus.OK;
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
+    return HttpStatus.OK;
   }
 
   async update(payload: IRequestUpdateVehicleService, userEmail: string): Promise<HttpStatus> {
-    try {
-      await this.checkUser(userEmail);
+    await this.checkUser(userEmail);
 
-      await this.prisma.historyVehicle.update({
-        where: {
-          id: payload.id,
-        },
-        data: {
-          dateTime: payload.dateTime,
-          odometer: payload.odometer,
-          price: payload.price,
-          place: payload.place,
-          note: payload.note,
-          service: {
-            update: {
-              data: {
-                ...payload.service,
-              },
-            },
-          },
-        },
-      });
+    await this.prisma.historyVehicle.update({
+      where: { id: payload.id },
+      data: {
+        dateTime: payload.dateTime,
+        odometer: payload.odometer,
+        price: payload.price,
+        place: payload.place,
+        note: payload.note,
+        service: { update: { ...payload.service } },
+      },
+    });
 
-      return HttpStatus.OK;
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
+    return HttpStatus.OK;
   }
 
   async delete(payload: IRequestById, userEmail: string): Promise<HttpStatus> {
     await this.checkUser(userEmail);
 
-    const result = await this.prisma.historyVehicle.delete({
-      where: { id: payload.id },
-    });
-
-    return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+    const result = await this.prisma.historyVehicle.delete({ where: { id: payload.id } });
+    return result ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 }

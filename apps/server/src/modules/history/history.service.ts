@@ -1,34 +1,33 @@
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
-import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { IResponseHistory } from '@yadli/domain';
 import { VehicleService } from '../vehicle/vehicle.service';
 
 @Injectable()
 export class HistoryService {
-  constructor(private prisma: PrismaService, private vehicleService: VehicleService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly vehicleService: VehicleService,
+  ) {}
+
 
   private async checkUser(userEmail: string) {
-    const user = await this.prisma.user.findFirst({
-      where: { email: userEmail },
-    });
-
-    if (!user) {
-      throw new UnauthorizedException('access denied!');
-    }
-
+    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
+    if (!user) throw new UnauthorizedException('Access denied!');
     return user;
   }
 
-  async list(vehicleId: string, userEmail: string): Promise<IResponseHistory> {
-    const user = await this.checkUser(userEmail);
 
-    if (!vehicleId) {
-      vehicleId = user.defaultVehicle;
-    }
+  async list(vehicleId: string, userEmail: string): Promise<IResponseHistory> {
+    // const user = await this.checkUser(userEmail);
+    // vehicleId = vehicleId || user.defaultVehicle;
+
+    // Fetch the vehicle details
     const vehicle = await this.vehicleService.findById({ id: vehicleId }, userEmail);
 
+    // Fetch the history records for the vehicle
     const histories = await this.prisma.historyVehicle.findMany({
-      where: { vehicleId: vehicleId },
+      where: { vehicleId },
       select: {
         id: true,
         historyType: true,
@@ -57,29 +56,24 @@ export class HistoryService {
         },
       },
       take: 100,
-      orderBy: {
-        dateTime: 'desc',
-      },
+      orderBy: { dateTime: 'desc' },
     });
 
-    return {
-      vehicle: vehicle,
-      histories: histories,
-    };
+    return { vehicle, histories };
   }
 
+  /**
+   * Retrieves the last recorded odometer value across all vehicles.
+   * @param userEmail - The email of the requesting user.
+   * @returns The maximum odometer value as a number.
+   */
   async lastOdometer(userEmail: string): Promise<number> {
-    try {
-      await this.checkUser(userEmail);
-      const result = await this.prisma.historyVehicle.aggregate({
-        _max: {
-          odometer: true,
-        },
-      });
+    await this.checkUser(userEmail);
 
-      return result._max.odometer;
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
+    const result = await this.prisma.historyVehicle.aggregate({
+      _max: { odometer: true },
+    });
+
+    return result._max.odometer ?? 0; // Default to 0 if no odometer value exists
   }
 }

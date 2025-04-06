@@ -3,7 +3,7 @@ import { Component, Inject } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { IResponseUser } from '@yadli/domain';
 import { Router } from '@angular/router';
-import { SharedService } from '../../services/shared.service';
+import { AuthService } from '../../services/auth.service';
 
 interface Themes {
   id: string;
@@ -31,7 +31,7 @@ export class UiSelectThemeComponent {
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private userService: UserService,
     private router: Router
   ) {

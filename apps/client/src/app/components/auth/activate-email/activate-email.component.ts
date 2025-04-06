@@ -1,8 +1,7 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { TranslocoService } from '@jsverse/transloco';
-import { HttpStatus } from '@nestjs/common';
 
 @Component({
   selector: 'app-activate-email',

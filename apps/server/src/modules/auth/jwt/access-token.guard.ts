@@ -12,6 +12,7 @@ export class AccessTokenGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
+
     const token = this.extractTokenFromHeader(request);
     if (!token) {
       throw new UnauthorizedException();
@@ -21,16 +22,19 @@ export class AccessTokenGuard implements CanActivate {
       const payload = await this.jwtService.verifyAsync(token, { secret: this.configService.get('jwtSecretKey') });
       request[REQUEST_USER_KEY] = payload;
     } catch (err) {
-      throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, err);
+      throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, err!);
     }
     return true;
   }
 
-  private extractTokenFromHeader(request: Request): string | undefined {
-    const t = request.headers['authorization'];
-    if (t) {
-      const [type, token] = request.headers['authorization'].split(' ') ?? [];
-      return type === 'Bearer' ? token : undefined;
-    } else return undefined;
+  private extractTokenFromHeader(request: any): string | undefined {
+    const authorizationHeader = request.headers['authorization']; // Access the 'authorization' header directly
+
+    if (authorizationHeader) {
+      const [type, token] = authorizationHeader.split(' ');
+      return type === TYPE_TOKEN_BEARER ? token : undefined; // Check if the type is 'Bearer'
+    }
+
+    return undefined;
   }
 }

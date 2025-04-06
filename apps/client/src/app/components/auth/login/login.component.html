@@ -4,6 +4,7 @@
       <div class="login-page__content--header">
         <h1 class="title">{{ t('title') }}</h1>
         <span class="subtitle">{{ t('subtitle') }}</span>
+        <p>{{ t('description') }}</p>
       </div>
       <form
         [formGroup]="form"
@@ -13,18 +14,9 @@
           dir="ltr"
           type="text"
           placeholder="{{ t('email') }}"
-          formControlName="userName"
+          formControlName="email"
           required
           autofocus
-          class="input input-bordered"
-        />
-        <input
-          dir="ltr"
-          type="password"
-          autocomplete="true"
-          placeholder="{{ t('password') }}"
-          formControlName="password"
-          required
           class="input input-bordered"
         />
 
@@ -34,23 +26,6 @@
         >
           {{ t('signIn') }}
         </button>
-
-        <button
-          class="btn btn-default"
-          (click)="registerClick()"
-        >
-          {{ t('noAccount') }}
-          <strong>{{ t('register') }}</strong>
-        </button>
-
-        @if (resendEmailActivation) {
-        <button
-          class="btn btn-neutral"
-          (click)="resendActivationEmailClick()"
-        >
-          {{ t('resendActivationEmail') }}
-        </button>
-        }
       </form>
     </div>
   </div>

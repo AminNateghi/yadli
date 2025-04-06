@@ -70,15 +70,15 @@
         <div>
           {{ item.dateTime | DateFromNow : 'caption' }}
           @if(item.historyType === 'Fuel'){
-          <strong>{{ item.fuel.liters | PersianNumber }}</strong>
+          <strong>{{ item?.fuel?.liters! | PersianNumber }}</strong>
           <span class="px-1">{{ t('liter') }}</span>
           } @else if (item.historyType === 'Expense'){
           <ng-container *transloco="let t; prefix: 'app'">
-            {{ t('expenseType-' + item.expense.type.toLocaleLowerCase()) }}
+            {{ t('expenseType-' + item?.expense?.type!.toLocaleLowerCase()) }}
           </ng-container>
           } @else if (item.historyType === 'Service'){
           <ng-container *transloco="let t; prefix: 'app'">
-            {{ t('serviceType-' + item.service.type.toLocaleLowerCase()) }}
+            {{ t('serviceType-' + item?.service?.type!.toLocaleLowerCase()) }}
           </ng-container>
           }
         </div>

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SharedService } from '../../services/shared.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -9,7 +9,7 @@ import { SharedService } from '../../services/shared.service';
 export class HeaderComponent {
   title = '';
 
-  constructor(private sharedService: SharedService) {
+  constructor(private sharedService: AuthService) {
     this.title = this.sharedService.toolbarTitle();
   }
 }

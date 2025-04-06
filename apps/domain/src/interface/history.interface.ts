@@ -20,11 +20,11 @@ export interface IHistory {
   dateTime: Date;
   odometer: number;
   price: number;
-  place?: string;
-  note?: string;
-  fuel: IVehicleFuel;
-  expense: IVehicleExpense;
-  service: IVehicleService;
+  place: string | null;
+  note: string | null;
+  fuel: IVehicleFuel | null;
+  expense: IVehicleExpense | null;
+  service: IVehicleService | null;
 }
 
 export interface IRequestHistory {

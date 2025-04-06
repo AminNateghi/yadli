@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
 import { Jalali } from 'jalali-ts';
 import { ServiceTypeEnum } from '@yadli/domain';
-import { SharedService } from '../../../shared/services/shared.service';
+import { AuthService } from '../../../shared/services/auth.service';
 import { ServiceService } from '../../../shared/services/service.service';
 import { HistoryService } from '../../../shared/services/history.service';
 
@@ -38,7 +38,7 @@ export class ServiceVehicleComponent implements OnInit, AfterViewInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private sharedService: SharedService,
+    private sharedService: AuthService,
     private toastService: ToastrService,
     private router: Router,
     private activeRoute: ActivatedRoute,

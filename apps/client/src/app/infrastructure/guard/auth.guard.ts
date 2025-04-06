@@ -1,13 +1,13 @@
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
+import { Router, RouterStateSnapshot } from '@angular/router';
 import { Injectable } from '@angular/core';
-import { SharedService } from '../../shared/services/shared.service';
+import { AuthService } from '../../shared/services/auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard {
-  constructor(private router: Router, private sharedService: SharedService) {}
+  constructor(private router: Router, private sharedService: AuthService) {}
 
-  async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-    const token = this.sharedService.getToken();
+  async canActivate(state: RouterStateSnapshot) {
+    const token = this.sharedService.getTokens();
     if (token?.accessToken) {
       return true;
     }

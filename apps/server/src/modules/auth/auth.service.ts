@@ -2,21 +2,18 @@ import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } 
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import {
-  IActivateEmail,
   IJwtPayload,
   ILogin,
+  ILoginCodeResponse,
   IRefreshToken,
-  IResendActivationEmail,
   IResponseBase,
-  IResponseToken,
-  IResponseUser,
-  ITokenVerify,
-  IUserCreate,
+  ITokens,
+  IVerifyToken,
+  IVerifyCode,
 } from '@yadli/domain';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { Environment } from '../../environments/environment.interface';
-import { MailerService } from '@nestjs-modules/mailer';
 import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
@@ -29,35 +26,66 @@ export class AuthService {
     private readonly hashingService: HashingService
   ) {}
 
-  async register(user: IUserCreate) {
-    user.password = await this.hashingService.hash(user.password);
-    return await this.usersService.create(user);
+  private generateCode(): number {
+    const min = 10111;
+    const max = 99999;
+    const code = Math.floor(Math.random() * (max - min + 1)) + min;
+    return code;
   }
 
-  async login(userDto: ILogin) {
+  private async generateEmailCode(user: ILogin): Promise<ILoginCodeResponse | null> {
+    const code = this.generateCode();
+    const codeHashed = await this.hashingService.hash(code.toString());
+    const update = await this.usersService.updateEmailCode({
+      email: user.email,
+      code: code,
+      codeHashed: codeHashed,
+    });
+
+    return { email: update.email, code };
+  }
+
+  async login(userDto: ILogin): Promise<HttpStatus> {
     try {
-      const user = await this.usersService.viewWithPassword(userDto.email);
+      let result: HttpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
+      let newUser;
+      const user = await this.usersService.viewByEmail(userDto.email);
       if (!user) {
-        return HttpStatus.NOT_FOUND;
+        // new user
+        newUser = await this.usersService.create(userDto);
       }
-      if (user.disabled) {
+      if (user?.disabled) {
         return HttpStatus.FORBIDDEN;
       }
-      if (!user.emailConfirmed) {
-        return HttpStatus.NOT_ACCEPTABLE;
+
+      if (newUser || user) {
+        const gen = await this.generateEmailCode(userDto);
+        if (gen?.email) {
+          const emailStatus = await this.notificationService.sendEmailToken(gen.email, gen.code);
+          result = emailStatus.emailSent ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+        }
       }
 
-      if (!userDto.password) {
-        return HttpStatus.UNPROCESSABLE_ENTITY;
+      return result;
+    } catch (error) {
+      Logger.error(error);
+      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  async verifyCode(userDto: IVerifyCode) {
+    try {
+      const user = await this.usersService.viewByEmail(userDto.email);
+      if (!user) {
+        return HttpStatus.FORBIDDEN;
       }
 
-      const passwordIsValid = await this.hashingService.compare(userDto.password, user.password);
-      if (!passwordIsValid) {
+      const codeIsValid = await this.hashingService.compare(userDto.code.toString(), user.emailActivationToken!);
+      if (!codeIsValid) {
         return HttpStatus.UNAUTHORIZED;
       }
 
-      const userView = await this.usersService.view(userDto.email);
-      return await this.generateTokens(userView);
+      return await this.generateTokens(user.email);
     } catch (error) {
       Logger.error(error);
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -72,22 +100,22 @@ export class AuthService {
         issuer: this.configService.get('jwtTokenIssuer'),
       });
       const user = await this.usersService.view(email);
-      return this.generateTokens(user);
+      return this.generateTokens(user.email);
     } catch (err) {
       throw new UnauthorizedException(err);
     }
   }
 
-  async tokenVerify(model: ITokenVerify) {
+  async tokenVerify(model: IVerifyToken) {
     return await this.jwtService.verifyAsync(model.token, { secret: this.configService.get('jwtSecretKey') }).then(
-      result => {
+      () => {
         const response: IResponseBase = {
           success: true,
           message: 'token valid.',
         };
         return response;
       },
-      error => {
+      () => {
         const response: IResponseBase = {
           success: false,
           message: 'token invalid!',
@@ -97,50 +125,12 @@ export class AuthService {
     );
   }
 
-  async resendActivationEmail(payload: IResendActivationEmail) {
-    try {
-      const user = await this.usersService.findByEmail(payload.email);
-
-      if (user) {
-        // Construct activation link
-        const host = this.configService.get('host');
-        const from = this.configService.get('mailerAuthUser');
-        const activationLink = `${host}/activate-email?token=${user.emailActivationToken}`;
-
-        this.notificationService.sendEmail({
-          to: user.email,
-          from: `Yad.li <${from}>`,
-          subject: 'فعالسازی ایمیل',
-          template: 'activation-email',
-          language: 'fa-formal',
-          context: {
-            activationLink,
-          },
-        });
-      }
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-  }
-
-  async activateEmail(payload: IActivateEmail) {
-    try {
-      const user = await this.usersService.findByEmailActivationToken(payload.token);
-      if (user) {
-        const result = await this.usersService.updateEmailConfirmed(user.email);
-        return result.success ? HttpStatus.OK : HttpStatus.NOT_ACCEPTABLE;
-      } else throw new HttpException('', HttpStatus.NOT_FOUND);
-    } catch (error) {
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-  }
-
-  private async generateTokens(user: IResponseUser) {
+  private async generateTokens(email: string) {
     const [accessToken, refreshToken] = await Promise.all([
-      this.signToken<Partial<IJwtPayload>>(user.email, this.configService.get('jwtAccessTokenTtl')),
-      this.signToken(user.email, this.configService.get('jwtRefreshTokenTtl')),
+      this.signToken<Partial<IJwtPayload>>(email, this.configService.get('jwtAccessTokenTtl')!),
+      this.signToken(email, this.configService.get('jwtRefreshTokenTtl')!),
     ]);
-    const response: IResponseToken = {
+    const response: ITokens = {
       accessToken,
       refreshToken,
     };

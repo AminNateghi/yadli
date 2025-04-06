@@ -1,4 +1,4 @@
-import { HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpStatus, Injectable, Scope, UnauthorizedException } from '@nestjs/common';
 import {
   IResponseBase,
   IResponseUserVehicles,
@@ -9,13 +9,22 @@ import {
 } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
-@Injectable()
+@Injectable({ scope: Scope.REQUEST })
 export class VehicleService {
   constructor(private prisma: PrismaService) {}
 
   private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
+      include: {
+        vehicles: {
+          select: {
+            id: true,
+            name: true,
+            brandName: true,
+          },
+        },
+      },
     });
 
     if (!user) {
@@ -27,30 +36,22 @@ export class VehicleService {
 
   async userVehicles(userEmail: string): Promise<IResponseUserVehicles[]> {
     const user = await this.checkUser(userEmail);
-    const result = await this.prisma.vehicle.findMany({
-      where: { userId: user.id },
-      select: {
-        id: true,
-        name: true,
-        brandName: true,
-      },
-    });
 
-    if (!user.defaultVehicle && result.length > 0) {
+    if (!user.defaultVehicle && user.vehicles.length > 0) {
       await this.prisma.user.update({
         where: {
           email: userEmail,
         },
         data: {
-          defaultVehicle: result.at(0).id,
+          defaultVehicle: user.vehicles[0].id,
         },
         select: { email: true },
       });
     }
-    return result ?? [];
+    return user.vehicles ?? [];
   }
 
-  async findById(payload: IRequestVehicle, userEmail: string): Promise<IResponseVehicle> {
+  async findById(payload: IRequestVehicle, userEmail: string): Promise<IResponseVehicle | null> {
     const user = await this.checkUser(userEmail);
     const result = await this.prisma.vehicle.findFirst({
       where: { id: payload.id, userId: user.id },
@@ -72,22 +73,27 @@ export class VehicleService {
   }
 
   async create(payload: IVehicle, userEmail: string): Promise<IResponseBase> {
+    let result = false;
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
-    const result = await this.prisma.vehicle.create({
-      data: {
-        ...payload,
-        user: {
-          connect: {
-            id: user.id,
+    if (user) {
+      const resultVehicle = await this.prisma.vehicle.create({
+        data: {
+          ...payload,
+          user: {
+            connect: {
+              id: user.id,
+            },
           },
         },
-      },
-      select: { id: true },
-    });
+        select: { id: true },
+      });
 
-    return { success: Boolean(result.id) };
+      result = resultVehicle ? true : false;
+    }
+
+    return { success: result };
   }
 
   async update(payload: IVehicleUpdate, userEmail: string): Promise<IResponseBase> {

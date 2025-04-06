@@ -1,21 +1,15 @@
 import { map } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponseBase } from '@angular/common/http';
-import {
-  IChangePassword,
-  IRequestUserDefault,
-  IResponseBase,
-  IResponseUser,
-  IUser,
-} from '@yadli/domain';
+import { IRequestUserDefault, IResponseBase, IResponseUser, IUser } from '@yadli/domain';
 import { environment } from '../../../environments/environment';
-import { SharedService } from './shared.service';
+import { AuthService } from './auth.service';
 
 @Injectable()
 export class UserService {
   private api: string = environment.apiUrl + '/users';
 
-  constructor(private http: HttpClient, private sharedService: SharedService) {}
+  constructor(private http: HttpClient, private sharedService: AuthService) {}
 
   view() {
     return this.http.get<IResponseUser>(`${this.api}/view`).pipe(
@@ -28,10 +22,6 @@ export class UserService {
 
   update(payload: IUser) {
     return this.http.patch<IResponseBase>(`${this.api}/update`, payload);
-  }
-
-  changePassword(payload: IChangePassword) {
-    return this.http.post<IResponseBase>(`${this.api}/changePassword`, payload);
   }
 
   updateDefaults(payload: IRequestUserDefault) {

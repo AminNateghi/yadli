@@ -1,7 +1,8 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query, Request } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
 import { ExpenseService } from './expense.service';
 import { IRequestById, IRequestFormVehicleExpense, IRequestUpdateVehicleExpense } from '@yadli/domain';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { CurrentUser } from '../auth/jwt/user.decorator';
 
 @AuthGuard(AuthType.Bearer)
 @Controller('expense')
@@ -9,22 +10,22 @@ export class ExpenseController {
   constructor(private expenseService: ExpenseService) {}
 
   @Post('create')
-  create(@Request() req, @Body() payload: IRequestFormVehicleExpense) {
-    return this.expenseService.create(payload, req.user.sub);
+  create(@CurrentUser() user: { email: string }, @Body() payload: IRequestFormVehicleExpense) {
+    return this.expenseService.create(payload, user.email);
   }
 
   @Patch('update')
-  update(@Request() req, @Body() payload: IRequestUpdateVehicleExpense) {
-    return this.expenseService.update(payload, req.user.sub);
+  update(@CurrentUser() user: { email: string }, @Body() payload: IRequestUpdateVehicleExpense) {
+    return this.expenseService.update(payload, user.email);
   }
 
   @Get('view')
-  view(@Request() req, @Query() payload: IRequestById) {
-    return this.expenseService.findById(payload, req.user.sub);
+  view(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+    return this.expenseService.findById(payload, user.email);
   }
 
   @Delete('delete')
-  delete(@Request() req, @Query() payload: IRequestById) {
-    return this.expenseService.delete(payload, req.user.sub);
+  delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+    return this.expenseService.delete(payload, user.email);
   }
 }

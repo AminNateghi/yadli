@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Patch, Post, Request } from '@nestjs/common';
+import { Body, Controller, Get, Patch } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
-import { IChangePassword, IRequestUserDefault, IUser } from '@yadli/domain';
+import { IRequestUserDefault, IUser } from '@yadli/domain';
+import { CurrentUser } from '../auth/jwt/user.decorator';
 
 @AuthGuard(AuthType.Bearer)
 @Controller('users')
@@ -9,22 +10,17 @@ export class UsersController {
   constructor(private readonly userService: UsersService) {}
 
   @Get('view')
-  view(@Request() req) {
-    return this.userService.view(req.user.sub);
+  view(@CurrentUser() user: { email: string }) {
+    return this.userService.view(user.email);
   }
 
   @Patch('update')
-  update(@Request() req, @Body() payload: IUser) {
-    return this.userService.update(payload, req.user.sub);
-  }
-
-  @Post('changePassword')
-  changePassword(@Request() req, @Body() payload: IChangePassword) {
-    return this.userService.changePassword(payload, req.user.sub);
+  update(@CurrentUser() user: { email: string }, @Body() payload: IUser) {
+    return this.userService.update(payload, user.email);
   }
 
   @Patch('defaults')
-  defaults(@Request() req, @Body() payload: IRequestUserDefault) {
-    return this.userService.updateDefaults(payload, req.user.sub);
+  defaults(@CurrentUser() user: { email: string }, @Body() payload: IRequestUserDefault) {
+    return this.userService.updateDefaults(payload, user.email);
   }
 }
