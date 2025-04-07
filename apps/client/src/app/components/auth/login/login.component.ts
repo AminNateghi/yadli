@@ -52,7 +52,7 @@ export class LoginComponent implements OnInit {
       })
       .subscribe({
         next: result => {
-          if (result.accessToken) {
+          if (result.success) {
             this.userService.view().subscribe();
             this.router.navigate(['verify'], { queryParams: { email: atob(email) } });
           } else {

@@ -46,7 +46,7 @@ export class NotificationService {
         to: to,
         from: `Yad.li <${from}>`,
         subject: 'کد ورود',
-        template: 'login-code-email_fa-formal',
+        template: 'login-by-code_fa-formal',
         context: {
           code: code,
         },

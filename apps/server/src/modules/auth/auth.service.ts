@@ -46,7 +46,6 @@ export class AuthService {
 
   async login(userDto: ILogin): Promise<HttpStatus> {
     try {
-      let result: HttpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
       let newUser;
       const user = await this.usersService.viewByEmail(userDto.email);
       Logger.log(user);
@@ -61,12 +60,11 @@ export class AuthService {
       if (newUser || user) {
         const gen = await this.generateEmailCode(userDto);
         if (gen?.email) {
-          const emailStatus = await this.notificationService.sendEmailToken(gen.email, gen.code);
-          result = emailStatus ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+          await this.notificationService.sendEmailToken(gen.email, gen.code);
         }
       }
 
-      return result;
+      return HttpStatus.OK;
     } catch (error) {
       Logger.error(error);
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
