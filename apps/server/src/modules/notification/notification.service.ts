@@ -1,7 +1,7 @@
 import { MailerService } from '@nestjs-modules/mailer';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { ISentEmail, LANGUAGE } from '@yadli/domain';
+import { LANGUAGE } from '@yadli/domain';
 import { Environment } from '../../environments/environment.interface';
 
 export type EmailTemplate = 'activation-email' | 'welcome-email' | 'login-code-email';
@@ -38,11 +38,11 @@ export class NotificationService {
     }
   }
 
-  async sendEmailToken(to: string, code: number): Promise<ISentEmail> {
+  async sendEmailToken(to: string, code: number): Promise<boolean> {
     try {
       const from = this.configService.get('mailerAuthUser');
 
-      const status = await this.mailerService.sendMail({
+      await this.mailerService.sendMail({
         to: to,
         from: `Yad.li <${from}>`,
         subject: 'کد ورود',
@@ -51,11 +51,10 @@ export class NotificationService {
           code: code,
         },
       });
-      Logger.log('EMAIL: ', status);
-      return status ? { emailSent: true } : { emailSent: false };
+      return true;
     } catch (error) {
       Logger.error('NotificationService.sendEmailToken', error);
-      return { emailSent: false };
+      return false;
     }
   }
 }

@@ -19,10 +19,6 @@ export interface ILoginCodeResponse {
   code: number;
 }
 
-export interface ISentEmail {
-  emailSent: boolean;
-}
-
 export interface ILoginCheck extends ILogin {
   email: string;
   emailConfirmed: boolean;

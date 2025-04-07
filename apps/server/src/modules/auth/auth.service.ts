@@ -62,7 +62,7 @@ export class AuthService {
         const gen = await this.generateEmailCode(userDto);
         if (gen?.email) {
           const emailStatus = await this.notificationService.sendEmailToken(gen.email, gen.code);
-          result = emailStatus.emailSent ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+          result = emailStatus ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
         }
       }
 
