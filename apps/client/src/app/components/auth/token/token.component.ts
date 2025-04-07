@@ -56,7 +56,7 @@ export class TokenComponent implements OnInit {
       })
       .subscribe({
         next: result => {
-          if (result.success) {
+          if (result.ok) {
             this.userService.view().subscribe();
             this.router.navigate(['home']);
           } else {
