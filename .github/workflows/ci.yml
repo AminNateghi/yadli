@@ -61,6 +61,7 @@ jobs:
             pnpm install
             pnpm nx reset
             pnpm prisma migrate dev
+            pnpm nx build domain
             pnpm nx build client
             pnpm nx build server
             cp -a ~/yadli_src/yadli/dist/apps/client/browser/. /var/www/html/client
