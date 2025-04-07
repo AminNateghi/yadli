@@ -19,7 +19,6 @@ import { LayoutMainModule } from './infrastructure/layouts/layout-main/layout-ma
   declarations: [AppComponent, HeaderComponent],
   imports: [
     BrowserModule,
-    // HttpClientModule,
     AppRoutingModule,
     RouterModule,
     BrowserAnimationsModule,
