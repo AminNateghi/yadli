@@ -51,7 +51,7 @@ export class NotificationService {
           code: code,
         },
       });
-
+      Logger.log('EMAIL: ', status);
       return status ? { emailSent: true } : { emailSent: false };
     } catch (error) {
       Logger.error('NotificationService.sendEmailToken', error);
