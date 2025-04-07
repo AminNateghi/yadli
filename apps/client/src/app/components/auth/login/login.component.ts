@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit {
 
     this.spinner.show();
 
-    const email = String(this.form.controls['userName'].value).toLowerCase().trim();
+    const email = String(this.form.controls['email'].value).toLowerCase().trim();
     this.authService
       .login({
         email: email,

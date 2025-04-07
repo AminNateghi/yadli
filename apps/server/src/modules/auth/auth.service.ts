@@ -41,7 +41,6 @@ export class AuthService {
       code: code,
       codeHashed: codeHashed,
     });
-
     return { email: update.email, code };
   }
 
@@ -50,6 +49,7 @@ export class AuthService {
       let result: HttpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
       let newUser;
       const user = await this.usersService.viewByEmail(userDto.email);
+      Logger.log(user);
       if (!user) {
         // new user
         newUser = await this.usersService.create(userDto);

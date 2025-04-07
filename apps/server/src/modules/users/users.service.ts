@@ -95,29 +95,11 @@ export class UsersService {
   }
 
   async updateEmailCode(user: IUserWithCode): Promise<ILoginResponse> {
-    const userEmailExist = await this.findByEmail(user.email);
-
-    if (userEmailExist) {
-      throw new HttpException('message.emailConflict', HttpStatus.CONFLICT);
-    }
-
-    const result = await this.prisma.user.update({
+    return await this.prisma.user.update({
       where: { email: user.email },
       data: { emailActivationToken: user.codeHashed },
       select: { email: true },
     });
-
-    // // email login code
-    // this.notificationService.sendEmail({
-    //   to: user.email,
-    //   subject: 'کد ورود',
-    //   template: 'login-code-email',
-    //   language: 'fa-formal',
-    //   context: {
-    //     code: user.code,
-    //   },
-    // });
-    return result;
   }
 
   async create(user: ILogin): Promise<ILoginResponse> {
