@@ -8,7 +8,7 @@ import { AuthService } from '../../../shared/services/auth.service';
 import { FuelService } from '../../../shared/services/fuel.service';
 import { HistoryService } from '../../../shared/services/history.service';
 
-interface Form {
+interface FormValues {
   odometer: number;
   liters: number;
   price: number;
@@ -79,6 +79,18 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
       dateTime: new FormControl(Jalali.timestamp(new Date().getTime()).format('YYYY/MM/DD')),
     });
 
+    let isUpdatingTotalCost = false;
+    this.form.valueChanges.subscribe((values: FormValues) => {
+      if (values.liters && values.price) {
+        // Prevent recursive update
+        if (!isUpdatingTotalCost) {
+          isUpdatingTotalCost = true; // Set the flag to true
+          this.form.get('totalCost')?.patchValue(values.liters * values.price, { emitEvent: false });
+          isUpdatingTotalCost = false; // Reset the flag
+        }
+      }
+    });
+
     this.historyService.lastOdometer().subscribe({
       next: result => {
         this.lastOdometer = result;
@@ -121,7 +133,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     // }
 
     this.isLoadingSave = true;
-    const payload: Form = { ...this.form.value };
+    const payload: FormValues = { ...this.form.value };
     // delete payload.dateTime;
 
     if (this.isEditMode) {
