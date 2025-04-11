@@ -74,9 +74,8 @@ export class VehicleService {
 
   async create(payload: IVehicle, userEmail: string): Promise<IResponseBase> {
     let result = false;
-    const user = await this.prisma.user.findFirst({
-      where: { email: userEmail },
-    });
+    const user = await this.checkUser(userEmail);
+
     if (user) {
       const resultVehicle = await this.prisma.vehicle.create({
         data: {

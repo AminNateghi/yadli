@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { TranslocoService } from '@jsverse/transloco';
-import { UserService } from '../../../shared/services/user.service';
 import { AuthService } from '../../../shared/services/auth.service';
+import { ITokens } from '@yadli/domain';
 
 @Component({
   selector: 'app-token',
@@ -14,25 +14,23 @@ import { AuthService } from '../../../shared/services/auth.service';
   styleUrls: ['./token.component.scss'],
 })
 export class TokenComponent implements OnInit {
+  @Input() email = '';
+
+  retryCount = 0;
   resendToken = false;
-  email = '';
   form: UntypedFormGroup = new UntypedFormGroup({});
 
   constructor(
     private router: Router,
-    private activeRoute: ActivatedRoute,
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
     private authService: AuthenticationService,
-    private userService: UserService,
     private sharedService: AuthService,
     private translocoService: TranslocoService
   ) {}
 
   ngOnInit(): void {
     this.initField();
-
-    this.email = btoa(this.activeRoute.snapshot.queryParams['email']);
   }
 
   initField() {
@@ -51,20 +49,25 @@ export class TokenComponent implements OnInit {
 
     this.authService
       .verifyCode({
-        email: String(this.form.controls['userName'].value).toLowerCase().trim(),
+        email: this.email,
         code: this.form.controls['code'].value,
       })
       .subscribe({
         next: result => {
-          if (result.ok) {
-            this.userService.view().subscribe();
+          if ((result as ITokens).accessToken) {
+            this.sharedService.setTokens(result as ITokens)
+            // this.userService.view().subscribe();
             this.router.navigate(['home']);
           } else {
-            // first remove saved data in localStorage
-            this.sharedService.logout();
+            this.retryCount += 1;
 
+            if (this.retryCount > 4) {
+              this.notify.info(this.translocoService.translate('app.userNotFound'));
+              this.sharedService.logout();
+              window.location.reload();
+            }
             const res = Number(result);
-            if (res == 404) this.notify.info(this.translocoService.translate('app.userNotFound'));
+            if (res == 401) this.notify.info(this.translocoService.translate('app.userNotFound'));
             else if (res == 403) this.notify.info(this.translocoService.translate('app.userForbidden'));
             else this.notify.info(this.translocoService.translate('app.userNotFound'));
           }

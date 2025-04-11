@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { ITokens, IResponseUser, IResponseUserVehicles, IRefreshToken } from '@yadli/domain';
+import { environment } from 'apps/client/src/environments/environment';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
@@ -63,7 +64,8 @@ export class AuthService {
       return throwError(() => 'No refresh token available');
     }
 
-    return this.http.post<IRefreshToken>(`auth/refreshToken`, {
+    const api: string = environment.apiUrl;
+    return this.http.post<IRefreshToken>(`${api}/auth/refreshToken`, {
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
     });

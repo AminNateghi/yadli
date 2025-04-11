@@ -5,13 +5,12 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { HashingService } from './jwt/hashing.service';
 import { BcryptService } from './jwt/bcrypt.service';
-import { AuthenticationGuard } from './jwt/authentication.guard';
-import { AccessTokenGuard } from './jwt/access-token.guard';
 import { UsersService } from '../users/users.service';
 import { PrismaModule } from '@yadli/prisma';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { Environment } from '../../environments/environment.interface';
 import { NotificationService } from '../notification/notification.service';
+import { AuthenticationGuard } from './jwt/auth.guard';
 
 @Module({
   imports: [
@@ -42,11 +41,11 @@ import { NotificationService } from '../notification/notification.service';
       provide: HashingService,
       useClass: BcryptService,
     },
+
     {
       provide: APP_GUARD,
       useClass: AuthenticationGuard,
     },
-    AccessTokenGuard,
   ],
   controllers: [AuthController],
 })

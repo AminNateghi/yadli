@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
-import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 
-@AuthGuard(AuthType.None)
+@AuthGuard(RolesType.Public)
 @Controller('status')
 export class StatusController {
   startTime: number;

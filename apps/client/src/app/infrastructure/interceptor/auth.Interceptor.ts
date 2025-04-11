@@ -6,7 +6,6 @@ export function authInterceptor(request: HttpRequest<unknown>, next: HttpHandler
   const tokens = inject(AuthService).getTokens();
 
   if (tokens?.accessToken) {
-    console.log('token header ok');
     request = addToken(request, tokens.accessToken);
   }
 

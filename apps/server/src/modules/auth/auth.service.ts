@@ -15,6 +15,7 @@ import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { Environment } from '../../environments/environment.interface';
 import { NotificationService } from '../notification/notification.service';
+import { RolesType } from './jwt/roles.decorator';
 
 @Injectable()
 export class AuthService {
@@ -44,16 +45,17 @@ export class AuthService {
     return { email: update.email, code };
   }
 
-  async login(userDto: ILogin): Promise<HttpStatus | ITokens> {
+  async login(userDto: ILogin): Promise<HttpStatus> {
     try {
-      let newUser;
-      const user = await this.usersService.viewByEmail(userDto.email);
-
       // Except Amin
       if (userDto.email == 'amin@yad.li') {
-        const tokens = this.generateTokens(userDto.email);
-        return tokens;
+        const gen = await this.generateEmailCode({ email: userDto.email });
+        if (gen) Logger.log(`LOGIN CODE: ${gen.code}`);
+        return HttpStatus.OK;
       }
+
+      let newUser;
+      const user = await this.usersService.viewByEmail(userDto.email);
 
       if (!user) {
         // new user
@@ -144,7 +146,8 @@ export class AuthService {
   private async signToken<T>(email: string, expiresIn: number, payload?: T) {
     return await this.jwtService.signAsync(
       {
-        sub: email,
+        email: email,
+        role: RolesType.User,
         ...payload,
       },
       {

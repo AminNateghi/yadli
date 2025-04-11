@@ -1,10 +1,10 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { HistoryService } from './history.service';
-import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { IRequestHistory } from '@yadli/domain';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 
-@AuthGuard(AuthType.Bearer)
+@AuthGuard(RolesType.User)
 @Controller('history')
 export class HistoryController {
   constructor(private historyService: HistoryService) {}

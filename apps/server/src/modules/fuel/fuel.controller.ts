@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
 import { FuelService } from './fuel.service';
 import { IRequestById, IRequestFormVehicleFuel, IRequestUpdateVehicleFuel } from '@yadli/domain';
-import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 
-@AuthGuard(AuthType.Bearer)
+@AuthGuard(RolesType.User)
 @Controller('fuel')
 export class FuelController {
   constructor(private fuelService: FuelService) {}

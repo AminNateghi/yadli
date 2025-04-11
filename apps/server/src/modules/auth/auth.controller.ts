@@ -1,9 +1,9 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { ILogin, IVerifyCode, IRefreshToken, IVerifyToken } from '@yadli/domain';
-import { AuthGuard, AuthType } from './jwt/auth-guard.decorator';
+import { AuthGuard, RolesType } from './jwt/roles.decorator';
 
-@AuthGuard(AuthType.None)
+@AuthGuard(RolesType.Public)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Patch } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { IRequestUserDefault, IUser } from '@yadli/domain';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 
-@AuthGuard(AuthType.Bearer)
+@AuthGuard(RolesType.User)
 @Controller('users')
 export class UsersController {
   constructor(private readonly userService: UsersService) {}

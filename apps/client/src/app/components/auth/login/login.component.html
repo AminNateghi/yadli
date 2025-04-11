@@ -1,3 +1,4 @@
+@if(!isTokenMode){
 <ng-container *transloco="let t; prefix: 'login'">
   <div class="login-page">
     <div class="login-page__content">
@@ -30,3 +31,6 @@
     </div>
   </div>
 </ng-container>
+}@else {
+<app-token [email]="email"/>
+}

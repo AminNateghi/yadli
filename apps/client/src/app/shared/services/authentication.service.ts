@@ -10,11 +10,11 @@ export class AuthenticationService {
   constructor(private http: HttpClient) {}
 
   login(model: ILogin) {
-    return this.http.post<HttpResponseBase | ITokens>(`${this.api}/login`, model);
+    return this.http.post(`${this.api}/login`, model);
   }
 
   verifyCode(model: IVerifyCode) {
-    return this.http.post<HttpResponseBase>(`${this.api}/verifyCode`, model);
+    return this.http.post<HttpResponseBase | ITokens>(`${this.api}/verifyCode`, model);
   }
 
   verifyToken(model: IVerifyToken) {

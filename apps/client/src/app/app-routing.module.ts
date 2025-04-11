@@ -20,11 +20,11 @@ const routes: Routes = [
     component: LayoutAuthComponent,
     loadChildren: () => import('./components/auth/login/login.module').then(m => m.LoginModule),
   },
-  {
-    path: 'verify',
-    component: LayoutAuthComponent,
-    loadChildren: () => import('./components/auth/token/token.module').then(m => m.TokenModule),
-  },
+  // {
+  //   path: 'verify',
+  //   component: LayoutAuthComponent,
+  //   loadChildren: () => import('./components/auth/token/token.module').then(m => m.TokenModule),
+  // },
 
   {
     path: 'profile',

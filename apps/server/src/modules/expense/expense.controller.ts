@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
 import { ExpenseService } from './expense.service';
 import { IRequestById, IRequestFormVehicleExpense, IRequestUpdateVehicleExpense } from '@yadli/domain';
-import { AuthGuard, AuthType } from '../auth/jwt/auth-guard.decorator';
+import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 
-@AuthGuard(AuthType.Bearer)
+@AuthGuard(RolesType.User)
 @Controller('expense')
 export class ExpenseController {
   constructor(private expenseService: ExpenseService) {}

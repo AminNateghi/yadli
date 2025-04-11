@@ -1,14 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { TranslocoService } from '@jsverse/transloco';
-import { UserService } from '../../../shared/services/user.service';
 import { AuthService } from '../../../shared/services/auth.service';
-import { ITokens } from '@yadli/domain';
-import { HttpResponseBase } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -18,13 +14,13 @@ import { HttpResponseBase } from '@angular/common/http';
 export class LoginComponent implements OnInit {
   resendEmailActivation = false;
   form: UntypedFormGroup = new UntypedFormGroup({});
+  email = '';
+  isTokenMode = false;
 
   constructor(
-    private router: Router,
     private notify: ToastrService,
     private spinner: NgxSpinnerService,
     private authService: AuthenticationService,
-    private userService: UserService,
     private sharedService: AuthService,
     private translocoService: TranslocoService
   ) {}
@@ -54,15 +50,9 @@ export class LoginComponent implements OnInit {
       })
       .subscribe({
         next: result => {
-          if (email == 'amin@yad.li') {
-            this.sharedService.setTokens(result as ITokens);
-            this.router.navigate(['/home']);
-            return;
-          }
-
-          if ((result as HttpResponseBase).status == 200) {
-            this.userService.view().subscribe();
-            this.router.navigate(['verify'], { queryParams: { email: atob(email) } });
+          if (result == 200) {
+            this.email = email;
+            this.isTokenMode = true;
           } else {
             // first remove saved data in localStorage
             this.sharedService.logout();
