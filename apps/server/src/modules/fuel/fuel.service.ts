@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
   IRequestById,
@@ -54,8 +54,9 @@ export class FuelService {
   }
 
   async create(payload: IRequestFormVehicleFuel, userEmail: string): Promise<HttpStatus> {
-    const user = await this.checkUser(userEmail);
-    const vehicleId = payload.vehicleId || user.defaultVehicle;
+    // const user = await this.checkUser(userEmail);
+    Logger.log(userEmail)
+    const vehicleId = payload.vehicleId
 
     await this.prisma.historyVehicle.create({
       data: {

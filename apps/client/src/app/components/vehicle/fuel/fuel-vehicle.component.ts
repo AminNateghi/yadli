@@ -68,6 +68,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
   }
 
   initFields() {
+    const today = Jalali.timestamp(new Date().getTime()).format('YYYY/MM/DD');
     this.form = this.formBuilder.group({
       odometer: new FormControl('', Validators.required),
       liters: new FormControl(),
@@ -76,7 +77,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
       fullTank: new FormControl(false),
       place: new FormControl(),
       note: new FormControl(),
-      dateTime: new FormControl(Jalali.timestamp(new Date().getTime()).format('YYYY/MM/DD')),
+      dateTime: new FormControl(today),
     });
 
     let isUpdatingTotalCost = false;
@@ -142,7 +143,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
           id: this.fuelId,
           fuel: { price: payload.price, fullTank: payload.fullTank, liters: payload.liters },
           vehicleId: this.vehicleId,
-          dateTime: new Date(this.selectedDate),
+          dateTime: this.selectedDate ? new Date(this.selectedDate) : new Date(),
           odometer: payload.odometer,
           price: payload.totalCost,
           note: payload.note,
