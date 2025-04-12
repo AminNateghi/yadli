@@ -16,6 +16,7 @@
     "delete": "Delete",
     "backToHome": "Back to home page",
     "pleaseWait": "Please wait...",
+    "selectDefaultVehicle": "Select Vehicle",
     "userNotFound": "Code is not correct!",
     "userUnprocessableEntity": "Enter the login form completely.",
     "userNotAcceptable": "Your email has not been verified or activated. Please check your email.",

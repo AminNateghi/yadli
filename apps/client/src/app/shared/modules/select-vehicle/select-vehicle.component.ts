@@ -4,7 +4,7 @@ import { IResponseUserVehicles } from '@yadli/domain';
 import { VehicleService } from '../../services/vehicle.service';
 import { UserService } from '../../services/user.service';
 import { AuthService } from '../../services/auth.service';
-
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-ui-select-vehicle',
@@ -21,10 +21,12 @@ export class UiSelectVehicleComponent {
     private router: Router,
     private vehicleService: VehicleService,
     private userService: UserService,
-    private shareService: AuthService
+    private shareService: AuthService,
+    translate: TranslocoService
   ) {
     this.getUserDefaults();
     this.getUserVehicles();
+    this.selectedVehicleName = translate.translate('app.selectDefaultVehicle');
   }
 
   getUserDefaults() {
