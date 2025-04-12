@@ -26,7 +26,7 @@
     "@prisma/client": "^6.5.0",
     "axios": "^1.8.4",
     "jalali-ts": "^2.0.5",
-    "ngx-spinner": "^17.0.0",
+    "ngx-spinner": "^18.0.0",
     "ngx-toastr": "^19.0.0",
     "reflect-metadata": "^0.1.14",
     "rxjs": "^7.8.2",
