@@ -94,6 +94,7 @@
     "signIn": "Sign in",
     "noAccount": "No account?",
     "register": "Create one",
+    "codeEmailed": "The code has been emailed to you.",
     "resendActivationEmail": "Resent Activation Email"
   },
   "verify": {

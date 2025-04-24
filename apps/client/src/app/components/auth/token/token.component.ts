@@ -16,6 +16,7 @@ import { ITokens } from '@yadli/domain';
 export class TokenComponent implements OnInit {
   @Input() email = '';
 
+  timerLeft = 60;
   retryCount = 0;
   resendToken = false;
   form: UntypedFormGroup = new UntypedFormGroup({});
@@ -31,12 +32,27 @@ export class TokenComponent implements OnInit {
 
   ngOnInit(): void {
     this.initField();
+    this.startTimer();
   }
 
   initField() {
     this.form = new UntypedFormGroup({
       code: new UntypedFormControl('', Validators.required),
     });
+  }
+
+  startTimer(): void {
+    const interval = setInterval(() => {
+      this.timerLeft--;
+
+      if (this.timerLeft === 1) {
+        this.resendToken = true;
+      }
+
+      if (this.timerLeft <= 0) {
+        clearInterval(interval);
+      }
+    }, 1000);
   }
 
   loginClick() {
@@ -55,7 +71,7 @@ export class TokenComponent implements OnInit {
       .subscribe({
         next: result => {
           if ((result as ITokens).accessToken) {
-            this.sharedService.setTokens(result as ITokens)
+            this.sharedService.setTokens(result as ITokens);
             // this.userService.view().subscribe();
             this.router.navigate(['home']);
           } else {

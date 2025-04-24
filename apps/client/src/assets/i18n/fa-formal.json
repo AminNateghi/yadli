@@ -94,6 +94,7 @@
     "signIn": "ورود",
     "noAccount": "حساب کاربری ندارید؟",
     "register": "ایجاد حساب",
+    "codeEmailed": "کد برای شما ایمیل شد",
     "resendActivationEmail": "ارسال دوباره ایمیل فعال سازی"
   },
   "verify": {

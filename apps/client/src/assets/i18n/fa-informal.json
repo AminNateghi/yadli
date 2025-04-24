@@ -94,6 +94,7 @@
     "signIn": "ورود",
     "noAccount": "اکانت نداری؟",
     "register": "ساختن اکانت",
+    "codeEmailed": "کد برات ایمیل شد",
     "resendActivationEmail": "ایمیل فعال سازی نرسید دستت؟"
   },
   "verify": {

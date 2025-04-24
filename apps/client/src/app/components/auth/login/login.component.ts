@@ -53,6 +53,7 @@ export class LoginComponent implements OnInit {
           if (result == 200) {
             this.email = email;
             this.isTokenMode = true;
+            this.notify.success(this.translocoService.translate('login.codeEmailed'));
           } else {
             // first remove saved data in localStorage
             this.sharedService.logout();

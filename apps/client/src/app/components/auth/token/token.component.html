@@ -32,6 +32,8 @@
         >
           {{ t('resendToken') }}
         </button>
+        } @else {
+        <p class="flex justify-center">{{ timerLeft }}</p>
         }
       </form>
     </div>
