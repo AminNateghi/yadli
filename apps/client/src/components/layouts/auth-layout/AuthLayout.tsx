@@ -4,15 +4,15 @@ import { Outlet } from 'react-router';
 
 const AuthLayout: React.FC = () => {
   return (
-    <Layout>
-      <Row
-        align={'middle'}
-        justify={'space-around'}
-      >
-        <Col>
-          <Outlet />
-        </Col>
-      </Row>
+    <Layout
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '100vh',
+      }}
+    >
+      <Outlet />
     </Layout>
   );
 };
