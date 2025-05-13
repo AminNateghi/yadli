@@ -4,8 +4,7 @@ import { Form, Input, Button, Card, Typography } from 'antd';
 const { Title } = Typography;
 
 interface LoginFormValues {
-  username: string;
-  password: string;
+  email: string;
 }
 
 const LoginPage: React.FC = () => {
@@ -23,21 +22,15 @@ const LoginPage: React.FC = () => {
         name='login_form'
         onFinish={onFinish}
         scrollToFirstError
+        layout='vertical'
       >
         {/* Username Field */}
         <Form.Item
-          name='username'
+          name='email'
+          label='Email'
           rules={[{ required: true, message: 'Please input your username!' }]}
         >
-          <Input placeholder='Username' />
-        </Form.Item>
-
-        {/* Password Field */}
-        <Form.Item
-          name='password'
-          rules={[{ required: true, message: 'Please input your password!' }]}
-        >
-          <Input.Password placeholder='Password' />
+          <Input />
         </Form.Item>
 
         {/* Submit Button */}
