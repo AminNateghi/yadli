@@ -9,7 +9,7 @@ export interface IVehicleFuel extends ID {
 export interface IRequestFormVehicleFuel {
   fuel: IVehicleFuel;
   vehicleId: string;
-  dateTime: Date;
+  dateTime: string;
   odometer: number;
   price: number;
   place?: string;

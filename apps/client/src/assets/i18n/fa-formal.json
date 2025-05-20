@@ -17,6 +17,7 @@
     "backToHome": "برگشت به صفحه اصلی",
     "pleaseWait": "لطفاً صبر کنید...",
     "selectDefaultVehicle": "انتخاب خودرو",
+    "selectDefaultVehicleMessage": "ابتدا خودرو خود را انتخاب کنید!",
     "userNotFound": "کد وارد شده درست نیست!",
     "userUnprocessableEntity": "فرم ورود را کامل وارد کنید.",
     "userNotAcceptable": "ایمیل شما هنوز تایید نشده است. برای شما لینک فعال سازی ارسال شده است، ایمیل خود را بررسی کنید.",

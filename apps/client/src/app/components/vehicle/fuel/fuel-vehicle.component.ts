@@ -58,6 +58,11 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
     this.vehicleId = this.activeRoute.snapshot.queryParams['vehicleId'];
     this.isEditMode = Boolean(this.fuelId);
 
+    if (!this.vehicleId) {
+      this.toastService.warning(this.translocoService.translate('app.selectDefaultVehicleMessage'));
+      this.router.navigate(['home']);
+    }
+
     this.sharedService.toolbarTitle.set(
       this.translocoService.translate(
         this.isEditMode ? 'vehicleFuel.navbarTitleUpdate' : 'vehicleFuel.navbarTitleCreate'
@@ -97,6 +102,8 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
         this.lastOdometer = result;
       },
     });
+
+    this.selectedDate = new Date().toISOString();
   }
 
   initEdit() {
@@ -143,7 +150,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
           id: this.fuelId,
           fuel: { price: payload.price, fullTank: payload.fullTank, liters: payload.liters },
           vehicleId: this.vehicleId,
-          dateTime: this.selectedDate ? new Date(this.selectedDate) : new Date(),
+          dateTime: this.selectedDate ? new Date(this.selectedDate).toISOString() : new Date().toISOString(),
           odometer: payload.odometer,
           price: payload.totalCost,
           note: payload.note,
@@ -170,7 +177,7 @@ export class FuelVehicleComponent implements OnInit, AfterViewInit {
         .create({
           fuel: { price: payload.price, fullTank: payload.fullTank, liters: payload.liters },
           vehicleId: this.vehicleId,
-          dateTime: new Date(this.selectedDate),
+          dateTime: new Date(this.selectedDate).toISOString(),
           odometer: payload.odometer,
           price: payload.totalCost,
           note: payload.note,

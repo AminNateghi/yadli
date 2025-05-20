@@ -30,29 +30,26 @@
     </div>
     }
 
-    <div class="flex flex-row w-full gap-2">
-
-      <label class="input input-bordered flex items-center gap-2">
-        <label class="input-placeholder">{{ t('liters') }}</label>
-        <input
+    <label class="input input-bordered flex items-center gap-2">
+      <label class="input-placeholder">{{ t('liters') }}</label>
+      <input
         dir="ltr"
         type="number"
         class="grow"
         placeholder="{{ t('litersPlaceholder') }}"
         formControlName="liters"
-        />
-      </label>
-      <label class="input input-bordered flex items-center gap-2 w-full">
-        <label class="input-placeholder">{{ t('price') }}</label>
-        <input
+      />
+    </label>
+    <label class="input input-bordered flex items-center gap-2 w-full">
+      <label class="input-placeholder">{{ t('price') }}</label>
+      <input
         dir="ltr"
         type="number"
         class="grow"
         placeholder="{{ t('pricePlaceholder') }}"
         formControlName="price"
-        />
-      </label>
-    </div>
+      />
+    </label>
 
     <label class="input input-bordered flex items-center gap-2">
       <label class="input-placeholder">{{ t('totalCost') }}</label>

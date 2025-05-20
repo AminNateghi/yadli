@@ -17,6 +17,7 @@
     "backToHome": "برگشت به صفحه اصلی",
     "pleaseWait": "یه لحظه...",
     "selectDefaultVehicle": "انتخاب ماشین",
+    "selectDefaultVehicleMessage": "اول ماشین خودت انتخاب کن!",
     "userNotFound": "کد اشتباهه!",
     "userUnprocessableEntity": "مشخصات ورود را کامل وارد کن",
     "userNotAcceptable": "ایمیلت هنوز فعال نشده، ایمیلی که برات فرستایم رو چک کن داخلش لینک فعال سازی گذاشتیم.",
