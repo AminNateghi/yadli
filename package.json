@@ -94,6 +94,7 @@
       "@nestjs/core",
       "@prisma/client",
       "@prisma/engines",
+      "@swc/core",
       "esbuild",
       "lmdb",
       "msgpackr-extract",
