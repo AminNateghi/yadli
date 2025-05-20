@@ -3,7 +3,7 @@ import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { KeyValue } from '@angular/common';
 import { IResponseUserVehicles } from '@yadli/domain';
-import { AuthService } from '../../../shared/services/auth.service';
+import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
   selector: 'app-vehicle-page',
@@ -18,7 +18,7 @@ export class VehiclePageComponent {
 
   constructor(
     private router: Router,
-    private sharedService: AuthService,
+    private sharedService: SharedService,
   ) {
     effect(() => {
       this.currentVehicleId = this.sharedService.selectedVehicle()?.id;

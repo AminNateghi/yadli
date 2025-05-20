@@ -3,8 +3,8 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
-import { AuthService } from '../../../shared/services/auth.service';
 import { UserService } from '../../../shared/services/user.service';
+import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
   selector: 'app-edit-profile',
@@ -17,7 +17,7 @@ export class EditProfileComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private toastService: ToastrService,
-    private sharedService: AuthService,
+    private sharedService: SharedService,
     private router: Router,
     private userService: UserService,
     private translocoService: TranslocoService

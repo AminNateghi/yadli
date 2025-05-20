@@ -1,8 +1,8 @@
 import { Component, effect, OnInit } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { IResponseUserVehicles, IStats } from '@yadli/domain';
-import { AuthService } from '../../../shared/services/auth.service';
 import { DashboardService } from '../../../shared/services/dashboard.service';
+import { SharedService } from '../../../shared/services/shared.service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -16,7 +16,7 @@ export class DashboardPageComponent implements OnInit {
   currentVehicleId = '';
 
   constructor(
-    private sharedService: AuthService,
+    private sharedService: SharedService,
     private translocoService: TranslocoService,
     private dashboardService: DashboardService
   ) {

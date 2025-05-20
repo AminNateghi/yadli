@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, signal } from '@angular/core';
-import { ITokens, IResponseUser, IResponseUserVehicles, IRefreshToken } from '@yadli/domain';
+import { Injectable } from '@angular/core';
+import { ITokens, IResponseUser, IRefreshToken } from '@yadli/domain';
 import { environment } from 'apps/client/src/environments/environment';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 
@@ -12,16 +12,6 @@ export class AuthService {
 
   keyUser = 'user';
   keyTokens = 'tokens';
-
-  toolbarTitle = signal<string>('-');
-
-  selectedVehicle = signal<IResponseUserVehicles>({
-    id: '',
-    brandName: '',
-    name: '',
-  });
-
-  userVehicles = signal<IResponseUserVehicles[]>([]);
 
   getUser(): IResponseUser | null {
     try {

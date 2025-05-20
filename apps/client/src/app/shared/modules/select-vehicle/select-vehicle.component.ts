@@ -5,6 +5,7 @@ import { VehicleService } from '../../services/vehicle.service';
 import { UserService } from '../../services/user.service';
 import { AuthService } from '../../services/auth.service';
 import { TranslocoService } from '@jsverse/transloco';
+import { SharedService } from '../../services/shared.service';
 
 @Component({
   selector: 'app-ui-select-vehicle',
@@ -21,7 +22,8 @@ export class UiSelectVehicleComponent {
     private router: Router,
     private vehicleService: VehicleService,
     private userService: UserService,
-    private shareService: AuthService,
+    private shareService: SharedService,
+    private authService: AuthService,
     translate: TranslocoService
   ) {
     this.getUserDefaults();
@@ -30,7 +32,7 @@ export class UiSelectVehicleComponent {
   }
 
   getUserDefaults() {
-    const user = this.shareService.getUser();
+    const user = this.authService.getUser();
     if (user) {
       this.tmpSelectedVehicleId = user.defaultVehicle.id;
       this.selectedVehicleId = user.defaultVehicle.id;

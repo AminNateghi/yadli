@@ -5,10 +5,10 @@ import { KeyValue } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { TranslocoService } from '@jsverse/transloco';
 import { Jalali } from 'jalali-ts';
-import { AuthService } from '../../../shared/services/auth.service';
-import { ExpenseService } from '../../../shared/services/expense.service';
 import { ExpenseTypeEnum } from '@yadli/domain';
+import { ExpenseService } from '../../../shared/services/expense.service';
 import { HistoryService } from '../../../shared/services/history.service';
+import { SharedService } from '../../../shared/services/shared.service';
 
 interface Form {
   odometer: number;
@@ -38,7 +38,7 @@ export class ExpenseVehicleComponent implements OnInit, AfterViewInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private sharedService: AuthService,
+    private sharedService: SharedService,
     private toastService: ToastrService,
     private router: Router,
     private activeRoute: ActivatedRoute,
