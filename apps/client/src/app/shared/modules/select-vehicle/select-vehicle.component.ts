@@ -37,7 +37,9 @@ export class UiSelectVehicleComponent {
       this.tmpSelectedVehicleId = user.defaultVehicle.id;
       this.selectedVehicleId = user.defaultVehicle.id;
       this.selectedVehicleName = user.defaultVehicle.name;
-      this.shareService.selectedVehicle.set(user.defaultVehicle);
+      if (user.defaultVehicle.id) {
+        this.shareService.selectedVehicle.set(user.defaultVehicle);
+      }
     }
   }
 
