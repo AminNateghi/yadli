@@ -6,9 +6,8 @@
      /* alias */
     "baseUrl": "./src",
     "paths": {
-      "@/*": ["*"],
-      "@pages/*": ["components/pages/*"],
-      "@components/*": ["components/*"],
+      // "@/*": ["*"],
+      "@pages/*": ["pages/*"],
       "@services/*": ["services/*"],
       "@assets/*": ["assets/*"],
       "@utils/*": ["utils/*"],

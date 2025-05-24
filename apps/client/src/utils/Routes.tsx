@@ -1,11 +1,11 @@
 import React, { lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
-import { suspenseUtils } from '../../utils/suspenseUtils';
+import { suspenseUtils } from './suspenseUtils';
 import appRoute from './app-router';
 import AuthLayout from '../layouts/auth-layout/AuthLayout';
 
 const AppRoutes: React.FC = () => {
-  const LoginPage = lazy(() => import('./../pages/auth/LoginPage'));
+  const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 
   return (
     <BrowserRouter>

@@ -1,7 +1,6 @@
 import { Button, Form, Input } from 'antd';
-import { ILogin } from '../../../../../domain/src';
-// import { ILogin } from '@yadli';
-import { useLogin } from '@/services/auth/authClient';
+import { useLogin } from '@services/auth/authClient';
+import { ILogin } from '../../../../domain/src';
 
 const LoginForm: React.FC = () => {
   const [form] = Form.useForm();
