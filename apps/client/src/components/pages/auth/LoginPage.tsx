@@ -1,7 +1,6 @@
 import React from 'react';
 import { Form, Input, Button, Card, Typography } from 'antd';
-
-const { Title } = Typography;
+import { useLogin } from '@/services/auth/authClient';
 
 interface LoginFormValues {
   email: string;
@@ -10,13 +9,17 @@ interface LoginFormValues {
 const LoginPage: React.FC = () => {
   const [form] = Form.useForm();
 
+  const { send } = useLogin();
+
   const onFinish = (values: LoginFormValues) => {
     console.log('Received values of form: ', values);
     // You can add your API call or authentication logic here
+
+    send({ email: 'sss' }).then(res => console.log(res));
   };
 
   return (
-    <Card title={<Title level={3}>Login</Title>}>
+    <Card title='Login'>
       <Form
         form={form}
         name='login_form'
@@ -24,16 +27,14 @@ const LoginPage: React.FC = () => {
         scrollToFirstError
         layout='vertical'
       >
-        {/* Username Field */}
         <Form.Item
           name='email'
           label='Email'
-          rules={[{ required: true, message: 'Please input your username!' }]}
+          rules={[{ required: true, message: 'Required!' }]}
         >
           <Input />
         </Form.Item>
 
-        {/* Submit Button */}
         <Form.Item>
           <Button
             type='primary'

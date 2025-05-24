@@ -4,8 +4,10 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  //  url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
-  url      = "postgresql://postgres:aMinYadli@127.0.0.1:5432/yadli_db"
+  //// localhost
+  url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
+  //// server
+  // url      = "postgresql://postgres:aMinYadli@127.0.0.1:5432/yadli_db"
 }
 
 enum FuelType {
