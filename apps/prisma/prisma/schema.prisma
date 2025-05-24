@@ -20,9 +20,9 @@ enum FuelType {
 }
 
 enum HistoryType {
-  Fuel // هزینه ای سوخت
-  Service // هزینه های سرویسها
-  Expense // سایر خرجها
+  Fuel // هزینه سوخت
+  Service // هزینه‌های سرویس‌ها
+  Expense // سایر خرج‌ها
 }
 
 enum ServiceType {
