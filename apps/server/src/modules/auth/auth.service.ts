@@ -14,7 +14,7 @@ import {
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { Environment } from '../../environments/environment.interface';
-import { NotificationService } from '../notification/notification.service';
+// import { NotificationService } from '../notification/notification.service';
 import { RolesType } from './jwt/roles.decorator';
 
 @Injectable()
@@ -22,7 +22,7 @@ export class AuthService {
   constructor(
     private readonly configService: ConfigService<Environment>,
     private readonly jwtService: JwtService,
-    private readonly notificationService: NotificationService,
+    // private readonly notificationService: NotificationService,
     private readonly usersService: UsersService,
     private readonly hashingService: HashingService
   ) {}
@@ -54,25 +54,27 @@ export class AuthService {
         return HttpStatus.OK;
       }
 
-      let newUser;
-      const user = await this.usersService.viewByEmail(userDto.email);
+      throw new HttpException('TODO: implement new uer', HttpStatus.NOT_FOUND);
 
-      if (!user) {
-        // new user
-        newUser = await this.usersService.create(userDto);
-      }
-      if (user?.disabled) {
-        return HttpStatus.FORBIDDEN;
-      }
+      // let newUser;
+      // const user = await this.usersService.viewByEmail(userDto.email);
 
-      if (newUser || user) {
-        const gen = await this.generateEmailCode(userDto);
-        if (gen?.email) {
-          await this.notificationService.sendEmailToken(gen.email, gen.code);
-        }
-      }
+      // if (!user) {
+      //   // new user
+      //   newUser = await this.usersService.create(userDto);
+      // }
+      // if (user?.disabled) {
+      //   return HttpStatus.FORBIDDEN;
+      // }
 
-      return HttpStatus.OK;
+      // if (newUser || user) {
+      //   const gen = await this.generateEmailCode(userDto);
+      //   if (gen?.email) {
+      //     await this.notificationService.sendEmailToken(gen.email, gen.code);
+      //   }
+      // }
+
+      // return HttpStatus.OK;
     } catch (error) {
       Logger.error(error);
       throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
