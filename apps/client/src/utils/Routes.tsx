@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { suspenseUtils } from './suspenseUtils';
 import appRoute from './app-router';
 import AuthLayout from '../layouts/auth-layout/AuthLayout';
+import HomePage from '@pages/home/HomePage';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -37,6 +38,17 @@ const AppRoutes: React.FC = () => {
             index
             path={appRoute.login}
             element={suspenseUtils(<LoginPage />)}
+          />
+        </Route>
+
+        <Route
+          path={appRoute.sectionApp}
+          element={<AuthLayout />}
+        >
+          <Route
+            index
+            path={appRoute.home}
+            element={suspenseUtils(<HomePage />)}
           />
         </Route>
       </Routes>

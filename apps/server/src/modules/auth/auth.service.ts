@@ -88,7 +88,7 @@ export class AuthService {
         return HttpStatus.FORBIDDEN;
       }
 
-      const codeIsValid = await this.hashingService.compare(userDto.code.toString(), user.emailActivationToken!);
+      const codeIsValid = await this.hashingService.compare(String(userDto.code), user.emailActivationToken!);
       if (!codeIsValid) {
         return HttpStatus.UNAUTHORIZED;
       }
