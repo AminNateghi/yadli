@@ -1,4 +1,4 @@
-import { Button, Form, Input, message } from 'antd';
+import { Button, Form, Input, Toast } from 'antd-mobile';
 import { useEffect, useState } from 'react';
 import { useLogin, useVerifyCode } from '@services/auth/authClient';
 import { IVerifyCode } from '../../../../domain/src';
@@ -42,11 +42,11 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       if (res?.accessToken) {
         setToken(res.accessToken, true);
         setRefreshToken(res.refreshToken, true);
-        message.success('Welcome back!');
+        Toast.show({ content: 'Welcome back!', position: 'top' });
 
         navigate(appRoute.home);
       } else {
-        message.warning('code not current');
+        Toast.show({ content: 'code not current', position: 'top' });
       }
     });
   };
@@ -63,7 +63,6 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       form={form}
       name='token_form'
       onFinish={onFinish}
-      scrollToFirstError
       layout='vertical'
     >
       <Form.Item
@@ -76,8 +75,6 @@ const CodeForm: React.FC<Props> = ({ email }) => {
 
       <Form.Item>
         <Button
-          type='primary'
-          htmlType='submit'
           block
           loading={loading}
         >
@@ -87,7 +84,6 @@ const CodeForm: React.FC<Props> = ({ email }) => {
 
       {!isTimerActive && (
         <Button
-          type='link'
           onClick={handleResend}
           block
           loading={loadingAgain}

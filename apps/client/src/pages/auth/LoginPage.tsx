@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Form, Input, Button, Card, Typography } from 'antd';
+import React, { useState } from 'react';
+import { Card } from 'antd-mobile';
 import LoginForm from './LoginForm';
 import CodeForm from './CodeForm';
 

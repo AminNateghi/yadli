@@ -7,6 +7,7 @@
     "baseUrl": "./src",
     "paths": {
       // "@/*": ["*"],
+      "@components/*": ["components/*"],
       "@pages/*": ["pages/*"],
       "@services/*": ["services/*"],
       "@assets/*": ["assets/*"],

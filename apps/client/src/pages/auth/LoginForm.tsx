@@ -1,4 +1,4 @@
-import { Button, Form, Input } from 'antd';
+import { Button, Form, Input } from 'antd-mobile';
 import { useLogin } from '@services/auth/authClient';
 import { ILogin } from '../../../../domain/src';
 
@@ -9,18 +9,16 @@ interface Props {
 const LoginForm: React.FC<Props> = ({ onSuccess }) => {
   const [form] = Form.useForm();
 
-
   // queries
   const { send } = useLogin();
 
   // events
   const onFinish = (values: ILogin) => {
-    send({ email: values.email }).then((res) => {
+    send({ email: values.email }).then(res => {
       console.log(res);
 
       if (res == 200) onSuccess(values.email);
     });
-
   };
 
   return (
@@ -28,7 +26,6 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       form={form}
       name='login_form'
       onFinish={onFinish}
-      scrollToFirstError
       layout='vertical'
     >
       <Form.Item
@@ -43,13 +40,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       </Form.Item>
 
       <Form.Item>
-        <Button
-          type='primary'
-          htmlType='submit'
-          block
-        >
-          Submit
-        </Button>
+        <Button block>Submit</Button>
       </Form.Item>
     </Form>
   );

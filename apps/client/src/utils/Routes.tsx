@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { suspenseUtils } from './suspenseUtils';
 import appRoute from './app-router';
 import AuthLayout from '../layouts/auth-layout/AuthLayout';
+import MainLayout from '../layouts/main-layout/MainLayout';
 import HomePage from '@pages/home/HomePage';
 
 const AppRoutes: React.FC = () => {
@@ -43,7 +44,7 @@ const AppRoutes: React.FC = () => {
 
         <Route
           path={appRoute.sectionApp}
-          element={<AuthLayout />}
+          element={<MainLayout />}
         >
           <Route
             index
