@@ -1,5 +1,7 @@
 import { PropsWithChildren } from 'react';
 
-const View: React.FC<PropsWithChildren> = ({ children }) => <div style={{ margin: 16, background: 'red' }}>{children}</div>;
+const View: React.FC<PropsWithChildren> = ({ children }) => (
+  <div style={{ maxWidth: '512px', margin: '0 auto', boxSizing: 'border-box', height: '100dvh', display: 'flex', alignItems: 'center', flexDirection: 'column', width: '100%' }}>{children}</div>
+);
 
 export default View;

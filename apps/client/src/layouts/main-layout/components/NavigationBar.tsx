@@ -7,10 +7,11 @@ const NavigationBar: React.FC = () => {
       key: 'home',
       title: 'Home',
       icon: <HomeIcon />,
+
     },
     {
       key: 'todo',
-      title: 'Todo',
+      title: 'Add',
       icon: <HomeIcon />,
     },
     {

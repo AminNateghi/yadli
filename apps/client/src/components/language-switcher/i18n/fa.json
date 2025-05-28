@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "application",
+    "ok": "ok message"
+  },
+  "message": {
+    "email": "email message",
+    "mobile": "mobile message"
+  }
+}
