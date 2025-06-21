@@ -12,7 +12,7 @@
     "yadli"
   ],
   "files.associations": {
-    "*.scss": "tailwindcss"
+    "*.scss": "scss"
   },
   "editor.quickSuggestions": {
     "strings": "on"

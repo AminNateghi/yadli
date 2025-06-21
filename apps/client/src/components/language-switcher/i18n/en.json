@@ -1,10 +1,16 @@
 {
   "app": {
-    "name": "application",
-    "ok": "ok message"
+    "name": "Yadli",
+    "ok": "Ok",
+    "close": "Close"
   },
   "message": {
+    "lang": "Language (زبان)",
     "email": "email message",
     "mobile": "mobile message"
+  },
+  "login": {
+    "title": "Login from",
+    "submit": "Submit"
   }
 }

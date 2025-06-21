@@ -1,0 +1,46 @@
+:root{
+  --font: 'vazir', sans-serif;
+}
+
+@font-face {
+  font-family: 'vazir';
+  src: url('./../fonts/vazirmatn.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ece3ca;
+  font-family: var(--font);
+}
+
+#root {
+  max-width: 512px;
+  width: inherit !important;
+  margin: 0 auto;
+  box-sizing: border-box;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  border: 2px solid rgb(83, 39, 39);
+}
+
+button,
+input {
+  font-family: var(--font);
+}
+
+html[dir='rtl'] {
+  .adm-radio-content {
+    padding-left: unset;
+    padding-right: var(--gap);
+  }
+}

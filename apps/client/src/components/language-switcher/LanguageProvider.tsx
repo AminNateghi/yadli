@@ -1,10 +1,9 @@
 import React, { createContext, useState, useEffect, ReactNode, useContext } from 'react';
-
-type language = 'en' | 'fa';
+import { LANGUAGE } from '../../../../domain/src';
 
 interface LanguageContextType {
-  language: language;
-  setLanguage: (lang: language) => void;
+  language: LANGUAGE;
+  setLanguage: (lang: LANGUAGE) => void;
   isRTL: boolean;
 }
 
@@ -23,15 +22,15 @@ export const useLanguageContext = () => {
 };
 
 export const LanguageProvider: React.FC<Props> = ({ children }) => {
-  const storageLang = localStorage.getItem('lang') as language;
-  const [language, setLanguage] = useState<language>(storageLang || 'en');
-  const [isRTL, setIsRTL] = useState<boolean>(language === 'fa');
+  const storageLang = localStorage.getItem('lang') as LANGUAGE;
+  const [language, setLanguage] = useState<LANGUAGE>(storageLang || 'en');
+  const [isRTL, setIsRTL] = useState<boolean>(language.includes('fa'));
 
   useEffect(() => {
     localStorage.setItem('lang', language);
-    document.documentElement.setAttribute('dir', language === 'fa' ? 'rtl' : 'ltr');
+    document.documentElement.setAttribute('dir', language.includes('fa') ? 'rtl' : 'ltr');
     document.documentElement.setAttribute('lang', language);
-    setIsRTL(language === 'fa');
+    setIsRTL(language.includes('fa'));
   }, [language]);
 
   return <LanguageContext.Provider value={{ language, setLanguage, isRTL }}>{children}</LanguageContext.Provider>;

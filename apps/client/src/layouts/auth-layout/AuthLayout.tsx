@@ -1,14 +1,14 @@
-import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
-import View from '@components/view/View';
+// import View from '@components/view/View';
 import React from 'react';
 import { Outlet } from 'react-router';
+import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 
 const AuthLayout: React.FC = () => {
   return (
-    <View>
-      <LanguageSwitcher />
+    <>
       <Outlet />
-    </View>
+      <LanguageSwitcher />
+    </>
   );
 };
 

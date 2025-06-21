@@ -1,12 +1,15 @@
 import { Button, Form, Input } from 'antd-mobile';
 import { useLogin } from '@services/auth/authClient';
 import { ILogin } from '../../../../domain/src';
+import { useTransition } from 'react';
+import { useTranslation } from '@components/language-switcher/useTranslation';
 
 interface Props {
   onSuccess: (email: string) => void;
 }
 
 const LoginForm: React.FC<Props> = ({ onSuccess }) => {
+  const { t } = useTranslation();
   const [form] = Form.useForm();
 
   // queries
@@ -30,7 +33,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
     >
       <Form.Item
         name='email'
-        label='Email'
+        label={t('login.title')}
         rules={[
           { required: true, message: 'Required!' },
           { type: 'email', message: 'Please enter a valid email!' },
@@ -40,7 +43,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       </Form.Item>
 
       <Form.Item>
-        <Button block>Submit</Button>
+        <Button block>{t("login.submit")}</Button>
       </Form.Item>
     </Form>
   );

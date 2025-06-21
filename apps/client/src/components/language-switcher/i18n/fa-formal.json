@@ -1,0 +1,16 @@
+{
+  "app": {
+    "name": "یادلی",
+    "ok": "تایید",
+    "close": "بستن"
+  },
+  "message": {
+    "lang": "زبان (Language)",
+    "email": "email message",
+    "mobile": "mobile message"
+  },
+  "login": {
+    "title": "فرم لاگین",
+    "submit": "ارسال"
+  }
+}
