@@ -6,11 +6,13 @@
   },
   "message": {
     "lang": "Language (زبان)",
-    "email": "email message",
-    "mobile": "mobile message"
+    "required": "Required!",
+    "emailMessage": "Please enter a valid email!"
   },
   "login": {
-    "title": "Login from",
+    "title": "Welcome!",
+    "subTitle": "Enter your email address, we send otp code to your email.",
+    "email": "Email",
     "submit": "Submit"
   }
 }

@@ -1,4 +1,4 @@
-:root{
+:root {
   --font: 'vazir', sans-serif;
 }
 
@@ -12,11 +12,10 @@
   font-variation-settings: 'wdth' 100;
 }
 
-
 body {
   margin: 0;
   padding: 0;
-  background-color: #ece3ca;
+  background-color: #fff; //#ece3ca;
   font-family: var(--font);
 }
 
@@ -30,7 +29,7 @@ body {
   align-items: center;
   flex-direction: column;
   width: 100%;
-  border: 2px solid rgb(83, 39, 39);
+  padding: 10px;
 }
 
 button,
@@ -38,9 +37,23 @@ input {
   font-family: var(--font);
 }
 
+.adm-form-item-required-asterisk{
+  top: -10px !important;
+}
+
 html[dir='rtl'] {
   .adm-radio-content {
     padding-left: unset;
     padding-right: var(--gap);
+  }
+
+  .adm-form-item-required-asterisk {
+    left: unset;
+    right: -0.6rem;
+  }
+
+  .adm-nav-bar-back {
+    margin-right: unset;
+    margin-left: 16px;
   }
 }

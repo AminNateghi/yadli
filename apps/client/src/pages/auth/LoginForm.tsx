@@ -29,21 +29,21 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       form={form}
       name='login_form'
       onFinish={onFinish}
-      layout='vertical'
+      layout='horizontal'
     >
       <Form.Item
         name='email'
-        label={t('login.title')}
+        label={t('login.email')}
         rules={[
-          { required: true, message: 'Required!' },
-          { type: 'email', message: 'Please enter a valid email!' },
+          { required: true, message: t("message.required") },
+          { type: 'email', message: t("message.emailMessage") },
         ]}
       >
         <Input autoFocus />
       </Form.Item>
 
       <Form.Item>
-        <Button block>{t("login.submit")}</Button>
+        <Button color='primary' fill='outline' block>{t("login.submit")}</Button>
       </Form.Item>
     </Form>
   );

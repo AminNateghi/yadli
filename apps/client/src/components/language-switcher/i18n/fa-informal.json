@@ -6,11 +6,13 @@
   },
   "message": {
     "lang": "زبان (Language)",
-    "email": "email message",
-    "mobile": "mobile message"
+    "required": "اجباریه!",
+    "emailMessage": "یه ایمیل درست بنویس!"
   },
   "login": {
-    "title": "لاگین",
-    "submit": "برو"
+    "title": "خوش اومدی!",
+    "subTitle": "ایمیلت رو بزن، کد ورود برات ایمیل میشه.",
+    "email":  "ایمیلت",
+    "submit": "ورود"
   }
 }

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useTranslation } from './useTranslation';
-import { LanguageContext, useLanguageContext } from './LanguageProvider';
-import { Button, Modal, Picker, Radio, Space } from 'antd-mobile';
+import { useLanguageContext } from './LanguageProvider';
+import { Button, Modal, Radio, Space } from 'antd-mobile';
 import { PickerColumn } from 'antd-mobile/es/components/picker-view';
 import { LANGUAGE } from '../../../../domain/src';
+import { EarthIcon } from '@assets/icons/EarthIcon';
 
 export const LanguageSwitcher: React.FC = () => {
   const { t } = useTranslation();
@@ -29,7 +30,13 @@ export const LanguageSwitcher: React.FC = () => {
 
   return (
     <div>
-      <Button fill='none' onClick={() => setVisible(true)}>{t('message.lang')}</Button>
+      <Button
+        fill='none'
+        size='small'
+        onClick={() => setVisible(true)}
+      >
+        <EarthIcon />
+      </Button>
 
       <Modal
         visible={visible}

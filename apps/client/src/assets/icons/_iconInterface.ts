@@ -5,5 +5,5 @@ export interface IconProps {
 }
 
 export const DEFAULT_ICON_COLOR = '#000'
-export const DEFAULT_ICON_SIZE = 20
+export const DEFAULT_ICON_SIZE = 24
 export const DEFAULT_ICON_ROTATE = 0
