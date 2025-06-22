@@ -2,7 +2,7 @@
 
 :root {
   --font: 'vazir', sans-serif;
-  --color-line: #e2e2e2;
+  --color-line: var(--adm-color-light);
 }
 
 @font-face {
