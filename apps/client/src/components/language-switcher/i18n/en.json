@@ -14,5 +14,12 @@
     "subTitle": "Enter your email address, we send otp code to your email.",
     "email": "Email",
     "submit": "Submit"
+  },
+  "code": {
+    "title": "Token",
+    "subTitle": "Enter Token code",
+    "timerMessage": "Resend available in {0} seconds",
+    "submit": "Log in",
+    "sendAgain": "Send Again"
   }
 }

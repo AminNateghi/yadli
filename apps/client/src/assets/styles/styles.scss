@@ -42,6 +42,9 @@ input {
 }
 
 html[dir='rtl'] {
+  input{
+    direction: rtl;
+  }
   .adm-radio-content {
     padding-left: unset;
     padding-right: var(--gap);

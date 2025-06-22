@@ -35,15 +35,22 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
         name='email'
         label={t('login.email')}
         rules={[
-          { required: true, message: t("message.required") },
-          { type: 'email', message: t("message.emailMessage") },
+          { required: true, message: t('message.required') },
+          { type: 'email', message: t('message.emailMessage') },
         ]}
       >
         <Input autoFocus />
       </Form.Item>
 
       <Form.Item>
-        <Button color='primary' fill='outline' block>{t("login.submit")}</Button>
+        <Button
+          color='primary'
+          fill='outline'
+          block
+          type='submit'
+        >
+          {t('login.submit')}
+        </Button>
       </Form.Item>
     </Form>
   );

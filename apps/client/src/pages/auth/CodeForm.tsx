@@ -1,16 +1,18 @@
-import { Button, Form, Input, Toast } from 'antd-mobile';
+import { Button, Form, Input, Space, Toast } from 'antd-mobile';
 import { useEffect, useState } from 'react';
 import { useLogin, useVerifyCode } from '@services/auth/authClient';
 import { IVerifyCode } from '../../../../domain/src';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useNavigate } from 'react-router';
 import appRoute from '@utils/app-router';
+import { useTranslation } from '@components/language-switcher/useTranslation';
 
 interface Props {
   email: string;
 }
 
 const CodeForm: React.FC<Props> = ({ email }) => {
+  const { t } = useTranslation();
   const [form] = Form.useForm();
   const [timer, setTimer] = useState<number>(60);
   const [isTimerActive, setIsTimerActive] = useState<boolean>(true);
@@ -66,34 +68,44 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       layout='vertical'
     >
       <Form.Item
-        label='Code'
+        label={t('code.title')}
         name='code'
-        rules={[{ required: true, message: 'Required!' }]}
+        rules={[{ required: true, message: t('message.required') }]}
       >
         <Input />
       </Form.Item>
 
       <Form.Item>
-        <Button
+        <Space
+          direction='vertical'
           block
-          loading={loading}
         >
-          Log in
-        </Button>
+          <Button
+            block
+            type='submit'
+            fill='outline'
+            color='primary'
+            loading={loading}
+          >
+            {t('code.submit')}
+          </Button>
+
+          {!isTimerActive && (
+            <Button
+              onClick={handleResend}
+              block
+              loading={loadingAgain}
+            >
+              {t('code.sendAgain')}
+            </Button>
+          )}
+        </Space>
       </Form.Item>
 
-      {!isTimerActive && (
-        <Button
-          onClick={handleResend}
-          block
-          loading={loadingAgain}
-        >
-          Send again
-        </Button>
-      )}
-
       {isTimerActive && timer > 0 && (
-        <div style={{ textAlign: 'center', marginTop: 8 }}>Resend available in {timer} seconds</div>
+        <div style={{ textAlign: 'center', marginTop: 8 }}>
+          {t('code.timerMessage').replace('{0}', timer.toString())}
+        </div>
       )}
     </Form>
   );
