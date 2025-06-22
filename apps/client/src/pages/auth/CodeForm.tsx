@@ -46,7 +46,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
         setRefreshToken(res.refreshToken, true);
         Toast.show({ content: 'Welcome back!', position: 'top' });
 
-        navigate(appRoute.home);
+        navigate(appRoute.dashboard);
       } else {
         Toast.show({ content: 'code not current', position: 'top' });
       }

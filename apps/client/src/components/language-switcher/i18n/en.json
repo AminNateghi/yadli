@@ -9,6 +9,11 @@
     "required": "Required!",
     "emailMessage": "Please enter a valid email!"
   },
+  "navigation": {
+    "timeline": "Timeline",
+    "dashboard": "Dashboard",
+    "vehicle": "Add"
+  },
   "login": {
     "title": "Welcome!",
     "subTitle": "Enter your email address, we send otp code to your email.",

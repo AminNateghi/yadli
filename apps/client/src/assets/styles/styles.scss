@@ -29,7 +29,6 @@ body {
   align-items: center;
   flex-direction: column;
   width: 100%;
-  padding: 10px;
 }
 
 button,
@@ -37,14 +36,27 @@ input {
   font-family: var(--font);
 }
 
-.adm-form-item-required-asterisk{
+.adm-form-item-required-asterisk {
   top: -10px !important;
 }
 
+.adm-button {
+  span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 html[dir='rtl'] {
-  input{
+  input {
     direction: rtl;
   }
+
+  .adm-nav-bar-left, .adm-nav-bar-right{
+    flex: unset;
+  }
+
   .adm-radio-content {
     padding-left: unset;
     padding-right: var(--gap);

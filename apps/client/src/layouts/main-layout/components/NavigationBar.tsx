@@ -1,28 +1,44 @@
-import { HomeIcon } from '@assets/icons/HomeIcon';
-import { Segmented, Space, TabBar } from 'antd-mobile';
+import { TabBar } from 'antd-mobile';
+import { useLocation, useNavigate } from 'react-router';
+import { AddIcon } from '@assets/icons/AddIcon';
+import { BookIcon } from '@assets/icons/bookIcon';
+import { HistoryIcon } from '@assets/icons/HistoryIcon';
+import { useTranslation } from '@components/language-switcher/useTranslation';
 
 const NavigationBar: React.FC = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const pathName = useLocation().pathname.replace('/app/', '');
+
   const tabs = [
     {
-      key: 'home',
-      title: 'Home',
-      icon: <HomeIcon />,
-
+      key: 'dashboard',
+      title: t('navigation.dashboard'),
+      icon: <BookIcon />,
     },
     {
-      key: 'todo',
-      title: 'Add',
-      icon: <HomeIcon />,
+      key: 'vehicle',
+      title: t('navigation.vehicle'),
+      icon: <AddIcon />,
     },
     {
       key: 'timeline',
-      title: 'Timeline',
-      icon: <HomeIcon />,
+      title: t('navigation.timeline'),
+      icon: <HistoryIcon />,
     },
   ];
 
+  const handleRouter = (route: string) => {
+    console.log(route);
+
+    navigate(route);
+  };
+
   return (
-    <TabBar>
+    <TabBar
+      activeKey={pathName}
+      onChange={value => handleRouter(value)}
+    >
       {tabs.map(item => (
         <TabBar.Item
           key={item.key}

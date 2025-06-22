@@ -7,7 +7,9 @@ interface AppRoute {
   sectionOther: string;
   sectionApp: string;
 
-  home: string;
+  dashboard: string;
+  vehicle: string;
+  timeline: string;
   notFound: string;
   login: string;
 }
@@ -17,7 +19,9 @@ const appRoute: AppRoute = {
   sectionOther: sectionOther,
   sectionApp: sectionApp,
 
-  home: sectionApp + '/home',
+  dashboard: sectionApp + '/dashboard',
+  vehicle: sectionApp + '/vehicle',
+  timeline: sectionApp + '/timeline',
   notFound: sectionOther + '/not-found',
   login: sectionAuth + '/login',
 };

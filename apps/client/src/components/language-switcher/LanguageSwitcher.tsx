@@ -32,7 +32,6 @@ export const LanguageSwitcher: React.FC = () => {
     <div>
       <Button
         fill='none'
-        size='small'
         onClick={() => setVisible(true)}
       >
         <EarthIcon />

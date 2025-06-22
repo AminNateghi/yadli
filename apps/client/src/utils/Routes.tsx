@@ -4,7 +4,9 @@ import { suspenseUtils } from './suspenseUtils';
 import appRoute from './app-router';
 import AuthLayout from '../layouts/auth-layout/AuthLayout';
 import MainLayout from '../layouts/main-layout/MainLayout';
-import HomePage from '@pages/home/HomePage';
+import DashboardPage from '@pages/dashboard/DashboardPage';
+import VehiclePage from '@pages/vehicle/VehiclePage';
+import TimeLinePage from '@pages/timeline/TimeLinePage';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -48,8 +50,16 @@ const AppRoutes: React.FC = () => {
         >
           <Route
             index
-            path={appRoute.home}
-            element={suspenseUtils(<HomePage />)}
+            path={appRoute.dashboard}
+            element={suspenseUtils(<DashboardPage />)}
+          />
+          <Route
+            path={appRoute.vehicle}
+            element={suspenseUtils(<VehiclePage />)}
+          />
+          <Route
+            path={appRoute.timeline}
+            element={suspenseUtils(<TimeLinePage />)}
           />
         </Route>
       </Routes>
