@@ -1,9 +1,10 @@
 import React from 'react';
 import { Outlet } from 'react-router';
-import NavigationBar from './components/NavigationBar';
 import { NavBar } from 'antd-mobile';
+import NavigationBar from './components/NavigationBar';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 import { useTranslation } from '@components/language-switcher/useTranslation';
+import { Menu } from './components/Menu';
 
 const MainLayout: React.FC = () => {
   const { t } = useTranslation();
@@ -11,18 +12,22 @@ const MainLayout: React.FC = () => {
   return (
     <div
       style={{
-        // position: 'relative',
         display: 'flex',
         width: '100%',
         minHeight: '100vh',
         flexDirection: 'column',
-        // justifyContent: 'space-between',
-        // background: '#fff',
         overflowX: 'hidden',
       }}
     >
-      <div style={{ flex: 0, borderBottom: '1px solid #e2e2e2' }}>
-        <NavBar backIcon={null} back={null} right={<LanguageSwitcher />}>{t('app.name')}</NavBar>
+      <div style={{ flex: 0, borderBottom: '1px solid var(--color-line)' }}>
+        <NavBar
+          backIcon={null}
+          back={null}
+          right={<LanguageSwitcher />}
+          left={<Menu />}
+        >
+          {t('app.name')}
+        </NavBar>
       </div>
       <div
         style={{
@@ -35,7 +40,7 @@ const MainLayout: React.FC = () => {
       <div
         style={{
           flex: 0,
-          borderTop: '1px solid #e2e2e2',
+          borderTop: '1px solid var(--color-line)',
         }}
       >
         <NavigationBar />
