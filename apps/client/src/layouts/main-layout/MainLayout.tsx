@@ -1,10 +1,10 @@
 import React from 'react';
 import { Outlet } from 'react-router';
 import { NavBar } from 'antd-mobile';
-import NavigationBar from './components/NavigationBar';
+import NavigationBar from '../../components/navigation-bar/NavigationBar';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { Menu } from './components/Menu';
+import { Menu } from '../../components/menu/Menu';
 
 const MainLayout: React.FC = () => {
   const { t } = useTranslation();
