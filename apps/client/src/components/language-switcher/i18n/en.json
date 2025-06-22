@@ -9,6 +9,12 @@
     "required": "Required!",
     "emailMessage": "Please enter a valid email!"
   },
+  "theme": {
+    "actionButton": "Change Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "auto": "Auto"
+  },
   "navigation": {
     "timeline": "Timeline",
     "dashboard": "Dashboard",

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button, Popup, Space } from 'antd-mobile';
 import { useLanguageContext } from '@components/language-switcher/LanguageProvider';
 import { DotsIcon } from '@assets/icons/DotsIcon';
+import { ThemeSwitcher } from '@components/theme/ThemeSwitcher';
 
 export const Menu: React.FC = () => {
   const { language } = useLanguageContext();
@@ -17,15 +18,14 @@ export const Menu: React.FC = () => {
       </Button>
       <Popup
         visible={visible}
-        onMaskClick={() => {
-          setVisible(false);
-        }}
+        onMaskClick={() => setVisible(false)}
         position={language == 'en' ? 'left' : 'right'}
-        bodyStyle={{ width: '80vw' }}
+        bodyStyle={{ width: '100vw' }}
         showCloseButton
         onClose={() => setVisible(false)}
       >
         <Space direction='vertical'>
+          <ThemeSwitcher />
           <Button>Menu 1</Button>
           <Button>Menu 2</Button>
           <Button>Menu 3</Button>

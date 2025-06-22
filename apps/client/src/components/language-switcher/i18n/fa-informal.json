@@ -9,6 +9,12 @@
     "required": "اجباریه!",
     "emailMessage": "یه ایمیل درست بنویس!"
   },
+  "theme": {
+    "actionButton": "انتخاب قالب",
+    "dark": "تاریک",
+    "light": "روشن",
+    "auto": "اتومات"
+  },
   "navigation": {
     "timeline": "تاریخچه",
     "dashboard": "داشبورد",

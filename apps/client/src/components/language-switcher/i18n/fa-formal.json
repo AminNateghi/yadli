@@ -9,6 +9,12 @@
     "required": "اجباری!",
     "emailMessage": "ایمیل معتبر وارد کنید!"
   },
+  "theme": {
+    "actionButton": "تغییر قالب",
+    "dark": "تیره",
+    "light": "روشن",
+    "auto": "خودکار"
+  },
     "navigation": {
     "timeline": "فعالیت‌ها",
     "dashboard": "پیشخان",

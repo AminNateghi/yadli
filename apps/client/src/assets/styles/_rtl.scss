@@ -1,0 +1,30 @@
+html[dir='rtl'] {
+  input {
+    direction: rtl;
+  }
+
+  .adm-nav-bar-left,
+  .adm-nav-bar-right {
+    flex: unset;
+  }
+
+  .adm-radio-content {
+    padding-left: unset;
+    padding-right: var(--gap);
+  }
+
+  .adm-form-item-required-asterisk {
+    left: unset;
+    right: -0.6rem;
+  }
+
+  .adm-nav-bar-back {
+    margin-right: unset;
+    margin-left: 16px;
+  }
+
+  .adm-space-horizontal > .adm-space-item {
+    margin-right: unset;
+    margin-left: var(--gap-horizontal);
+  }
+}
