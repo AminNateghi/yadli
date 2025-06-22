@@ -1,4 +1,4 @@
-@use "rtl";
+@use 'rtl';
 
 :root {
   --font: 'vazir', sans-serif;
@@ -43,12 +43,9 @@ input {
 }
 
 .adm-button {
-  span{
+  span {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 }
-
-
-@media (prefers-color-scheme: dark) {}
