@@ -49,3 +49,11 @@ input {
     justify-content: center;
   }
 }
+
+@media (min-width: 512px) {
+  .adm-popup-body {
+    width: 512px;
+    position: fixed;
+    left: calc((100vw / 2) - 256px);
+  }
+}
