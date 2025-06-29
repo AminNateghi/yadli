@@ -1,6 +1,8 @@
 import React, { createContext, useState, useEffect, ReactNode, useContext } from 'react';
 import { LANGUAGE } from '../../../../domain/src';
 
+const LANG_KEY = 'lang';
+
 interface LanguageContextType {
   language: LANGUAGE;
   setLanguage: (lang: LANGUAGE) => void;
@@ -22,14 +24,14 @@ export const useLanguageContext = () => {
 };
 
 export const LanguageProvider: React.FC<Props> = ({ children }) => {
-  const storageLang = localStorage.getItem('lang') as LANGUAGE;
+  const storageLang = localStorage.getItem(LANG_KEY) as LANGUAGE;
   const [language, setLanguage] = useState<LANGUAGE>(storageLang || 'en');
   const [isRTL, setIsRTL] = useState<boolean>(language.includes('fa'));
 
   useEffect(() => {
-    localStorage.setItem('lang', language);
+    localStorage.setItem(LANG_KEY, language);
     document.documentElement.setAttribute('dir', language.includes('fa') ? 'rtl' : 'ltr');
-    document.documentElement.setAttribute('lang', language);
+    document.documentElement.setAttribute(LANG_KEY, language);
     setIsRTL(language.includes('fa'));
   }, [language]);
 
