@@ -2,5 +2,6 @@ const serviceName = 'auth'
 
 export default {
   login: serviceName + '/login',
-  code: serviceName + '/verifyCode'
+  code: serviceName + '/verifyCode',
+  refreshToken: serviceName + '/refreshToken'
 }
