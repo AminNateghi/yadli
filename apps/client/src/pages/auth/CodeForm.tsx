@@ -65,14 +65,14 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       form={form}
       name='token_form'
       onFinish={onFinish}
-      layout='vertical'
+      layout='horizontal'
     >
       <Form.Item
         label={t('code.title')}
         name='code'
         rules={[{ required: true, message: t('message.required') }]}
       >
-        <Input />
+        <Input type='number' />
       </Form.Item>
 
       <Form.Item>
