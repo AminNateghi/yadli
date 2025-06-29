@@ -12,6 +12,8 @@ import { ConfigProvider } from 'antd-mobile';
 import enUS from 'antd-mobile/es/locales/en-US';
 import faIR from 'antd-mobile/es/locales/fa-IR';
 import { setNavigateFunction } from './navigation';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from './queryClient';
 
 const AppRoutes: React.FC = () => {
   const { language } = useTranslation();
@@ -28,61 +30,63 @@ const AppRoutes: React.FC = () => {
   };
 
   return (
-    <ConfigProvider locale={language == 'en' ? enUS : faIR}>
-      <BrowserRouter>
-        <NavigationSetter />
-        <Routes>
-          <Route>
-            <Route
-              index
-              path='*'
-              element={<Navigate to={appRoute.login} />}
-            />
-          </Route>
+    <QueryClientProvider client={queryClient}>
+      <ConfigProvider locale={language == 'en' ? enUS : faIR}>
+        <BrowserRouter>
+          <NavigationSetter />
+          <Routes>
+            <Route>
+              <Route
+                index
+                path='*'
+                element={<Navigate to={appRoute.login} />}
+              />
+            </Route>
 
-          <Route
-            path={appRoute.sectionOther}
-            element={<AuthLayout />}
-          >
             <Route
-              index
-              path={appRoute.notFound}
-              // element={suspenseUtils(<NotFoundPage />)}
-            />
-          </Route>
+              path={appRoute.sectionOther}
+              element={<AuthLayout />}
+            >
+              <Route
+                index
+                path={appRoute.notFound}
+                // element={suspenseUtils(<NotFoundPage />)}
+              />
+            </Route>
 
-          <Route
-            path={appRoute.sectionAuth}
-            element={<AuthLayout />}
-          >
             <Route
-              index
-              path={appRoute.login}
-              element={suspenseUtils(<LoginPage />)}
-            />
-          </Route>
+              path={appRoute.sectionAuth}
+              element={<AuthLayout />}
+            >
+              <Route
+                index
+                path={appRoute.login}
+                element={suspenseUtils(<LoginPage />)}
+              />
+            </Route>
 
-          <Route
-            path={appRoute.sectionApp}
-            element={<MainLayout />}
-          >
             <Route
-              index
-              path={appRoute.dashboard}
-              element={suspenseUtils(<DashboardPage />)}
-            />
-            <Route
-              path={appRoute.vehicle}
-              element={suspenseUtils(<VehiclePage />)}
-            />
-            <Route
-              path={appRoute.timeline}
-              element={suspenseUtils(<TimeLinePage />)}
-            />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </ConfigProvider>
+              path={appRoute.sectionApp}
+              element={<MainLayout />}
+            >
+              <Route
+                index
+                path={appRoute.dashboard}
+                element={suspenseUtils(<DashboardPage />)}
+              />
+              <Route
+                path={appRoute.vehicle}
+                element={suspenseUtils(<VehiclePage />)}
+              />
+              <Route
+                path={appRoute.timeline}
+                element={suspenseUtils(<TimeLinePage />)}
+              />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </ConfigProvider>
+    </QueryClientProvider>
   );
 };
 

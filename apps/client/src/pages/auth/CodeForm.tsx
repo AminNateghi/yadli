@@ -1,11 +1,11 @@
-import { Button, Form, Input, Space, Toast } from 'antd-mobile';
 import { useEffect, useState } from 'react';
-import { useLogin, useVerifyCode } from '@services/auth/authClient';
+import { useNavigate } from 'react-router';
+import { Button, Form, Input, Space, Toast } from 'antd-mobile';
 import { IVerifyCode } from '../../../../domain/src';
 import { setRefreshToken, setToken } from '@utils/authUtils';
-import { useNavigate } from 'react-router';
-import appRoute from '@utils/app-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
+import { useLogin, useVerifyCode } from '@services/auth/authQuery';
+import appRoute from '@utils/app-router';
 
 interface Props {
   email: string;
@@ -19,8 +19,8 @@ const CodeForm: React.FC<Props> = ({ email }) => {
   const navigate = useNavigate();
 
   // queries
-  const { send, loading, data } = useVerifyCode();
-  const { send: sendAgain, loading: loadingAgain } = useLogin();
+  const { mutate: send, isPending: loading } = useVerifyCode();
+  const { mutate: sendAgain, isPending: loadingAgain } = useLogin();
 
   useEffect(() => {
     if (isTimerActive && timer > 0) {
@@ -38,26 +38,36 @@ const CodeForm: React.FC<Props> = ({ email }) => {
   const onFinish = (values: IVerifyCode) => {
     console.log(values, email);
 
-    send({ email: email, code: values.code }).then(res => {
-      console.log(res);
+    send(
+      { email: email, code: values.code },
+      {
+        onSuccess: res => {
+          console.log(res);
 
-      if (res?.accessToken) {
-        setToken(res.accessToken, true);
-        setRefreshToken(res.refreshToken, true);
-        Toast.show({ content: 'Welcome back!', position: 'top' });
+          if (res?.accessToken) {
+            setToken(res.accessToken, true);
+            setRefreshToken(res.refreshToken, true);
+            Toast.show({ content: 'Welcome back!', position: 'top' });
 
-        navigate(appRoute.dashboard);
-      } else {
-        Toast.show({ content: 'code not current', position: 'top' });
+            navigate(appRoute.dashboard);
+          } else {
+            Toast.show({ content: 'code not current', position: 'top' });
+          }
+        },
       }
-    });
+    );
   };
 
   const handleResend = () => {
-    sendAgain({ email: email }).then(res => {
-      setTimer(60);
-      setIsTimerActive(true);
-    });
+    sendAgain(
+      { email: email },
+      {
+        onSuccess: res => {
+          setTimer(60);
+          setIsTimerActive(true);
+        },
+      }
+    );
   };
 
   return (

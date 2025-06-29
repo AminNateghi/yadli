@@ -100,9 +100,9 @@ export class AuthService {
     }
   }
 
-  async refreshTokens(refreshTokenDto: IRefreshToken) {
+  async refreshTokens(payload: IRefreshToken) {
     try {
-      const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(refreshTokenDto.refreshToken, {
+      const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(payload.refreshToken, {
         secret: this.configService.get('jwtSecretKey'),
         audience: this.configService.get('jwtTokenAudience'),
         issuer: this.configService.get('jwtTokenIssuer'),
@@ -119,7 +119,7 @@ export class AuthService {
       () => {
         const response: IResponseBase = {
           success: true,
-          message: 'token valid.',
+          data: true,
         };
         return response;
       },
@@ -127,6 +127,7 @@ export class AuthService {
         const response: IResponseBase = {
           success: false,
           message: 'token invalid!',
+          data: false,
         };
         return response;
       }

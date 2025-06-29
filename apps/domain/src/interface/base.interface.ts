@@ -6,9 +6,8 @@ export interface ID {
   id?: string;
 }
 
-export interface IResponseBase {
+export interface IResponseBase<T = unknown> {
   success: boolean;
   message?: string;
+  data: T;
 }
-
-

@@ -19,8 +19,8 @@ export class AuthController {
   }
 
   @Post('refreshToken')
-  public async refreshTokens(@Body() refreshToken: IRefreshToken) {
-    return await this.authService.refreshTokens(refreshToken);
+  public async refreshTokens(@Body() payload: IRefreshToken) {
+    return await this.authService.refreshTokens(payload);
   }
 
   @Post('verifyToken')

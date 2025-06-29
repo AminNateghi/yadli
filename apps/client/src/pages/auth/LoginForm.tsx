@@ -1,5 +1,5 @@
 import { Button, Form, Input } from 'antd-mobile';
-import { useLogin } from '@services/auth/authClient';
+import { useLogin } from '@services/auth/authQuery';
 import { ILogin } from '../../../../domain/src';
 import { useTransition } from 'react';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -13,15 +13,18 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
   const [form] = Form.useForm();
 
   // queries
-  const { send } = useLogin();
+  const { mutate: send } = useLogin();
 
   // events
   const onFinish = (values: ILogin) => {
-    send({ email: values.email }).then(res => {
-      console.log(res);
-
-      if (res == 200) onSuccess(values.email);
-    });
+    send(
+      { email: values.email },
+      {
+        onSuccess: res => {
+          if (res == 200) onSuccess(values.email);
+        },
+      }
+    );
   };
 
   return (
