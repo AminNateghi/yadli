@@ -27,4 +27,8 @@ html[dir='rtl'] {
     margin-right: unset;
     margin-left: var(--gap-horizontal);
   }
+
+  .adm-list-item-content-arrow{
+    rotate: 180deg;
+  }
 }

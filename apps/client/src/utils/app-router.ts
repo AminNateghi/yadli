@@ -1,15 +1,24 @@
 const sectionAuth = '/auth';
-const sectionApp = '/app';
+const sectionTab = '/app';
 const sectionOther = '/other';
+const sectionPage = '/page';
 
 interface AppRoute {
   sectionAuth: string;
   sectionOther: string;
-  sectionApp: string;
+  sectionTab: string;
+  sectionPage: string;
 
-  dashboard: string;
-  vehicle: string;
-  timeline: string;
+  tab: {
+    dashboard: string;
+    vehicle: string;
+    timeline: string;
+  };
+
+  page: {
+    vehicles: string;
+  };
+
   notFound: string;
   login: string;
 }
@@ -17,11 +26,19 @@ interface AppRoute {
 const appRoute: AppRoute = {
   sectionAuth: sectionAuth,
   sectionOther: sectionOther,
-  sectionApp: sectionApp,
+  sectionTab: sectionTab,
+  sectionPage: sectionPage,
 
-  dashboard: sectionApp + '/dashboard',
-  vehicle: sectionApp + '/vehicle',
-  timeline: sectionApp + '/timeline',
+  tab: {
+    dashboard: sectionTab + '/dashboard',
+    vehicle: sectionTab + '/vehicle',
+    timeline: sectionTab + '/timeline',
+  },
+
+  page: {
+    vehicles: sectionPage + '/vehicles',
+  },
+
   notFound: sectionOther + '/not-found',
   login: sectionAuth + '/login',
 };

@@ -14,6 +14,7 @@ import faIR from 'antd-mobile/es/locales/fa-IR';
 import { setNavigateFunction } from './navigation';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './queryClient';
+import Vehicles from '@pages/vehicles/Vehicles';
 
 const AppRoutes: React.FC = () => {
   const { language } = useTranslation();
@@ -66,21 +67,31 @@ const AppRoutes: React.FC = () => {
             </Route>
 
             <Route
-              path={appRoute.sectionApp}
+              path={appRoute.sectionTab}
               element={<MainLayout />}
             >
               <Route
                 index
-                path={appRoute.dashboard}
+                path={appRoute.tab.dashboard}
                 element={suspenseUtils(<DashboardPage />)}
               />
               <Route
-                path={appRoute.vehicle}
+                path={appRoute.tab.vehicle}
                 element={suspenseUtils(<VehiclePage />)}
               />
               <Route
-                path={appRoute.timeline}
+                path={appRoute.tab.timeline}
                 element={suspenseUtils(<TimeLinePage />)}
+              />
+            </Route>
+
+            <Route
+              path={appRoute.sectionPage}
+              element={<MainLayout />}
+            >
+              <Route
+                path={appRoute.page.vehicles}
+                element={suspenseUtils(<Vehicles />)}
               />
             </Route>
           </Routes>

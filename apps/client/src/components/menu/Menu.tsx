@@ -3,10 +3,13 @@ import { Button, Popup, Space } from 'antd-mobile';
 import { useLanguageContext } from '@components/language-switcher/LanguageProvider';
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme/ThemeSwitcher';
+import { useNavigate } from 'react-router';
+import appRoute from '@utils/app-router';
 
 export const Menu: React.FC = () => {
   const { language } = useLanguageContext();
   const [visible, setVisible] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <>
@@ -26,7 +29,7 @@ export const Menu: React.FC = () => {
       >
         <Space direction='vertical'>
           <ThemeSwitcher />
-          <Button>Menu 1</Button>
+          <Button onClick={() => navigate(appRoute.page.vehicles)}>مدیریت ماشین ها</Button>
           <Button>Menu 2</Button>
           <Button>Menu 3</Button>
           <Button>Menu 4</Button>
