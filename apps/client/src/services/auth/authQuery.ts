@@ -1,4 +1,4 @@
-import api from '../../utils/alovaInstance';
+import api from '../../utils/httpClient';
 import { ILogin, IRefreshToken, ITokens, IVerifyCode } from '../../../../domain/src';
 import { useMutation } from '@tanstack/react-query';
 

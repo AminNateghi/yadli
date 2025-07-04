@@ -1,4 +1,4 @@
-import api from '../../utils/alovaInstance';
+import api from '../../utils/httpClient';
 import { IResponseUserVehicles } from '../../../../domain/src';
 import { useQuery } from '@tanstack/react-query';
 

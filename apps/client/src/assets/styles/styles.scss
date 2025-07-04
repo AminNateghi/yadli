@@ -15,9 +15,22 @@
   font-variation-settings: 'wdth' 100;
 }
 
+html {
+  box-sizing: border-box;
+  max-width: 70ch;
+  margin: auto;
+  line-height: 1.4;
+  color: #333;
+}
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
 body {
   margin: 0;
-  padding: 0;
+  padding: 0 10px;
   font-family: var(--font);
 }
 
@@ -36,6 +49,11 @@ body {
 button,
 input {
   font-family: var(--font);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 .adm-form-item-required-asterisk {
