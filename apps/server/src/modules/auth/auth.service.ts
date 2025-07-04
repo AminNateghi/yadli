@@ -6,7 +6,6 @@ import {
   ILogin,
   ILoginCodeResponse,
   IRefreshToken,
-  IResponseBase,
   ITokens,
   IVerifyToken,
   IVerifyCode,
@@ -117,19 +116,10 @@ export class AuthService {
   async tokenVerify(model: IVerifyToken) {
     return await this.jwtService.verifyAsync(model.token, { secret: this.configService.get('jwtSecretKey') }).then(
       () => {
-        const response: IResponseBase = {
-          success: true,
-          data: true,
-        };
-        return response;
+        return HttpStatus.OK;
       },
       () => {
-        const response: IResponseBase = {
-          success: false,
-          message: 'token invalid!',
-          data: false,
-        };
-        return response;
+        return HttpStatus.NOT_ACCEPTABLE;
       }
     );
   }

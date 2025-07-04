@@ -1,12 +1,5 @@
 import { HttpStatus, Injectable, Scope, UnauthorizedException } from '@nestjs/common';
-import {
-  IResponseBase,
-  IResponseUserVehicles,
-  IResponseVehicle,
-  IVehicle,
-  IVehicleUpdate,
-  IRequestVehicle,
-} from '@yadli/domain';
+import { IResponseUserVehicles, IResponseVehicle, IVehicle, IVehicleUpdate, IRequestVehicle } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable({ scope: Scope.REQUEST })
@@ -72,8 +65,7 @@ export class VehicleService {
     return result;
   }
 
-  async create(payload: IVehicle, userEmail: string): Promise<IResponseBase> {
-    let result = false;
+  async create(payload: IVehicle, userEmail: string): Promise<HttpStatus> {
     const user = await this.checkUser(userEmail);
 
     if (user) {
@@ -89,18 +81,18 @@ export class VehicleService {
         select: { id: true },
       });
 
-      result = resultVehicle ? true : false;
+      return resultVehicle ? HttpStatus.OK : HttpStatus.CONFLICT;
     }
 
-    return { success: result };
+    return HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
-  async update(payload: IVehicleUpdate, userEmail: string): Promise<IResponseBase> {
+  async update(payload: IVehicleUpdate, userEmail: string): Promise<HttpStatus> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
     if (user) {
-      const result = await this.prisma.vehicle.update({
+      await this.prisma.vehicle.update({
         where: {
           id: payload.id,
         },
@@ -110,9 +102,9 @@ export class VehicleService {
         select: { id: true },
       });
 
-      return { success: Boolean(result.id) };
+      return HttpStatus.OK;
     } else {
-      return { success: false, message: 'current user not permission to update!' };
+      return HttpStatus.UNAUTHORIZED;
     }
   }
 

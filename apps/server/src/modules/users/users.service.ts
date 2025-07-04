@@ -5,7 +5,6 @@ import {
   ILoginCheck,
   ILoginResponse,
   IRequestUserDefault,
-  IResponseBase,
   IResponseUser,
   IResponseUserVehicles,
   IUser,
@@ -137,12 +136,12 @@ export class UsersService {
     return result;
   }
 
-  async update(payload: IUser, userEmail: string): Promise<IResponseBase> {
+  async update(payload: IUser, userEmail: string): Promise<HttpStatus> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
     if (user) {
-      const result = await this.prisma.user.update({
+      await this.prisma.user.update({
         where: {
           email: payload.email,
         },
@@ -152,19 +151,19 @@ export class UsersService {
         select: { email: true },
       });
 
-      return { success: Boolean(result) };
+      return HttpStatus.OK;
     } else {
-      return { success: false, message: 'current user not permission to update!' };
+      return HttpStatus.UNAUTHORIZED;
     }
   }
 
-  async updateEmailConfirmed(userEmail: string): Promise<IResponseBase> {
+  async updateEmailConfirmed(userEmail: string): Promise<HttpStatus> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
       select: { emailConfirmed: true },
     });
     if (user && !user.emailConfirmed) {
-      const result = await this.prisma.user.update({
+      await this.prisma.user.update({
         where: {
           email: userEmail,
         },
@@ -173,11 +172,11 @@ export class UsersService {
         },
         select: { emailConfirmed: true },
       });
-      return { success: Boolean(result) };
+      return HttpStatus.OK;
     } else if (user?.emailConfirmed) {
-      return { success: true, message: 'email already confirmed!' };
+      return HttpStatus.OK;
     } else {
-      return { success: false, message: 'email already confirmed!' };
+      return HttpStatus.OK;
     }
   }
 
