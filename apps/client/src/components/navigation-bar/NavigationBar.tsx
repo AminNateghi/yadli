@@ -4,27 +4,31 @@ import { AddIcon } from '@assets/icons/AddIcon';
 import { BookIcon } from '@assets/icons/bookIcon';
 import { HistoryIcon } from '@assets/icons/HistoryIcon';
 import { useTranslation } from '@components/language-switcher/useTranslation';
+import appRoute from '@utils/app-router';
 
 const NavigationBar: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const pathName = useLocation().pathname.replace('/app/', '');
+  const pathName = useLocation().pathname;
 
   const tabs = [
     {
       key: 'dashboard',
       title: t('navigation.dashboard'),
       icon: <BookIcon />,
+      path: appRoute.tab.dashboard,
     },
     {
       key: 'vehicle',
       title: t('navigation.vehicle'),
       icon: <AddIcon />,
+      path: appRoute.tab.vehicle,
     },
     {
       key: 'timeline',
       title: t('navigation.timeline'),
       icon: <HistoryIcon />,
+      path: appRoute.tab.timeline,
     },
   ];
 
@@ -41,7 +45,7 @@ const NavigationBar: React.FC = () => {
     >
       {tabs.map(item => (
         <TabBar.Item
-          key={item.key}
+          key={item.path}
           icon={item.icon}
           title={item.title}
         />

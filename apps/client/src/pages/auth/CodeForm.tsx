@@ -76,6 +76,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       name='token_form'
       onFinish={onFinish}
       layout='horizontal'
+      requiredMarkStyle='none'
     >
       <Form.Item
         label={t('code.title')}

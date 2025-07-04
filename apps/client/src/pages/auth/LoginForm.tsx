@@ -33,6 +33,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       name='login_form'
       onFinish={onFinish}
       layout='horizontal'
+      requiredMarkStyle='none'
     >
       <Form.Item
         name='email'

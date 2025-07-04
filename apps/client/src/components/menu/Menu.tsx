@@ -11,6 +11,11 @@ export const Menu: React.FC = () => {
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
 
+  const handleNavigate = (path: string) => {
+    setVisible(false);
+    navigate(path);
+  };
+
   return (
     <>
       <Button
@@ -29,7 +34,7 @@ export const Menu: React.FC = () => {
       >
         <Space direction='vertical'>
           <ThemeSwitcher />
-          <Button onClick={() => navigate(appRoute.page.vehicles)}>مدیریت ماشین ها</Button>
+          <Button onClick={() => handleNavigate(appRoute.page.vehicles)}>مدیریت ماشین ها</Button>
           <Button>Menu 2</Button>
           <Button>Menu 3</Button>
           <Button>Menu 4</Button>

@@ -11,7 +11,14 @@ const AuthLayout: React.FC = () => {
     <div style={{ width: '100%' }}>
       <NavBar backIcon={<LanguageSwitcher />}>{t('app.name')}</NavBar>
 
-      <Outlet />
+      <div
+        style={{
+          padding: '10px',
+          flex: 1,
+        }}
+      >
+        <Outlet />
+      </div>
     </div>
   );
 };
