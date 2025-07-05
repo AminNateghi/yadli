@@ -1,13 +1,12 @@
 import React from 'react';
 import { Outlet } from 'react-router';
 import { NavBar } from 'antd-mobile';
-import NavigationBar from '../../components/navigation-bar/NavigationBar';
-import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { Menu } from '../../components/menu/Menu';
+import { useHeaderBarContext } from '../../components/header-bar/HeaderBarContext';
+import NavigationBar from '../../components/navigation-bar/NavigationBar';
 
 const MainLayout: React.FC = () => {
-  const { t } = useTranslation();
+  const { title, leftButtons, rightButtons } = useHeaderBarContext();
 
   return (
     <div
@@ -23,10 +22,10 @@ const MainLayout: React.FC = () => {
         <NavBar
           backIcon={null}
           back={null}
-          right={<LanguageSwitcher />}
-          left={<Menu />}
+          right={rightButtons}
+          left={leftButtons}
         >
-          {t('app.name')}
+          {title}
         </NavBar>
       </div>
       <div
