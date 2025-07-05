@@ -1,23 +1,36 @@
-import { AddIcon } from '@assets/icons/AddIcon';
-import { BellIcon } from '@assets/icons/BellIcon';
-import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
-import { Menu } from '@components/menu/Menu';
-import { useVehicles } from '@services/vehicle/vehicleQuery';
-import { List, SpinLoading } from 'antd-mobile';
 import { useEffect } from 'react';
+import { Button, List, SpinLoading } from 'antd-mobile';
+import { Menu } from '@components/menu/Menu';
+import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
+import { useVehicles } from '@services/vehicle/vehicleQuery';
+import { AddIcon } from '@assets/icons/AddIcon';
+import { useNavigate } from 'react-router';
+import appRoute from '@utils/app-router';
 
 const Vehicles: React.FC = () => {
+  const navigate = useNavigate();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
 
   // queries
   const { data, isFetching } = useVehicles();
 
+  useEffect(() => {
+    setTitle('ماشین ها');
+    setLeftButtons(<Menu />);
+    setRightButtons(
+      <Button
+        fill='none'
+        onClick={() => handleNewVehicle()}
+      >
+        <AddIcon />
+      </Button>
+    );
+  }, []);
 
-    useEffect(() => {
-      setTitle('ماشین ها');
-      setLeftButtons(<Menu />);
-      setRightButtons(<AddIcon />);
-    }, []);
+  // methods
+  const handleNewVehicle = () => {
+    navigate(appRoute.page.vehicleNew);
+  };
 
   const handleClick = (id: string) => {
     console.log(id);
@@ -32,6 +45,7 @@ const Vehicles: React.FC = () => {
     >
       {data?.map(vehicle => (
         <List.Item
+          key={vehicle.id}
           extra={vehicle.brandName}
           onClick={() => handleClick(vehicle.id)}
         >

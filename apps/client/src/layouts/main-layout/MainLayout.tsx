@@ -1,7 +1,6 @@
 import React from 'react';
 import { Outlet } from 'react-router';
 import { NavBar } from 'antd-mobile';
-import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useHeaderBarContext } from '../../components/header-bar/HeaderBarContext';
 import NavigationBar from '../../components/navigation-bar/NavigationBar';
 

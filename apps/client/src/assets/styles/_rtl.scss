@@ -1,6 +1,8 @@
 html[dir='rtl'] {
-  input {
+  input,
+  textarea {
     direction: rtl;
+    text-align: right;
   }
 
   .adm-nav-bar-left,
@@ -28,7 +30,12 @@ html[dir='rtl'] {
     margin-left: var(--gap-horizontal);
   }
 
-  .adm-list-item-content-arrow{
+  .adm-list-item-content-arrow {
     rotate: 180deg;
+  }
+
+  .adm-list-item-content-prefix {
+    padding-right: unset;
+    padding-left: var(--prefix-padding-right);
   }
 }

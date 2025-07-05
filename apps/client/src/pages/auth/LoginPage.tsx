@@ -9,18 +9,7 @@ const LoginPage: React.FC = () => {
   const [tokenMode, setTokenMode] = useState<boolean>(false);
 
   return (
-    <div style={{ marginTop: '3rem' }}>
-      {tokenMode ? (
-        <>
-          <h2>{t('code.title')}</h2>
-          <h4>{t('code.subTitle')}</h4>
-        </>
-      ) : (
-        <>
-          <h2>{t('login.title')}</h2>
-          <h4>{t('login.subTitle')}</h4>
-        </>
-      )}
+    <>
       {tokenMode ? (
         <CodeForm email={email} />
       ) : (
@@ -31,7 +20,7 @@ const LoginPage: React.FC = () => {
           }}
         />
       )}
-    </div>
+    </>
   );
 };
 

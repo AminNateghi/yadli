@@ -15,6 +15,7 @@ import { setNavigateFunction } from './navigation';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './queryClient';
 import Vehicles from '@pages/vehicles/Vehicles';
+import VehicleCreate from '@pages/vehicles/VehicleCreate';
 
 const AppRoutes: React.FC = () => {
   const { language } = useTranslation();
@@ -92,6 +93,10 @@ const AppRoutes: React.FC = () => {
               <Route
                 path={appRoute.page.vehicles}
                 element={suspenseUtils(<Vehicles />)}
+              />
+              <Route
+                path={appRoute.page.vehicleNew}
+                element={suspenseUtils(<VehicleCreate />)}
               />
             </Route>
           </Routes>

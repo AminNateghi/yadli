@@ -33,8 +33,13 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       name='login_form'
       onFinish={onFinish}
       layout='horizontal'
+      mode='card'
       requiredMarkStyle='none'
     >
+      <Form.Header>
+        <h2>{t('login.title')}</h2>
+        <h4>{t('login.subTitle')}</h4>
+      </Form.Header>
       <Form.Item
         name='email'
         label={t('login.email')}
