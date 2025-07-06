@@ -7,7 +7,17 @@
   "message": {
     "lang": "زبان (Language)",
     "required": "اجباریه!",
-    "emailMessage": "یه ایمیل درست بنویس!"
+    "emailMessage": "یه ایمیل درست بنویس!",
+    "liter": "لیتر",
+    "kw": "kW"
+  },
+  "fuelType": {
+    "other": "سایر",
+    "petrol": "بنزین",
+    "electric": "برقی",
+    "diesel": "گازوئیل",
+    "gaseous": "گازسوز",
+    "hybrid": "هیبریدی"
   },
   "theme": {
     "actionButton": "انتخاب قالب",
@@ -38,9 +48,6 @@
     "listTitle": "ماشین‌ها"
   },
   "vehicleForm": {
-    "title": "ماشین جدید",
-    "toastSuccess": "ماشینت اضافه شد",
-    "toastError": "به خطا خوردیم!",
     "info": "مشخصات ماشین",
     "optional": "سایر مشخصات (اختیاری)",
     "name": "اسم",

@@ -5,6 +5,7 @@ import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme/ThemeSwitcher';
 import { useNavigate } from 'react-router';
 import appRoute from '@utils/app-router';
+import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 
 export const Menu: React.FC = () => {
   const { language } = useLanguageContext();
@@ -34,6 +35,7 @@ export const Menu: React.FC = () => {
       >
         <Space direction='vertical'>
           <ThemeSwitcher />
+          <LanguageSwitcher />
           <Button onClick={() => handleNavigate(appRoute.page.vehicles)}>مدیریت ماشین ها</Button>
           <Button>Menu 2</Button>
           <Button>Menu 3</Button>

@@ -1,4 +1,11 @@
 html[dir='rtl'] {
+  body,
+  button,
+  input,
+  textarea {
+    font-family: var(--font-fa);
+  }
+
   input,
   textarea {
     direction: rtl;

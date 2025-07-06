@@ -7,7 +7,17 @@
   "message": {
     "lang": "زبان (Language)",
     "required": "اجباری!",
-    "emailMessage": "ایمیل معتبر وارد کنید!"
+    "emailMessage": "ایمیل معتبر وارد کنید!",
+    "liter": "لیتر",
+    "kw": "kW"
+  },
+  "fuelType": {
+    "other": "سایر",
+    "petrol": "بنزین",
+    "electric": "برقی",
+    "diesel": "گازوئیل",
+    "gaseous": "گازسوز",
+    "hybrid": "هیبریدی"
   },
   "theme": {
     "actionButton": "تغییر قالب",
@@ -38,9 +48,6 @@
     "listTitle": "خودروهای ثبت شده"
   },
   "vehicleForm": {
-    "title": "ثبت خودرو",
-    "toastSuccess": "خودرو ثبت شد",
-    "toastError": "خطا در ثبت!",
     "info": "مشخصات خودرو",
     "optional": "سایر مشخصات (اختیاری)",
     "name": "نام",

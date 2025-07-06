@@ -15,6 +15,7 @@ export interface TranslationKeys {
   vehicleForm: VehicleForm;
   vehicleCreate: VehicleCreate;
   vehicleUpdate: VehicleUpdate;
+  fuelType: FuelType;
 }
 
 interface VehicleCreate {
@@ -80,10 +81,21 @@ interface Message {
   lang: string;
   required: string;
   emailMessage: string;
+  liter: string;
+  kw: string;
 }
 
 interface App {
   name: string;
   ok: string;
   close: string;
+}
+
+interface FuelType {
+  other: string;
+  petrol: string;
+  electric: string;
+  diesel: string;
+  gaseous: string;
+  hybrid: string;
 }

@@ -1,22 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, DatePicker, Form, Input, TextArea, Toast } from 'antd-mobile';
-import { Menu } from '@components/menu/Menu';
+import { Button, CheckList, Form, Input, Popup, TextArea, Toast } from 'antd-mobile';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate, useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
-import { AddIcon } from '@assets/icons/AddIcon';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { IResponseVehicle, IVehicle } from '../../../../domain/src';
-import appRoute from '@utils/app-router';
-import { cleanData } from '@utils/formUtils';
+import { IVehicle } from '../../../../domain/src';
 import { TickIcon } from '@assets/icons/TickIcon';
+import { ArrowIcon } from '@assets/icons/ArrowIcon';
+import { FuelType } from '@prisma/client';
+import appRoute from '@utils/app-router';
 
 const VehicleForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const isEditMode = !!id;
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const [fuelTypeVisible, setFuelTypeVisible] = useState(false);
+  const [selectedFuelType, setSelectedFuelType] = useState<{ type: FuelType; translate: string }>();
   const [form] = Form.useForm<IVehicle>();
 
   // queries
@@ -24,22 +25,18 @@ const VehicleForm: React.FC = () => {
   const { mutate: update, isPending: isPendingUpdate } = useVehicleUpdate();
   const { data, isFetching } = useVehicleDetails(isEditMode, id || '');
 
-  const initialValues: IVehicle = {
-    brandName: '',
-    fuelType: 'Petrol',
-    licenseNo: '',
-    modelName: '',
-    name: '',
-    note: '',
-    tankCapacity: 40,
-    vin: '',
-    year: '',
-  };
-
   useEffect(() => {
     setTitle(isEditMode ? t('vehicleUpdate.title') : t('vehicleCreate.title'));
-    setLeftButtons(<Menu />);
     setRightButtons(
+      <Button
+        fill='none'
+        loading={isPendingCreate || isFetching || isPendingUpdate}
+        onClick={() => navigate(appRoute.page.vehicles)}
+      >
+        <ArrowIcon rotate={-90} />
+      </Button>
+    );
+    setLeftButtons(
       <Button
         fill='none'
         loading={isPendingCreate || isFetching || isPendingUpdate}
@@ -52,13 +49,42 @@ const VehicleForm: React.FC = () => {
 
   useEffect(() => {
     if (isEditMode && data) {
-      form.setFieldsValue(cleanData(data));
+      form.setFieldsValue({
+        name: data.name ?? '',
+        brandName: data.brandName ?? '',
+        modelName: data.modelName ?? '',
+        fuelType: data.fuelType ?? 'Petrol',
+        licenseNo: data.licenseNo ?? '',
+        note: data.note ?? '',
+        tankCapacity: data.tankCapacity ?? 50,
+        vin: data.vin ?? '',
+        year: data.year ?? '',
+      });
+      if (data.fuelType) {
+        setSelectedFuelType({
+          type: data.fuelType as FuelType,
+          translate: 'fuelType.' + data.fuelType,
+        });
+      } else {
+        setSelectedFuelType({
+          type: 'Other',
+          translate: 'fuelType.other',
+        });
+      }
     } else {
       form.resetFields();
     }
   }, [isEditMode, form, data]);
 
   // methods
+  const handleFuelType = (value: string) => {
+    setSelectedFuelType({
+      type: value as FuelType,
+      translate: 'fuelType.' + value.toLowerCase(),
+    });
+    setFuelTypeVisible(false);
+  };
+
   const handleSave = () => {
     form.validateFields().then(values => {
       if (isEditMode && id) {
@@ -88,77 +114,107 @@ const VehicleForm: React.FC = () => {
   };
 
   return (
-    <Form
-      form={form}
-      layout='horizontal'
-      mode='card'
-      requiredMarkStyle='none'
-    >
-      <Form.Header>{t('vehicleForm.info')}</Form.Header>
-      <Form.Item
-        name='name'
-        label={t('vehicleForm.name')}
-        rules={[{ required: true, message: t('message.required') }]}
+    <>
+      <Form
+        form={form}
+        layout='horizontal'
+        mode='card'
+        requiredMarkStyle='none'
       >
-        <Input />
-      </Form.Item>
-      <Form.Item
-        name='brandName'
-        label={t('vehicleForm.brandName')}
-        initialValue={''}
-      >
-        <Input />
-      </Form.Item>
-      <Form.Item
-        name='modelName'
-        label={t('vehicleForm.modelName')}
-      >
-        <Input />
-      </Form.Item>
-      <Form.Item
-        name='year'
-        label={t('vehicleForm.year')}
-      >
-        <Input
-          type='number'
-          maxLength={4}
-          minLength={4}
-        />
-      </Form.Item>
-      <Form.Item
-        name='fuelType'
-        label={t('vehicleForm.fuelType')}
-      >
-        <Input />
-      </Form.Item>
-      <Form.Item
-        name='tankCapacity'
-        label={t('vehicleForm.tankCapacity')}
-      >
-        <Input type='number' />
-      </Form.Item>
+        <Form.Header>{t('vehicleForm.info')}</Form.Header>
+        <Form.Item
+          name='name'
+          label={t('vehicleForm.name')}
+          rules={[{ required: true, message: t('message.required') }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          name='brandName'
+          label={t('vehicleForm.brandName')}
+          initialValue={''}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          name='modelName'
+          label={t('vehicleForm.modelName')}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          name='year'
+          label={t('vehicleForm.year')}
+        >
+          <Input
+            type='number'
+            maxLength={4}
+            minLength={4}
+          />
+        </Form.Item>
+        <Form.Item
+          // name='fuelType'
+          label={t('vehicleForm.fuelType')}
+        >
+          <Input
+            value={tString(selectedFuelType?.translate!)}
+            onClick={() => setFuelTypeVisible(true)}
+          />
+        </Form.Item>
+        <Form.Item
+          name='tankCapacity'
+          label={t('vehicleForm.tankCapacity')}
+        >
+          <div style={{ display: 'flex' }}>
+            <Input type='number' />
+            <small>{t('message.liter')}</small>
+          </div>
+        </Form.Item>
 
-      <Form.Header>{t('vehicleForm.optional')}</Form.Header>
-      <Form.Item
-        name='licenseNo'
-        label={t('vehicleForm.licenseNo')}
+        <Form.Header>{t('vehicleForm.optional')}</Form.Header>
+        <Form.Item
+          name='licenseNo'
+          label={t('vehicleForm.licenseNo')}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          name='vin'
+          label={t('vehicleForm.vin')}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          name='note'
+          label={t('vehicleForm.note')}
+          initialValue={''}
+        >
+          <TextArea rows={2} />
+        </Form.Item>
+      </Form>
+
+      <Popup
+        visible={fuelTypeVisible}
+        onMaskClick={() => {
+          setFuelTypeVisible(false);
+        }}
+        destroyOnClose
       >
-        <Input />
-      </Form.Item>
-      <Form.Item
-        name='vin'
-        label={t('vehicleForm.vin')}
-      >
-        <Input />
-      </Form.Item>
-      <Form.Item
-        name='note'
-        label={t('vehicleForm.note')}
-        initialValue={''}
-      >
-        <TextArea rows={2} />
-      </Form.Item>
-    </Form>
+        <div>
+          <CheckList
+            defaultValue={selectedFuelType?.type ? [selectedFuelType.type] : []}
+            onChange={val => handleFuelType(val[0].toString())}
+          >
+            <CheckList.Item value={FuelType.Petrol}>{t(`fuelType.petrol`)}</CheckList.Item>
+            <CheckList.Item value={FuelType.Diesel}>{t(`fuelType.diesel`)}</CheckList.Item>
+            <CheckList.Item value={FuelType.Electric}>{t(`fuelType.electric`)}</CheckList.Item>
+            <CheckList.Item value={FuelType.Gaseous}>{t(`fuelType.gaseous`)}</CheckList.Item>
+            <CheckList.Item value={FuelType.Hybrid}>{t(`fuelType.hybrid`)}</CheckList.Item>
+            <CheckList.Item value={FuelType.Other}>{t(`fuelType.other`)}</CheckList.Item>
+          </CheckList>
+        </div>
+      </Popup>
+    </>
   );
 };
 

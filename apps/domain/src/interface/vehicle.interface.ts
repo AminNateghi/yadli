@@ -13,14 +13,14 @@ const FuelTypeEnum: {
   Gaseous: 'Gaseous',
   Hybrid: 'Hybrid',
 };
-export type FuelTypeEnum = (typeof FuelTypeEnum)[keyof typeof FuelTypeEnum];
+export type FuelType = (typeof FuelTypeEnum)[keyof typeof FuelTypeEnum];
 
 export interface IVehicle {
   name: string;
   brandName: string | null;
   modelName: string | null;
   year: string | null;
-  fuelType: FuelTypeEnum | null;
+  fuelType: FuelType | null;
   tankCapacity: number | null;
   licenseNo: string | null;
   vin: string | null;
@@ -45,4 +45,3 @@ export interface IResponseUserVehicles {
 export interface IResponseVehicle extends IVehicle {
   id: string;
 }
-

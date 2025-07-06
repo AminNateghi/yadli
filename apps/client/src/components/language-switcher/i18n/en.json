@@ -7,7 +7,17 @@
   "message": {
     "lang": "Language (زبان)",
     "required": "Required!",
-    "emailMessage": "Please enter a valid email!"
+    "emailMessage": "Please enter a valid email!",
+    "liter": "Liter",
+    "kw": "kW"
+  },
+  "fuelType": {
+    "other": "Other",
+    "petrol": "Petrol",
+    "electric": "Electric",
+    "diesel": "Diesel",
+    "gaseous": "Gaseous",
+    "hybrid": "Hybrid"
   },
   "theme": {
     "actionButton": "Change Theme",

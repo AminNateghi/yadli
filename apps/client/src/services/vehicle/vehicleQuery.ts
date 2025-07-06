@@ -24,7 +24,7 @@ export const useVehicleCreate = () =>
 
 export const useVehicleUpdate = () =>
   useMutation({
-    mutationFn: (payload: IVehicle) => api.post(endPoint.update, { json: payload }).json(),
+    mutationFn: (payload: IVehicle) => api.patch(endPoint.update, { json: payload }).json(),
   });
 
 export const useVehicleDetails = (enabled: boolean, id: string) =>

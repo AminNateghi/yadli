@@ -1,7 +1,8 @@
 @use 'rtl';
 
 :root {
-  --font: 'vazir', sans-serif;
+  --font: sans-serif;
+  --font-fa: 'vazir', sans-serif;
   --color-line: var(--adm-color-border);
 }
 
@@ -37,6 +38,12 @@ html[data-prefers-color-scheme='dark'] {
 body {
   margin: 0;
   padding: 0;
+}
+
+body,
+button,
+input,
+textarea {
   font-family: var(--font);
 }
 
@@ -50,11 +57,6 @@ body {
   align-items: center;
   flex-direction: column;
   width: 100%;
-}
-
-button,
-input {
-  font-family: var(--font);
 }
 
 img {
