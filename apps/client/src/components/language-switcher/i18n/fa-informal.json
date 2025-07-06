@@ -32,5 +32,24 @@
     "timerMessage": "کد ورود می‌تونی دوباه بعد از {0} ثانیه بگیری",
     "submit": "ورود",
     "sendAgain": "کد نگرفتم"
+  },
+  "vehicles": {
+    "title": "پارکینگ",
+    "listTitle": "ماشین‌ها"
+  },
+  "vehicleCreate": {
+    "title": "ماشین جدید",
+    "toastSuccess": "ماشینت اضافه شد",
+    "info": "مشخصات ماشین",
+    "optional": "اختیاری",
+    "name": "اسم",
+    "brandName": "اسم برند",
+    "modelName": "اسم مدل",
+    "year": "سال ساخت",
+    "fuelType": "نوع سوخت",
+    "tankCapacity": "ظرفیت باک",
+    "licenseNo": "شماره پلاک",
+    "vin": "VIN",
+    "note": "یادداشت"
   }
 }

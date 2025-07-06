@@ -1,15 +1,17 @@
 import { useEffect } from 'react';
-import { Button, Divider, Form, Input, List, NumberKeyboard, SpinLoading, TextArea, Toast } from 'antd-mobile';
+import { useNavigate } from 'react-router';
+import { Button, Form, Input, TextArea, Toast } from 'antd-mobile';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
-import { useVehicleCreate, useVehicles } from '@services/vehicle/vehicleQuery';
+import { useVehicleCreate } from '@services/vehicle/vehicleQuery';
 import { AddIcon } from '@assets/icons/AddIcon';
-import { useNavigate } from 'react-router';
-import appRoute from '@utils/app-router';
+import { useTranslation } from '@components/language-switcher/useTranslation';
 import { IVehicle } from '../../../../domain/src';
+import appRoute from '@utils/app-router';
 
 const VehicleCreate: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [form] = Form.useForm<IVehicle>();
 
@@ -17,7 +19,7 @@ const VehicleCreate: React.FC = () => {
   const { mutate: save, isPending } = useVehicleCreate();
 
   useEffect(() => {
-    setTitle('ثبت ماشین');
+    setTitle(t('vehicleCreate.title'));
     setLeftButtons(<Menu />);
     setRightButtons(
       <Button
@@ -37,7 +39,7 @@ const VehicleCreate: React.FC = () => {
     save(values, {
       onSettled(data, error, variables, context) {
         if (data == 200) {
-          Toast.show({ content: 'Vehicle added', maskClassName: 'toast-green' });
+          Toast.show({ content: t('vehicleCreate.toastSuccess'), maskClassName: 'toast-green' });
           navigate(appRoute.tab.vehicle);
         }
       },
@@ -58,28 +60,28 @@ const VehicleCreate: React.FC = () => {
       <Form.Header>فرم هدر</Form.Header>
       <Form.Item
         name='name'
-        label='name'
+        label={t('vehicleCreate.name')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='brandName'
-        label='brandName'
+        label={t('vehicleCreate.brandName')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='modelName'
-        label='modelName'
+        label={t('vehicleCreate.modelName')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='year'
-        label='year'
+        label={t('vehicleCreate.year')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input
@@ -90,37 +92,37 @@ const VehicleCreate: React.FC = () => {
       </Form.Item>
       <Form.Item
         name='fuelType'
-        label='fuelType'
+        label={t('vehicleCreate.fuelType')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='tankCapacity'
-        label='tankCapacity'
+        label={t('vehicleCreate.tankCapacity')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input type='number' />
       </Form.Item>
 
-      <Form.Header>Optiopnal</Form.Header>
+      <Form.Header>{t('vehicleCreate.optional')}</Form.Header>
       <Form.Item
         name='licenseNo'
-        label='licenseNo'
+        label={t('vehicleCreate.licenseNo')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='vin'
-        label='vin'
+        label={t('vehicleCreate.vin')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='note'
-        label='note'
+        label={t('vehicleCreate.note')}
         rules={[{ required: true, message: 'Required!' }]}
       >
         <TextArea rows={2} />

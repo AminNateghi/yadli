@@ -5,17 +5,19 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { AddIcon } from '@assets/icons/AddIcon';
 import { useNavigate } from 'react-router';
+import { useTranslation } from '@components/language-switcher/useTranslation';
 import appRoute from '@utils/app-router';
 
 const Vehicles: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
 
   // queries
   const { data, isFetching } = useVehicles();
 
   useEffect(() => {
-    setTitle('ماشین ها');
+    setTitle(t('vehicles.title'));
     setLeftButtons(<Menu />);
     setRightButtons(
       <Button
@@ -41,7 +43,7 @@ const Vehicles: React.FC = () => {
   return (
     <List
       mode='card'
-      header='خودروهای ثبت شده'
+      header={t('vehicles.listTitle')}
     >
       {data?.map(vehicle => (
         <List.Item

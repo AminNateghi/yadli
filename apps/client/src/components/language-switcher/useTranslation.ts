@@ -1,4 +1,5 @@
 import { useLanguageContext } from './LanguageProvider';
+import { NestedKeyOf, TranslationKeys } from './TranslationKeys';
 import langEn from './i18n/en.json';
 import langFaFormal from './i18n/fa-formal.json';
 import langFaInformal from './i18n/fa-informal.json';
@@ -26,7 +27,7 @@ const getNestedValue = (obj: Props, key: string): string | undefined => {
 export const useTranslation = () => {
   const { language } = useLanguageContext();
 
-  const t = (key: string): string => {
+  const t = (key: NestedKeyOf<TranslationKeys>): string => {
     const module = translationLoaders[language]?.();
     const dict = module?.default;
 

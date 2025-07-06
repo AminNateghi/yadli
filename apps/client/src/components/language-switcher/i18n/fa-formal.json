@@ -32,5 +32,24 @@
     "timerMessage": "امکان ارسال مجدد کد ورود بعد از {0} ثانیه",
     "submit": "ورود",
     "sendAgain": "ارسال مجدد کد"
+  },
+  "vehicles": {
+    "title": "پارکینگ",
+    "listTitle": "خودروهای ثبت شده"
+  },
+  "vehicleCreate": {
+    "title": "ثبت خودرو",
+    "toastSuccess": "خودرو ثبت شد",
+    "info": "مشخصات خودرو",
+    "optional": "موارد اختیاری",
+    "name": "نام",
+    "brandName": "نام برند",
+    "modelName": "نام مدل",
+    "year": "سال ساخت",
+    "fuelType": "نوع سوخت",
+    "tankCapacity": "ظرفیت باک",
+    "licenseNo": "شماره پلاک",
+    "vin": "VIN",
+    "note": "یادداشت"
   }
 }

@@ -32,5 +32,24 @@
     "timerMessage": "Resend available in {0} seconds",
     "submit": "Log in",
     "sendAgain": "Send Again"
+  },
+  "vehicles": {
+    "title": "Vehicles",
+    "listTitle": "Your Vehicles"
+  },
+  "vehicleCreate": {
+    "title": "Register Vehicle",
+    "toastSuccess": "Vehicle added",
+    "info": "Vehicle info",
+    "optional": "Optional",
+    "name": "Name",
+    "brandName": "Brand name",
+    "modelName": "Model name",
+    "year": "Year",
+    "fuelType": "Fuel type",
+    "tankCapacity": "Tank Capacity",
+    "licenseNo": "License No.",
+    "vin": "VIN",
+    "note": "Note"
   }
 }
