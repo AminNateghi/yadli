@@ -9,6 +9,7 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { IResponseVehicle, IVehicle } from '../../../../domain/src';
 import appRoute from '@utils/app-router';
 import { cleanData } from '@utils/formUtils';
+import { TickIcon } from '@assets/icons/TickIcon';
 
 const VehicleForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -44,7 +45,7 @@ const VehicleForm: React.FC = () => {
         loading={isPendingCreate || isFetching || isPendingUpdate}
         onClick={() => handleSave()}
       >
-        <AddIcon />
+        <TickIcon />
       </Button>
     );
   }, [isEditMode, isPendingCreate, isFetching, isPendingUpdate]);
