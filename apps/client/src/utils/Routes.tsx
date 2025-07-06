@@ -95,7 +95,11 @@ const AppRoutes: React.FC = () => {
                 element={suspenseUtils(<Vehicles />)}
               />
               <Route
-                path={appRoute.page.vehicleNew}
+                path={appRoute.page.vehicleCreate}
+                element={suspenseUtils(<VehicleForm />)}
+              />
+              <Route
+                path={appRoute.page.vehicleUpdate}
                 element={suspenseUtils(<VehicleForm />)}
               />
             </Route>

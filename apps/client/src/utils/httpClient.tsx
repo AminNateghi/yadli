@@ -30,7 +30,7 @@ const api = ky.create({
           removeTokens();
           const navigate = getNavigateFunction();
           if (navigate) navigate(appRoute.login);
-          // throw new Error('Unauthorized');
+          throw new Error('Unauthorized');
         }
         return error;
       },

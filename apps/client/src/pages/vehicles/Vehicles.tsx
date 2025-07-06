@@ -31,11 +31,11 @@ const Vehicles: React.FC = () => {
 
   // methods
   const handleNewVehicle = () => {
-    navigate(appRoute.page.vehicleNew);
+    navigate(appRoute.page.vehicleCreate);
   };
 
   const handleClick = (id: string) => {
-    console.log(id);
+    navigate(appRoute.page.vehicleUpdate.replace(':id', id));
   };
 
   if (isFetching) return <SpinLoading />;

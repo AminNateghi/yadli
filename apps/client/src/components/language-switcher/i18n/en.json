@@ -39,7 +39,7 @@
   },
   "vehicleForm": {
     "info": "Vehicle info",
-    "optional": "Optional",
+    "optional": "Other Info (Optional)",
     "name": "Name",
     "brandName": "Brand name",
     "modelName": "Model name",

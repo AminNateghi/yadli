@@ -17,7 +17,8 @@ interface AppRoute {
 
   page: {
     vehicles: string;
-    vehicleNew: string;
+    vehicleCreate: string;
+    vehicleUpdate: string;
   };
 
   notFound: string;
@@ -38,7 +39,8 @@ const appRoute: AppRoute = {
 
   page: {
     vehicles: sectionPage + '/vehicles',
-    vehicleNew: sectionPage + '/vehicles/new',
+    vehicleCreate: sectionPage + '/vehicle/form',
+    vehicleUpdate: sectionPage + '/vehicle/form/:id',
   },
 
   notFound: sectionOther + '/not-found',

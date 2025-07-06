@@ -42,7 +42,7 @@
     "toastSuccess": "ماشینت اضافه شد",
     "toastError": "به خطا خوردیم!",
     "info": "مشخصات ماشین",
-    "optional": "اختیاری",
+    "optional": "سایر مشخصات (اختیاری)",
     "name": "اسم",
     "brandName": "اسم برند",
     "modelName": "اسم مدل",

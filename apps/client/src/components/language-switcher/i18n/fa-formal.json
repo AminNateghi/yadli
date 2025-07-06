@@ -42,7 +42,7 @@
     "toastSuccess": "خودرو ثبت شد",
     "toastError": "خطا در ثبت!",
     "info": "مشخصات خودرو",
-    "optional": "موارد اختیاری",
+    "optional": "سایر مشخصات (اختیاری)",
     "name": "نام",
     "brandName": "نام برند",
     "modelName": "نام مدل",

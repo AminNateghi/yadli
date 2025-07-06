@@ -1,13 +1,14 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, Form, Input, TextArea, Toast } from 'antd-mobile';
+import { Button, DatePicker, Form, Input, TextArea, Toast } from 'antd-mobile';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate, useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { AddIcon } from '@assets/icons/AddIcon';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { IVehicle } from '../../../../domain/src';
+import { IResponseVehicle, IVehicle } from '../../../../domain/src';
 import appRoute from '@utils/app-router';
+import { cleanData } from '@utils/formUtils';
 
 const VehicleForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -20,10 +21,22 @@ const VehicleForm: React.FC = () => {
   // queries
   const { mutate: create, isPending: isPendingCreate } = useVehicleCreate();
   const { mutate: update, isPending: isPendingUpdate } = useVehicleUpdate();
-  const { data, isFetching } = useVehicleDetails(isEditMode, id!);
+  const { data, isFetching } = useVehicleDetails(isEditMode, id || '');
+
+  const initialValues: IVehicle = {
+    brandName: '',
+    fuelType: 'Petrol',
+    licenseNo: '',
+    modelName: '',
+    name: '',
+    note: '',
+    tankCapacity: 40,
+    vin: '',
+    year: '',
+  };
 
   useEffect(() => {
-    setTitle(isEditMode ? t('vehicleCreate.title') : t('vehicleCreate.title'));
+    setTitle(isEditMode ? t('vehicleUpdate.title') : t('vehicleCreate.title'));
     setLeftButtons(<Menu />);
     setRightButtons(
       <Button
@@ -34,45 +47,43 @@ const VehicleForm: React.FC = () => {
         <AddIcon />
       </Button>
     );
-  }, [isEditMode]);
+  }, [isEditMode, isPendingCreate, isFetching, isPendingUpdate]);
 
   useEffect(() => {
     if (isEditMode && data) {
-      form.setFieldsValue(data);
+      form.setFieldsValue(cleanData(data));
+    } else {
+      form.resetFields();
     }
   }, [isEditMode, form, data]);
 
   // methods
   const handleSave = () => {
-    const values = form.getFieldsValue();
-
-    if (isEditMode && id) {
-      update(values, {
-        onSettled(data) {
-          if (data == 200) {
-            Toast.show({ content: t('vehicleUpdate.toastSuccess'), maskClassName: 'toast-green' });
-            navigate(appRoute.tab.vehicle);
-          } else {
-            Toast.show({ content: t('vehicleUpdate.toastError'), maskClassName: 'toast-red' });
-          }
-        },
-      });
-    } else {
-      create(values, {
-        onSettled(data) {
-          if (data == 200) {
-            Toast.show({ content: t('vehicleCreate.toastSuccess'), maskClassName: 'toast-green' });
-            navigate(appRoute.tab.vehicle);
-          } else {
-            Toast.show({ content: t('vehicleCreate.toastError'), maskClassName: 'toast-red' });
-          }
-        },
-      });
-    }
-  };
-
-  const handleClick = (id: string) => {
-    console.log(id);
+    form.validateFields().then(values => {
+      if (isEditMode && id) {
+        update(values, {
+          onSettled(response) {
+            if (response == 200) {
+              Toast.show({ content: t('vehicleUpdate.toastSuccess'), maskClassName: 'toast-green' });
+              navigate(appRoute.tab.vehicle);
+            } else {
+              Toast.show({ content: t('vehicleUpdate.toastError'), maskClassName: 'toast-red' });
+            }
+          },
+        });
+      } else {
+        create(values, {
+          onSettled(response) {
+            if (response == 200) {
+              Toast.show({ content: t('vehicleCreate.toastSuccess'), maskClassName: 'toast-green' });
+              navigate(appRoute.tab.vehicle);
+            } else {
+              Toast.show({ content: t('vehicleCreate.toastError'), maskClassName: 'toast-red' });
+            }
+          },
+        });
+      }
+    });
   };
 
   return (
@@ -82,32 +93,30 @@ const VehicleForm: React.FC = () => {
       mode='card'
       requiredMarkStyle='none'
     >
-      <Form.Header>فرم هدر</Form.Header>
+      <Form.Header>{t('vehicleForm.info')}</Form.Header>
       <Form.Item
         name='name'
         label={t('vehicleForm.name')}
-        rules={[{ required: true, message: 'Required!' }]}
+        rules={[{ required: true, message: t('message.required') }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='brandName'
         label={t('vehicleForm.brandName')}
-        rules={[{ required: true, message: 'Required!' }]}
+        initialValue={''}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='modelName'
         label={t('vehicleForm.modelName')}
-        rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='year'
         label={t('vehicleForm.year')}
-        rules={[{ required: true, message: 'Required!' }]}
       >
         <Input
           type='number'
@@ -118,14 +127,12 @@ const VehicleForm: React.FC = () => {
       <Form.Item
         name='fuelType'
         label={t('vehicleForm.fuelType')}
-        rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='tankCapacity'
         label={t('vehicleForm.tankCapacity')}
-        rules={[{ required: true, message: 'Required!' }]}
       >
         <Input type='number' />
       </Form.Item>
@@ -134,21 +141,19 @@ const VehicleForm: React.FC = () => {
       <Form.Item
         name='licenseNo'
         label={t('vehicleForm.licenseNo')}
-        rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='vin'
         label={t('vehicleForm.vin')}
-        rules={[{ required: true, message: 'Required!' }]}
       >
         <Input />
       </Form.Item>
       <Form.Item
         name='note'
         label={t('vehicleForm.note')}
-        rules={[{ required: true, message: 'Required!' }]}
+        initialValue={''}
       >
         <TextArea rows={2} />
       </Form.Item>
