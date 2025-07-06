@@ -37,9 +37,7 @@
     "title": "Vehicles",
     "listTitle": "Your Vehicles"
   },
-  "vehicleCreate": {
-    "title": "Register Vehicle",
-    "toastSuccess": "Vehicle added",
+  "vehicleForm": {
     "info": "Vehicle info",
     "optional": "Optional",
     "name": "Name",
@@ -51,5 +49,15 @@
     "licenseNo": "License No.",
     "vin": "VIN",
     "note": "Note"
+  },
+  "vehicleCreate": {
+    "title": "Register Vehicle",
+    "toastSuccess": "Vehicle added",
+    "toastError": "Error on add!"
+  },
+  "vehicleUpdate": {
+    "title": "Edit Vehicle",
+    "toastSuccess": "Vehicle edited",
+    "toastError": "Error on update!"
   }
 }

@@ -12,12 +12,24 @@ export interface TranslationKeys {
   login: Login;
   code: Code;
   vehicles: Vehicles;
+  vehicleForm: VehicleForm;
   vehicleCreate: VehicleCreate;
+  vehicleUpdate: VehicleUpdate;
 }
 
 interface VehicleCreate {
   title: string;
   toastSuccess: string;
+  toastError: string;
+}
+
+interface VehicleUpdate {
+  title: string;
+  toastSuccess: string;
+  toastError: string;
+}
+
+interface vehicleForm {
   info: string;
   name: string;
   brandName: string;

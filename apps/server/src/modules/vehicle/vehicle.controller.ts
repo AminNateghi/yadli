@@ -24,9 +24,9 @@ export class VehicleController {
     return this.vehicleService.update(payload, user.email);
   }
 
-  @Get('view')
+  @Get('details')
   view(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
-    return this.vehicleService.findById(payload, user.email);
+    return this.vehicleService.details(payload, user.email);
   }
 
   @Delete('delete')

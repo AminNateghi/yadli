@@ -44,7 +44,7 @@ export class VehicleService {
     return user.vehicles ?? [];
   }
 
-  async findById(payload: IRequestVehicle, userEmail: string): Promise<IResponseVehicle | null> {
+  async details(payload: IRequestVehicle, userEmail: string): Promise<IResponseVehicle | null> {
     const user = await this.checkUser(userEmail);
     const result = await this.prisma.vehicle.findFirst({
       where: { id: payload.id, userId: user.id },

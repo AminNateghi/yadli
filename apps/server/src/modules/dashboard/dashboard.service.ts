@@ -26,7 +26,7 @@ export class DashboardService {
         throw new HttpException('', HttpStatus.BAD_REQUEST);
       }
 
-      const vehicle = await this.vehicleService.findById({ id: payload.vehicleId }, userEmail);
+      const vehicle = await this.vehicleService.details({ id: payload.vehicleId }, userEmail);
 
       const history = await this.prisma.historyVehicle.findMany({
         where: { vehicleId: payload.vehicleId },

@@ -37,9 +37,10 @@
     "title": "پارکینگ",
     "listTitle": "ماشین‌ها"
   },
-  "vehicleCreate": {
+  "vehicleForm": {
     "title": "ماشین جدید",
     "toastSuccess": "ماشینت اضافه شد",
+    "toastError": "به خطا خوردیم!",
     "info": "مشخصات ماشین",
     "optional": "اختیاری",
     "name": "اسم",
@@ -51,5 +52,15 @@
     "licenseNo": "شماره پلاک",
     "vin": "VIN",
     "note": "یادداشت"
+  },
+  "vehicleCreate": {
+    "title": "ماشین جدید",
+    "toastSuccess": "ماشینت اضافه شد",
+    "toastError": "به خطا خوردیم!"
+  },
+  "vehicleUpdate": {
+    "title": "ویرایش ماشین",
+    "toastSuccess": "ماشین ویرایش شد",
+    "toastError": "به خطا خوردیم!"
   }
 }

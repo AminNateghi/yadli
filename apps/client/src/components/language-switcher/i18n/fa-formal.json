@@ -15,7 +15,7 @@
     "light": "روشن",
     "auto": "خودکار"
   },
-    "navigation": {
+  "navigation": {
     "timeline": "فعالیت‌ها",
     "dashboard": "پیشخان",
     "vehicle": "خودرو"
@@ -23,7 +23,7 @@
   "login": {
     "title": "خوش آمدید!",
     "subTitle": "ایمیل خود را وارد کنید، کد ورود برای شما ایمیل خواهد شد.",
-    "email":  "ایمیل",
+    "email": "ایمیل",
     "submit": "ارسال"
   },
   "code": {
@@ -37,9 +37,10 @@
     "title": "پارکینگ",
     "listTitle": "خودروهای ثبت شده"
   },
-  "vehicleCreate": {
+  "vehicleForm": {
     "title": "ثبت خودرو",
     "toastSuccess": "خودرو ثبت شد",
+    "toastError": "خطا در ثبت!",
     "info": "مشخصات خودرو",
     "optional": "موارد اختیاری",
     "name": "نام",
@@ -51,5 +52,15 @@
     "licenseNo": "شماره پلاک",
     "vin": "VIN",
     "note": "یادداشت"
+  },
+  "vehicleCreate": {
+    "title": "ثبت خودرو",
+    "toastSuccess": "خودرو ثبت شد",
+    "toastError": "خطا در ثبت!"
+  },
+  "vehicleUpdate": {
+    "title": "ویرایش خودرو",
+    "toastSuccess": "خودرو ویرایش شد",
+    "toastError": "خطا در ویرایش!"
   }
 }

@@ -23,7 +23,7 @@ export class HistoryService {
     // vehicleId = vehicleId || user.defaultVehicle;
 
     // Fetch the vehicle details
-    const vehicle = await this.vehicleService.findById({ id: vehicleId }, userEmail);
+    const vehicle = await this.vehicleService.details({ id: vehicleId }, userEmail);
 
     // Fetch the history records for the vehicle
     const histories = await this.prisma.historyVehicle.findMany({

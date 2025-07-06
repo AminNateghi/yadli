@@ -1,12 +1,14 @@
 import api from '../../utils/httpClient';
-import { IResponseUserVehicles, IVehicle } from '../../../../domain/src';
+import { IRequestVehicle, IResponseUserVehicles, IResponseVehicle, IVehicle } from '../../../../domain/src';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 const serviceName = 'vehicle';
 
 const endPoint = {
   list: serviceName + '/list',
-  update: serviceName + '/create',
+  create: serviceName + '/create',
+  update: serviceName + '/update',
+  details: serviceName + '/details',
 };
 
 export const useVehicles = () =>
@@ -17,5 +19,17 @@ export const useVehicles = () =>
 
 export const useVehicleCreate = () =>
   useMutation({
+    mutationFn: (payload: IVehicle) => api.post(endPoint.create, { json: payload }).json(),
+  });
+
+export const useVehicleUpdate = () =>
+  useMutation({
     mutationFn: (payload: IVehicle) => api.post(endPoint.update, { json: payload }).json(),
+  });
+
+export const useVehicleDetails = (enabled: boolean, id: string) =>
+  useQuery({
+    queryKey: ['vehicle-details', id],
+    queryFn: () => api.get<IResponseVehicle>(endPoint.details, { searchParams: { id } }).json(),
+    enabled,
   });
