@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, CheckList, Form, Input, Popup, TextArea, Toast } from 'antd-mobile';
+import { Button, CheckList, Form, Input, List, Popup, SearchBar, TextArea, Toast } from 'antd-mobile';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate, useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -9,6 +9,7 @@ import { TickIcon } from '@assets/icons/TickIcon';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { FuelType } from '@prisma/client';
 import appRoute from '@utils/app-router';
+import SuggestionInput from '@components/suggestion-input/SuggestionInput';
 
 const VehicleForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -129,18 +130,20 @@ const VehicleForm: React.FC = () => {
         >
           <Input />
         </Form.Item>
-        <Form.Item
+        {/* <Form.Item
           name='brandName'
           label={t('vehicleForm.brandName')}
           initialValue={''}
         >
-          <Input />
-        </Form.Item>
+          {/* <Input />
+
+        </Form.Item> */}
+
         <Form.Item
           name='modelName'
           label={t('vehicleForm.modelName')}
         >
-          <Input />
+          <SuggestionInput />
         </Form.Item>
         <Form.Item
           name='year'
