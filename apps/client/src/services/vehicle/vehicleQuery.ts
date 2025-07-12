@@ -1,5 +1,5 @@
 import api from '../../utils/httpClient';
-import { IRequestVehicle, IResponseUserVehicles, IResponseVehicle, IVehicle } from '../../../../domain/src';
+import { IRequestVehicle, IResponseUserVehicles, IResponseVehicle, IVehicle, IVehicleUpdate } from '../../../../domain/src';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 const serviceName = 'vehicle';
@@ -24,7 +24,7 @@ export const useVehicleCreate = () =>
 
 export const useVehicleUpdate = () =>
   useMutation({
-    mutationFn: (payload: IVehicle) => api.patch(endPoint.update, { json: payload }).json(),
+    mutationFn: (payload: IVehicleUpdate) => api.patch(endPoint.update, { json: payload }).json(),
   });
 
 export const useVehicleDetails = (enabled: boolean, id: string) =>
