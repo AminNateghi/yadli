@@ -53,3 +53,7 @@ vitest.config.*.timestamp*
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
+# package manager lock file
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
