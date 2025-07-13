@@ -9,7 +9,9 @@
     "required": "Required!",
     "emailMessage": "Please enter a valid email!",
     "liter": "Liter",
-    "kw": "kW"
+    "kw": "kW",
+    "validationFailed": "Form validation failed!",
+    "yearInvalid": "Year invalid!"
   },
   "fuelType": {
     "other": "Other",

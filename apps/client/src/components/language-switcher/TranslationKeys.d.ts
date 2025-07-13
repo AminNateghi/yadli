@@ -83,6 +83,8 @@ interface Message {
   emailMessage: string;
   liter: string;
   kw: string;
+  validationFailed: string;
+  yearInvalid: string;
 }
 
 interface App {

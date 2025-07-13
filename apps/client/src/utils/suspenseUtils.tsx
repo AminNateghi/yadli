@@ -1,4 +1,4 @@
-import { DotLoading } from 'antd-mobile';
+import { Spin } from 'antd';
 import React, { Suspense } from 'react';
 
 export const suspenseUtils = (component: React.ReactElement) => {
@@ -6,7 +6,7 @@ export const suspenseUtils = (component: React.ReactElement) => {
     <Suspense
       fallback={
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-          <DotLoading />
+          <Spin />
         </div>
       }
     >

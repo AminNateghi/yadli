@@ -9,7 +9,9 @@
     "required": "اجباری!",
     "emailMessage": "ایمیل معتبر وارد کنید!",
     "liter": "لیتر",
-    "kw": "kW"
+    "kw": "kW",
+    "validationFailed": "موارد خواسته شده را وارد کنید!",
+    "yearInvalid": "سال اشتباه است!"
   },
   "fuelType": {
     "other": "سایر",

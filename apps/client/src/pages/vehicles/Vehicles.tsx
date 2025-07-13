@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Button, List, SpinLoading } from 'antd-mobile';
+import { Button, List, Spin,  } from 'antd';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
@@ -21,7 +21,7 @@ const Vehicles: React.FC = () => {
     setLeftButtons(<Menu />);
     setRightButtons(
       <Button
-        fill='none'
+
         onClick={() => handleNewVehicle()}
       >
         <AddIcon />
@@ -38,11 +38,11 @@ const Vehicles: React.FC = () => {
     navigate(appRoute.page.vehicleUpdate.replace(':id', id));
   };
 
-  if (isFetching) return <SpinLoading />;
+  if (isFetching) return <Spin />;
 
   return (
     <List
-      mode='card'
+
       header={t('vehicles.listTitle')}
     >
       {data?.map(vehicle => (

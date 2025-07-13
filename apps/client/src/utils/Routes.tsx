@@ -8,9 +8,6 @@ import DashboardPage from '@pages/dashboard/DashboardPage';
 import VehiclePage from '@pages/vehicle/VehiclePage';
 import TimeLinePage from '@pages/timeline/TimeLinePage';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { ConfigProvider } from 'antd-mobile';
-import enUS from 'antd-mobile/es/locales/en-US';
-import faIR from 'antd-mobile/es/locales/fa-IR';
 import { setNavigateFunction } from './navigation';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './queryClient';
@@ -33,7 +30,7 @@ const AppRoutes: React.FC = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ConfigProvider locale={language == 'en' ? enUS : faIR}>
+
         <BrowserRouter>
           <NavigationSetter />
           <Routes>
@@ -105,7 +102,7 @@ const AppRoutes: React.FC = () => {
             </Route>
           </Routes>
         </BrowserRouter>
-      </ConfigProvider>
+
     </QueryClientProvider>
   );
 };

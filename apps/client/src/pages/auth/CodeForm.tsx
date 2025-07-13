@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, Form, Input, Space, Toast } from 'antd-mobile';
+import { Button, Form, Input, message, Space } from 'antd';
 import { IVerifyCode } from '../../../../domain/src';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -47,11 +47,11 @@ const CodeForm: React.FC<Props> = ({ email }) => {
           if (res?.accessToken) {
             setToken(res.accessToken, true);
             setRefreshToken(res.refreshToken, true);
-            Toast.show({ content: 'Welcome back!', position: 'top' });
+            message.info({ content: 'Welcome back!' });
 
             navigate(appRoute.tab.dashboard);
           } else {
-            Toast.show({ content: 'code not current', position: 'top' });
+            message.warning({ content: 'code not current' });
           }
         },
       }
@@ -76,13 +76,10 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       name='token_form'
       onFinish={onFinish}
       layout='horizontal'
-      mode='card'
-      requiredMarkStyle='none'
     >
-      <Form.Header>
-        <h2>{t('code.title')}</h2>
-        <h4>{t('code.subTitle')}</h4>
-      </Form.Header>
+      <h2>{t('code.title')}</h2>
+      <h4>{t('code.subTitle')}</h4>
+
       <Form.Item
         label={t('code.title')}
         name='code'
@@ -92,14 +89,9 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       </Form.Item>
 
       <Form.Item>
-        <Space
-          direction='vertical'
-          block
-        >
+        <Space direction='vertical'>
           <Button
             block
-            type='submit'
-            fill='outline'
             color='primary'
             loading={loading}
           >

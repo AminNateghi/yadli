@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Popup, Space } from 'antd-mobile';
+import { Button, Drawer, Space } from 'antd';
 import { useLanguageContext } from '@components/language-switcher/LanguageProvider';
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme/ThemeSwitcher';
@@ -19,18 +19,12 @@ export const Menu: React.FC = () => {
 
   return (
     <>
-      <Button
-        fill='none'
-        onClick={() => setVisible(true)}
-      >
+      <Button onClick={() => setVisible(true)}>
         <DotsIcon />
       </Button>
-      <Popup
-        visible={visible}
-        onMaskClick={() => setVisible(false)}
-        position={language == 'en' ? 'left' : 'right'}
-        bodyStyle={{ width: '100vw' }}
-        showCloseButton
+      <Drawer
+        open={visible}
+        closable
         onClose={() => setVisible(false)}
       >
         <Space direction='vertical'>
@@ -41,7 +35,7 @@ export const Menu: React.FC = () => {
           <Button>Menu 3</Button>
           <Button>Menu 4</Button>
         </Space>
-      </Popup>
+      </Drawer>
     </>
   );
 };

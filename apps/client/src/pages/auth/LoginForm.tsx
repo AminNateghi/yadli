@@ -1,4 +1,4 @@
-import { Button, Form, Input } from 'antd-mobile';
+import { Button, Form, Input } from 'antd';
 import { useLogin } from '@services/auth/authQuery';
 import { ILogin } from '../../../../domain/src';
 import { useTransition } from 'react';
@@ -33,13 +33,10 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       name='login_form'
       onFinish={onFinish}
       layout='horizontal'
-      mode='card'
-      requiredMarkStyle='none'
     >
-      <Form.Header>
-        <h2>{t('login.title')}</h2>
-        <h4>{t('login.subTitle')}</h4>
-      </Form.Header>
+      <h2>{t('login.title')}</h2>
+      <h4>{t('login.subTitle')}</h4>
+
       <Form.Item
         name='email'
         label={t('login.email')}
@@ -54,9 +51,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       <Form.Item>
         <Button
           color='primary'
-          fill='outline'
           block
-          type='submit'
         >
           {t('login.submit')}
         </Button>
