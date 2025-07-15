@@ -10,7 +10,7 @@ const { Header, Content } = Layout;
 const AuthLayout: React.FC = () => {
   const { t } = useTranslation();
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout  style={{ minHeight: '100vh' }}>
       {/*
         Header component from Ant Design.
         We use flexbox for alignment:

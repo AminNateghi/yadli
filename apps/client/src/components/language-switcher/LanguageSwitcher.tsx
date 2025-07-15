@@ -12,14 +12,16 @@ export const LanguageSwitcher: React.FC = () => {
 
   return (
     <div>
-      <Button onClick={() => setVisible(true)}>
+      <Button
+        type='link'
+        onClick={() => setVisible(true)}
+      >
         <EarthIcon />
       </Button>
 
       <Modal
         open={visible}
-        onCancel={() => setVisible(false)}
-        okText={t('app.close')}
+        footer={<Button onClick={() => setVisible(false)}>{t('app.close')}</Button>}
       >
         <Radio.Group
           defaultValue={language}
