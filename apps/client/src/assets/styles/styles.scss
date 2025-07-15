@@ -1,8 +1,8 @@
 @use 'rtl';
 
 :root {
-  --font: sans-serif;
-  --font-fa: 'vazir', sans-serif;
+  --font: 'Segoe UI', sans-serif;
+  --font-fa: 'vazir', 'Segoe UI', sans-serif;
   --color-line: var(--adm-color-border);
 }
 
@@ -29,6 +29,15 @@ html[data-prefers-color-scheme='dark'] {
   background: #0e0e0e;
 }
 
+html[dir='ltr'] {
+  body,
+  button,
+  input,
+  textarea {
+    font-family: var(--font);
+  }
+}
+
 *,
 *:before,
 *:after {
@@ -40,24 +49,17 @@ body {
   padding: 0;
 }
 
-body,
-button,
-input,
-textarea {
-  font-family: var(--font);
-}
-
-#root {
-  max-width: 512px;
-  width: inherit !important;
-  margin: 0 auto;
-  box-sizing: border-box;
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  width: 100%;
-}
+// #root {
+//   max-width: 512px;
+//   width: inherit !important;
+//   margin: 0 auto;
+//   box-sizing: border-box;
+//   height: 100dvh;
+//   display: flex;
+//   align-items: center;
+//   flex-direction: column;
+//   width: 100%;
+// }
 
 img {
   max-width: 100%;
