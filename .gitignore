@@ -38,11 +38,13 @@ testem.log
 .DS_Store
 Thumbs.db
 
-/.nx
-.nx/cache
-.nx/workspace-data
+# nxjs workspace
+.nx
 
+# angular temp folder
 .angular
+
+# environment file
 .env
 
 # npm local comfig
