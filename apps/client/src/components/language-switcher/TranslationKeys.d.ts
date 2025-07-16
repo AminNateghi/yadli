@@ -30,13 +30,17 @@ interface VehicleUpdate {
   toastError: string;
 }
 
-interface vehicleForm {
+interface VehicleForm {
   info: string;
   name: string;
+  namePlaceholder: string;
   brandName: string;
   modelName: string;
+  modelNamePlaceholder: string;
   year: string;
+  yearPlaceholder: string;
   fuelType: string;
+  fuelTypePlaceholder: string;
   tankCapacity: string;
   licenseNo: string;
   vin: string;

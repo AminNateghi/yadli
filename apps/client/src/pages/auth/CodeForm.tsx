@@ -62,7 +62,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
     sendAgain(
       { email: email },
       {
-        onSuccess: res => {
+        onSuccess: () => {
           setTimer(60);
           setIsTimerActive(true);
         },

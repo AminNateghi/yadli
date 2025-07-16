@@ -1,5 +1,5 @@
 import api from '../../utils/httpClient';
-import { IRequestVehicle, IResponseUserVehicles, IResponseVehicle, IVehicle, IVehicleUpdate } from '../../../../domain/src';
+import { IResponseUserVehicles, IResponseVehicle, IVehicle, IVehicleUpdate } from '../../../../domain/src';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 const serviceName = 'vehicle';

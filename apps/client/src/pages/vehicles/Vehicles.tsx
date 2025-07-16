@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Button, List, Spin,  } from 'antd';
+import { Button, List, Spin } from 'antd';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
@@ -20,10 +20,7 @@ const Vehicles: React.FC = () => {
     setTitle(t('vehicles.title'));
     setLeftButtons(<Menu />);
     setRightButtons(
-      <Button
-
-        onClick={() => handleNewVehicle()}
-      >
+      <Button onClick={() => handleNewVehicle()}>
         <AddIcon />
       </Button>
     );
@@ -41,10 +38,7 @@ const Vehicles: React.FC = () => {
   if (isFetching) return <Spin />;
 
   return (
-    <List
-
-      header={t('vehicles.listTitle')}
-    >
+    <List header={t('vehicles.listTitle')}>
       {data?.map(vehicle => (
         <List.Item
           key={vehicle.id}

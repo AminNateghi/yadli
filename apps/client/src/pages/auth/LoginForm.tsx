@@ -1,7 +1,6 @@
 import { Button, Form, Input } from 'antd';
 import { useLogin } from '@services/auth/authQuery';
 import { ILogin } from '../../../../domain/src';
-import { useTransition } from 'react';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
 interface Props {
