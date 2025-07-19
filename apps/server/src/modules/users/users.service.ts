@@ -51,7 +51,7 @@ export class UsersService {
       if (vehicleInfo) {
         vehicle = vehicleInfo;
       } else if (userVehicles && userVehicles?.length > 0) {
-        const firstVehicle = userVehicles.at(0);
+        const firstVehicle = userVehicles[0];
         if (firstVehicle) {
           vehicle = {
             id: firstVehicle.id,
