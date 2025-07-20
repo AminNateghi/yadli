@@ -59,6 +59,7 @@ interface Code {
   timerMessage: string;
   submit: string;
   sendAgain: string;
+  codeIncorrect: string;
 }
 
 interface Login {

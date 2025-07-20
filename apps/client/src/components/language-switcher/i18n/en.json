@@ -44,7 +44,8 @@
     "subTitle": "Enter Token code",
     "timerMessage": "Resend available in {0} seconds",
     "submit": "Log in",
-    "sendAgain": "Send Again"
+    "sendAgain": "Send Again",
+    "codeIncorrect": "The code entered is incorrect."
   },
   "vehicles": {
     "title": "Vehicles",

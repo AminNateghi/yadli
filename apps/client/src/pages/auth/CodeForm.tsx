@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, Form, Input, message } from 'antd';
+import { Button, Form, Input } from 'antd';
 import { IVerifyCode } from '../../../../domain/src';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useLogin, useVerifyCode } from '@services/auth/authQuery';
+import { showMessage } from '@utils/commonUtils';
 import appRoute from '@utils/appRouter';
 
 interface Props {
@@ -42,16 +43,13 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       { email: email, code: values.code },
       {
         onSuccess: res => {
-          console.log(res);
-
           if (res?.accessToken) {
             setToken(res.accessToken, true);
             setRefreshToken(res.refreshToken, true);
-            message.info({ content: t('message.welcome') });
-
+            showMessage({ content: t('message.welcome'), status: 'info' });
             navigate(appRoute.tab.dashboard);
           } else {
-            message.warning({ content: 'code not current' });
+            showMessage({ content: t('code.codeIncorrect'), status: 'warning' });
           }
         },
       }
