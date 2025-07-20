@@ -31,7 +31,7 @@ const MainLayout: React.FC = () => {
 
       <Content
         style={{
-          padding: '10px 20px',
+          padding: '10px 10px',
           flex: 1,
           overflowY: 'auto',
         }}

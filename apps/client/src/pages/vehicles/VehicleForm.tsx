@@ -5,7 +5,6 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate, useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { IVehicle } from '../../../../domain/src';
-import { TickIcon } from '@assets/icons/TickIcon';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { showMessage } from '@utils/commonUtils';
@@ -38,21 +37,22 @@ const VehicleForm: React.FC = () => {
   useEffect(() => {
     setTitle(isEditMode ? t('vehicleUpdate.title') : t('vehicleCreate.title'));
 
-    setRightButtons(
-      <Button
-        type='link'
-        onClick={() => navigate(appRoute.page.vehicles)}
-        icon={<ArrowIcon rotate={-90} />}
-      />
-    );
-
     setLeftButtons(
       <Button
         type='link'
+        onClick={() => navigate(appRoute.page.vehicles)}
+        icon={<ArrowIcon rotate={90} />}
+      />
+    );
+
+    setRightButtons(
+      <Button
+        type='primary'
         loading={isPendingCreate || isFetching || isPendingUpdate}
         onClick={handleSave}
-        icon={<TickIcon />}
-      />
+      >
+        {t('message.save')}
+      </Button>
     );
   }, [isEditMode, isPendingCreate, isFetching, isPendingUpdate]);
 

@@ -5,7 +5,6 @@ import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { AddIcon } from '@assets/icons/AddIcon';
 import appRoute from '@utils/appRouter';
 import WithoutVehicle from './WithoutCar';
 
@@ -22,10 +21,10 @@ const Vehicles: React.FC = () => {
     setLeftButtons(<Menu />);
     setRightButtons(
       <Button
-        type='text'
+        variant='outlined'
         onClick={() => handleNewVehicle()}
       >
-        <AddIcon />
+        {t('message.add')}
       </Button>
     );
   }, []);
@@ -44,7 +43,10 @@ const Vehicles: React.FC = () => {
   }
 
   return (
-    <Card title={t('vehicles.listTitle')} size='small'>
+    <Card
+      title={t('vehicles.listTitle')}
+      size='small'
+    >
       <List
         itemLayout='horizontal'
         dataSource={data}

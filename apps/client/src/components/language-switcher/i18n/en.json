@@ -16,7 +16,11 @@
     "close": "Close",
     "cancel": "Cancel",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "save": "Save",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete"
   },
   "fuelType": {
     "other": "Other",

@@ -112,6 +112,10 @@ interface Message {
   cancel: string;
   yes: string;
   no: string;
+  save: string;
+  add: string;
+  edit: string;
+  delete: string;
 }
 
 interface App {

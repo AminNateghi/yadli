@@ -15,9 +15,9 @@ const HeaderBar: React.FC = () => {
         padding: '0 10px',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'flex-start' }}>{leftButtons}</div>
-      <div style={{ fontSize: '18px', fontWeight: 'bold', flexShrink: 0 }}>{title}</div>
-      <div style={{ display: 'flex', alignItems: 'flex-end' }}>{rightButtons}</div>
+      <div style={{ display: 'flex', justifyContent: 'flex-start', width: 80 }}>{leftButtons}</div>
+      <div style={{ fontSize: 18, fontWeight: 'bold', flexShrink: 0 }}>{title}</div>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', width: 80 }}>{rightButtons}</div>
     </Flex>
   );
 };
