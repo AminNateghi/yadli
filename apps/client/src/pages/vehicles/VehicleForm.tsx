@@ -157,7 +157,6 @@ const VehicleForm: React.FC = () => {
         form={form}
         layout='horizontal'
         requiredMark={false}
-        style={{ maxWidth: 600 }}
       >
         <Divider type='horizontal'>{t('vehicleForm.info')}</Divider>
 
@@ -258,10 +257,7 @@ const VehicleForm: React.FC = () => {
           label={t('vehicleForm.note')}
           initialValue={''}
         >
-          <TextArea
-            rows={3}
-            autoSize={{ minRows: 2, maxRows: 5 }}
-          />
+          <TextArea rows={3} />
         </Form.Item>
       </Form>
 
