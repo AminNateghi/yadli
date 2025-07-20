@@ -95,6 +95,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
         <Button
           block
           type='primary'
+          htmlType='submit'
           loading={loading}
         >
           {t('code.submit')}
@@ -103,8 +104,8 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       {!isTimerActive && (
         <Form.Item>
           <Button
-            onClick={handleResend}
             block
+            onClick={handleResend}
             loading={loadingAgain}
           >
             {t('code.sendAgain')}

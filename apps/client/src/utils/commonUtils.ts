@@ -10,6 +10,8 @@ export const showMessage = (dataSource: MessageResponse) => {
     duration = 2;
   } else if (dataSource.status === 'error') {
     duration = 8;
+  } else if (dataSource.status === 'info') {
+    duration = 3;
   } else {
     duration = 5;
   }
