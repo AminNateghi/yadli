@@ -7,7 +7,7 @@ const LoginPage: React.FC = () => {
   const [tokenMode, setTokenMode] = useState<boolean>(false);
 
   return (
-    <>
+    <div style={{maxWidth: 300, display: 'flex', justifyContent: 'center', margin: '0 auto'}}>
       {tokenMode ? (
         <CodeForm email={email} />
       ) : (
@@ -18,7 +18,7 @@ const LoginPage: React.FC = () => {
           }}
         />
       )}
-    </>
+    </div>
   );
 };
 
