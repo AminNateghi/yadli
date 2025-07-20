@@ -23,6 +23,7 @@ export const Menu: React.FC = () => {
       >
         <DotsIcon />
       </Button>
+
       <Drawer
         open={visible}
         closable
@@ -30,7 +31,7 @@ export const Menu: React.FC = () => {
       >
         <Space direction='vertical'>
           <ThemeSwitcher />
-          <LanguageSwitcher />
+          <LanguageSwitcher type='text' />
           <Button onClick={() => handleNavigate(appRoute.page.vehicles)}>مدیریت ماشین ها</Button>
           <Button>Menu 2</Button>
           <Button>Menu 3</Button>

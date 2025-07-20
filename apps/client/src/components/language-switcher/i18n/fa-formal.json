@@ -30,6 +30,12 @@
     "gaseous": "گازسوز",
     "hybrid": "هیبریدی"
   },
+  "language": {
+    "title": "تغییر زبان (Language)",
+    "enFormal": "انگلیسی (English)",
+    "faFormal": "فارسی (رسمی)",
+    "faInformal": "فارسی (خودمانی)"
+  },
   "theme": {
     "title": "تغییر قالب",
     "dark": "تیره",

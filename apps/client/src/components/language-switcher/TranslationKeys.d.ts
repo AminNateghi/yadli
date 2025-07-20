@@ -8,6 +8,7 @@ export interface TranslationKeys {
   app: App;
   message: Message;
   theme: Theme;
+  language: Language;
   navigation: Navigation;
   login: Login;
   code: Code;
@@ -18,6 +19,13 @@ export interface TranslationKeys {
   vehicleUpdate: VehicleUpdate;
   vehicleDelete: VehicleDelete;
   fuelType: FuelType;
+}
+
+interface Language {
+  title: string;
+  enFormal: string;
+  faFormal: string;
+  faInformal: string;
 }
 
 interface VehicleCreate {

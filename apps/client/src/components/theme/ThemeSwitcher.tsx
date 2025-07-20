@@ -35,7 +35,7 @@ export const ThemeSwitcher: React.FC = () => {
             key='close'
             onClick={handleClose}
           >
-            {t('app.close')}
+            {t('message.close')}
           </Button>
         }
         destroyOnHidden

@@ -21,7 +21,7 @@ const AuthLayout: React.FC = () => {
         }}
       >
         <div style={{ fontSize: 20, fontWeight: 'bold' }}>{t('app.name')}</div>
-        <LanguageSwitcher />
+        <LanguageSwitcher type='icon' />
       </Header>
 
       <Content style={{ padding: '20px', flex: 1 }}>
