@@ -50,7 +50,12 @@
   "vehicles": {
     "title": "Vehicles",
     "edit": "Edit",
-    "listTitle": "Your Vehicles"
+    "listTitle": "Your Vehicles",
+    "noVehicles": "You don't have a car. Add a car."
+  },
+  "withoutVehicle": {
+    "title": "You don't have any cars. Add a car.",
+    "add": "Add a car"
   },
   "vehicleForm": {
     "info": "Vehicle info",

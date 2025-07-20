@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
-import { Avatar, Button, List, Spin } from 'antd';
+import { Avatar, Button, List } from 'antd';
+import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
-import { AddIcon } from '@assets/icons/AddIcon';
-import { useNavigate } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
+import { AddIcon } from '@assets/icons/AddIcon';
 import appRoute from '@utils/appRouter';
+import WithoutVehicle from './WithoutCar';
 
 const Vehicles: React.FC = () => {
   const navigate = useNavigate();
@@ -29,6 +30,8 @@ const Vehicles: React.FC = () => {
     );
   }, []);
 
+  useEffect(() => {}, [data]);
+
   // methods
   const handleNewVehicle = () => {
     navigate(appRoute.page.vehicleCreate);
@@ -38,13 +41,16 @@ const Vehicles: React.FC = () => {
     navigate(appRoute.page.vehicleUpdate.replace(':id', id));
   };
 
-  if (isFetching) return <Spin />;
+  if (data?.length == 0) {
+    return <WithoutVehicle />;
+  }
 
   return (
     <List
       header={t('vehicles.listTitle')}
       itemLayout='horizontal'
       dataSource={data}
+      loading={isFetching}
       renderItem={vehicle => (
         <List.Item
           key={vehicle.id}

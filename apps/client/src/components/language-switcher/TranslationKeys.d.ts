@@ -12,6 +12,7 @@ export interface TranslationKeys {
   login: Login;
   code: Code;
   vehicles: Vehicles;
+  withoutVehicle: WithoutVehicle;
   vehicleForm: VehicleForm;
   vehicleCreate: VehicleCreate;
   vehicleUpdate: VehicleUpdate;
@@ -52,6 +53,11 @@ interface Vehicles {
   title: string;
   edit: string;
   listTitle: string;
+}
+
+interface WithoutVehicle {
+  title: string;
+  add: string;
 }
 
 interface Code {
