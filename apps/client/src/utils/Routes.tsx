@@ -1,4 +1,4 @@
-import React, { lazy, useEffect } from 'react';
+import React, { lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router';
 import { suspenseUtils } from './suspenseUtils';
 import appRoute from './app-router';
@@ -16,6 +16,7 @@ import VehicleForm from '@pages/vehicles/VehicleForm';
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 
+  // use navigate to all app
   const NavigationSetter: React.FC = () => {
     const navigate = useNavigate();
 
@@ -25,6 +26,33 @@ const AppRoutes: React.FC = () => {
 
     return null;
   };
+
+   // #region Loading spinner
+  const [isLoading, setLoading] = useState(true);
+
+  function firstRequest() {
+    return new Promise(resolve => setTimeout(() => resolve(true), 100));
+  }
+
+  useEffect(() => {
+    firstRequest()
+      .then(() => {
+        const loaderElement = document.querySelector('.loader-container');
+        if (loaderElement) {
+          loaderElement.remove();
+          setLoading(!isLoading);
+        }
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  });
+
+  if (isLoading) {
+    return null;
+  }
+  // #endregion
+
 
   return (
     <QueryClientProvider client={queryClient}>
