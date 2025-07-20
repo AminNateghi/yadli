@@ -23,7 +23,7 @@
     "hybrid": "Hybrid"
   },
   "theme": {
-    "actionButton": "Change Theme",
+    "title": "Change Theme",
     "dark": "Dark",
     "light": "Light",
     "auto": "Auto"

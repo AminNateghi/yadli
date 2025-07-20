@@ -1,3 +1,4 @@
+import { ConfigProvider, MappingAlgorithm, theme } from 'antd';
 import React, { createContext, useState, useEffect, ReactNode, useContext, useLayoutEffect } from 'react';
 
 export const DARK_MODE_KEY = 'dark-mode';
@@ -26,6 +27,7 @@ export const ThemeProvider: React.FC<Props> = ({ children }) => {
   const storageMode = localStorage.getItem(DARK_MODE_KEY);
   const [mode, setMode] = useState<THEME_MODE>(storageMode as THEME_MODE);
   const [osDark, setOsDark] = useState(false);
+  const [antTheme, setAntTheme] = useState<MappingAlgorithm[]>([theme.defaultAlgorithm]);
 
   useLayoutEffect(() => {
     if (window.matchMedia!) {
@@ -37,13 +39,27 @@ export const ThemeProvider: React.FC<Props> = ({ children }) => {
   useEffect(() => {
     document.documentElement.setAttribute('data-prefers-color-scheme', mode == 'dark' ? 'dark' : 'light');
     localStorage.setItem(DARK_MODE_KEY, String(mode));
+    if (mode == 'dark') setAntTheme([theme.darkAlgorithm]);
+    else setAntTheme([theme.defaultAlgorithm]);
   }, [mode]);
 
   useEffect(() => {
     if (mode == 'auto') {
       document.documentElement.setAttribute('data-prefers-color-scheme', osDark ? 'dark' : 'light');
+      if (osDark) setAntTheme([theme.darkAlgorithm]);
+      else setAntTheme([theme.defaultAlgorithm]);
     }
   }, [mode, osDark]);
 
-  return <ThemeContext.Provider value={{ mode, setMode }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ mode, setMode }}>
+      <ConfigProvider
+        theme={{
+          algorithm: antTheme,
+        }}
+      >
+        {children}
+      </ConfigProvider>
+    </ThemeContext.Provider>
+  );
 };

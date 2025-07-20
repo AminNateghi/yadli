@@ -4,9 +4,9 @@ import { App as AppAnt, ConfigProvider, ThemeConfig } from 'antd';
 import { LanguageProvider } from '@components/language-switcher/LanguageProvider';
 import { ThemeProvider } from '@components/theme/ThemeProvider';
 import { HeaderBarProvider } from '@components/header-bar/HeaderBarContext';
+import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
 import AppRoutes from './utils/Routes';
 import '@assets/styles/styles.scss';
-import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 

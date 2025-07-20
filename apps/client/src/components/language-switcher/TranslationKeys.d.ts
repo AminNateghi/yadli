@@ -76,7 +76,7 @@ interface Navigation {
 }
 
 interface Theme {
-  actionButton: string;
+  title: string;
   dark: string;
   light: string;
   auto: string;
