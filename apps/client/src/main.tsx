@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { App as AppAnt, ConfigProvider, ThemeConfig } from 'antd';
 import { LanguageProvider } from '@components/language-switcher/LanguageProvider';
-import { ThemeProvider } from '@components/theme/ThemeProvider';
+import { ThemeProvider } from '@components/theme-switcher/ThemeProvider';
 import { HeaderBarProvider } from '@components/header-bar/HeaderBarContext';
 import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
 import AppRoutes from './utils/Routes';

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Drawer, Space } from 'antd';
 import { DotsIcon } from '@assets/icons/DotsIcon';
-import { ThemeSwitcher } from '@components/theme/ThemeSwitcher';
+import { ThemeSwitcher } from '@components/theme-switcher/ThemeSwitcher';
 import { useNavigate } from 'react-router';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 import appRoute from '@utils/appRouter';
