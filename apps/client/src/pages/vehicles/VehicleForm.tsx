@@ -8,8 +8,8 @@ import { IVehicle } from '../../../../domain/src';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { showMessage } from '@utils/commonUtils';
+import { appRoute } from '@utils/appRouter';
 import VehicleDelete from './VehicleDelete';
-import appRoute from '@utils/appRouter';
 
 const { TextArea } = Input;
 

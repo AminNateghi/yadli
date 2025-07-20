@@ -4,7 +4,7 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleDelete } from '@services/vehicle/vehicleQuery';
 import { useNavigateFunction } from '@utils/navigation';
 import { showMessage } from '@utils/commonUtils';
-import appRoute from '@utils/appRouter';
+import { appRoute } from '@utils/appRouter';
 
 interface Props {
   id: string;

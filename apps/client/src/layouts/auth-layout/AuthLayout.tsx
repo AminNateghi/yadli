@@ -6,7 +6,7 @@ import { Layout } from 'antd';
 
 const { Header, Content } = Layout;
 
-const AuthLayout: React.FC = () => {
+export const AuthLayout: React.FC = () => {
   const { t } = useTranslation();
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -30,5 +30,3 @@ const AuthLayout: React.FC = () => {
     </Layout>
   );
 };
-
-export default AuthLayout;

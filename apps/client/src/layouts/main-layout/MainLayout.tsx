@@ -2,12 +2,12 @@ import React from 'react';
 import { Layout } from 'antd';
 import { Outlet } from 'react-router';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
-import HeaderBar from '@components/header-bar/HeaderBar';
-import NavigationBar from '@components/navigation-bar/NavigationBar';
+import { HeaderBar } from '@components/header-bar/HeaderBar';
+import { NavigationBar } from '@components/navigation-bar/NavigationBar';
 
 const { Header, Content, Footer } = Layout;
 
-const MainLayout: React.FC = () => {
+export const MainLayout: React.FC = () => {
   const { navigationVisible } = useNavigationBarContext();
 
   return (
@@ -25,7 +25,6 @@ const MainLayout: React.FC = () => {
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
         }}
       >
-
         <HeaderBar />
       </Header>
 
@@ -57,5 +56,3 @@ const MainLayout: React.FC = () => {
     </Layout>
   );
 };
-
-export default MainLayout;

@@ -4,9 +4,9 @@ import { AddIcon } from '@assets/icons/AddIcon';
 import { BookIcon } from '@assets/icons/BookIcon';
 import { HistoryIcon } from '@assets/icons/HistoryIcon';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import appRoute from '@utils/appRouter';
+import { appRoute } from '@utils/appRouter';
 
-const NavigationBar: React.FC = () => {
+export const NavigationBar: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const pathName = useLocation().pathname;
@@ -59,5 +59,3 @@ const NavigationBar: React.FC = () => {
     </Flex>
   );
 };
-
-export default NavigationBar;

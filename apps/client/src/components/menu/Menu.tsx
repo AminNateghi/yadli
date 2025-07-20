@@ -4,7 +4,7 @@ import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme-switcher/ThemeSwitcher';
 import { useNavigate } from 'react-router';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
-import appRoute from '@utils/appRouter';
+import { appRoute } from '@utils/appRouter';
 
 export const Menu: React.FC = () => {
   const [visible, setVisible] = useState(false);

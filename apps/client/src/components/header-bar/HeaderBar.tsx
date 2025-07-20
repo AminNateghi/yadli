@@ -2,7 +2,7 @@ import React from 'react';
 import { Flex } from 'antd';
 import { useHeaderBarContext } from './HeaderBarContext';
 
-const HeaderBar: React.FC = () => {
+export const HeaderBar: React.FC = () => {
   const { title, leftButtons, rightButtons } = useHeaderBarContext();
 
   return (
@@ -21,5 +21,3 @@ const HeaderBar: React.FC = () => {
     </Flex>
   );
 };
-
-export default HeaderBar;

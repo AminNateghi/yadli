@@ -25,7 +25,7 @@ interface AppRoute {
   login: string;
 }
 
-const appRoute: AppRoute = {
+export const appRoute: AppRoute = {
   sectionAuth: sectionAuth,
   sectionOther: sectionOther,
   sectionTab: sectionTab,
@@ -46,5 +46,3 @@ const appRoute: AppRoute = {
   notFound: sectionOther + '/not-found',
   login: sectionAuth + '/login',
 };
-
-export default appRoute;

@@ -6,7 +6,7 @@ import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useLogin, useVerifyCode } from '@services/auth/authQuery';
 import { showMessage } from '@utils/commonUtils';
-import appRoute from '@utils/appRouter';
+import { appRoute } from '@utils/appRouter';
 
 interface Props {
   email: string;

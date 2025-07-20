@@ -1,9 +1,9 @@
 import React, { lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router';
 import { suspenseUtils } from './suspenseUtils';
-import appRoute from './appRouter';
-import AuthLayout from '../layouts/auth-layout/AuthLayout';
-import MainLayout from '../layouts/main-layout/MainLayout';
+import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
+import { MainLayout } from '../layouts/main-layout/MainLayout';
+import { appRoute } from './appRouter';
 import DashboardPage from '@pages/dashboard/DashboardPage';
 import OperationPage from '@pages/operation/OperationPage';
 import TimeLinePage from '@pages/timeline/TimeLinePage';
@@ -27,7 +27,7 @@ const AppRoutes: React.FC = () => {
     return null;
   };
 
-   // #region Loading spinner
+  // #region Loading spinner
   const [isLoading, setLoading] = useState(true);
 
   function firstRequest() {
@@ -52,7 +52,6 @@ const AppRoutes: React.FC = () => {
     return null;
   }
   // #endregion
-
 
   return (
     <QueryClientProvider client={queryClient}>
