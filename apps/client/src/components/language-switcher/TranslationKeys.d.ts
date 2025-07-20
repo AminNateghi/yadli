@@ -29,6 +29,9 @@ interface VehicleUpdate {
   title: string;
   toastSuccess: string;
   toastError: string;
+  delete: string;
+  deleteMessage: string;
+  deleteSubMessage: string;
 }
 
 interface VehicleForm {
@@ -95,15 +98,19 @@ interface Message {
   emailMessage: string;
   liter: string;
   kw: string;
+  welcome: string;
   validationFailed: string;
   yearInvalid: string;
-  welcome: string;
+  confirm: string;
+  ok: string;
+  close: string;
+  cancel: string;
+  yes: string;
+  no: string;
 }
 
 interface App {
   name: string;
-  ok: string;
-  close: string;
 }
 
 interface FuelType {

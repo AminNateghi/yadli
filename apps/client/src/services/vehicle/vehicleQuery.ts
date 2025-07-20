@@ -9,6 +9,7 @@ const endPoint = {
   create: serviceName + '/create',
   update: serviceName + '/update',
   details: serviceName + '/details',
+  delete: serviceName + '/delete',
 };
 
 export const useVehicles = () =>
@@ -32,4 +33,9 @@ export const useVehicleDetails = (enabled: boolean, id: string) =>
     queryKey: ['vehicle-details', id],
     queryFn: () => api.get<IResponseVehicle>(endPoint.details, { searchParams: { id } }).json(),
     enabled,
+  });
+
+export const useVehicleDelete = () =>
+  useMutation({
+    mutationFn: (id: string) => api.delete(endPoint.delete, { json: id }).json(),
   });

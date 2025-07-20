@@ -1,14 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, Divider, Form, Input, InputNumber, Modal, Radio, Space, message } from 'antd';
+import { Button, Divider, Flex, Form, Input, InputNumber, Select, Space } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate, useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { FuelType, IVehicle } from '../../../../domain/src';
+import { IVehicle } from '../../../../domain/src';
 import { TickIcon } from '@assets/icons/TickIcon';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
-import appRoute from '@utils/appRouter';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
+import { showMessage } from '@utils/commonUtils';
+import VehicleDelete from './VehicleDelete';
+import appRoute from '@utils/appRouter';
 
 const { TextArea } = Input;
 
@@ -19,8 +21,6 @@ const VehicleForm: React.FC = () => {
   const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
-  const [fuelTypeVisible, setFuelTypeVisible] = useState(false);
-  const [selectedFuelType, setSelectedFuelType] = useState<{ type: FuelType; translate: string }>();
   const [form] = Form.useForm<IVehicle>();
 
   // Queries
@@ -69,39 +69,11 @@ const VehicleForm: React.FC = () => {
         vin: data.vin ?? '',
         year: data.year ?? '',
       });
-      if (data.fuelType) {
-        setSelectedFuelType({
-          type: data.fuelType,
-          translate: `fuelType.${typeof data.fuelType as string}`,
-        });
-      } else {
-        setSelectedFuelType({
-          type: 'Other',
-          translate: 'fuelType.other',
-        });
-      }
     } else {
-      // Reset form fields if not in edit mode or data is not available
       form.resetFields();
-      setSelectedFuelType({
-        type: 'Petrol',
-        translate: 'fuelType.petrol',
-      });
     }
   }, [isEditMode, form, data]);
 
-  // Handler for selecting fuel type from the modal
-  const handleFuelType = (e: any) => {
-    const value = e.target.value as FuelType; // Get the selected fuel type value
-    setSelectedFuelType({
-      type: value,
-      translate: `fuelType.${value.toLowerCase()}`, // Update translation key
-    });
-    form.setFieldsValue({ fuelType: value }); // Set fuelType in the form
-    setFuelTypeVisible(false); // Close the modal
-  };
-
-  // Handler for saving the vehicle form
   const handleSave = () => {
     form
       .validateFields()
@@ -111,13 +83,12 @@ const VehicleForm: React.FC = () => {
           update(
             { ...values, id },
             {
-              // Pass id for update operation
               onSettled(response) {
                 if (response === 200) {
-                  message.success({ content: t('vehicleUpdate.toastSuccess'), className: 'toast-green' }); // Ant Design message for success
+                  showMessage({ content: t('vehicleUpdate.toastSuccess'), status: 'success' });
                   navigate(appRoute.tab.vehicle);
                 } else {
-                  message.error({ content: t('vehicleUpdate.toastError'), className: 'toast-red' }); // Ant Design message for error
+                  showMessage({ content: t('vehicleUpdate.toastError'), status: 'error' });
                 }
               },
             }
@@ -127,18 +98,17 @@ const VehicleForm: React.FC = () => {
           create(values, {
             onSettled(response) {
               if (response === 200) {
-                message.success({ content: t('vehicleCreate.toastSuccess'), className: 'toast-green' }); // Ant Design message for success
+                showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
                 navigate(appRoute.tab.vehicle);
               } else {
-                message.error({ content: t('vehicleCreate.toastError'), className: 'toast-red' }); // Ant Design message for error
+                showMessage({ content: t('vehicleCreate.toastError'), status: 'error' });
               }
             },
           });
         }
       })
-      .catch(info => {
-        console.log('Validate Failed:', info);
-        message.error(t('message.validationFailed'));
+      .catch(() => {
+        showMessage({ content: t('message.validationFailed'), status: 'warning' });
       });
   };
 
@@ -157,6 +127,9 @@ const VehicleForm: React.FC = () => {
         form={form}
         layout='horizontal'
         requiredMark={false}
+        labelAlign='right'
+        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
+        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
         <Divider type='horizontal'>{t('vehicleForm.info')}</Divider>
 
@@ -168,55 +141,15 @@ const VehicleForm: React.FC = () => {
           <Input placeholder={t('vehicleForm.namePlaceholder')} />
         </Form.Item>
 
-        {/* Brand Name (commented out in original, keeping it commented)
-        <Form.Item
-          name='brandName'
-          label={t('vehicleForm.brandName')}
-          initialValue={''}
-        >
-          <Input placeholder={t('vehicleForm.brandNamePlaceholder')} />
-        </Form.Item>
-        */}
-
-        <Form.Item
-          name='modelName'
-          label={t('vehicleForm.modelName')}
-        >
-          <Input placeholder={t('vehicleForm.modelNamePlaceholder')} />
-        </Form.Item>
-
-        <Form.Item
-          name='year'
-          label={t('vehicleForm.year')}
-          rules={[
-            {
-              validator: (_, value) => {
-                if (value && (String(value).length !== 4 || isNaN(Number(value)))) {
-                  return Promise.reject(new Error(t('message.yearInvalid')));
-                }
-                return Promise.resolve();
-              },
-            },
-          ]}
-        >
-          <InputNumber
-            min={2000}
-            max={new Date().getFullYear()}
-            style={{ width: '100%' }}
-            placeholder={t('vehicleForm.yearPlaceholder')}
-          />
-        </Form.Item>
-
         <Form.Item
           name='fuelType'
           label={t('vehicleForm.fuelType')}
           rules={[{ required: true, message: t('message.required') }]}
         >
-          <Input
-            readOnly
-            value={tString(selectedFuelType?.translate || 'fuelType.other')}
-            onClick={() => setFuelTypeVisible(true)}
+          <Select
+            value={tString(data?.fuelType || 'fuelType.other')}
             placeholder={t('vehicleForm.fuelTypePlaceholder')}
+            options={fuelTypeOptions}
           />
         </Form.Item>
 
@@ -227,10 +160,9 @@ const VehicleForm: React.FC = () => {
         >
           <Space>
             <InputNumber
-              min={10}
-              max={200}
+              min={5}
+              max={500}
               step={1}
-              style={{ width: '100px' }}
             />
             <small>{t('message.liter')}</small>
           </Space>
@@ -261,34 +193,7 @@ const VehicleForm: React.FC = () => {
         </Form.Item>
       </Form>
 
-      <Modal
-        title={t('vehicleForm.fuelType')}
-        open={fuelTypeVisible}
-        onCancel={() => setFuelTypeVisible(false)}
-        destroyOnHidden
-        centered
-      >
-        <Radio.Group
-          onChange={handleFuelType}
-          value={selectedFuelType?.type}
-          style={{ width: '100%' }}
-        >
-          <Space
-            direction='vertical'
-            style={{ width: '100%' }}
-          >
-            {fuelTypeOptions.map(option => (
-              <Radio
-                key={option.value}
-                value={option.value}
-                style={{ padding: '8px 0', borderBottom: '1px solid #f0f0f0', width: '100%' }}
-              >
-                {option.label}
-              </Radio>
-            ))}
-          </Space>
-        </Radio.Group>
-      </Modal>
+      <Flex justify='flex-end'>{isEditMode && <VehicleDelete id={id} />}</Flex>
     </>
   );
 };
