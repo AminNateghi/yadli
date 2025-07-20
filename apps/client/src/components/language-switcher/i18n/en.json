@@ -61,6 +61,11 @@
     "sendAgain": "Send Again",
     "codeIncorrect": "The code entered is incorrect."
   },
+  "vehicleSwitcher": {
+    "selected": "Vehicle Selected:",
+    "empty": "No Vehicle Selected!",
+    "chooseOne": "Select a vehicle"
+  },
   "vehicles": {
     "title": "Vehicles",
     "edit": "Edit",

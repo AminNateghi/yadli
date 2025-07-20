@@ -12,6 +12,7 @@ export interface TranslationKeys {
   navigation: Navigation;
   login: Login;
   code: Code;
+  vehicleSwitcher: VehicleSwitcher;
   vehicles: Vehicles;
   withoutVehicle: WithoutVehicle;
   vehicleForm: VehicleForm;
@@ -26,6 +27,12 @@ interface Language {
   enFormal: string;
   faFormal: string;
   faInformal: string;
+}
+
+interface VehicleSwitcher {
+  selected: string;
+  empty: string;
+  chooseOne: string;
 }
 
 interface VehicleCreate {

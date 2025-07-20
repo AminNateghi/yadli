@@ -61,6 +61,11 @@
     "sendAgain": "کد نگرفتم",
     "codeIncorrect": "کدی که زدی اشتباهه!"
   },
+  "vehicleSwitcher": {
+    "selected": "ماشین انتخابی:",
+    "empty": "هیچ ماشینی انتخاب نکردی",
+    "chooseOne": "انتخاب ماشین"
+  },
   "vehicles": {
     "title": "پارکینگ",
     "edit": "ویرایش",
