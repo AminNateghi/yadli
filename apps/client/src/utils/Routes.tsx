@@ -1,7 +1,7 @@
 import React, { lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router';
 import { suspenseUtils } from './suspenseUtils';
-import appRoute from './app-router';
+import appRoute from './appRouter';
 import AuthLayout from '../layouts/auth-layout/AuthLayout';
 import MainLayout from '../layouts/main-layout/MainLayout';
 import DashboardPage from '@pages/dashboard/DashboardPage';

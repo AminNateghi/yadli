@@ -5,7 +5,7 @@ import { IVerifyCode } from '../../../../domain/src';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useLogin, useVerifyCode } from '@services/auth/authQuery';
-import appRoute from '@utils/app-router';
+import appRoute from '@utils/appRouter';
 
 interface Props {
   email: string;

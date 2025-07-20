@@ -6,7 +6,7 @@ import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { AddIcon } from '@assets/icons/AddIcon';
 import { useNavigate } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import appRoute from '@utils/app-router';
+import appRoute from '@utils/appRouter';
 
 const Vehicles: React.FC = () => {
   const navigate = useNavigate();

@@ -4,7 +4,7 @@ import { useLanguageContext } from '@components/language-switcher/LanguageProvid
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme/ThemeSwitcher';
 import { useNavigate } from 'react-router';
-import appRoute from '@utils/app-router';
+import appRoute from '@utils/appRouter';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 
 export const Menu: React.FC = () => {

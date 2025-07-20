@@ -3,7 +3,7 @@ import { AddIcon } from '@assets/icons/AddIcon';
 import { BookIcon } from '@assets/icons/BookIcon';
 import { HistoryIcon } from '@assets/icons/HistoryIcon';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import appRoute from '@utils/app-router';
+import appRoute from '@utils/appRouter';
 import { Button } from 'antd';
 
 const NavigationBar: React.FC = () => {

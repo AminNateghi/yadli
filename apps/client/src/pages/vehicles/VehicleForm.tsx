@@ -7,7 +7,7 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { FuelType, IVehicle } from '../../../../domain/src';
 import { TickIcon } from '@assets/icons/TickIcon';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
-import appRoute from '@utils/app-router';
+import appRoute from '@utils/appRouter';
 
 const { TextArea } = Input;
 

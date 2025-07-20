@@ -1,7 +1,7 @@
 import ky from 'ky';
 import { getToken, removeTokens } from './authUtils';
 import { getNavigateFunction } from './navigation';
-import appRoute from './app-router';
+import appRoute from './appRouter';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
