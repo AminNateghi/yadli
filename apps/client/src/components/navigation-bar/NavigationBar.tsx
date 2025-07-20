@@ -19,10 +19,10 @@ const NavigationBar: React.FC = () => {
       path: appRoute.tab.dashboard,
     },
     {
-      key: 'vehicle',
-      title: t('navigation.vehicle'),
+      key: 'operation',
+      title: t('navigation.operation'),
       icon: <AddIcon />,
-      path: appRoute.tab.vehicle,
+      path: appRoute.tab.operation,
     },
     {
       key: 'timeline',

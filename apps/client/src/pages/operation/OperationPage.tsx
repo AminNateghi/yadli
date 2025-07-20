@@ -4,7 +4,7 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 
-const VehiclePage: React.FC = () => {
+const OperationPage: React.FC = () => {
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
 
     useEffect(() => {
@@ -20,4 +20,4 @@ const VehiclePage: React.FC = () => {
   );
 };
 
-export default VehiclePage;
+export default OperationPage;

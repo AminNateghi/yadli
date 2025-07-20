@@ -5,7 +5,7 @@ import appRoute from './appRouter';
 import AuthLayout from '../layouts/auth-layout/AuthLayout';
 import MainLayout from '../layouts/main-layout/MainLayout';
 import DashboardPage from '@pages/dashboard/DashboardPage';
-import VehiclePage from '@pages/vehicle/VehiclePage';
+import OperationPage from '@pages/operation/OperationPage';
 import TimeLinePage from '@pages/timeline/TimeLinePage';
 import { setNavigateFunction } from './navigation';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -99,8 +99,8 @@ const AppRoutes: React.FC = () => {
               element={suspenseUtils(<DashboardPage />)}
             />
             <Route
-              path={appRoute.tab.vehicle}
-              element={suspenseUtils(<VehiclePage />)}
+              path={appRoute.tab.operation}
+              element={suspenseUtils(<OperationPage />)}
             />
             <Route
               path={appRoute.tab.timeline}

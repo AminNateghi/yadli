@@ -45,7 +45,7 @@
   "navigation": {
     "timeline": "Timeline",
     "dashboard": "Dashboard",
-    "vehicle": "Add"
+    "operation": "Operation"
   },
   "login": {
     "title": "Welcome!",

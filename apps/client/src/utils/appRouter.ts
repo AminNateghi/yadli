@@ -11,7 +11,7 @@ interface AppRoute {
 
   tab: {
     dashboard: string;
-    vehicle: string;
+    operation: string;
     timeline: string;
   };
 
@@ -33,7 +33,7 @@ const appRoute: AppRoute = {
 
   tab: {
     dashboard: sectionTab + '/dashboard',
-    vehicle: sectionTab + '/vehicle',
+    operation: sectionTab + '/operation',
     timeline: sectionTab + '/timeline',
   },
 

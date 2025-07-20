@@ -95,7 +95,7 @@ interface Login {
 interface Navigation {
   timeline: string;
   dashboard: string;
-  vehicle: string;
+  operation: string;
 }
 
 interface Theme {
