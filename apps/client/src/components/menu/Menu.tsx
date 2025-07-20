@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
 import { Button, Drawer, Space } from 'antd';
-import { useLanguageContext } from '@components/language-switcher/LanguageProvider';
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme/ThemeSwitcher';
 import { useNavigate } from 'react-router';
-import appRoute from '@utils/appRouter';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
+import appRoute from '@utils/appRouter';
 
 export const Menu: React.FC = () => {
-  const { language } = useLanguageContext();
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
 
@@ -19,7 +17,10 @@ export const Menu: React.FC = () => {
 
   return (
     <>
-      <Button onClick={() => setVisible(true)}>
+      <Button
+        type='text'
+        onClick={() => setVisible(true)}
+      >
         <DotsIcon />
       </Button>
       <Drawer

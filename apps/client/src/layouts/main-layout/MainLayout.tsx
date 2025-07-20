@@ -21,10 +21,11 @@ const MainLayout: React.FC = () => {
           zIndex: 3,
           padding: 0,
           margin: 0,
-          backgroundColor: '#fff',
+          backgroundColor: 'var(--ant-layout-footer-bg)',
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
         }}
       >
+
         <HeaderBar />
       </Header>
 

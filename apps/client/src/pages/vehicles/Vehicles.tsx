@@ -20,7 +20,7 @@ const Vehicles: React.FC = () => {
     setTitle(t('vehicles.title'));
     setLeftButtons(<Menu />);
     setRightButtons(
-      <Button onClick={() => handleNewVehicle()}>
+      <Button type='text' onClick={() => handleNewVehicle()}>
         <AddIcon />
       </Button>
     );
