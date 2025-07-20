@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Avatar, Button, List } from 'antd';
+import { Avatar, Button, Card, List } from 'antd';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -30,8 +30,6 @@ const Vehicles: React.FC = () => {
     );
   }, []);
 
-  useEffect(() => {}, [data]);
-
   // methods
   const handleNewVehicle = () => {
     navigate(appRoute.page.vehicleCreate);
@@ -46,25 +44,26 @@ const Vehicles: React.FC = () => {
   }
 
   return (
-    <List
-      header={t('vehicles.listTitle')}
-      itemLayout='horizontal'
-      dataSource={data}
-      loading={isFetching}
-      renderItem={vehicle => (
-        <List.Item
-          key={vehicle.id}
-          extra={<small>{t('vehicles.edit')}</small>}
-          onClick={() => handleClick(vehicle.id)}
-        >
-          <List.Item.Meta
-            avatar={<Avatar shape='square'>{vehicle.name.substring(0, 1)}</Avatar>}
-            title={vehicle.name}
-            description={vehicle.brandName}
-          />
-        </List.Item>
-      )}
-    />
+    <Card title={t('vehicles.listTitle')} size='small'>
+      <List
+        itemLayout='horizontal'
+        dataSource={data}
+        loading={isFetching}
+        renderItem={vehicle => (
+          <List.Item
+            key={vehicle.id}
+            extra={<small>{t('vehicles.edit')}</small>}
+            onClick={() => handleClick(vehicle.id)}
+          >
+            <List.Item.Meta
+              avatar={<Avatar shape='square'>{vehicle.name.substring(0, 1)}</Avatar>}
+              title={vehicle.name}
+              description={vehicle.brandName}
+            />
+          </List.Item>
+        )}
+      />
+    </Card>
   );
 };
 

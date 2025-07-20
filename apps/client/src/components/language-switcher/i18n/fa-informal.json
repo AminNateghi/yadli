@@ -54,7 +54,7 @@
   "vehicles": {
     "title": "پارکینگ",
     "edit": "ویرایش",
-    "listTitle": "ماشین‌ها",
+    "listTitle": "ماشین‌های تو پارکینگت",
     "noVehicles": "هیچی ماشین تو پارکینگ نداری! یدونه اضافه کن."
   },
   "withoutVehicle": {
@@ -86,8 +86,11 @@
   "vehicleUpdate": {
     "title": "ویرایش ماشین",
     "toastSuccess": "ماشین ویرایش شد",
-    "toastError": "به خطا خوردیم!",
+    "toastError": "به خطا خوردیم!"
+  },
+  "vehicleDelete": {
     "delete": "حذف ماشین",
+    "deleteSuccess": "ماشین با تمام چیزمیزاش پاک شد.",
     "deleteMessage": "این ماشینو حذف میکنی؟",
     "deleteSubMessage": "یادت باشه با حذف ماشین تمام چیزای که براش ثبت کردی، کامل پاک میشه و بعدش نمیشه چیزی برگردوند."
   }

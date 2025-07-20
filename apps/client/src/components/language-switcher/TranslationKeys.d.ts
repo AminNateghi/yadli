@@ -16,6 +16,7 @@ export interface TranslationKeys {
   vehicleForm: VehicleForm;
   vehicleCreate: VehicleCreate;
   vehicleUpdate: VehicleUpdate;
+  vehicleDelete: VehicleDelete;
   fuelType: FuelType;
 }
 
@@ -29,7 +30,11 @@ interface VehicleUpdate {
   title: string;
   toastSuccess: string;
   toastError: string;
+}
+
+interface VehicleDelete {
   delete: string;
+  deleteSuccess: string;
   deleteMessage: string;
   deleteSubMessage: string;
 }

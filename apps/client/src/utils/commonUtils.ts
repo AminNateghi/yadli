@@ -5,20 +5,23 @@ interface MessageResponse {
   content: string;
 }
 export const showMessage = (dataSource: MessageResponse) => {
-  let duration: number;
+  let duration = 3;
   if (dataSource.status === 'success') {
     duration = 2;
   } else if (dataSource.status === 'error') {
     duration = 8;
   } else if (dataSource.status === 'info') {
     duration = 3;
-  } else {
+  } else if (dataSource.status === 'warning') {
     duration = 5;
   }
 
+  const key = 'messageKey'
   message.open({
+    key: key,
     type: dataSource.status,
     content: dataSource.content,
-    duration: duration,
+    duration: duration ?? 3,
+    onClick: () => message.destroy(key),
   });
 };

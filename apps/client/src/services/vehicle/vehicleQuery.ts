@@ -7,6 +7,7 @@ import {
   IVehicleUpdate,
 } from '../../../../domain/src';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { queryClient } from '@utils/queryClient';
 
 const serviceName = 'vehicle';
 
@@ -27,11 +28,17 @@ export const useVehicles = () =>
 export const useVehicleCreate = () =>
   useMutation({
     mutationFn: (payload: IVehicle) => api.post(endPoint.create, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicles'] });
+    },
   });
 
 export const useVehicleUpdate = () =>
   useMutation({
     mutationFn: (payload: IVehicleUpdate) => api.patch(endPoint.update, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicles'] });
+    },
   });
 
 export const useVehicleDetails = (enabled: boolean, id: string) =>
@@ -44,4 +51,7 @@ export const useVehicleDetails = (enabled: boolean, id: string) =>
 export const useVehicleDelete = () =>
   useMutation({
     mutationFn: (payload: IRequestVehicle) => api.delete(endPoint.delete, { searchParams: { ...payload } }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicles'] });
+    },
   });

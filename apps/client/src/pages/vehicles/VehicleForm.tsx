@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, Divider, Flex, Form, Input, InputNumber, Select, Space } from 'antd';
+import { Button, Divider, Flex, Form, Input, InputNumber, message, Select } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate, useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -109,16 +109,21 @@ const VehicleForm: React.FC = () => {
       })
       .catch(() => {
         showMessage({ content: t('message.validationFailed'), status: 'warning' });
+      })
+      .finally(() => {
+        window.setTimeout(() => {
+          message.destroy();
+        }, 3000);
       });
   };
 
   const fuelTypeOptions = [
-    { value: 'petrol', label: t(`fuelType.petrol`) },
-    { value: 'diesel', label: t(`fuelType.diesel`) },
-    { value: 'electric', label: t(`fuelType.electric`) },
-    { value: 'gaseous', label: t(`fuelType.gaseous`) },
-    { value: 'hybrid', label: t(`fuelType.hybrid`) },
-    { value: 'other', label: t(`fuelType.other`) },
+    { value: 'Petrol', label: t(`fuelType.petrol`) },
+    { value: 'Diesel', label: t(`fuelType.diesel`) },
+    { value: 'Electric', label: t(`fuelType.electric`) },
+    { value: 'Gaseous', label: t(`fuelType.gaseous`) },
+    { value: 'Hybrid', label: t(`fuelType.hybrid`) },
+    { value: 'Other', label: t(`fuelType.other`) },
   ];
 
   return (
@@ -156,16 +161,14 @@ const VehicleForm: React.FC = () => {
         <Form.Item
           name='tankCapacity'
           label={t('vehicleForm.tankCapacity')}
-          rules={[{ type: 'number' }]}
         >
-          <Space>
-            <InputNumber
-              min={5}
-              max={500}
-              step={1}
-            />
-            <small>{t('message.liter')}</small>
-          </Space>
+          <InputNumber
+            suffix={t('message.liter')}
+            min={5}
+            max={500}
+            step={1}
+            style={{ width: 120 }}
+          />
         </Form.Item>
 
         <Divider type='horizontal'>{t('vehicleForm.optional')}</Divider>

@@ -86,8 +86,11 @@
   "vehicleUpdate": {
     "title": "Edit Vehicle",
     "toastSuccess": "Vehicle edited",
-    "toastError": "Error on update!",
+    "toastError": "Error on update!"
+  },
+  "vehicleDelete": {
     "delete": "Delete vehicle",
+    "deleteSuccess": "The vehicle was completely deleted along with its information.",
     "deleteMessage": "Are you sure you want to delete this vehicle?",
     "deleteSubMessage": "Note: After deleting a vehicle, all information you have entered for it will be completely deleted and cannot be recovered."
   }
