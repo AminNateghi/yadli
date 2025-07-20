@@ -6,12 +6,13 @@ import { ThemeProvider } from '@components/theme/ThemeProvider';
 import { HeaderBarProvider } from '@components/header-bar/HeaderBarContext';
 import AppRoutes from './utils/Routes';
 import '@assets/styles/styles.scss';
+import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 
 const themeConfig: ThemeConfig = {
   token: {
-    fontFamily: 'vazir'
+    fontFamily: 'vazir',
   },
 };
 
@@ -20,11 +21,13 @@ root.render(
     <AppAnt>
       <ConfigProvider theme={themeConfig}>
         <ThemeProvider>
-          <HeaderBarProvider>
-            <LanguageProvider>
-              <AppRoutes />
-            </LanguageProvider>
-          </HeaderBarProvider>
+          <NavigationBarProvider>
+            <HeaderBarProvider>
+              <LanguageProvider>
+                <AppRoutes />
+              </LanguageProvider>
+            </HeaderBarProvider>
+          </NavigationBarProvider>
         </ThemeProvider>
       </ConfigProvider>
     </AppAnt>

@@ -8,6 +8,7 @@ import { FuelType, IVehicle } from '../../../../domain/src';
 import { TickIcon } from '@assets/icons/TickIcon';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import appRoute from '@utils/appRouter';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 
 const { TextArea } = Input;
 
@@ -17,6 +18,7 @@ const VehicleForm: React.FC = () => {
   const navigate = useNavigate();
   const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setNavigationVisible } = useNavigationBarContext();
   const [fuelTypeVisible, setFuelTypeVisible] = useState(false);
   const [selectedFuelType, setSelectedFuelType] = useState<{ type: FuelType; translate: string }>();
   const [form] = Form.useForm<IVehicle>();
@@ -27,6 +29,12 @@ const VehicleForm: React.FC = () => {
   const { data, isFetching } = useVehicleDetails(isEditMode, id || '');
 
   // Effect
+  useEffect(() => {
+    setNavigationVisible(false);
+
+    return () => setNavigationVisible(true);
+  }, []);
+
   useEffect(() => {
     setTitle(isEditMode ? t('vehicleUpdate.title') : t('vehicleCreate.title'));
 
@@ -149,7 +157,7 @@ const VehicleForm: React.FC = () => {
         form={form}
         layout='horizontal'
         requiredMark={false}
-        style={{ padding: '16px' }}
+        style={{ width: '100%' }}
       >
         <Divider type='horizontal'>{t('vehicleForm.info')}</Divider>
 

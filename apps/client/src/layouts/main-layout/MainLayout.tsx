@@ -1,12 +1,15 @@
 import React from 'react';
 import { Layout } from 'antd';
 import { Outlet } from 'react-router';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import HeaderBar from '@components/header-bar/HeaderBar';
 import NavigationBar from '@components/navigation-bar/NavigationBar';
 
 const { Header, Content, Footer } = Layout;
 
 const MainLayout: React.FC = () => {
+  const { navigationVisible } = useNavigationBarContext();
+
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Header
@@ -36,19 +39,21 @@ const MainLayout: React.FC = () => {
         <Outlet />
       </Content>
 
-      <Footer
-        style={{
-          position: 'sticky',
-          height: 50,
-          bottom: 0,
-          zIndex: 3,
-          padding: 0,
-          margin: 0,
-          boxShadow: '0 -2px 8px rgba(0, 0, 0, 0.1)',
-        }}
-      >
-        <NavigationBar />
-      </Footer>
+      {navigationVisible && (
+        <Footer
+          style={{
+            position: 'sticky',
+            height: 50,
+            bottom: 0,
+            zIndex: 3,
+            padding: 0,
+            margin: 0,
+            boxShadow: '0 -2px 8px rgba(0, 0, 0, 0.1)',
+          }}
+        >
+          <NavigationBar />
+        </Footer>
+      )}
     </Layout>
   );
 };
