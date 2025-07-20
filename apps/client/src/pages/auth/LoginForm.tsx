@@ -50,6 +50,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       <Form.Item>
         <Button
           color='primary'
+          htmlType='submit'
           block
         >
           {t('login.submit')}
