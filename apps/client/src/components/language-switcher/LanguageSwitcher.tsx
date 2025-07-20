@@ -10,8 +10,12 @@ export const LanguageSwitcher: React.FC = () => {
   const { language, setLanguage } = useLanguageContext();
   const [visible, setVisible] = useState(false);
 
+  const handleClose = () => {
+    setVisible(false);
+  };
+
   return (
-    <div>
+    <>
       <Button
         type='link'
         onClick={() => setVisible(true)}
@@ -21,7 +25,9 @@ export const LanguageSwitcher: React.FC = () => {
 
       <Modal
         open={visible}
-        footer={<Button onClick={() => setVisible(false)}>{t('app.close')}</Button>}
+        destroyOnHidden
+        onCancel={handleClose}
+        footer={<Button onClick={handleClose}>{t('app.close')}</Button>}
       >
         <Radio.Group
           defaultValue={language}
@@ -34,6 +40,6 @@ export const LanguageSwitcher: React.FC = () => {
           </Space>
         </Radio.Group>
       </Modal>
-    </div>
+    </>
   );
 };

@@ -72,14 +72,14 @@ const CodeForm: React.FC<Props> = ({ email }) => {
     <Form
       form={form}
       name='token_form'
-      onFinish={onFinish}
       layout='horizontal'
+      onFinish={onFinish}
+      requiredMark={false}
     >
       <h2>{t('code.title')}</h2>
       <h4>{t('code.subTitle')}</h4>
 
       <Form.Item
-        label={t('code.title')}
         name='code'
         rules={[{ required: true, message: t('message.required') }]}
       >
@@ -87,7 +87,6 @@ const CodeForm: React.FC<Props> = ({ email }) => {
           autoFocus
           length={5}
           dir='ltr'
-          style={{ width: '100%', display: 'flex', justifyContent: 'center' }}
         />
       </Form.Item>
 

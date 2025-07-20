@@ -157,7 +157,7 @@ const VehicleForm: React.FC = () => {
         form={form}
         layout='horizontal'
         requiredMark={false}
-        style={{ width: '100%' }}
+        style={{ maxWidth: 600 }}
       >
         <Divider type='horizontal'>{t('vehicleForm.info')}</Divider>
 

@@ -38,7 +38,6 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
 
       <Form.Item
         name='email'
-        label={t('login.email')}
         rules={[
           { required: true, message: t('message.required') },
           { type: 'email', message: t('message.emailMessage') },

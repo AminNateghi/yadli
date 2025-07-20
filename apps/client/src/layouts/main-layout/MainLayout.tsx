@@ -30,10 +30,9 @@ const MainLayout: React.FC = () => {
 
       <Content
         style={{
-          padding: '10px',
+          padding: '10px 20px',
           flex: 1,
           overflowY: 'auto',
-          backgroundColor: '#f0f2f5',
         }}
       >
         <Outlet />
