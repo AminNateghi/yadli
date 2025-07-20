@@ -10,6 +10,7 @@
     "emailMessage": "Please enter a valid email!",
     "liter": "Liter",
     "kw": "kW",
+    "welcome": "Welcome back!",
     "validationFailed": "Form validation failed!",
     "yearInvalid": "Year invalid!"
   },

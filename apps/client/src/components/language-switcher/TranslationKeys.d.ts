@@ -89,6 +89,7 @@ interface Message {
   kw: string;
   validationFailed: string;
   yearInvalid: string;
+  welcome: string;
 }
 
 interface App {

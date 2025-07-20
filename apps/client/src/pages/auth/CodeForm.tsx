@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, Form, Input, message, Space } from 'antd';
+import { Button, Form, Input, message } from 'antd';
 import { IVerifyCode } from '../../../../domain/src';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -14,7 +14,7 @@ interface Props {
 const CodeForm: React.FC<Props> = ({ email }) => {
   const { t } = useTranslation();
   const [form] = Form.useForm();
-  const [timer, setTimer] = useState<number>(60);
+  const [timer, setTimer] = useState<number>(180);
   const [isTimerActive, setIsTimerActive] = useState<boolean>(true);
   const navigate = useNavigate();
 
@@ -47,7 +47,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
           if (res?.accessToken) {
             setToken(res.accessToken, true);
             setRefreshToken(res.refreshToken, true);
-            message.info({ content: 'Welcome back!' });
+            message.info({ content: t('message.welcome') });
 
             navigate(appRoute.tab.dashboard);
           } else {
@@ -85,30 +85,34 @@ const CodeForm: React.FC<Props> = ({ email }) => {
         name='code'
         rules={[{ required: true, message: t('message.required') }]}
       >
-        <Input type='number' />
+        <Input.OTP
+          autoFocus
+          length={5}
+          dir='ltr'
+          style={{ width: '100%', display: 'flex', justifyContent: 'center' }}
+        />
       </Form.Item>
 
       <Form.Item>
-        <Space direction='vertical'>
-          <Button
-            block
-            color='primary'
-            loading={loading}
-          >
-            {t('code.submit')}
-          </Button>
-
-          {!isTimerActive && (
-            <Button
-              onClick={handleResend}
-              block
-              loading={loadingAgain}
-            >
-              {t('code.sendAgain')}
-            </Button>
-          )}
-        </Space>
+        <Button
+          block
+          type='primary'
+          loading={loading}
+        >
+          {t('code.submit')}
+        </Button>
       </Form.Item>
+      {!isTimerActive && (
+        <Form.Item>
+          <Button
+            onClick={handleResend}
+            block
+            loading={loadingAgain}
+          >
+            {t('code.sendAgain')}
+          </Button>
+        </Form.Item>
+      )}
 
       {isTimerActive && timer > 0 && (
         <div style={{ textAlign: 'center', marginTop: 8 }}>

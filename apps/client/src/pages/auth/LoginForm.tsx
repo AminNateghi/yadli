@@ -44,12 +44,16 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
           { type: 'email', message: t('message.emailMessage') },
         ]}
       >
-        <Input autoFocus />
+        <Input
+          autoFocus
+          autoComplete='false'
+          dir='ltr'
+        />
       </Form.Item>
 
       <Form.Item>
         <Button
-          color='primary'
+          type='primary'
           htmlType='submit'
           block
         >
