@@ -29,7 +29,7 @@ export class VehicleController {
     return this.vehicleService.details(payload, user.email);
   }
 
-  @Delete('delete')
+  @Delete()
   delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
     return this.vehicleService.delete(payload, user.email);
   }

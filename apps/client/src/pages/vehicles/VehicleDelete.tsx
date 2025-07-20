@@ -2,6 +2,8 @@ import React from 'react';
 import { Modal, Button, Typography, Space } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleDelete } from '@services/vehicle/vehicleQuery';
+import { useNavigateFunction } from '@utils/navigation';
+import appRoute from '@utils/appRouter';
 
 interface Props {
   id: string;
@@ -11,6 +13,7 @@ const VehicleDelete: React.FC<Props> = ({ id }) => {
   const { t } = useTranslation();
   const [modal, contextHolder] = Modal.useModal();
   const { mutateAsync: serviceDelete, isPending } = useVehicleDelete();
+  const navigate = useNavigateFunction();
 
   const showConfirm = () => {
     modal.confirm({
@@ -28,15 +31,19 @@ const VehicleDelete: React.FC<Props> = ({ id }) => {
       okButtonProps: { disabled: isPending },
       onOk: () => {
         return new Promise<void>((resolve, reject) => {
-          serviceDelete(id, {
-            onSuccess: () => {
-              resolve();
-            },
-            onError: () => {
-              reject();
-              Modal.destroyAll();
-            },
-          });
+          serviceDelete(
+            { id },
+            {
+              onSuccess: () => {
+                resolve();
+                navigate(appRoute.page.vehicles);
+              },
+              onError: () => {
+                reject();
+                Modal.destroyAll();
+              },
+            }
+          );
         });
       },
     });

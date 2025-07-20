@@ -6,6 +6,6 @@ export const setNavigateFunction = (navigate: NavigateFunction) => {
   navigateFunction = navigate;
 };
 
-export const getNavigateFunction = () => {
+export const useNavigateFunction = () => {
   return navigateFunction;
 };

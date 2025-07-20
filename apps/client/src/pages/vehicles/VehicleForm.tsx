@@ -86,7 +86,7 @@ const VehicleForm: React.FC = () => {
               onSettled(response) {
                 if (response === 200) {
                   showMessage({ content: t('vehicleUpdate.toastSuccess'), status: 'success' });
-                  navigate(appRoute.tab.vehicle);
+                  navigate(appRoute.page.vehicles);
                 } else {
                   showMessage({ content: t('vehicleUpdate.toastError'), status: 'error' });
                 }
@@ -99,7 +99,7 @@ const VehicleForm: React.FC = () => {
             onSettled(response) {
               if (response === 200) {
                 showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
-                navigate(appRoute.tab.vehicle);
+                navigate(appRoute.page.vehicles);
               } else {
                 showMessage({ content: t('vehicleCreate.toastError'), status: 'error' });
               }

@@ -1,6 +1,6 @@
 import ky from 'ky';
 import { getToken, removeTokens } from './authUtils';
-import { getNavigateFunction } from './navigation';
+import { useNavigateFunction } from './navigation';
 import appRoute from './appRouter';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -28,7 +28,7 @@ const api = ky.create({
           error.name = 'UnauthorizedError';
           error.message = 'Session expired. Please log in again.';
           removeTokens();
-          const navigate = getNavigateFunction();
+          const navigate = useNavigateFunction();
           if (navigate) navigate(appRoute.login);
           throw new Error('Unauthorized');
         }
