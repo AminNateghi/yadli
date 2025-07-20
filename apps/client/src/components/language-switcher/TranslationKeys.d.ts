@@ -50,6 +50,7 @@ interface VehicleForm {
 
 interface Vehicles {
   title: string;
+  edit: string;
   listTitle: string;
 }
 

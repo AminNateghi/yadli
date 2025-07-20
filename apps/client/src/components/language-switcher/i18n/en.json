@@ -49,6 +49,7 @@
   },
   "vehicles": {
     "title": "Vehicles",
+    "edit": "Edit",
     "listTitle": "Your Vehicles"
   },
   "vehicleForm": {

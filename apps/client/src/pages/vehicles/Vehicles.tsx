@@ -20,7 +20,10 @@ const Vehicles: React.FC = () => {
     setTitle(t('vehicles.title'));
     setLeftButtons(<Menu />);
     setRightButtons(
-      <Button type='text' onClick={() => handleNewVehicle()}>
+      <Button
+        type='text'
+        onClick={() => handleNewVehicle()}
+      >
         <AddIcon />
       </Button>
     );
@@ -45,11 +48,11 @@ const Vehicles: React.FC = () => {
       renderItem={vehicle => (
         <List.Item
           key={vehicle.id}
-          extra={'Edit'}
+          extra={<small>{t('vehicles.edit')}</small>}
           onClick={() => handleClick(vehicle.id)}
         >
           <List.Item.Meta
-            avatar={<Avatar />}
+            avatar={<Avatar shape='square'>{vehicle.name.substring(0, 1)}</Avatar>}
             title={vehicle.name}
             description={vehicle.brandName}
           />
