@@ -132,7 +132,6 @@ const VehicleForm: React.FC = () => {
         form={form}
         layout='horizontal'
         requiredMark={false}
-        labelAlign='right'
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
@@ -164,8 +163,8 @@ const VehicleForm: React.FC = () => {
         >
           <InputNumber
             suffix={t('message.liter')}
-            min={5}
-            max={500}
+            min={1}
+            max={2000}
             step={1}
             style={{ width: 120 }}
           />
