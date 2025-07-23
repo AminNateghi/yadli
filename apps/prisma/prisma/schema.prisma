@@ -10,6 +10,16 @@ datasource db {
   // url      = "postgresql://postgres:aMinYadli@127.0.0.1:5432/yadli_db"
 }
 
+enum VehicleType {
+  Car // خودروهای سبک
+  Motorcycle // انواع موتور سیکلت
+  Pickup // انواع وانت
+  Bus // اتوبوس و مینی بوس
+  Agricultural // خودروهای کشاورزی - کمباین - تراکتور
+  Cargo // کامیون تک/دو محور - تریلی - کامیونت
+  Mining // خودروهای معادن - لودر - بولدوزر - بیل مکانیکی
+}
+
 enum FuelType {
   Other // سایر
   Petrol // بنزین
@@ -27,7 +37,7 @@ enum HistoryType {
 
 enum ServiceType {
   Other // سایر موارد
-  AirConditioning // کولر
+  AirConditioning // کولر - بخاری
   Battery // برق - باتری - شمع - لامپ
   BreakSystem // لنت ترمز - روغن ترمز - دیسک ترمز
   CarWash // کارواش - دیتبلینگ
@@ -38,6 +48,7 @@ enum ServiceType {
   Engine // واشر سرسیلندر - تعمیرات - کلاچ - انژکتور - تسمه تایم
   Repair // انواع تعمیرات
   Tuning // تیونینگ
+  Body // صافکاری - پی‌دی‌آر - سپرسازی - رنگ
 }
 
 enum ExpenseType {
@@ -49,6 +60,8 @@ enum ExpenseType {
   Tax // مالیات
   Tolls // عوارض
   Registration // هزینه های ثبت
+  Buy //هزینه‌های خرید ماشین
+  Sell //هزینه‌های فروش ماشین
 }
 
 enum TimeType {
@@ -89,6 +102,7 @@ model Vehicle {
   licenseNo    String?
   vin          String?
   fuelType     FuelType?
+  vehicleType  VehicleType?
   tankCapacity Int?
   note         String?
   history      HistoryVehicle[]

@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import {
@@ -109,7 +109,7 @@ export class AuthService {
       const user = await this.usersService.view(email);
       return this.generateTokens(user.email);
     } catch (err) {
-      throw new UnauthorizedException(err);
+      throw new HttpException('', HttpStatus.NOT_ACCEPTABLE);
     }
   }
 

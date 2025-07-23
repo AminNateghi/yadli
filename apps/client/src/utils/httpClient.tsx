@@ -25,7 +25,7 @@ const api = ky.create({
       },
     ],
     afterResponse: [
-      async (request, options, response) => {
+      async (request, _, response) => {
         if (response.status === 401) {
           // If a refresh token request itself fails with 401, don't try to refresh again
           if (request.url.includes('auth/refreshToken')) {

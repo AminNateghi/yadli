@@ -39,6 +39,15 @@ interface VehicleCreate {
   title: string;
   toastSuccess: string;
   toastError: string;
+  titleBuy: string;
+  odometer: string;
+  odometerPlaceholder: string;
+  price: string;
+  pricePlaceholder: string;
+  date: string;
+  datePlaceholder: string;
+  place: string;
+  placePlaceholder: string;
 }
 
 interface VehicleUpdate {

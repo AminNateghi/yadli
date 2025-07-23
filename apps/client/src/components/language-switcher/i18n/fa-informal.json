@@ -90,13 +90,22 @@
     "fuelTypePlaceholder": "انتخاب کن",
     "tankCapacity": "ظرفیت باک",
     "licenseNo": "شماره پلاک",
-    "vin": "VIN",
+    "vin": "شماره VIN",
     "note": "یادداشت"
   },
   "vehicleCreate": {
     "title": "ماشین جدید",
     "toastSuccess": "ماشینت اضافه شد",
-    "toastError": "به خطا خوردیم!"
+    "toastError": "به خطا خوردیم!",
+    "titleBuy": "اطلاعات خرید ماشین",
+    "odometer": "کیلومتر",
+    "odometerPlaceholder": "کیلومتر موفع خرید",
+    "price": "مبلغ",
+    "pricePlaceholder": "چند خریدی؟",
+    "date": "تاریخ خرید",
+    "datePlaceholder": "کی خریدی؟",
+    "place": "مکان",
+    "placePlaceholder": "کجا خریدی؟"
   },
   "vehicleUpdate": {
     "title": "ویرایش ماشین",

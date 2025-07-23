@@ -13,6 +13,7 @@ import { queryClient } from './queryClient';
 import Vehicles from '@pages/vehicles/Vehicles';
 import VehicleForm from '@pages/vehicles/VehicleForm';
 import { FuelForm } from '@pages/vehicles/FuelForm';
+import VehicleCreate from '@pages/vehicles/VehicleCreate';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -118,7 +119,7 @@ const AppRoutes: React.FC = () => {
             />
             <Route
               path={appRoute.page.vehicleCreate}
-              element={suspenseUtils(<VehicleForm />)}
+              element={suspenseUtils(<VehicleCreate />)}
             />
             <Route
               path={appRoute.page.vehicleUpdate}

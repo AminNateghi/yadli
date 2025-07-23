@@ -1,5 +1,12 @@
 import { HttpStatus, Injectable, Scope, UnauthorizedException } from '@nestjs/common';
-import { IResponseUserVehicles, IResponseVehicle, IVehicle, IVehicleUpdate, IRequestVehicle } from '@yadli/domain';
+import {
+  IResponseUserVehicles,
+  IResponseVehicle,
+  IVehicle,
+  IVehicleUpdate,
+  IRequestVehicle,
+  BaseResponse,
+} from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
 @Injectable({ scope: Scope.REQUEST })
@@ -65,11 +72,11 @@ export class VehicleService {
     return result;
   }
 
-  async create(payload: IVehicle, userEmail: string): Promise<HttpStatus> {
+  async create(payload: IVehicle, userEmail: string): Promise<BaseResponse<string> | HttpStatus> {
     const user = await this.checkUser(userEmail);
 
     if (user) {
-      const resultVehicle = await this.prisma.vehicle.create({
+      const result = await this.prisma.vehicle.create({
         data: {
           ...payload,
           user: {
@@ -81,7 +88,7 @@ export class VehicleService {
         select: { id: true },
       });
 
-      return resultVehicle ? HttpStatus.OK : HttpStatus.CONFLICT;
+      return result ? { data: result.id, status: HttpStatus.OK } : HttpStatus.CONFLICT;
     }
 
     return HttpStatus.INTERNAL_SERVER_ERROR;
