@@ -5,7 +5,6 @@ import {
   IVehicle,
   IVehicleUpdate,
   IRequestVehicle,
-  BaseResponse,
 } from '@yadli/domain';
 import { PrismaService } from '@yadli/prisma';
 
@@ -72,7 +71,7 @@ export class VehicleService {
     return result;
   }
 
-  async create(payload: IVehicle, userEmail: string): Promise<BaseResponse<string> | HttpStatus> {
+  async create(payload: IVehicle, userEmail: string): Promise<string | HttpStatus> {
     const user = await this.checkUser(userEmail);
 
     if (user) {
@@ -88,7 +87,7 @@ export class VehicleService {
         select: { id: true },
       });
 
-      return result ? { data: result.id, status: HttpStatus.OK } : HttpStatus.CONFLICT;
+      return result ? result.id : HttpStatus.CONFLICT;
     }
 
     return HttpStatus.INTERNAL_SERVER_ERROR;
