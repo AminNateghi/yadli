@@ -1,7 +1,7 @@
 import { ConfigProvider, MappingAlgorithm, theme } from 'antd';
 import React, { createContext, useState, useEffect, ReactNode, useContext, useLayoutEffect } from 'react';
 
-export const DARK_MODE_KEY = 'dark-mode';
+export const DARK_MODE_KEY = 'theme';
 export type THEME_MODE = 'dark' | 'light' | 'auto';
 
 interface ContextProps {
