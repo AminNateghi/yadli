@@ -12,7 +12,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
   const [form] = Form.useForm();
 
   // queries
-  const { mutate: send } = useLogin();
+  const { mutate: send, isPending } = useLogin();
 
   // events
   const onFinish = (values: ILogin) => {
@@ -54,6 +54,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
         <Button
           type='primary'
           htmlType='submit'
+          loading={isPending}
           block
         >
           {t('login.submit')}
