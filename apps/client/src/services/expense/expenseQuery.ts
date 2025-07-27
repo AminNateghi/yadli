@@ -1,7 +1,5 @@
 import api from '../../utils/httpClient';
-import {
-  IRequestFormVehicleExpense,
-} from '../../../../domain/src';
+import { BaseResponse, IRequestFormVehicleExpense } from '../../../../domain/src';
 import { useMutation } from '@tanstack/react-query';
 
 const serviceName = 'expense';
@@ -12,5 +10,6 @@ const endPoint = {
 
 export const useVehicleExpenseCreate = () =>
   useMutation({
-    mutationFn: (payload: IRequestFormVehicleExpense) => api.post(endPoint.create, { json: payload }).json(),
+    mutationFn: (payload: IRequestFormVehicleExpense) =>
+      api.post<BaseResponse<null>>(endPoint.create, { json: payload }).json(),
   });

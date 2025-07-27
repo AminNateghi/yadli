@@ -1,6 +1,7 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@yadli/prisma';
 import {
+  BaseResponse,
   IRequestById,
   IRequestFormVehicleExpense,
   IRequestUpdateVehicleExpense,
@@ -45,7 +46,7 @@ export class ExpenseService {
     };
   }
 
-  async create(payload: IRequestFormVehicleExpense, userEmail: string): Promise<HttpStatus> {
+  async create(payload: IRequestFormVehicleExpense, userEmail: string): Promise<BaseResponse<null>> {
     const user = await this.checkUser(userEmail);
     const vehicleId = payload.vehicleId || user.defaultVehicle;
 
@@ -62,7 +63,7 @@ export class ExpenseService {
       },
     });
 
-    return HttpStatus.OK;
+    return { status: HttpStatus.OK };
   }
 
   async update(payload: IRequestUpdateVehicleExpense, userEmail: string): Promise<HttpStatus> {

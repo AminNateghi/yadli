@@ -1,5 +1,6 @@
 import api from '../../utils/httpClient';
 import {
+  BaseResponse,
   IRequestVehicle,
   IResponseUserVehicles,
   IResponseVehicle,
@@ -27,7 +28,7 @@ export const useVehicles = () =>
 
 export const useVehicleCreate = () =>
   useMutation({
-    mutationFn: (payload: IVehicle) => api.post(endPoint.create, { json: payload }).json(),
+    mutationFn: (payload: IVehicle) => api.post<BaseResponse<string>>(endPoint.create, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },

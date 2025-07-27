@@ -7,6 +7,6 @@ export interface ID {
 }
 
 export interface BaseResponse<T> {
-  data: T;
+  data?: T;
   status: number;
 }

@@ -54,40 +54,44 @@ const VehicleCreate: React.FC = () => {
     );
   }, [isPendingCreate, isPendingExpense]);
 
-  const handleSave = () => {
-    formCreate
-      .validateFields()
-      .then(values => {
-        // Create new vehicle
-        create(values, {
-          onSuccess(data, variables, context) {
-            console.log(data);
-            console.log(variables);
-            console.log(context);
-          },
-          onSettled(response, error, variables, context) {
-            // console.log(response);
-            console.log(error);
-            console.log(variables);
-            console.log(context);
+  const handleSave = async () => {
+    try{
 
-            if (response === 201) {
-              showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
-              // navigate(appRoute.page.vehicles);
-            } else {
-              showMessage({ content: t('vehicleCreate.toastError'), status: 'error' });
-            }
-          },
-        });
-      })
-      .catch(() => {
-        showMessage({ content: t('message.validationFailed'), status: 'warning' });
-      })
-      .finally(() => {
-        window.setTimeout(() => {
-          message.destroy();
-        }, 3000);
-      });
+      const [valuesCreate, valuesExpense] = await Promise.all([
+        formCreate.validateFields(),
+        formExpense.validateFields(),
+      ]);
+
+      // Create new vehicle
+
+      create(valuesCreate, {
+      onSuccess(res) {
+        if (res?.status === 200) {
+          const vehicleId = res.data;
+          const payload: IRequestFormVehicleExpense = {
+            ...valuesExpense,
+            vehicleId: vehicleId!,
+          };
+          createExpense(payload, {
+            onSuccess(resExpense) {
+              if (resExpense.status == 200) {
+                showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
+                // navigate(appRoute.page.vehicles);
+              }
+            },
+          });
+        } else {
+          showMessage({ content: t('vehicleCreate.toastError'), status: 'error' });
+        }
+      },
+    });
+
+    // window.setTimeout(() => {
+      //   message.destroy();
+      // }, 3000);
+    }catch (error: any){
+          showMessage({ content: t('message.validationFailed'), status: 'warning' });
+    }
   };
 
   const fuelTypeOptions = [
@@ -132,6 +136,7 @@ const VehicleCreate: React.FC = () => {
         <Form.Item
           name='tankCapacity'
           label={t('vehicleForm.tankCapacity')}
+          rules={[{ required: true, message: t('message.required') }]}
         >
           <InputNumber
             suffix={t('message.liter')}
@@ -178,6 +183,7 @@ const VehicleCreate: React.FC = () => {
         <Form.Item
           label={t('vehicleCreate.date')}
           name='date'
+          rules={[{ required: true, message: t('message.required') }]}
         >
           <DatePicker
             placeholder={t('vehicleCreate.datePlaceholder')}
@@ -187,6 +193,7 @@ const VehicleCreate: React.FC = () => {
         <Form.Item
           label={t('vehicleCreate.price')}
           name='price'
+          rules={[{ required: true, message: t('message.required') }]}
         >
           <InputNumber
             placeholder={t('vehicleCreate.pricePlaceholder')}
@@ -196,6 +203,7 @@ const VehicleCreate: React.FC = () => {
         <Form.Item
           label={t('vehicleCreate.odometer')}
           name='odometer'
+          rules={[{ required: true, message: t('message.required') }]}
         >
           <InputNumber
             placeholder={t('vehicleCreate.odometerPlaceholder')}
