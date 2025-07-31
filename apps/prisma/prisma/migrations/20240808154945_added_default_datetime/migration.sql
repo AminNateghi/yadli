@@ -1,8 +1,0 @@
--- AlterTable
-ALTER TABLE "history_expense" ALTER COLUMN "dateTime" SET DEFAULT CURRENT_TIMESTAMP;
-
--- AlterTable
-ALTER TABLE "history_fuel" ALTER COLUMN "dateTime" SET DEFAULT CURRENT_TIMESTAMP;
-
--- AlterTable
-ALTER TABLE "history_service" ALTER COLUMN "dateTime" SET DEFAULT CURRENT_TIMESTAMP;
