@@ -1,27 +1,28 @@
 import React from 'react';
-import { Modal, Button, Typography, Space } from 'antd';
+import { Modal, Button, Typography, Space, Flex } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useVehicleDelete } from '@services/vehicle/vehicleQuery';
+import { useVehicleDisabled } from '@services/vehicle/vehicleQuery';
 import { useNavigateFunction } from '@utils/navigation';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 
 interface Props {
   id: string;
+  status: boolean;
 }
 
-const VehicleDelete: React.FC<Props> = ({ id }) => {
+const VehicleDisabledModal: React.FC<Props> = ({ id, status }) => {
   const { t } = useTranslation();
   const [modal, contextHolder] = Modal.useModal();
-  const { mutateAsync: serviceDelete, isPending } = useVehicleDelete();
+  const { mutate: save, isPending } = useVehicleDisabled();
   const navigate = useNavigateFunction();
 
   const showConfirm = () => {
     modal.confirm({
       content: (
         <Space direction='vertical'>
-          <Typography.Text>{t('vehicleDelete.deleteMessage')}</Typography.Text>
-          <Typography.Text type='secondary'>{t('vehicleDelete.deleteSubMessage')}</Typography.Text>
+          <Typography.Text>{status ? t('vehicleEnable.message') : t('vehicleDisable.message')}</Typography.Text>
+          {!status && <Typography.Text type='secondary'>{t('vehicleDisable.subMessage')}</Typography.Text>}
         </Space>
       ),
 
@@ -30,12 +31,15 @@ const VehicleDelete: React.FC<Props> = ({ id }) => {
       okType: 'danger',
       okButtonProps: { disabled: isPending },
       onOk: () => {
-        return new Promise<void>((resolve, reject) => {
-          serviceDelete(
+        return new Promise<void>(async (resolve, reject) => {
+          save(
             { id },
             {
               onSuccess: () => {
-                showMessage({ content: t('vehicleDelete.deleteSuccess'), status: 'success' });
+                showMessage({
+                  content: status ? t('vehicleEnable.success') : t('vehicleDisable.success'),
+                  status: 'success',
+                });
                 resolve();
                 navigate(appRoute.page.vehicles);
               },
@@ -51,18 +55,22 @@ const VehicleDelete: React.FC<Props> = ({ id }) => {
   };
 
   return (
-    <>
+    <Flex
+      align='center'
+      justify='space-between'
+    >
+      <Typography.Text>{status ? t('vehicleEnable.label') : t('vehicleDisable.label')}</Typography.Text>
       <Button
         variant='outlined'
-        color='danger'
+        color={status ? 'cyan' : 'geekblue'}
         onClick={showConfirm}
       >
-        {t('vehicleDelete.delete')}
+        {status ? t('vehicleEnable.title') : t('vehicleDisable.title')}
       </Button>
 
       {contextHolder}
-    </>
+    </Flex>
   );
 };
 
-export default VehicleDelete;
+export default VehicleDisabledModal;

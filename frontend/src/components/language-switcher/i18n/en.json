@@ -70,7 +70,8 @@
     "title": "Vehicles",
     "edit": "Edit",
     "listTitle": "Your Vehicles",
-    "noVehicles": "You don't have a car. Add a car."
+    "noVehicles": "You don't have a car. Add a car.",
+    "disabled": "Disabled"
   },
   "withoutVehicle": {
     "title": "You don't have any cars. Add a car.",
@@ -114,9 +115,23 @@
     "actionSection": "Actions"
   },
   "vehicleDelete": {
-    "delete": "Delete vehicle",
-    "deleteSuccess": "The vehicle was completely deleted along with its information.",
-    "deleteMessage": "Are you sure you want to delete this vehicle?",
-    "deleteSubMessage": "Note: After deleting a vehicle, all information you have entered for it will be completely deleted and cannot be recovered."
+    "title": "Delete vehicle",
+    "label": "If you want to delete vehicle",
+    "success": "The vehicle was completely deleted along with its information.",
+    "message": "Are you sure you want to delete this vehicle?",
+    "subMessage": "Note: After deleting a vehicle, all information you have entered for it will be completely deleted and cannot be recovered."
+  },
+  "vehicleDisable": {
+    "title": "Disable vehicle",
+    "label": "If you want to disable vehicle",
+    "success": "The vehicle was completely disabled.",
+    "message": "Are you sure you want to disable this vehicle?",
+    "subMessage": "Note: After deactivating a vehicle, it will be removed from the vehicle list but will remain visible in the parking list."
+  },
+  "vehicleEnable": {
+    "title": "Enable vehicle",
+    "label": "If you want to enable vehicle",
+    "success": "The vehicle was completely enabled.",
+    "message": "Are you sure you want to enable this vehicle?"
   }
 }

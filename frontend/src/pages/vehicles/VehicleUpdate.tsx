@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, Divider, Flex, Form, Input, InputNumber, message, Select, Space, Typography } from 'antd';
+import { Button, Divider, Form, Input, InputNumber, message, Select, Space } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -9,8 +9,8 @@ import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
-import VehicleDelete from './VehicleDelete';
-import VehicleDisabled from './VehicleDisabled';
+import VehicleDeleteModal from './VehicleDeleteModal';
+import VehicleDisabledModal from './VehicleDisabledModal';
 
 const { TextArea } = Input;
 
@@ -186,26 +186,11 @@ const VehicleUpdate: React.FC = () => {
         direction='vertical'
         style={{ width: '100%' }}
       >
-        <Flex
-          align='center'
-          justify='space-between'
-        >
-          <Typography.Text>اگر میخواید خودرو را حذف کنید</Typography.Text>
-          {<VehicleDelete id={id!} />}
-        </Flex>
-
-        <Flex
-          align='center'
-          justify='space-between'
-        >
-          <Typography.Text>اگر میخواید خودرو را غیرفعال کنید</Typography.Text>
-          {
-            <VehicleDisabled
-              id={id!}
-              disabled={data?.disabled!}
-            />
-          }
-        </Flex>
+        <VehicleDeleteModal id={id!} />
+        <VehicleDisabledModal
+          id={id!}
+          status={Boolean(data?.disabled)}
+        />
       </Space>
     </>
   );

@@ -1,28 +1,27 @@
 import React from 'react';
-import { Modal, Button, Typography, Space, message } from 'antd';
+import { Modal, Button, Typography, Space, Flex } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useVehicleDisabled } from '@services/vehicle/vehicleQuery';
+import { useVehicleDelete } from '@services/vehicle/vehicleQuery';
 import { useNavigateFunction } from '@utils/navigation';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 
 interface Props {
   id: string;
-  disabled: boolean;
 }
 
-const VehicleDisabled: React.FC<Props> = ({ id, disabled }) => {
+const VehicleDeleteModal: React.FC<Props> = ({ id }) => {
   const { t } = useTranslation();
   const [modal, contextHolder] = Modal.useModal();
-  const { mutate: serviceDelete, isPending } = useVehicleDisabled();
+  const { mutateAsync: serviceDelete, isPending } = useVehicleDelete();
   const navigate = useNavigateFunction();
 
   const showConfirm = () => {
     modal.confirm({
       content: (
         <Space direction='vertical'>
-          <Typography.Text>{t('vehicleDelete.deleteMessage')}</Typography.Text>
-          <Typography.Text type='secondary'>{t('vehicleDelete.deleteSubMessage')}</Typography.Text>
+          <Typography.Text>{t('vehicleDelete.message')}</Typography.Text>
+          <Typography.Text type='secondary'>{t('vehicleDelete.subMessage')}</Typography.Text>
         </Space>
       ),
 
@@ -31,15 +30,14 @@ const VehicleDisabled: React.FC<Props> = ({ id, disabled }) => {
       okType: 'danger',
       okButtonProps: { disabled: isPending },
       onOk: () => {
-        return new Promise<void>(async (resolve, reject) => {
-          const b = await serviceDelete(
+        return new Promise<void>((resolve, reject) => {
+          serviceDelete(
             { id },
             {
               onSuccess: () => {
-                message.success(t('vehicleDelete.deleteSuccess'))
+                showMessage({ content: t('vehicleDelete.success'), status: 'success' });
                 resolve();
                 navigate(appRoute.page.vehicles);
-                // showMessage({ content: t('vehicleDelete.deleteSuccess'), status: 'success' });
               },
               onError: () => {
                 reject();
@@ -47,28 +45,28 @@ const VehicleDisabled: React.FC<Props> = ({ id, disabled }) => {
               },
             }
           );
-          
-          console.log(b);
-          message.success(t('vehicleDelete.deleteSuccess'))
-          
         });
       },
     });
   };
 
   return (
-    <>
+    <Flex
+      align='center'
+      justify='space-between'
+    >
+      <Typography.Text>{t('vehicleDelete.label')}</Typography.Text>
       <Button
         variant='outlined'
         color='danger'
         onClick={showConfirm}
       >
-        {t('vehicleDelete.delete')}
+        {t('vehicleDelete.title')}
       </Button>
 
       {contextHolder}
-    </>
+    </Flex>
   );
 };
 
-export default VehicleDisabled;
+export default VehicleDeleteModal;

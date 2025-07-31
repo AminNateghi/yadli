@@ -60,7 +60,7 @@ const Vehicles: React.FC = () => {
             <List.Item.Meta
               avatar={<Avatar shape='square'>{vehicle.name.substring(0, 1)}</Avatar>}
               title={vehicle.name}
-              description={vehicle.disabled ? 'DISABLED' : vehicle.brandName}
+              description={vehicle.disabled ? t('vehicles.disabled') : vehicle.brandName}
             />
           </List.Item>
         )}

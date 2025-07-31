@@ -19,6 +19,8 @@ export interface TranslationKeys {
   vehicleCreate: VehicleCreate;
   vehicleUpdate: VehicleUpdate;
   vehicleDelete: VehicleDelete;
+  vehicleDisable: VehicleDisable;
+  vehicleEnable: VehicleEnable;
   fuelType: FuelType;
 }
 
@@ -57,13 +59,6 @@ interface VehicleUpdate {
   actionSection: string;
 }
 
-interface VehicleDelete {
-  delete: string;
-  deleteSuccess: string;
-  deleteMessage: string;
-  deleteSubMessage: string;
-}
-
 interface VehicleForm {
   info: string;
   name: string;
@@ -86,6 +81,7 @@ interface Vehicles {
   title: string;
   edit: string;
   listTitle: string;
+  disabled: string;
 }
 
 interface WithoutVehicle {
@@ -154,4 +150,27 @@ interface FuelType {
   diesel: string;
   gaseous: string;
   hybrid: string;
+}
+
+interface VehicleDelete {
+  title: string;
+  label: string;
+  success: string;
+  message: string;
+  subMessage: string;
+}
+
+interface VehicleDisable {
+  title: string;
+  label: string;
+  success: string;
+  message: string;
+  subMessage: string;
+}
+
+interface VehicleEnable {
+  title: string;
+  label: string;
+  success: string;
+  message: string;
 }
