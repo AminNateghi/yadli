@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "یادلی"
+  },
+  "message": {
+    "lang": "زبان (Language)",
+    "required": "اجباریه!",
+    "emailMessage": "یه ایمیل درست بنویس!",
+    "liter": "لیتر",
+    "kw": "kW",
+    "welcome": "خوش اومدی!",
+    "validationFailed": "یسری فیلدها رو ننوشتی!",
+    "yearInvalid": "سال اشتباهه!",
+    "confirm": "باشه",
+    "ok": "اوکی",
+    "close": "ببند",
+    "cancel": "بیخیال",
+    "yes": "آره",
+    "no": "نه",
+    "save": "ذخیره",
+    "add": "جدید",
+    "edit": "ویرایش",
+    "delete": "حذف"
+  },
+  "fuelType": {
+    "other": "سایر",
+    "petrol": "بنزین",
+    "electric": "برقی",
+    "diesel": "گازوئیل",
+    "gaseous": "گازسوز",
+    "hybrid": "هیبریدی"
+  },
+  "language": {
+    "title": "تغییر زبان (Language)",
+    "enFormal": "انگلیسی (English)",
+    "faFormal": "فارسی (رسمی)",
+    "faInformal": "فارسی (خودمونی)"
+  },
+  "theme": {
+    "title": "انتخاب قالب",
+    "dark": "تاریک",
+    "light": "روشن",
+    "auto": "اتومات"
+  },
+  "navigation": {
+    "timeline": "تاریخچه",
+    "dashboard": "داشبورد",
+    "operation": "عملیات"
+  },
+  "login": {
+    "title": "خوش اومدی!",
+    "subTitle": "ایمیلت رو بزن، کد ورود برات ایمیل میشه.",
+    "email": "ایمیلت",
+    "submit": "ورود"
+  },
+  "code": {
+    "title": "کد ورود",
+    "subTitle": "کد ورود برات ایمیل شده، کد رو بزن تا وارد بشی.",
+    "timerMessage": "کد ورود می‌تونی دوباه بعد از {0} ثانیه بگیری",
+    "submit": "ورود",
+    "sendAgain": "کد نگرفتم",
+    "codeIncorrect": "کدی که زدی اشتباهه!"
+  },
+  "vehicleSwitcher": {
+    "selected": "ماشین انتخابی:",
+    "empty": "هیچ ماشینی انتخاب نکردی",
+    "chooseOne": "انتخاب ماشین"
+  },
+  "vehicles": {
+    "title": "پارکینگ",
+    "edit": "ویرایش",
+    "listTitle": "ماشین‌های تو پارکینگت",
+    "noVehicles": "هیچی ماشین تو پارکینگ نداری! یدونه اضافه کن."
+  },
+  "withoutVehicle": {
+    "title": "هیچی ماشین تو پارکینگ نداری! یه ماشین اضافه کن.",
+    "add": "اضافه کردن ماشین"
+  },
+  "vehicleForm": {
+    "info": "مشخصات ماشین",
+    "optional": "سایر مشخصات (اختیاری)",
+    "name": "اسم",
+    "namePlaceholder": "مثلا: ماشین دخترم",
+    "brandName": "اسم برند",
+    "modelName": "اسم مدل",
+    "modelNamePlaceholder": "مثلا: پرادو دو در",
+    "year": "سال ساخت",
+    "yearPlaceholder": "مثلا: ۱۳۹۶",
+    "fuelType": "نوع سوخت",
+    "fuelTypePlaceholder": "انتخاب کن",
+    "tankCapacity": "ظرفیت باک",
+    "licenseNo": "شماره پلاک",
+    "vin": "شماره VIN",
+    "note": "یادداشت"
+  },
+  "vehicleCreate": {
+    "title": "ماشین جدید",
+    "toastSuccess": "ماشینت اضافه شد",
+    "toastError": "به خطا خوردیم!",
+    "titleBuy": "اطلاعات خرید ماشین",
+    "odometer": "کیلومتر",
+    "odometerPlaceholder": "کیلومتر موفع خرید",
+    "price": "مبلغ",
+    "pricePlaceholder": "چند خریدی؟",
+    "date": "تاریخ خرید",
+    "datePlaceholder": "کی خریدی؟",
+    "place": "مکان",
+    "placePlaceholder": "کجا خریدی؟"
+  },
+  "vehicleUpdate": {
+    "title": "ویرایش ماشین",
+    "toastSuccess": "ماشین ویرایش شد",
+    "toastError": "به خطا خوردیم!",
+    "actionSection": "وضعیت‌ها"
+
+  },
+  "vehicleDelete": {
+    "delete": "حذف ماشین",
+    "deleteSuccess": "ماشین با تمام چیزمیزاش پاک شد.",
+    "deleteMessage": "این ماشینو حذف میکنی؟",
+    "deleteSubMessage": "یادت باشه با حذف ماشین تمام چیزای که براش ثبت کردی، کامل پاک میشه و بعدش نمیشه چیزی برگردوند."
+  }
+}

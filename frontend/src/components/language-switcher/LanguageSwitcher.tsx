@@ -1,0 +1,49 @@
+import React, { useState } from 'react';
+import { useTranslation } from './useTranslation';
+import { useLanguageContext } from './LanguageProvider';
+import { Button, Modal, Radio, Space } from 'antd';
+import { LANGUAGE } from '@shared/dist';
+import { EarthIcon } from '@assets/icons/EarthIcon';
+
+interface Props {
+  type: 'text' | 'icon';
+}
+
+export const LanguageSwitcher: React.FC<Props> = ({ type }) => {
+  const { t } = useTranslation();
+  const { language, setLanguage } = useLanguageContext();
+  const [visible, setVisible] = useState(false);
+
+  const handleClose = () => {
+    setVisible(false);
+  };
+
+  return (
+    <>
+      <Button
+        type='text'
+        onClick={() => setVisible(true)}
+      >
+        {type == 'icon' ? <EarthIcon /> : t('language.title')}
+      </Button>
+
+      <Modal
+        open={visible}
+        destroyOnHidden
+        onCancel={handleClose}
+        footer={<Button onClick={handleClose}>{t('message.close')}</Button>}
+      >
+        <Radio.Group
+          defaultValue={language}
+          onChange={ev => setLanguage(ev.target.value as LANGUAGE)}
+        >
+          <Space direction='vertical'>
+            <Radio value='fa-formal'>{t('language.faFormal')}</Radio>
+            <Radio value='fa-informal'>{t('language.faInformal')}</Radio>
+            <Radio value='en'>{t('language.enFormal')}</Radio>
+          </Space>
+        </Radio.Group>
+      </Modal>
+    </>
+  );
+};

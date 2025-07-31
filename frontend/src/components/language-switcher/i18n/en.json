@@ -1,0 +1,122 @@
+{
+  "app": {
+    "name": "Yadli"
+  },
+  "message": {
+    "lang": "Language (زبان)",
+    "required": "Required!",
+    "emailMessage": "Please enter a valid email!",
+    "liter": "Liter",
+    "kw": "kW",
+    "welcome": "Welcome back!",
+    "validationFailed": "Form validation failed!",
+    "yearInvalid": "Year invalid!",
+    "confirm": "Confirm",
+    "ok": "Ok",
+    "close": "Close",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "fuelType": {
+    "other": "Other",
+    "petrol": "Petrol",
+    "electric": "Electric",
+    "diesel": "Diesel",
+    "gaseous": "Gaseous",
+    "hybrid": "Hybrid"
+  },
+  "language": {
+    "title": "Change language (زبان)",
+    "enFormal": "English",
+    "faFormal": "فارسی (رسمی)",
+    "faInformal": "فارسی (خودمونی)"
+  },
+  "theme": {
+    "title": "Change Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "auto": "Auto"
+  },
+  "navigation": {
+    "timeline": "Timeline",
+    "dashboard": "Dashboard",
+    "operation": "Operation"
+  },
+  "login": {
+    "title": "Welcome!",
+    "subTitle": "Enter your email address, we send otp code to your email.",
+    "email": "Email",
+    "submit": "Submit"
+  },
+  "code": {
+    "title": "Token",
+    "subTitle": "Enter Token code",
+    "timerMessage": "Resend available in {0} seconds",
+    "submit": "Log in",
+    "sendAgain": "Send Again",
+    "codeIncorrect": "The code entered is incorrect."
+  },
+  "vehicleSwitcher": {
+    "selected": "Vehicle Selected:",
+    "empty": "No Vehicle Selected!",
+    "chooseOne": "Select a vehicle"
+  },
+  "vehicles": {
+    "title": "Vehicles",
+    "edit": "Edit",
+    "listTitle": "Your Vehicles",
+    "noVehicles": "You don't have a car. Add a car."
+  },
+  "withoutVehicle": {
+    "title": "You don't have any cars. Add a car.",
+    "add": "Add a car"
+  },
+  "vehicleForm": {
+    "info": "Vehicle info",
+    "optional": "Other Info (Optional)",
+    "name": "Name",
+    "namePlaceholder": "Exp. My Car",
+    "brandName": "Brand name",
+    "modelName": "Model name",
+    "modelNamePlaceholder": "Exp. Prado 2 Door",
+    "year": "Year",
+    "yearPlaceholder": "Exp. 2012",
+    "fuelType": "Fuel type",
+    "fuelTypePlaceholder": "Exp. Petrol",
+    "tankCapacity": "Tank Capacity",
+    "licenseNo": "License No.",
+    "vin": "VIN No.",
+    "note": "Note"
+  },
+  "vehicleCreate": {
+    "title": "Register Vehicle",
+    "toastSuccess": "Vehicle added",
+    "toastError": "Error on add!",
+    "titleBuy": "Buying Information",
+    "odometer": "Odometer",
+    "odometerPlaceholder": "Purchased Odometer",
+    "price": "Price",
+    "pricePlaceholder": "The Purchase Price",
+    "date": "Date",
+    "datePlaceholder": "Purchase Date",
+    "place": "Place",
+    "placePlaceholder": "Shopping Place"
+  },
+  "vehicleUpdate": {
+    "title": "Edit Vehicle",
+    "toastSuccess": "Vehicle edited",
+    "toastError": "Error on update!",
+    "actionSection": "Actions"
+  },
+  "vehicleDelete": {
+    "delete": "Delete vehicle",
+    "deleteSuccess": "The vehicle was completely deleted along with its information.",
+    "deleteMessage": "Are you sure you want to delete this vehicle?",
+    "deleteSubMessage": "Note: After deleting a vehicle, all information you have entered for it will be completely deleted and cannot be recovered."
+  }
+}

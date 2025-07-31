@@ -1,0 +1,157 @@
+export type NestedKeyOf<T> = T extends object
+  ? {
+      [K in keyof T]: `${Exclude<K, symbol>}` | `${Exclude<K, symbol>}.${NestedKeyOf<T[K]>}`;
+    }[keyof T]
+  : '';
+
+export interface TranslationKeys {
+  app: App;
+  message: Message;
+  theme: Theme;
+  language: Language;
+  navigation: Navigation;
+  login: Login;
+  code: Code;
+  vehicleSwitcher: VehicleSwitcher;
+  vehicles: Vehicles;
+  withoutVehicle: WithoutVehicle;
+  vehicleForm: VehicleForm;
+  vehicleCreate: VehicleCreate;
+  vehicleUpdate: VehicleUpdate;
+  vehicleDelete: VehicleDelete;
+  fuelType: FuelType;
+}
+
+interface Language {
+  title: string;
+  enFormal: string;
+  faFormal: string;
+  faInformal: string;
+}
+
+interface VehicleSwitcher {
+  selected: string;
+  empty: string;
+  chooseOne: string;
+}
+
+interface VehicleCreate {
+  title: string;
+  toastSuccess: string;
+  toastError: string;
+  titleBuy: string;
+  odometer: string;
+  odometerPlaceholder: string;
+  price: string;
+  pricePlaceholder: string;
+  date: string;
+  datePlaceholder: string;
+  place: string;
+  placePlaceholder: string;
+}
+
+interface VehicleUpdate {
+  title: string;
+  toastSuccess: string;
+  toastError: string;
+  actionSection: string;
+}
+
+interface VehicleDelete {
+  delete: string;
+  deleteSuccess: string;
+  deleteMessage: string;
+  deleteSubMessage: string;
+}
+
+interface VehicleForm {
+  info: string;
+  name: string;
+  namePlaceholder: string;
+  brandName: string;
+  modelName: string;
+  modelNamePlaceholder: string;
+  year: string;
+  yearPlaceholder: string;
+  fuelType: string;
+  fuelTypePlaceholder: string;
+  tankCapacity: string;
+  licenseNo: string;
+  vin: string;
+  note: string;
+  optional: string;
+}
+
+interface Vehicles {
+  title: string;
+  edit: string;
+  listTitle: string;
+}
+
+interface WithoutVehicle {
+  title: string;
+  add: string;
+}
+
+interface Code {
+  title: string;
+  subTitle: string;
+  timerMessage: string;
+  submit: string;
+  sendAgain: string;
+  codeIncorrect: string;
+}
+
+interface Login {
+  title: string;
+  subTitle: string;
+  email: string;
+  submit: string;
+}
+
+interface Navigation {
+  timeline: string;
+  dashboard: string;
+  operation: string;
+}
+
+interface Theme {
+  title: string;
+  dark: string;
+  light: string;
+  auto: string;
+}
+
+interface Message {
+  lang: string;
+  required: string;
+  emailMessage: string;
+  liter: string;
+  kw: string;
+  welcome: string;
+  validationFailed: string;
+  yearInvalid: string;
+  confirm: string;
+  ok: string;
+  close: string;
+  cancel: string;
+  yes: string;
+  no: string;
+  save: string;
+  add: string;
+  edit: string;
+  delete: string;
+}
+
+interface App {
+  name: string;
+}
+
+interface FuelType {
+  other: string;
+  petrol: string;
+  electric: string;
+  diesel: string;
+  gaseous: string;
+  hybrid: string;
+}

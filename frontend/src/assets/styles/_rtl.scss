@@ -1,0 +1,12 @@
+html[dir='rtl'] {
+  body,
+  button,
+  input,
+  textarea {
+    font-family: var(--font-fa);
+  }
+
+  .ant-message-notice-content {
+    font-family: var(--font-fa);
+  }
+}

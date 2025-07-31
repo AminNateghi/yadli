@@ -1,0 +1,122 @@
+{
+  "app": {
+    "name": "یادلی"
+  },
+  "message": {
+    "lang": "زبان (Language)",
+    "required": "اجباری!",
+    "emailMessage": "ایمیل معتبر وارد کنید!",
+    "liter": "لیتر",
+    "kw": "kW",
+    "welcome": "خوش آمدید",
+    "validationFailed": "موارد خواسته شده را وارد کنید!",
+    "yearInvalid": "سال اشتباه است!",
+    "confirm": "قبول",
+    "ok": "تایید",
+    "close": "بستن",
+    "cancel": "انصراف",
+    "yes": "بله",
+    "no": "خیر",
+    "save": "ذخیره",
+    "add": "جدید",
+    "edit": "ویرایش",
+    "delete": "حذف"
+  },
+  "fuelType": {
+    "other": "سایر",
+    "petrol": "بنزین",
+    "electric": "برقی",
+    "diesel": "گازوئیل",
+    "gaseous": "گازسوز",
+    "hybrid": "هیبریدی"
+  },
+  "language": {
+    "title": "تغییر زبان (Language)",
+    "enFormal": "انگلیسی (English)",
+    "faFormal": "فارسی (رسمی)",
+    "faInformal": "فارسی (خودمانی)"
+  },
+  "theme": {
+    "title": "تغییر قالب",
+    "dark": "تیره",
+    "light": "روشن",
+    "auto": "خودکار"
+  },
+  "navigation": {
+    "timeline": "فعالیت‌ها",
+    "dashboard": "پیشخان",
+    "operation": "عملیات"
+  },
+  "login": {
+    "title": "خوش آمدید!",
+    "subTitle": "ایمیل خود را وارد کنید، کد ورود برای شما ایمیل خواهد شد.",
+    "email": "ایمیل",
+    "submit": "ارسال"
+  },
+  "code": {
+    "title": "کد ورود",
+    "subTitle": "کد ورود برای شما ایمیل شد، آن را وارد کنید.",
+    "timerMessage": "امکان ارسال مجدد کد ورود بعد از {0} ثانیه",
+    "submit": "ورود",
+    "sendAgain": "ارسال مجدد کد",
+    "codeIncorrect": "کد وارد شده اشتباه است!"
+  },
+  "vehicleSwitcher": {
+    "selected": "خودرو انتخاب شده:",
+    "empty": "هیچ خودرویی انتخاب نشده است!",
+    "chooseOne": "انتخاب خودرو"
+  },
+  "withoutVehicle": {
+    "title": "شما هیچ خودرو ثبت شده‌ای ندارید. یک خودرو ثبت کنید",
+    "add": "ثبت خودرو جدید"
+  },
+  "vehicles": {
+    "title": "پارکینگ",
+    "edit": "ویرایش",
+    "listTitle": "خودروهای ثبت شده",
+    "noVehicles": "هیچ خودروی ثبت نکرده‌اید! یک خودرو جدید ثبت کنید."
+  },
+  "vehicleForm": {
+    "info": "مشخصات خودرو",
+    "optional": "سایر مشخصات (اختیاری)",
+    "name": "نام",
+    "namePlaceholder": "مثال: خودرو شرکت",
+    "brandName": "نام برند",
+    "modelName": "نام مدل",
+    "modelNamePlaceholder": "مثال: پرادو دو در",
+    "year": "سال ساخت",
+    "yearPlaceholder": "مثال: ۱۳۹۶",
+    "fuelType": "نوع سوخت",
+    "fuelTypePlaceholder": "انتخاب کنید",
+    "tankCapacity": "ظرفیت باک",
+    "licenseNo": "شماره پلاک",
+    "vin": "شماره VIN",
+    "note": "یادداشت"
+  },
+  "vehicleCreate": {
+    "title": "ثبت خودرو",
+    "toastSuccess": "خودرو ثبت شد",
+    "toastError": "خطا در ثبت!",
+    "titleBuy": "اطلاعات خرید",
+    "odometer": "کیلومتر",
+    "odometerPlaceholder": "کیلومتر در زمان خرید",
+    "price": "به مبلغ",
+    "pricePlaceholder": "مبلغ خرید خودرو",
+    "date": "در تاریخ",
+    "datePlaceholder": "تاریخ خرید خودرو",
+    "place": "مکان",
+    "placePlaceholder": "محل خرید خودرو"
+  },
+  "vehicleUpdate": {
+    "title": "ویرایش خودرو",
+    "toastSuccess": "خودرو ویرایش شد",
+    "toastError": "خطا در ویرایش!",
+    "actionSection": "عمیات‌ها"
+  },
+  "vehicleDelete": {
+    "delete": "حذف خودرو",
+    "deleteSuccess": "خودرو همراه با اطلاعات آن کامل حذف شد.",
+    "deleteMessage": "آیا این خودرو را حذف می‌کنید؟",
+    "deleteSubMessage": "یادآوری: بعد از حذف خودرو، تمام اطلاعاتی که برای آن وارد کرده‌اید، به صورت کامل حذف خواهد شد و امکان بازیابی آن وجود ندارد."
+  }
+}
