@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Avatar, Button, Card, List } from 'antd';
+import { Avatar, Button, Card, List, Space } from 'antd';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -7,6 +7,7 @@ import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import WithoutVehicle from './WithoutCar';
+import { ArrowIcon } from '@assets/icons/ArrowIcon';
 
 const Vehicles: React.FC = () => {
   const navigate = useNavigate();
@@ -54,7 +55,12 @@ const Vehicles: React.FC = () => {
         renderItem={vehicle => (
           <List.Item
             key={vehicle.id}
-            extra={<small>{t('vehicles.edit')}</small>}
+            extra={
+              <Space size={2}>
+                <small>{t('vehicles.edit')}</small>
+                <ArrowIcon rotate={-90} />
+              </Space>
+            }
             onClick={() => handleClick(vehicle.id)}
           >
             <List.Item.Meta
