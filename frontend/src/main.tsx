@@ -6,6 +6,7 @@ import { ThemeProvider } from '@components/theme-switcher/ThemeProvider';
 import { HeaderBarProvider } from '@components/header-bar/HeaderBarContext';
 import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
 import AppRoutes from './utils/Routes';
+import '@ant-design/v5-patch-for-react-19';
 import '@assets/styles/styles.scss';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
