@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Button, Drawer, Space } from 'antd';
+import { Button, Divider, Drawer, Space } from 'antd';
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme-switcher/ThemeSwitcher';
 import { useNavigate } from 'react-router';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 import { appRoute } from '@utils/appRouter';
+import { useTranslation } from '@components/language-switcher/useTranslation';
 
 export const Menu: React.FC = () => {
+  const { language } = useTranslation();
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
 
@@ -26,16 +28,22 @@ export const Menu: React.FC = () => {
 
       <Drawer
         open={visible}
+        placement={language == 'en' ? 'left' : 'right'}
         closable
         onClose={() => setVisible(false)}
       >
         <Space direction='vertical'>
+          <Button
+            type='text'
+            onClick={() => handleNavigate(appRoute.page.vehicles)}
+          >
+            مدیریت ماشین ها
+          </Button>
+          <Divider style={{ margin: 0 }} />
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />
-          <Button onClick={() => handleNavigate(appRoute.page.vehicles)}>مدیریت ماشین ها</Button>
-          <Button>Menu 2</Button>
-          <Button>Menu 3</Button>
-          <Button>Menu 4</Button>
+          <Divider style={{ margin: 0 }} />
+          <Button>Exit</Button>
         </Space>
       </Drawer>
     </>
