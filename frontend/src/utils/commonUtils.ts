@@ -7,16 +7,16 @@ interface MessageResponse {
 export const showMessage = (dataSource: MessageResponse) => {
   let duration = 3;
   if (dataSource.status === 'success') {
-    duration = 2;
-  } else if (dataSource.status === 'error') {
-    duration = 8;
-  } else if (dataSource.status === 'info') {
     duration = 3;
+  } else if (dataSource.status === 'error') {
+    duration = 10;
+  } else if (dataSource.status === 'info') {
+    duration = 4;
   } else if (dataSource.status === 'warning') {
-    duration = 5;
+    duration = 6;
   }
 
-  const key = 'messageKey'
+  const key = 'messageKey';
   message.open({
     key: key,
     type: dataSource.status,
