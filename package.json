@@ -27,6 +27,7 @@
     "rxjs": "^7.8.0"
   },
   "devDependencies": {
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
     "@nestjs-modules/mailer": "^2.0.2",
     "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.0.0",
