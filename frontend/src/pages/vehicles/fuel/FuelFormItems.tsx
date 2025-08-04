@@ -1,19 +1,47 @@
-import React, { Dispatch, SetStateAction } from 'react';
-import { Checkbox, Form, Input, InputNumber } from 'antd';
+import React from 'react';
+import { Checkbox, Form, FormInstance, Input, InputNumber } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
-import { inputFuelType } from './FuelCreate';
+import { VehicleFuelCreate } from '@shared/dist';
+import { safeDivision } from '@utils/commonUtils';
 
 interface Props {
-  setLastEditedField: Dispatch<SetStateAction<inputFuelType>>;
+  form: FormInstance<VehicleFuelCreate>;
 }
 
-export const FuelFormItems: React.FC<Props> = ({ setLastEditedField }) => {
+export const FuelFormItems: React.FC<Props> = ({ form }) => {
   const { t } = useTranslation();
 
   // query
   const { data: dataLastOdometer } = useVehicleLastOdometer(true);
+
+  const handleLitersChange = (liters: number | null) => {
+    const pricePerLiter = form.getFieldValue(['fuel', 'price']);
+    if (liters !== null && pricePerLiter !== undefined) {
+      form.setFieldsValue({ price: liters * pricePerLiter });
+    }
+  };
+
+  const handlePricePerLiterChange = (pricePerLiter: number | null) => {
+    const liters = form.getFieldValue(['fuel', 'liters']);
+    if (pricePerLiter !== null && liters !== undefined) {
+      form.setFieldsValue({ price: pricePerLiter * liters });
+    }
+  };
+
+  const handleTotalPriceChange = (priceTotal: number | null) => {
+    const liters = form.getFieldValue(['fuel', 'liters']);
+    const pricePerLiter = form.getFieldValue(['fuel', 'price']);
+
+    if (priceTotal !== null) {
+      if (liters !== undefined && liters !== 0) {
+        form.setFieldsValue({ fuel: { price: Number(safeDivision(priceTotal, liters)) } });
+      } else if (pricePerLiter !== undefined && pricePerLiter !== 0) {
+        form.setFieldsValue({ fuel: { liters: Number(safeDivision(priceTotal, pricePerLiter)) } });
+      }
+    }
+  };
 
   return (
     <>
@@ -45,7 +73,7 @@ export const FuelFormItems: React.FC<Props> = ({ setLastEditedField }) => {
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           style={{ width: '100%' }}
-          onChange={() => setLastEditedField('liters')}
+          onChange={handleLitersChange}
         />
       </Form.Item>
       <Form.Item
@@ -60,7 +88,7 @@ export const FuelFormItems: React.FC<Props> = ({ setLastEditedField }) => {
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           style={{ width: '100%' }}
-          onChange={() => setLastEditedField('pricePerLiters')}
+          onChange={handlePricePerLiterChange}
         />
       </Form.Item>
       <Form.Item
@@ -75,7 +103,7 @@ export const FuelFormItems: React.FC<Props> = ({ setLastEditedField }) => {
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           style={{ width: '100%' }}
-          onChange={() => setLastEditedField('priceTotal')}
+          onChange={handleTotalPriceChange}
         />
       </Form.Item>
       <Form.Item
