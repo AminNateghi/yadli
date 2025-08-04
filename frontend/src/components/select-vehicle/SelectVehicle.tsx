@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Button, Space, Modal, Radio } from 'antd';
-import { useVehicles } from '@services/vehicle/vehicleQuery';
+import { Button, Modal, Radio, Flex } from 'antd';
 import type { IResponseUserVehicles } from '@shared/dist';
+import { useVehicleDefault, useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
 const DEFAULT_VEHICLE_KEY = 'default-vehicle';
@@ -11,7 +11,9 @@ export const SelectVehicle: React.FC = () => {
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState<IResponseUserVehicles | undefined>(undefined);
 
+  // queries
   const { data, isFetching } = useVehicles();
+  const { mutate: save, isPending } = useVehicleDefault();
 
   useEffect(() => {
     const storedVehicle = localStorage.getItem(DEFAULT_VEHICLE_KEY);
@@ -25,12 +27,13 @@ export const SelectVehicle: React.FC = () => {
     }
   }, []);
 
-  const handleChange = (e: any) => {
-    const value = e.target.value;
+  const handleChange = (ev: any) => {
+    const value = ev.target.value;
     const item = data?.find(m => m.id === value);
     if (item) {
       setSelected(item);
       localStorage.setItem(DEFAULT_VEHICLE_KEY, JSON.stringify(item));
+      save({ id: item.id });
       setVisible(false);
     }
   };
@@ -38,13 +41,19 @@ export const SelectVehicle: React.FC = () => {
   return (
     <>
       <Button
-        loading={isFetching}
+        loading={isFetching || isPending}
         block
-        onClick={() => {
-          setVisible(true);
-        }}
+        type='dashed'
+        onClick={() => setVisible(true)}
+        style={{ marginBottom: '1rem' }}
       >
-        {t('vehicleSwitcher.selected')} {selected?.name || t('vehicleSwitcher.empty')}
+        <Flex
+          justify='space-between'
+          style={{ width: '100%' }}
+        >
+          <span>{t('vehicleSwitcher.selected')}</span>
+          <span>{selected?.name || t('vehicleSwitcher.empty')}</span>
+        </Flex>
       </Button>
 
       <Modal
@@ -57,24 +66,11 @@ export const SelectVehicle: React.FC = () => {
         destroyOnHidden
       >
         <Radio.Group
-          onChange={handleChange}
+          onChange={ev => handleChange(ev)}
           value={selected?.id}
-          style={{ width: '100%' }}
-        >
-          <Space
-            direction='vertical'
-            style={{ width: '100%' }}
-          >
-            {data?.map(item => (
-              <Radio
-                key={item.id}
-                value={item.id}
-              >
-                {item.name}
-              </Radio>
-            ))}
-          </Space>
-        </Radio.Group>
+          style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}
+          options={data?.filter(m => m.disabled == false).map(m => ({ value: m.id, label: m.name }))}
+        />
       </Modal>
     </>
   );

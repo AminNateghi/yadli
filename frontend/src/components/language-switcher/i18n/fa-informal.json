@@ -7,7 +7,9 @@
     "required": "اجباریه!",
     "emailMessage": "یه ایمیل درست بنویس!",
     "liter": "لیتر",
-    "kw": "kW",
+    "km": "کیلومتر",
+    "kw": "کیلووات",
+    "price": "تومن",
     "welcome": "خوش اومدی!",
     "validationFailed": "یسری فیلدها رو ننوشتی!",
     "yearInvalid": "سال اشتباهه!",
@@ -20,7 +22,9 @@
     "save": "ذخیره",
     "add": "جدید",
     "edit": "ویرایش",
-    "delete": "حذف"
+    "delete": "حذف",
+    "toastSuccess": "انجام شد.",
+    "toastError": "به خطا خوردیم!"
   },
   "fuelType": {
     "other": "سایر",
@@ -77,6 +81,42 @@
     "noVehicles": "هیچی ماشین تو پارکینگ نداری! یدونه اضافه کن.",
     "disabled": "غیرفعال"
   },
+  "vehicle": {
+    "name": "اسم ماشین",
+    "namePlaceholder": "مثال: ماشین بابا",
+    "brandName": "اسم برند",
+    "brandNamePlaceholder": "اسم برند",
+    "modelName": "اسم مدل",
+    "modelNamePlaceholder": "مثال: پرادو دو در",
+    "year": "سال ساخت",
+    "yearPlaceholder": "مثال: ۱۳۹۶",
+    "fuelType": "نوع سوخت",
+    "fuelTypePlaceholder": "مثال: بنزین",
+    "tankCapacity": "حجم باک",
+    "tankCapacityPlaceholder": "حجم باک",
+    "licenseNo": "پلاک خودرو",
+    "licenseNoPlaceHolder": "پلاک خودرو",
+    "vin": "VIN شماره",
+    "vinPlaceHolder": "VIN شماره",
+    "note": "یادداشت",
+    "notePlaceholder": "",
+    "price": "قیمت هر لیتر",
+    "pricePlaceholder": "مثلا: ۳،۰۰۰",
+    "totalPrice": "قیمت کل",
+    "totalPricePlaceholder": "مثلا: ۹۰،۰۰۰",
+    "liter": "لیتر",
+    "literPlaceholder": "مثلا: ۳۰",
+    "fullTank": "باک پر کردی؟",
+    "fullTankPlaceholder": "باک پر کردی؟",
+    "date": "تاریخ",
+    "datePlaceholder": "تاریخ",
+    "odometer": "کیلومتر",
+    "odometerPlaceholder": "کیلومتر ماشینت",
+    "place": "کجا",
+    "placePlaceholder": "مثلا: لاهیجان",
+    "lastOdometer": "کیلومتر قبلی:",
+    "lastOdometerError": "کیلومتر کمتر از قبلی زدی!"
+  },
   "vehicleForm": {
     "info": "مشخصات ماشین",
     "optional": "سایر مشخصات (اختیاری)",
@@ -123,7 +163,7 @@
   },
   "vehicleDisable": {
     "title": "غیرفعال کردن ماشین",
-    "label": "اگه می‌خوای ماشینو غیر فعال کنی",
+    "label": "اگه می‌خوای ماشینو غیرفعال کنی",
     "success": "ماشین غیرفعال شد.",
     "message": "مطمئنی می‌خوای ماشینو غیرفعال کنی؟",
     "subMessage": "یادت باشه بعد از غیرفعال کردن، ماشین تو لیست پارکینگ می‌بینی اما تو لیست خودروها دیگه نمیاد."
@@ -131,7 +171,13 @@
   "vehicleEnable": {
     "title": "فعال کردن ماشین",
     "label": "اگه می‌خوای ماشین دوباره فعال بشه",
-    "success": "ماشین فعال شد",
+    "success": "ماشین فعال شد.",
     "message": "این ماشینو دوباره فعال می‌کنی؟"
+  },
+  "vehicleFuelCreate": {
+    "title": "ثبت سوخت"
+  },
+  "vehicleFuelUpdate": {
+    "title": "Edit Fuel"
   }
 }

@@ -2,7 +2,7 @@ import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@n
 import { PrismaService } from './../_orm/prisma.service';
 import {
   BaseResponse,
-  IRequestById,
+  ById,
   IRequestFormVehicleExpense,
   IRequestUpdateVehicleExpense,
   IResponseFormVehicleExpense,
@@ -18,7 +18,7 @@ export class ExpenseService {
     return user;
   }
 
-  async findById(payload: IRequestById, userEmail: string): Promise<IResponseFormVehicleExpense> {
+  async findById(payload: ById, userEmail: string): Promise<IResponseFormVehicleExpense> {
     await this.checkUser(userEmail);
 
     const result = await this.prisma.historyVehicle.findFirst({
@@ -84,7 +84,7 @@ export class ExpenseService {
     return HttpStatus.OK;
   }
 
-  async delete(payload: IRequestById, userEmail: string): Promise<HttpStatus> {
+  async delete(payload: ById, userEmail: string): Promise<HttpStatus> {
     await this.checkUser(userEmail);
 
     const result = await this.prisma.historyVehicle.delete({ where: { id: payload.id } });

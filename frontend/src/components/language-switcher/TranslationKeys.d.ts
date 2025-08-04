@@ -14,6 +14,7 @@ export interface TranslationKeys {
   code: Code;
   vehicleSwitcher: VehicleSwitcher;
   vehicles: Vehicles;
+  vehicle: Vehicle;
   withoutVehicle: WithoutVehicle;
   vehicleForm: VehicleForm;
   vehicleCreate: VehicleCreate;
@@ -22,6 +23,8 @@ export interface TranslationKeys {
   vehicleDisable: VehicleDisable;
   vehicleEnable: VehicleEnable;
   fuelType: FuelType;
+  vehicleFuelCreate: VehicleFuel;
+  vehicleFuelUpdate: VehicleFuel;
 }
 
 interface Language {
@@ -35,6 +38,43 @@ interface VehicleSwitcher {
   selected: string;
   empty: string;
   chooseOne: string;
+}
+
+interface Vehicle {
+  name: string;
+  namePlaceholder: string;
+  brandName: string;
+  brandNamePlaceholder: string;
+  modelName: string;
+  modelNamePlaceholder: string;
+  year: string;
+  yearPlaceholder: string;
+  fuelType: string;
+  fuelTypePlaceholder: string;
+  tankCapacity: string;
+  tankCapacityPlaceholder: string;
+  licenseNo: string;
+  licenseNoPlaceHolder: string;
+  vin: string;
+  vinPlaceHolder: string;
+  note: string;
+  notePlaceholder: string;
+  price: string;
+  pricePlaceholder: string;
+  totalPrice: string;
+  totalPricePlaceholder: string;
+  liter: string;
+  literPlaceholder: string;
+  fullTank: string;
+  fullTankPlaceholder: string;
+  date: string;
+  datePlaceholder: string;
+  odometer: string;
+  odometerPlaceholder: string;
+  place: string;
+  placePlaceholder: string;
+  lastOdometer: string;
+  lastOdometerError: string;
 }
 
 interface VehicleCreate {
@@ -124,6 +164,8 @@ interface Message {
   emailMessage: string;
   liter: string;
   kw: string;
+  km: string;
+  price: string;
   welcome: string;
   validationFailed: string;
   yearInvalid: string;
@@ -137,6 +179,8 @@ interface Message {
   add: string;
   edit: string;
   delete: string;
+  toastSuccess: string;
+  toastError: string;
 }
 
 interface App {
@@ -173,4 +217,8 @@ interface VehicleEnable {
   label: string;
   success: string;
   message: string;
+}
+
+interface VehicleFuel {
+  title: string;
 }

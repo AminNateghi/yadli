@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import type { IResponseHistory } from '@shared/dist';
 import { VehicleService } from '../vehicle/vehicle.service';
 import { PrismaService } from '../_orm/prisma.service';
@@ -7,18 +7,9 @@ import { PrismaService } from '../_orm/prisma.service';
 export class HistoryService {
   constructor(private readonly prisma: PrismaService, private readonly vehicleService: VehicleService) {}
 
-  private async checkUser(userEmail: string) {
-    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
-    if (!user) throw new UnauthorizedException('Access denied!');
-    return user;
-  }
-
-  async list(vehicleId: string, userEmail: string): Promise<IResponseHistory> {
-    // const user = await this.checkUser(userEmail);
-    // vehicleId = vehicleId || user.defaultVehicle;
-
+  async list(vehicleId: string, userId: string): Promise<IResponseHistory> {
     // Fetch the vehicle details
-    const vehicle = await this.vehicleService.details({ id: vehicleId }, userEmail);
+    const vehicle = await this.vehicleService.details({ id: vehicleId }, userId);
 
     // Fetch the history records for the vehicle
     const histories = await this.prisma.historyVehicle.findMany({
@@ -58,13 +49,11 @@ export class HistoryService {
   }
 
   /**
-   * Retrieves the last recorded odometer value across all vehicles.
+   * Retrieves the last recorded odometer value
    * @param userEmail - The email of the requesting user.
    * @returns The maximum odometer value as a number.
    */
   async lastOdometer(userEmail: string): Promise<number> {
-    await this.checkUser(userEmail);
-
     const result = await this.prisma.historyVehicle.aggregate({
       _max: { odometer: true },
     });

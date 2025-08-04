@@ -25,6 +25,7 @@ export default defineConfig(() => ({
       "@services": path.resolve(__dirname, "./src/services"),
       "@assets": path.resolve(__dirname, "./src/assets"),
       "@utils": path.resolve(__dirname, "./src/utils"),
+      // "@shared/dist": path.resolve(__dirname, "./../../packages/shared"),
     },
   },
   build: {

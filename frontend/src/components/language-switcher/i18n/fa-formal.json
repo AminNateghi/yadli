@@ -7,7 +7,9 @@
     "required": "اجباری!",
     "emailMessage": "ایمیل معتبر وارد کنید!",
     "liter": "لیتر",
-    "kw": "kW",
+    "km": "کیلومتر",
+    "kw": "کیلووات",
+    "price": "تومان",
     "welcome": "خوش آمدید",
     "validationFailed": "موارد خواسته شده را وارد کنید!",
     "yearInvalid": "سال اشتباه است!",
@@ -20,7 +22,9 @@
     "save": "ذخیره",
     "add": "جدید",
     "edit": "ویرایش",
-    "delete": "حذف"
+    "delete": "حذف",
+    "toastSuccess": "انجام شد.",
+    "toastError": "خطا در پردازش!"
   },
   "fuelType": {
     "other": "سایر",
@@ -76,6 +80,42 @@
     "listTitle": "خودروهای ثبت شده",
     "noVehicles": "هیچ خودروی ثبت نکرده‌اید! یک خودرو جدید ثبت کنید.",
     "disabled": "غیرفعال"
+  },
+  "vehicle": {
+    "name": "نام خودرو",
+    "namePlaceholder": "مثال: خودرو شرکت",
+    "brandName": "نام برند",
+    "brandNamePlaceholder": "نام برند",
+    "modelName": "نام مدل",
+    "modelNamePlaceholder": "مثال: پرادو دو در",
+    "year": "سال ساخت",
+    "yearPlaceholder": "مثال: ۱۳۹۶",
+    "fuelType": "نوع سوخت",
+    "fuelTypePlaceholder": "مثال: بنزین",
+    "tankCapacity": "حجم باک",
+    "tankCapacityPlaceholder": "حجم باک",
+    "licenseNo": "پلاک خودرو",
+    "licenseNoPlaceHolder": "پلاک خودرو",
+    "vin": "VIN شماره",
+    "vinPlaceHolder": "VIN شماره",
+    "note": "یادداشت",
+    "notePlaceholder": "",
+    "price": "مبلغ",
+    "pricePlaceholder": "مثال: ۳،۰۰۰",
+    "totalPrice": "مبلغ کل",
+    "totalPricePlaceholder": "مثال: ۹۰،۰۰۰",
+    "liter": "لیتر",
+    "literPlaceholder": "مثال: ۳۰",
+    "fullTank": "باک پر شد؟",
+    "fullTankPlaceholder": "باک پر شد؟",
+    "date": "تاریخ",
+    "datePlaceholder": "تاریخ",
+    "odometer": "کیلومتر",
+    "odometerPlaceholder": "کیلومتر",
+    "place": "مکان",
+    "placePlaceholder": "مثال: رشت",
+    "lastOdometer": "کیلومتر قبلی:",
+    "lastOdometerError": "کیلومتر باید بزرگتر از قبلی باشد."
   },
   "vehicleForm": {
     "info": "مشخصات خودرو",
@@ -133,5 +173,11 @@
     "label": "اگر می‌خواید مجددا خودرو فعال شود",
     "success": "خودرو فعال شد.",
     "message": "آیا می‌خواهید خودرو را فعال کنید؟"
+  },
+  "vehicleFuelCreate": {
+    "title": "ثبت سوخت"
+  },
+  "vehicleFuelUpdate": {
+    "title": "ویرایش سوخت"
   }
 }

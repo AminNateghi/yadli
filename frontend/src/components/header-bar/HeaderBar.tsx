@@ -16,7 +16,7 @@ export const HeaderBar: React.FC = () => {
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'flex-start', width: 80 }}>{leftButtons}</div>
-      <div style={{ fontSize: 18, fontWeight: 'bold', flexShrink: 0 }}>{title}</div>
+      <div style={{ fontSize: 16, fontWeight: 'bold', flexShrink: 0 }}>{title}</div>
       <div style={{ display: 'flex', justifyContent: 'flex-end', width: 80 }}>{rightButtons}</div>
     </Flex>
   );

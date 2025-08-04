@@ -13,7 +13,7 @@
     "target": "es2021",
      "baseUrl": "./src",
     "paths": {
-      "@shared/*": ["../../packages/shared/*"] 
+      "@shared/*": ["../../packages/shared/*"]
     }
   },
   "include": [

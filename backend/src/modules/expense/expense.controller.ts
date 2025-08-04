@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
 import { ExpenseService } from './expense.service';
-import type { IRequestById, IRequestFormVehicleExpense, IRequestUpdateVehicleExpense } from '@shared/dist';
+import type { ById, IRequestFormVehicleExpense, IRequestUpdateVehicleExpense } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 
@@ -20,12 +20,12 @@ export class ExpenseController {
   }
 
   @Get('view')
-  view(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+  view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     return this.expenseService.findById(payload, user.email);
   }
 
   @Delete('delete')
-  delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+  delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     return this.expenseService.delete(payload, user.email);
   }
 }

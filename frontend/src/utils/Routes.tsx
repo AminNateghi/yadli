@@ -12,7 +12,8 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './queryClient';
 import Vehicles from '@pages/vehicles/Vehicles';
 import VehicleUpdate from '@pages/vehicles/VehicleUpdate';
-import { FuelForm } from '@pages/vehicles/FuelForm';
+import { FuelUpdate } from '@pages/vehicles/fuel/FuelUpdate';
+import { FuelCreate } from '@pages/vehicles/fuel/FuelCreate';
 import VehicleCreate from '@pages/vehicles/VehicleCreate';
 
 const AppRoutes: React.FC = () => {
@@ -127,11 +128,11 @@ const AppRoutes: React.FC = () => {
             />
             <Route
               path={appRoute.page.fuelCreate}
-              element={suspenseUtils(<FuelForm />)}
+              element={suspenseUtils(<FuelCreate />)}
             />
             <Route
               path={appRoute.page.fuelUpdate}
-              element={suspenseUtils(<FuelForm />)}
+              element={suspenseUtils(<FuelUpdate />)}
             />
           </Route>
         </Routes>

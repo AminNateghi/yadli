@@ -9,4 +9,8 @@ html[dir='rtl'] {
   .ant-message-notice-content {
     font-family: var(--font-fa);
   }
+
+  .ant-input-number-suffix {
+    margin-inline-end: 11px !important;
+  }
 }

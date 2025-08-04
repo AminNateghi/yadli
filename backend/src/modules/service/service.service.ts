@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../_orm/prisma.service';
 import type {
-  IRequestById,
+  ById,
   IRequestFormVehicleService,
   IRequestUpdateVehicleService,
   IResponseFormVehicleService,
@@ -17,7 +17,7 @@ export class ServiceService {
     return user;
   }
 
-  async findById(payload: IRequestById, userEmail: string): Promise<IResponseFormVehicleService | null> {
+  async findById(payload: ById, userEmail: string): Promise<IResponseFormVehicleService | null> {
     await this.checkUser(userEmail);
 
     const resultHistory = await this.prisma.historyVehicle.findFirst({
@@ -78,7 +78,7 @@ export class ServiceService {
     return HttpStatus.OK;
   }
 
-  async delete(payload: IRequestById, userEmail: string): Promise<HttpStatus> {
+  async delete(payload: ById, userEmail: string): Promise<HttpStatus> {
     await this.checkUser(userEmail);
 
     const result = await this.prisma.historyVehicle.delete({ where: { id: payload.id } });

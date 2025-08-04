@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
 import { ServiceService } from './service.service';
-import type { IRequestById, IRequestFormVehicleService, IRequestUpdateVehicleService } from '@shared/dist';
+import type { ById, IRequestFormVehicleService, IRequestUpdateVehicleService } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 
@@ -20,12 +20,12 @@ export class ServiceController {
   }
 
   @Get('view')
-  view(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+  view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     return this.serviceService.findById(payload, user.email);
   }
 
   @Delete('delete')
-  delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestById) {
+  delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     return this.serviceService.delete(payload, user.email);
   }
 }

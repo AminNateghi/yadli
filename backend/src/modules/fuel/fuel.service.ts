@@ -1,28 +1,16 @@
-import { HttpException, HttpStatus, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from '../_orm/prisma.service';
-import type {
-  IRequestById,
-  IRequestFormVehicleFuel,
-  IRequestUpdateVehicleFuel,
-  IResponseFormVehicleFuel,
-} from '@shared/dist';
+import type { BaseResponse, ById, VehicleFuelCreate, VehicleFuelResponse, VehicleFuelUpdate } from '@shared/dist';
 
 @Injectable()
 export class FuelService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private async checkUser(userEmail: string) {
-    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
-    if (!user) throw new UnauthorizedException('Access denied!');
-    return user;
-  }
-
-  async findById(payload: IRequestById, userEmail: string): Promise<IResponseFormVehicleFuel> {
-    await this.checkUser(userEmail);
-
+  async findById(payload: ById): Promise<BaseResponse<VehicleFuelResponse>> {
     const result = await this.prisma.historyVehicle.findFirst({
       where: { id: payload.id },
       select: {
+        id: true,
         odometer: true,
         note: true,
         place: true,
@@ -43,22 +31,22 @@ export class FuelService {
     if (!result) throw new HttpException('Fuel record not found', HttpStatus.NOT_FOUND);
 
     return {
-      fuel: result.fuel!,
-      dateTime: result.dateTime.toISOString(),
-      vehicleId: result.vehicleId!,
-      odometer: result.odometer,
-      price: result.price,
-      note: result.note!,
-      place: result.place!,
+      status: HttpStatus.OK,
+      data: {
+        id: result.id,
+        fuel: result.fuel!,
+        dateTime: result.dateTime.toISOString(),
+        vehicleId: result.vehicleId!,
+        odometer: result.odometer,
+        price: result.price,
+        note: result.note!,
+        place: result.place!,
+      },
     };
   }
 
-  async create(payload: IRequestFormVehicleFuel, userEmail: string): Promise<HttpStatus> {
-    // const user = await this.checkUser(userEmail);
-    Logger.log(userEmail)
-    const vehicleId = payload.vehicleId
-
-    await this.prisma.historyVehicle.create({
+  async create(payload: VehicleFuelCreate, defaultVehicle: string): Promise<BaseResponse<ById>> {
+    const result = await this.prisma.historyVehicle.create({
       data: {
         historyType: 'Fuel',
         dateTime: payload.dateTime,
@@ -67,17 +55,17 @@ export class FuelService {
         note: payload.note,
         place: payload.place,
         fuel: { create: payload.fuel },
-        vehicle: { connect: { id: vehicleId! } },
+        vehicle: { connect: { id: defaultVehicle } },
       },
     });
 
-    return HttpStatus.OK;
+    if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
+
+    return { status: HttpStatus.OK, data: { id: result.id } };
   }
 
-  async update(payload: IRequestUpdateVehicleFuel, userEmail: string): Promise<HttpStatus> {
-    await this.checkUser(userEmail);
-
-    await this.prisma.historyVehicle.update({
+  async update(payload: VehicleFuelUpdate): Promise<BaseResponse<ById>> {
+    const result = await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {
         dateTime: payload.dateTime,
@@ -89,13 +77,16 @@ export class FuelService {
       },
     });
 
-    return HttpStatus.OK;
+    if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
+
+    return { status: HttpStatus.OK, data: { id: result.id } };
   }
 
-  async delete(payload: IRequestById, userEmail: string): Promise<HttpStatus> {
-    await this.checkUser(userEmail);
-
+  async delete(payload: ById): Promise<BaseResponse<null>> {
     const result = await this.prisma.historyVehicle.delete({ where: { id: payload.id } });
-    return result ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
+
+    if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
+
+    return { status: HttpStatus.OK };
   }
 }

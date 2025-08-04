@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, DatePicker, Divider, Form, Input, InputNumber,  Select } from 'antd';
+import { Button, DatePicker, Divider, Form, Input, InputNumber, Select } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -15,7 +15,7 @@ const { TextArea } = Input;
 
 const VehicleCreate: React.FC = () => {
   const navigate = useNavigate();
-  const { t, tString } = useTranslation();
+  const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
   const [formCreate] = Form.useForm<IVehicle>();
@@ -55,8 +55,7 @@ const VehicleCreate: React.FC = () => {
   }, [isPendingCreate, isPendingExpense]);
 
   const handleSave = async () => {
-    try{
-
+    try {
       const [valuesCreate, valuesExpense] = await Promise.all([
         formCreate.validateFields(),
         formExpense.validateFields(),
@@ -65,32 +64,32 @@ const VehicleCreate: React.FC = () => {
       // Create new vehicle
 
       create(valuesCreate, {
-      onSuccess(res) {
-        if (res?.status === 200) {
-          const vehicleId = res.data;
-          const payload: IRequestFormVehicleExpense = {
-            ...valuesExpense,
-            vehicleId: vehicleId!,
-          };
-          createExpense(payload, {
-            onSuccess(resExpense) {
-              if (resExpense.status == 200) {
-                showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
-                // navigate(appRoute.page.vehicles);
-              }
-            },
-          });
-        } else {
-          showMessage({ content: t('vehicleCreate.toastError'), status: 'error' });
-        }
-      },
-    });
+        onSuccess(res) {
+          if (res?.status === 200) {
+            const vehicleId = res.data;
+            const payload: IRequestFormVehicleExpense = {
+              ...valuesExpense,
+              vehicleId: vehicleId!,
+            };
+            createExpense(payload, {
+              onSuccess(resExpense) {
+                if (resExpense.status == 200) {
+                  showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
+                  // navigate(appRoute.page.vehicles);
+                }
+              },
+            });
+          } else {
+            showMessage({ content: t('vehicleCreate.toastError'), status: 'error' });
+          }
+        },
+      });
 
-    // window.setTimeout(() => {
+      // window.setTimeout(() => {
       //   message.destroy();
       // }, 3000);
-    }catch (error: any){
-          showMessage({ content: t('message.validationFailed'), status: 'warning' });
+    } catch (error: any) {
+      showMessage({ content: t('message.validationFailed'), status: 'warning' });
     }
   };
 
@@ -108,7 +107,7 @@ const VehicleCreate: React.FC = () => {
       <Form
         form={formCreate}
         layout='horizontal'
-        requiredMark={false}
+        // requiredMark={false}
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >

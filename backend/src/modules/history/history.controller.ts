@@ -1,20 +1,28 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Query, UnauthorizedException } from '@nestjs/common';
 import { HistoryService } from './history.service';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import type { IRequestHistory } from '@shared/dist';
 import { CurrentUser } from '../auth/jwt/user.decorator';
+import { PrismaService } from './../_orm/prisma.service';
 
 @AuthGuard(RolesType.User)
 @Controller('history')
 export class HistoryController {
-  constructor(private historyService: HistoryService) {}
+  constructor(private historyService: HistoryService, private readonly prisma: PrismaService) {}
 
-  @Get('list')
-  histories(@CurrentUser() user: { email: string }, @Query() payload: IRequestHistory) {
-    return this.historyService.list(payload.vehicleId, user.email);
+  private async checkUser(userEmail: string) {
+    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
+    if (!user) throw new UnauthorizedException('Access denied!');
+    return user;
   }
 
-  @Get('lastOdometer')
+  @Get()
+  async histories(@CurrentUser() user: { email: string }, @Query() payload: IRequestHistory) {
+    const currentUser = await this.checkUser(user.email);
+    return this.historyService.list(payload.vehicleId, currentUser.id);
+  }
+
+  @Get('last-odometer')
   lastOdometer(@CurrentUser() user: { email: string }) {
     return this.historyService.lastOdometer(user.email);
   }

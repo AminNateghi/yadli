@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, Divider, Form, Input, InputNumber, message, Select, Space } from 'antd';
+import { Button, Divider, Form, Input, InputNumber, Select, Space } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -94,11 +94,6 @@ const VehicleUpdate: React.FC = () => {
       })
       .catch(() => {
         showMessage({ content: t('message.validationFailed'), status: 'warning' });
-      })
-      .finally(() => {
-        window.setTimeout(() => {
-          message.destroy();
-        }, 3000);
       });
   };
 

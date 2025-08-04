@@ -1,41 +1,60 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
 import type { IVehicle, IVehicleUpdate, IRequestVehicle } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
+import { PrismaService } from './../_orm/prisma.service';
 
 @AuthGuard(RolesType.User)
 @Controller('vehicle')
 export class VehicleController {
-  constructor(private vehicleService: VehicleService) {}
+  constructor(private vehicleService: VehicleService, private readonly prisma: PrismaService) {}
 
-  @Get('list')
-  vehicles(@CurrentUser() user: { email: string }) {
-    return this.vehicleService.userVehicles(user.email);
+  private async checkUser(userEmail: string) {
+    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
+    if (!user) throw new UnauthorizedException('Access denied!');
+    return user;
   }
 
-  @Post('create')
-  create(@CurrentUser() user: { email: string }, @Body() payload: IVehicle) {
-    return this.vehicleService.create(payload, user.email);
+  @Get()
+  async vehicles(@CurrentUser() user: { email: string }) {
+    const currentUser = await this.checkUser(user.email);
+    return this.vehicleService.userVehicles(currentUser.id);
   }
 
-  @Patch('update')
-  update(@CurrentUser() user: { email: string }, @Body() payload: IVehicleUpdate) {
-    return this.vehicleService.update(payload, user.email);
+  @Post()
+  async create(@CurrentUser() user: { email: string }, @Body() payload: IVehicle) {
+    const currentUser = await this.checkUser(user.email);
+    return this.vehicleService.create(payload, currentUser.id);
   }
 
-  @Get('details')
-  view(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
-    return this.vehicleService.details(payload, user.email);
+  @Patch()
+  async update(@CurrentUser() user: { email: string }, @Body() payload: IVehicleUpdate) {
+    await this.checkUser(user.email);
+    return this.vehicleService.update(payload);
+  }
+
+  @Get(':id')
+  async view(@CurrentUser() user: { email: string }, @Param() payload: IRequestVehicle) {
+    const currentUser = await this.checkUser(user.email);
+    return this.vehicleService.details({ id: payload.id }, currentUser.id);
   }
 
   @Delete()
-  delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
-    return this.vehicleService.delete(payload, user.email);
+  async delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+    await this.checkUser(user.email);
+    return this.vehicleService.delete(payload);
   }
 
   @Patch('disabled')
-  disabled(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
-    return this.vehicleService.disabled(payload, user.email);
+  async disabled(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+    await this.checkUser(user.email);
+    return this.vehicleService.disabled(payload);
+  }
+
+  @Post('default')
+  async default(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+    const currentUser = await this.checkUser(user.email);
+    return this.vehicleService.default(payload, currentUser.id);
   }
 }

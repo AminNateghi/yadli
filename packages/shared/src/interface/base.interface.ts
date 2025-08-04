@@ -1,4 +1,4 @@
-export interface IRequestById {
+export interface ById {
   id: string;
 }
 

@@ -7,30 +7,27 @@ import {
   IVehicleUpdate,
 } from '@shared/dist';
 import api from '../../utils/httpClient';
-
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { queryClient } from '@utils/queryClient';
 
 const serviceName = 'vehicle';
 
 const endPoint = {
-  list: serviceName + '/list',
-  create: serviceName + '/create',
-  update: serviceName + '/update',
-  details: serviceName + '/details',
-  delete: serviceName,
+  url: serviceName,
+  details: serviceName + '/{id}',
   disabled: serviceName + '/disabled',
+  default: serviceName + '/default',
 };
 
 export const useVehicles = () =>
   useQuery({
     queryKey: ['vehicles'],
-    queryFn: () => api.get<IResponseUserVehicles[]>(endPoint.list).json(),
+    queryFn: () => api.get<IResponseUserVehicles[]>(endPoint.url).json(),
   });
 
 export const useVehicleCreate = () =>
   useMutation({
-    mutationFn: (payload: IVehicle) => api.post<BaseResponse<string>>(endPoint.create, { json: payload }).json(),
+    mutationFn: (payload: IVehicle) => api.post<BaseResponse<string>>(endPoint.url, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
@@ -38,7 +35,7 @@ export const useVehicleCreate = () =>
 
 export const useVehicleUpdate = () =>
   useMutation({
-    mutationFn: (payload: IVehicleUpdate) => api.patch(endPoint.update, { json: payload }).json(),
+    mutationFn: (payload: IVehicleUpdate) => api.patch(endPoint.url, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
@@ -47,13 +44,13 @@ export const useVehicleUpdate = () =>
 export const useVehicleDetails = (enabled: boolean, id: string) =>
   useQuery({
     queryKey: ['vehicle-details', id],
-    queryFn: () => api.get<IResponseVehicle>(endPoint.details, { searchParams: { id } }).json(),
+    queryFn: () => api.get<IResponseVehicle>(endPoint.details.replace('{id}', id)).json(),
     enabled,
   });
 
 export const useVehicleDelete = () =>
   useMutation({
-    mutationFn: (payload: IRequestVehicle) => api.delete(endPoint.delete, { searchParams: { ...payload } }).json(),
+    mutationFn: (payload: IRequestVehicle) => api.delete(endPoint.url, { searchParams: { ...payload } }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
@@ -65,4 +62,9 @@ export const useVehicleDisabled = () =>
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
+  });
+
+export const useVehicleDefault = () =>
+  useMutation({
+    mutationFn: (payload: IRequestVehicle) => api.post(endPoint.default, { searchParams: { ...payload } }).json(),
   });

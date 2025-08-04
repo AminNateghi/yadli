@@ -1,5 +1,5 @@
 import { IVehicleExpense } from './vehicle-expense.interface.js';
-import { IVehicleFuel } from './vehicle-fuel.interface.js';
+import { VehicleFuel } from './vehicle-fuel.interface.js';
 import { IVehicleService } from './vehicle-service.interface.js';
 import { IResponseVehicle } from './vehicle.interface.js';
 
@@ -22,7 +22,7 @@ export interface IHistory {
   price: number;
   place: string | null;
   note: string | null;
-  fuel: IVehicleFuel | null;
+  fuel: VehicleFuel | null;
   expense: IVehicleExpense | null;
   service: IVehicleService | null;
 }

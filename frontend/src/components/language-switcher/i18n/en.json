@@ -7,7 +7,9 @@
     "required": "Required!",
     "emailMessage": "Please enter a valid email!",
     "liter": "Liter",
+    "km": "km",
     "kw": "kW",
+    "price": "$",
     "welcome": "Welcome back!",
     "validationFailed": "Form validation failed!",
     "yearInvalid": "Year invalid!",
@@ -20,7 +22,9 @@
     "save": "Save",
     "add": "Add",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "toastSuccess": "Done.",
+    "toastError": "Error!"
   },
   "fuelType": {
     "other": "Other",
@@ -76,6 +80,42 @@
   "withoutVehicle": {
     "title": "You don't have any cars. Add a car.",
     "add": "Add a car"
+  },
+  "vehicle": {
+    "name": "Name",
+    "namePlaceholder": "Exp. My Car",
+    "brandName": "Brand name",
+    "brandNamePlaceholder": "Exp. Toyota",
+    "modelName": "Model name",
+    "modelNamePlaceholder": "Exp. Prado 2 Door",
+    "year": "Year",
+    "yearPlaceholder": "Exp. 2012",
+    "fuelType": "Fuel type",
+    "fuelTypePlaceholder": "Exp. Petrol",
+    "tankCapacity": "Tank Capacity",
+    "tankCapacityPlaceholder": "Tank Capacity",
+    "licenseNo": "License No.",
+    "licenseNoPlaceHolder": "License No.",
+    "vin": "VIN No.",
+    "vinPlaceHolder": "VIN No.",
+    "note": "Note",
+    "notePlaceholder": "Note",
+    "price": "Price / L",
+    "pricePlaceholder": "Price Per Liter",
+    "totalPrice": "Total Price",
+    "totalPricePlaceholder": "Total Price",
+    "liter": "Liter",
+    "literPlaceholder": "Liter",
+    "fullTank": "Full Tank?",
+    "fullTankPlaceholder": "Full Tank?",
+    "date": "Date",
+    "datePlaceholder": "Date",
+    "odometer": "Odometer",
+    "odometerPlaceholder": "Odometer",
+    "place": "Place",
+    "placePlaceholder": "Place",
+    "lastOdometer": "Last Odometer:",
+    "lastOdometerError": "The entered kilometer must be greater than before."
   },
   "vehicleForm": {
     "info": "Vehicle info",
@@ -133,5 +173,15 @@
     "label": "If you want to enable vehicle",
     "success": "The vehicle was completely enabled.",
     "message": "Are you sure you want to enable this vehicle?"
+  },
+  "vehicleFuelCreate": {
+    "title": "Fuel"
+  },
+  "vehicleFuelUpdate": {
+    "title": "Edit Fuel"
+  },
+  "vehicleFuelForm": {
+    "odometer": "Odometer",
+    "odometerPlaceholder": "Odometer"
   }
 }
