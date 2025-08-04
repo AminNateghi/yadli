@@ -1,10 +1,15 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { Checkbox, Form, Input, InputNumber } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
+import { inputFuelType } from './FuelCreate';
 
-export const FuelFormItems: React.FC = () => {
+interface Props {
+  setLastEditedField: Dispatch<SetStateAction<inputFuelType>>;
+}
+
+export const FuelFormItems: React.FC<Props> = ({ setLastEditedField }) => {
   const { t } = useTranslation();
 
   // query
@@ -40,6 +45,7 @@ export const FuelFormItems: React.FC = () => {
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           style={{ width: '100%' }}
+          onChange={() => setLastEditedField('liters')}
         />
       </Form.Item>
       <Form.Item
@@ -50,9 +56,11 @@ export const FuelFormItems: React.FC = () => {
         <InputNumber
           placeholder={t('vehicle.pricePlaceholder')}
           suffix={t('message.price')}
+          precision={0}
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           style={{ width: '100%' }}
+          onChange={() => setLastEditedField('pricePerLiters')}
         />
       </Form.Item>
       <Form.Item
@@ -63,9 +71,11 @@ export const FuelFormItems: React.FC = () => {
         <InputNumber
           placeholder={t('vehicle.totalPricePlaceholder')}
           suffix={t('message.price')}
+          precision={0}
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           style={{ width: '100%' }}
+          onChange={() => setLastEditedField('priceTotal')}
         />
       </Form.Item>
       <Form.Item

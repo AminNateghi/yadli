@@ -25,3 +25,12 @@ export const showMessage = (dataSource: MessageResponse) => {
     onClick: () => message.destroy(key),
   });
 };
+
+// Utility to safely handle division by zero
+export const safeDivision = (numerator: number | undefined, denominator: number | undefined) => {
+  if (numerator === undefined || denominator === undefined || denominator === 0) {
+    return undefined;
+  }
+  return (numerator / denominator).toFixed(0);
+};
+
