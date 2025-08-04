@@ -53,8 +53,9 @@ export class HistoryService {
    * @param userEmail - The email of the requesting user.
    * @returns The maximum odometer value as a number.
    */
-  async lastOdometer(userEmail: string): Promise<number> {
+  async lastOdometer(defaultVehicleId: string): Promise<number> {
     const result = await this.prisma.historyVehicle.aggregate({
+      where: { vehicleId: defaultVehicleId },
       _max: { odometer: true },
     });
 

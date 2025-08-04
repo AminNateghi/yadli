@@ -23,7 +23,8 @@ export class HistoryController {
   }
 
   @Get('last-odometer')
-  lastOdometer(@CurrentUser() user: { email: string }) {
-    return this.historyService.lastOdometer(user.email);
+  async lastOdometer(@CurrentUser() user: { email: string }) {
+    const currentUser = await this.checkUser(user.email);
+    return this.historyService.lastOdometer(currentUser.defaultVehicle!);
   }
 }
