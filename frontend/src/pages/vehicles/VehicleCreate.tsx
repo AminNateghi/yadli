@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, DatePicker, Divider, Form, Input, InputNumber, Select } from 'antd';
+import { Button, ConfigProvider, DatePicker, Divider, Form, Input, InputNumber, Select } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -10,12 +10,15 @@ import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseCreate } from '@services/expense/expenseQuery';
 import { IRequestFormVehicleExpense, Vehicle } from '@shared/dist';
+import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali';
+import fa_IR from 'antd/locale/fa_IR';
+import dayjs from 'dayjs';
 
 const { TextArea } = Input;
 
 const VehicleCreate: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
   const [formCreate] = Form.useForm<Vehicle>();
@@ -75,7 +78,7 @@ const VehicleCreate: React.FC = () => {
               onSuccess(resExpense) {
                 if (resExpense.status == 200) {
                   showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
-                  // navigate(appRoute.page.vehicles);
+                  navigate(appRoute.page.vehicles);
                 }
               },
             });
@@ -84,10 +87,6 @@ const VehicleCreate: React.FC = () => {
           }
         },
       });
-
-      // window.setTimeout(() => {
-      //   message.destroy();
-      // }, 3000);
     } catch (error: any) {
       showMessage({ content: t('message.validationFailed'), status: 'warning' });
     }
@@ -172,6 +171,7 @@ const VehicleCreate: React.FC = () => {
       </Form>
 
       <Divider type='horizontal'>{t('vehicleCreate.titleBuy')}</Divider>
+
       <Form
         form={formExpense}
         layout='horizontal'
@@ -179,16 +179,39 @@ const VehicleCreate: React.FC = () => {
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
-        <Form.Item
-          label={t('vehicleCreate.date')}
-          name='date'
-          rules={[{ required: true, message: t('message.required') }]}
-        >
-          <DatePicker
-            placeholder={t('vehicleCreate.datePlaceholder')}
-            style={{ width: '100%' }}
-          />
-        </Form.Item>
+        {language == 'en' ? (
+          <Form.Item
+            label={t('vehicleCreate.date')}
+            name='date'
+            rules={[{ required: true, message: t('message.required') }]}
+          >
+            <DatePicker
+              style={{ width: '100%' }}
+              placeholder={t('vehicleCreate.datePlaceholder')}
+              onChange={value => {
+                console.log(value);
+              }}
+            />
+          </Form.Item>
+        ) : (
+          <ConfigProvider locale={fa_IR}>
+            <JalaliLocaleListener />
+            <Form.Item
+              label={t('vehicleCreate.date')}
+              name='date'
+              rules={[{ required: true, message: t('message.required') }]}
+            >
+              <DatePickerJalali
+                style={{ width: '100%' }}
+                placeholder={t('vehicleCreate.datePlaceholder')}
+                onChange={(value: any) => {
+                  console.log(dayjs(value));
+                  formExpense.setFieldValue('dateTime', dayjs(value));
+                }}
+              />
+            </Form.Item>
+          </ConfigProvider>
+        )}
         <Form.Item
           label={t('vehicleCreate.price')}
           name='price'

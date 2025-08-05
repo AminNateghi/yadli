@@ -16,6 +16,7 @@ export const LanguageSwitcher: React.FC<Props> = ({ type }) => {
 
   const handleClose = () => {
     setVisible(false);
+    window.location.reload();
   };
 
   return (

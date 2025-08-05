@@ -1,17 +1,20 @@
 import React from 'react';
-import { Checkbox, Form, FormInstance, Input, InputNumber } from 'antd';
+import { Checkbox, ConfigProvider, DatePicker, Form, FormInstance, Input, InputNumber } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleFuelForm } from '@shared/dist';
 import { safeDivision } from '@utils/commonUtils';
+import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali';
+import fa_IR from 'antd/locale/fa_IR';
+import dayjs from 'dayjs';
 
 interface Props {
   form: FormInstance<VehicleFuelForm>;
 }
 
 export const FuelFormItems: React.FC<Props> = ({ form }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   // query
   const { data: dataLastOdometer } = useVehicleLastOdometer(true);
@@ -45,6 +48,40 @@ export const FuelFormItems: React.FC<Props> = ({ form }) => {
 
   return (
     <>
+      {language == 'en' ? (
+        <Form.Item
+          label={t('vehicle.date')}
+          name='date'
+          rules={[{ required: true, message: t('message.required') }]}
+        >
+          <DatePicker
+            style={{ width: '100%' }}
+            placeholder={t('vehicle.datePlaceholder')}
+            onChange={value => {
+              console.log(value);
+            }}
+          />
+        </Form.Item>
+      ) : (
+        <ConfigProvider locale={fa_IR}>
+          <JalaliLocaleListener />
+          <Form.Item
+            label={t('vehicle.date')}
+            name='date'
+            rules={[{ required: true, message: t('message.required') }]}
+          >
+            <DatePickerJalali
+              style={{ width: '100%' }}
+              placeholder={t('vehicle.datePlaceholder')}
+              onChange={(value: any) => {
+                console.log(dayjs(value));
+                form.setFieldValue('dateTime', dayjs(value));
+              }}
+            />
+          </Form.Item>
+        </ConfigProvider>
+      )}
+
       <Form.Item
         label={t('vehicle.odometer')}
         name='odometer'
