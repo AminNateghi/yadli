@@ -78,7 +78,7 @@ export class HistoryService {
 
   async lastFuel(defaultVehicleId: string): Promise<BaseResponse<VehicleLastFuelResponse>> {
     const result = await this.prisma.historyVehicle.findFirst({
-      where: { vehicleId: defaultVehicleId },
+      where: { vehicleId: defaultVehicleId, historyType: 'Fuel' },
       orderBy: { dateTime: 'desc' },
       select: {
         price: true,
