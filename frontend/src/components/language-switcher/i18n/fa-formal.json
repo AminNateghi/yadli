@@ -179,5 +179,12 @@
   },
   "vehicleFuelUpdate": {
     "title": "ویرایش سوخت"
+  },
+  "operationTab": {
+    "title": "عملیات",
+    "fuelTitle": " سوخت",
+    "previousTransaction": "سوخت‌گیری قبلی:",
+    "fuelCaption": "{1} گذشته، شما {2} لیتر {3} زدید و {4} {5} پرداخت کردید.",
+    "fuelAddButton": "ثبت سوخت‌گیری جدید"
   }
 }

@@ -25,6 +25,7 @@ export interface TranslationKeys {
   fuelType: FuelType;
   vehicleFuelCreate: VehicleFuel;
   vehicleFuelUpdate: VehicleFuel;
+  operationTab: OperationTab;
 }
 
 interface Language {
@@ -221,4 +222,12 @@ interface VehicleEnable {
 
 interface VehicleFuel {
   title: string;
+}
+
+interface OperationTab {
+  title: string;
+  fuelTitle: string;
+  previousTransaction: string;
+  fuelCaption: string;
+  fuelAddButton: string;
 }

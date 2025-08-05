@@ -69,5 +69,6 @@ export const useVehicleDefault = () =>
     mutationFn: (payload: IRequestVehicle) => api.post(endPoint.default, { searchParams: { ...payload } }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['last-odometer'] });
+      queryClient.invalidateQueries({ queryKey: ['last-fuel'] });
     },
   });

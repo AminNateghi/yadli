@@ -3,16 +3,29 @@ import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
-import { Button } from 'antd';
+import { Button, Card, Space, Spin, Typography } from 'antd';
 import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
+import { useVehicleLastFuel } from '@services/history/historyQuery';
+import { useTranslation } from '@components/language-switcher/useTranslation';
+import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
+
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import 'dayjs/locale/fa';
+dayjs.extend(relativeTime);
+dayjs.locale('fa');
 
 const OperationPage: React.FC = () => {
+  const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const navigate = useNavigateFunction();
 
+  // query
+  const { data: dataLastFuel, isPending } = useVehicleLastFuel(true);
+
   useEffect(() => {
-    setTitle('vehicle');
+    setTitle(t('operationTab.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<BellIcon />);
   }, []);
@@ -24,7 +37,35 @@ const OperationPage: React.FC = () => {
   return (
     <>
       <SelectVehicle />
-      <Button onClick={handleNewFuel}>Add fuel</Button>
+      <Card
+        title={t('operationTab.fuelTitle')}
+        size='small'
+      >
+        <Space
+          direction='vertical'
+          style={{ width: '100%' }}
+        >
+          <Spin spinning={isPending}>
+            <Typography.Text type='secondary'>{t('operationTab.previousTransaction')} </Typography.Text>
+            <Typography.Text>
+              {t('operationTab.fuelCaption')
+                .replace('{1}', dayjs(dataLastFuel?.data?.dateTime).toNow())
+                .replace('{2}', Number(dataLastFuel?.data?.liters).toString())
+                .replace('{3}', tString(`fuelType.${dataLastFuel?.data?.fuelType?.toLowerCase()}`))
+                .replace('{4}', Number(dataLastFuel?.data?.price).toString().replace(REGEX_SEPARATE_NUMBER, ','))
+                .replace('{5}', t('message.price'))}
+            </Typography.Text>
+          </Spin>
+
+          <Button
+            block
+            type='primary'
+            onClick={handleNewFuel}
+          >
+            {t('operationTab.fuelAddButton')}
+          </Button>
+        </Space>
+      </Card>
     </>
   );
 };

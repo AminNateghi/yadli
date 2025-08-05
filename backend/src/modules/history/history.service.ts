@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import type { IResponseHistory } from '@shared/dist';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import type { BaseResponse, IResponseHistory, VehicleLastFuelResponse } from '@shared/dist';
 import { VehicleService } from '../vehicle/vehicle.service';
 import { PrismaService } from '../_orm/prisma.service';
 
@@ -60,5 +60,39 @@ export class HistoryService {
     });
 
     return result._max.odometer ?? 0; // Default to 0 if no odometer value exists
+  }
+
+  async lastFuel(defaultVehicleId: string): Promise<BaseResponse<VehicleLastFuelResponse>> {
+    const result = await this.prisma.historyVehicle.findFirst({
+      where: { vehicleId: defaultVehicleId },
+      orderBy: { dateTime: 'desc' },
+      select: {
+        price: true,
+        dateTime: true,
+        vehicle: {
+          select: {
+            fuelType: true,
+          },
+        },
+        fuel: {
+          select: {
+            liters: true,
+            fullTank: true,
+          },
+        },
+      },
+    });
+
+    if (!result) throw new HttpException('Last fuel record not found', HttpStatus.NOT_FOUND);
+
+    const transformedResult: VehicleLastFuelResponse = {
+      price: result.price,
+      dateTime: result.dateTime.toISOString(),
+      fullTank: result.fuel?.fullTank!,
+      liters: result.fuel?.liters!,
+      fuelType: result.vehicle?.fuelType!,
+    };
+
+    return { data: transformedResult, status: HttpStatus.OK };
   }
 }

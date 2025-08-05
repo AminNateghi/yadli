@@ -1,3 +1,5 @@
+import { FuelType } from './vehicle.interface.js';
+
 export interface VehicleFuel {
   id?: string;
   price: number;
@@ -33,4 +35,12 @@ export interface VehicleFuelResponse {
   price: number;
   place?: string;
   note?: string;
+}
+
+export interface VehicleLastFuelResponse {
+  price: number;
+  dateTime: string;
+  fuelType: FuelType;
+  liters: number;
+  fullTank: boolean;
 }
