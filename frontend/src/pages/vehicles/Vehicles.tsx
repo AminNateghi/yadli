@@ -6,7 +6,6 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
-import WithoutVehicle from './WithoutCar';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 
 const Vehicles: React.FC = () => {
@@ -40,7 +39,7 @@ const Vehicles: React.FC = () => {
   };
 
   if (data?.length == 0) {
-    return <WithoutVehicle />;
+    navigate(appRoute.page.emptyParking);
   }
 
   return (

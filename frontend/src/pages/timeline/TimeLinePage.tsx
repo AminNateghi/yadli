@@ -6,12 +6,13 @@ import { Result, Space, Spin, Timeline, TimelineItemProps, Typography } from 'an
 import { useVehicleHistory } from '@services/history/historyQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
+import { useNavigateFunction } from '@utils/navigation';
+import { appRoute } from '@utils/appRouter';
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
-import { useNavigateFunction } from '@utils/navigation';
-import { appRoute } from '@utils/appRouter';
+import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
@@ -66,6 +67,10 @@ const TimeLinePage: React.FC = () => {
     }
   }, [dataSource]);
 
+  if (!dataSource?.vehicle) {
+    navigate(appRoute.page.emptyParking);
+  }
+
   if (dataSource?.histories?.length! <= 0) {
     return (
       <Result
@@ -78,6 +83,8 @@ const TimeLinePage: React.FC = () => {
 
   return (
     <>
+      <SelectVehicle />
+
       <Spin spinning={isPending}>
         <Timeline
           style={{ marginTop: '1rem' }}

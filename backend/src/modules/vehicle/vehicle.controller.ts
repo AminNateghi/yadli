@@ -42,8 +42,8 @@ export class VehicleController {
 
   @Delete()
   async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
-    await this.checkUser(user.email);
-    return this.vehicleService.delete(payload);
+    const currentUser = await this.checkUser(user.email);
+    return this.vehicleService.delete(payload, currentUser.id);
   }
 
   @Patch('disabled')

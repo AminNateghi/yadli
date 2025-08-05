@@ -13,6 +13,7 @@ import { IRequestFormVehicleExpense, Vehicle } from '@shared/dist';
 import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali';
 import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
+import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 
 const { TextArea } = Input;
 
@@ -175,7 +176,7 @@ const VehicleCreate: React.FC = () => {
       <Form
         form={formExpense}
         layout='horizontal'
-        requiredMark={false}
+        // requiredMark={false}
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
@@ -219,7 +220,10 @@ const VehicleCreate: React.FC = () => {
         >
           <InputNumber
             placeholder={t('vehicleCreate.pricePlaceholder')}
+            suffix={t('message.price')}
             style={{ width: '100%' }}
+            formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+            parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           />
         </Form.Item>
         <Form.Item
@@ -230,6 +234,8 @@ const VehicleCreate: React.FC = () => {
           <InputNumber
             placeholder={t('vehicleCreate.odometerPlaceholder')}
             style={{ width: '100%' }}
+            formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+            parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           />
         </Form.Item>
         <Form.Item

@@ -1,13 +1,6 @@
 import { HttpException, HttpStatus, Injectable, Scope } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
-import {
-  UserVehiclesResponse,
-  VehicleRequest,
-  VehicleResponse,
-  Vehicle,
-  BaseResponse,
-  VehicleUpdate,
-} from '@shared/dist';
+import { UserVehiclesResponse, VehicleResponse, Vehicle, BaseResponse, VehicleUpdate, ById } from '@shared/dist';
 
 @Injectable({ scope: Scope.REQUEST })
 export class VehicleService {
@@ -29,7 +22,7 @@ export class VehicleService {
     return list ?? [];
   }
 
-  async details(payload: VehicleRequest, userId: string): Promise<VehicleResponse | null> {
+  async details(payload: ById, userId: string): Promise<VehicleResponse | null> {
     const result = await this.prisma.vehicle.findFirst({
       where: { id: payload.id, userId: userId },
       select: {
@@ -63,6 +56,9 @@ export class VehicleService {
       select: { id: true },
     });
 
+    // set new vehicle as default
+    this.default({ id: result.id }, userId);
+
     return result ? { data: result.id, status: HttpStatus.OK } : HttpStatus.CONFLICT;
   }
 
@@ -80,15 +76,26 @@ export class VehicleService {
     return HttpStatus.OK;
   }
 
-  async delete(payload: VehicleRequest): Promise<HttpStatus> {
+  async delete(payload: ById, userId: string): Promise<HttpStatus> {
+    const user = await this.prisma.user.findFirst({ where: { id: userId } });
+    if (user?.defaultVehicle == payload.id) {
+      // set default vehicle as null
+      this.default({ id: '' }, userId);
+    }
     const result = await this.prisma.vehicle.delete({
       where: { id: payload.id },
     });
 
+    const userVehicle = await this.userVehicles(userId);
+    if (userVehicle.length > 0) {
+      // set default vehicle
+      this.default({ id: userVehicle[userVehicle.length - 1].id }, userId);
+    }
+
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
-  async disabled(payload: VehicleRequest): Promise<HttpStatus> {
+  async disabled(payload: ById): Promise<HttpStatus> {
     const vehicle = await this.prisma.vehicle.findFirst({
       where: { id: payload.id },
       select: {
@@ -105,7 +112,7 @@ export class VehicleService {
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
-  async default(payload: VehicleRequest, userId: string): Promise<BaseResponse<null>> {
+  async default(payload: ById, userId: string): Promise<BaseResponse<null>> {
     const result = await this.prisma.user.update({
       where: { id: userId },
       data: { defaultVehicle: payload.id },

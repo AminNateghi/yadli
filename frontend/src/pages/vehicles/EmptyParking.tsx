@@ -4,7 +4,7 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import { useNavigateFunction } from '@utils/navigation';
 
-const WithoutVehicle: React.FC = () => {
+const EmptyParking: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigateFunction();
 
@@ -28,4 +28,4 @@ const WithoutVehicle: React.FC = () => {
   );
 };
 
-export default WithoutVehicle;
+export default EmptyParking;

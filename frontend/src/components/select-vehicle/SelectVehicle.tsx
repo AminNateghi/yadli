@@ -3,10 +3,13 @@ import { Button, Modal, Radio, Flex } from 'antd';
 import type { UserVehiclesResponse } from '@shared/dist';
 import { useVehicleDefault, useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
+import { useNavigateFunction } from '@utils/navigation';
+import { appRoute } from '@utils/appRouter';
 
 const DEFAULT_VEHICLE_KEY = 'default-vehicle';
 
 export const SelectVehicle: React.FC = () => {
+  const navigate = useNavigateFunction();
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState<UserVehiclesResponse | undefined>(undefined);
@@ -37,6 +40,10 @@ export const SelectVehicle: React.FC = () => {
       setVisible(false);
     }
   };
+
+  if (data?.length! <= 0) {
+    navigate(appRoute.page.emptyParking);
+  }
 
   return (
     <>
