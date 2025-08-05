@@ -1,0 +1,73 @@
+import React from 'react';
+import { Modal, Button, Typography, Space, Flex } from 'antd';
+import { useTranslation } from '@components/language-switcher/useTranslation';
+import { useNavigateFunction } from '@utils/navigation';
+import { showMessage } from '@utils/commonUtils';
+import { appRoute } from '@utils/appRouter';
+import { useVehicleFuelDelete } from '@services/fuel/fuelQuery';
+
+interface Props {
+  id: string;
+}
+
+const FuelDeleteModal: React.FC<Props> = ({ id }) => {
+  const navigate = useNavigateFunction();
+  const { t } = useTranslation();
+  const [modal, contextHolder] = Modal.useModal();
+
+  // query
+  const { mutateAsync: serviceDelete, isPending } = useVehicleFuelDelete();
+
+  const showConfirm = () => {
+    modal.confirm({
+      content: (
+        <Space direction='vertical'>
+          <Typography.Text>{t('vehicleFuelDelete.message')}</Typography.Text>
+        </Space>
+      ),
+
+      okText: t('message.yes'),
+      cancelText: t('message.no'),
+      okType: 'danger',
+      okButtonProps: { disabled: isPending },
+      onOk: () => {
+        return new Promise<void>((resolve, reject) => {
+          serviceDelete(
+            { id },
+            {
+              onSuccess: () => {
+                showMessage({ content: t('message.toastDelete'), status: 'success' });
+                resolve();
+                navigate(appRoute.page.vehicles);
+              },
+              onError: () => {
+                reject();
+                Modal.destroyAll();
+              },
+            }
+          );
+        });
+      },
+    });
+  };
+
+  return (
+    <Flex
+      align='center'
+      justify='space-between'
+    >
+      <Typography.Text>{t('vehicleFuelDelete.label')}</Typography.Text>
+      <Button
+        variant='outlined'
+        color='danger'
+        onClick={showConfirm}
+      >
+        {t('vehicleFuelDelete.title')}
+      </Button>
+
+      {contextHolder}
+    </Flex>
+  );
+};
+
+export default FuelDeleteModal;

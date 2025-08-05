@@ -10,9 +10,12 @@ import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
+import { useNavigateFunction } from '@utils/navigation';
+import { appRoute } from '@utils/appRouter';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
+  const navigate = useNavigateFunction();
   const { t, tString, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [timeLine, setTimeLine] = useState<TimelineItemProps[]>([]);
@@ -25,27 +28,36 @@ const TimeLinePage: React.FC = () => {
     setRightButtons(<BellIcon />);
   }, []);
 
+  const handleEdit = (id: string) => {
+    // console.log(appRoute.page.fuelUpdate.replace(':id', id));
+
+    navigate(appRoute.page.fuelUpdate.replace(':id', id));
+  };
+
   useEffect(() => {
     if (dataSource) {
       let list: TimelineItemProps[] = [];
-      dataSource.histories?.forEach(item => {
+      dataSource.histories?.forEach(history => {
         const child = (
-          <Space direction='vertical'>
+          <Space
+            direction='vertical'
+            onClick={() => handleEdit(history.id)}
+          >
             <Space>
               <Typography.Text strong>
-                {dayjs(item.dateTime)
+                {dayjs(history.dateTime)
                   .locale(language == 'en' ? 'en' : 'fa')
                   .toNow(true)}{' '}
                 {t('timelineTab.ago')}
               </Typography.Text>
-              <Typography.Text>{tString('historyType.' + item.historyType.toLowerCase())}</Typography.Text>
+              <Typography.Text>{tString('historyType.' + history.historyType.toLowerCase())}</Typography.Text>
             </Space>
             <Typography.Text>
               {t('timelineTab.fuelCaption')
-                .replace('{1}', Number(item.fuel?.liters).toString())
-                .replace('{2}', item.price?.toString().replace(REGEX_SEPARATE_NUMBER, ','))
+                .replace('{1}', Number(history.fuel?.liters).toString())
+                .replace('{2}', history.price?.toString().replace(REGEX_SEPARATE_NUMBER, ','))
                 .replace('{3}', t('message.price'))
-                .replace('{4}', item.distance?.toString())}
+                .replace('{4}', history.distance?.toString())}
             </Typography.Text>
           </Space>
         );

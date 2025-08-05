@@ -32,10 +32,6 @@ export interface VehicleUpdate extends Vehicle {
   id: string;
 }
 
-export interface VehicleRequest {
-  id: string;
-}
-
 // ======== responses api ==========
 export interface UserVehiclesResponse {
   id: string;

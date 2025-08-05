@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
-import type { Vehicle, VehicleUpdate, VehicleRequest } from '@shared/dist';
+import type { ById, Vehicle, VehicleUpdate } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 import { PrismaService } from './../_orm/prisma.service';
@@ -35,25 +35,25 @@ export class VehicleController {
   }
 
   @Get(':id')
-  async view(@CurrentUser() user: { email: string }, @Param() payload: VehicleRequest) {
+  async view(@CurrentUser() user: { email: string }, @Param() payload: ById) {
     const currentUser = await this.checkUser(user.email);
     return this.vehicleService.details({ id: payload.id }, currentUser.id);
   }
 
   @Delete()
-  async delete(@CurrentUser() user: { email: string }, @Query() payload: VehicleRequest) {
+  async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     await this.checkUser(user.email);
     return this.vehicleService.delete(payload);
   }
 
   @Patch('disabled')
-  async disabled(@CurrentUser() user: { email: string }, @Query() payload: VehicleRequest) {
+  async disabled(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     await this.checkUser(user.email);
     return this.vehicleService.disabled(payload);
   }
 
   @Post('default')
-  async default(@CurrentUser() user: { email: string }, @Query() payload: VehicleRequest) {
+  async default(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     const currentUser = await this.checkUser(user.email);
     return this.vehicleService.default(payload, currentUser.id);
   }

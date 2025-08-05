@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Button, Form } from 'antd';
+import { Button, Divider, Form, Space } from 'antd';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -10,6 +10,7 @@ import { useVehicleFuelById, useVehicleFuelUpdate } from '@services/fuel/fuelQue
 import { FuelFormItems } from './FuelFormItems';
 import { VehicleFuelUpdate } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
+import FuelDeleteModal from './FuelDeleteModal';
 
 export const FuelUpdate: React.FC = () => {
   const navigate = useNavigate();
@@ -68,7 +69,7 @@ export const FuelUpdate: React.FC = () => {
             { ...values, id },
             {
               onSettled(response) {
-                showMessage({ content: t('message.toastSuccess'), status: 'success' });
+                showMessage({ content: t('message.toastEdit'), status: 'success' });
                 navigate(appRoute.page.vehicles);
               },
               onError() {
@@ -87,11 +88,22 @@ export const FuelUpdate: React.FC = () => {
     <>
       <Form
         form={form}
-        layout='vertical'
+        layout='horizontal'
         requiredMark={false}
+        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
+        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
-        <FuelFormItems />
+        <FuelFormItems form={form} />
       </Form>
+
+      <Divider type='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>
+
+      <Space
+        direction='vertical'
+        style={{ width: '100%' }}
+      >
+        <FuelDeleteModal id={id!} />
+      </Space>
     </>
   );
 };

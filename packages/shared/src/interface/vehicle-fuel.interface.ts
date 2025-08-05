@@ -7,8 +7,8 @@ export interface VehicleFuel {
   fullTank: boolean;
 }
 
-export interface VehicleFuelCreate {
-  fuel: Omit<VehicleFuel, 'id'>;
+export interface VehicleFuelForm {
+  fuel?: Partial<Omit<VehicleFuel, 'id'>>;
   dateTime: Date;
   odometer: number;
   price: number;
@@ -16,14 +16,10 @@ export interface VehicleFuelCreate {
   note?: string;
 }
 
-export interface VehicleFuelUpdate {
-  id: string;
-  fuel?: Partial<Omit<VehicleFuel, 'id'>>;
-  dateTime?: Date;
-  odometer?: number;
-  price?: number;
-  place?: string;
-  note?: string;
+export interface VehicleFuelCreate extends VehicleFuelForm {}
+
+export interface VehicleFuelUpdate extends VehicleFuelForm {
+  id?: string;
 }
 
 export interface VehicleFuelResponse {

@@ -3,11 +3,11 @@ import { Checkbox, Form, FormInstance, Input, InputNumber } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
-import { VehicleFuelCreate } from '@shared/dist';
+import { VehicleFuelForm } from '@shared/dist';
 import { safeDivision } from '@utils/commonUtils';
 
 interface Props {
-  form: FormInstance<VehicleFuelCreate>;
+  form: FormInstance<VehicleFuelForm>;
 }
 
 export const FuelFormItems: React.FC<Props> = ({ form }) => {

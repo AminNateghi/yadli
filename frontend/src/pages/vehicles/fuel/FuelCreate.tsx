@@ -60,7 +60,7 @@ export const FuelCreate: React.FC = () => {
           { ...values },
           {
             onSettled() {
-              showMessage({ content: t('message.toastSuccess'), status: 'success' });
+              showMessage({ content: t('message.toastSave'), status: 'success' });
               navigate(appRoute.tab.timeline);
             },
             onError() {

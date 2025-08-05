@@ -11,10 +11,12 @@ interface Props {
 }
 
 const VehicleDeleteModal: React.FC<Props> = ({ id }) => {
+  const navigate = useNavigateFunction();
   const { t } = useTranslation();
   const [modal, contextHolder] = Modal.useModal();
+
+  // query
   const { mutateAsync: serviceDelete, isPending } = useVehicleDelete();
-  const navigate = useNavigateFunction();
 
   const showConfirm = () => {
     modal.confirm({

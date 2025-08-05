@@ -26,6 +26,7 @@ export interface TranslationKeys {
   fuelType: FuelType;
   vehicleFuelCreate: VehicleFuel;
   vehicleFuelUpdate: VehicleFuel;
+  vehicleFuelDelete: VehicleFuelDelete;
   operationTab: OperationTab;
   timelineTab: TimelineTab;
 }
@@ -190,6 +191,9 @@ interface Message {
   delete: string;
   toastSuccess: string;
   toastError: string;
+  toastSave: string;
+  toastEdit: string;
+  toastDelete: string;
 }
 
 interface App {
@@ -230,6 +234,12 @@ interface VehicleEnable {
 
 interface VehicleFuel {
   title: string;
+}
+
+interface VehicleFuelDelete {
+  title: string;
+  label: string;
+  message: string;
 }
 
 interface OperationTab {

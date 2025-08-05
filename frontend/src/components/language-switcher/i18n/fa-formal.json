@@ -24,7 +24,10 @@
     "edit": "ویرایش",
     "delete": "حذف",
     "toastSuccess": "انجام شد.",
-    "toastError": "خطا در پردازش!"
+    "toastError": "خطا در پردازش!",
+    "toastSave": "ذخیره شد.",
+    "toastEdit": "ویرایش شد.",
+    "toastDelete": "حذف شد."
   },
   "fuelType": {
     "other": "سایر",
@@ -185,6 +188,11 @@
   "vehicleFuelUpdate": {
     "title": "ویرایش سوخت"
   },
+  "vehicleFuelDelete": {
+    "title": "حذف سوخت‌گیری",
+    "label": "اگر می‌خواهید این سوخت‌گیری را حذف کنید",
+    "message": "آیا این سوخت‌گیری را حذف می‌کنید؟"
+  },
   "operationTab": {
     "title": "عملیات",
     "fuelTitle": " سوخت",
@@ -194,7 +202,7 @@
   },
   "timelineTab": {
     "title": "فعالیت‌ها",
-    "description" : "",
+    "description": "",
     "ago": "پیش",
     "fuelCaption": "{1} لیتر, {2} {3}, مسافت {4}",
     "expenseCaption": "{1} liters, {2}",

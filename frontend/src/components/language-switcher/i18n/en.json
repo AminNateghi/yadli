@@ -24,7 +24,10 @@
     "edit": "Edit",
     "delete": "Delete",
     "toastSuccess": "Done.",
-    "toastError": "Error!"
+    "toastError": "Error!",
+    "toastSave": "Saved.",
+    "toastEdit": "Edited.",
+    "toastDelete": "Deleted."
   },
   "fuelType": {
     "other": "Other",
@@ -185,9 +188,10 @@
   "vehicleFuelUpdate": {
     "title": "Edit Fuel"
   },
-  "vehicleFuelForm": {
-    "odometer": "Odometer",
-    "odometerPlaceholder": "Odometer"
+  "vehicleFuelDelete": {
+    "title": "Delete fuel",
+    "label": "If you want to delete fuel",
+    "message": "Are you sure you want to delete this fuel?"
   },
   "operationTab": {
     "title": "Operation",
@@ -198,7 +202,7 @@
   },
   "timelineTab": {
     "title": "Timeline",
-    "description" : "",
+    "description": "",
     "ago": "",
     "fuelCaption": "{1} liters, {2} {3}, distance {4}",
     "expenseCaption": "{1} liters, {2}",

@@ -1,20 +1,20 @@
 import React, { lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { suspenseUtils } from './suspenseUtils';
+import { queryClient } from './queryClient';
+import { setNavigateFunction } from './navigation';
 import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
 import DashboardPage from '@pages/dashboard/DashboardPage';
 import OperationPage from '@pages/operation/OperationPage';
 import TimeLinePage from '@pages/timeline/TimeLinePage';
-import { setNavigateFunction } from './navigation';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { queryClient } from './queryClient';
 import Vehicles from '@pages/vehicles/Vehicles';
 import VehicleUpdate from '@pages/vehicles/VehicleUpdate';
+import VehicleCreate from '@pages/vehicles/VehicleCreate';
 import { FuelUpdate } from '@pages/vehicles/fuel/FuelUpdate';
 import { FuelCreate } from '@pages/vehicles/fuel/FuelCreate';
-import VehicleCreate from '@pages/vehicles/VehicleCreate';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
