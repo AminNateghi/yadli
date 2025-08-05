@@ -3,7 +3,7 @@ import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
-import { Button, Card, Space, Spin, Typography } from 'antd';
+import { Button, Card, Space, Typography } from 'antd';
 import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleLastFuel } from '@services/history/historyQuery';
@@ -21,7 +21,7 @@ const OperationPage: React.FC = () => {
   const navigate = useNavigateFunction();
 
   // query
-  const { data: dataLastFuel, isPending } = useVehicleLastFuel(true);
+  const { data: dataLastFuel } = useVehicleLastFuel(true);
 
   useEffect(() => {
     setTitle(t('operationTab.title'));
@@ -44,22 +44,24 @@ const OperationPage: React.FC = () => {
           direction='vertical'
           style={{ width: '100%' }}
         >
-          <Spin spinning={isPending}>
-            <Typography.Text type='secondary'>{t('operationTab.previousTransaction')} </Typography.Text>
-            <Typography.Text>
-              {t('operationTab.fuelCaption')
-                .replace(
-                  '{1}',
-                  dayjs(dataLastFuel?.data?.dateTime)
-                    .locale(language == 'en' ? 'en' : 'fa')
-                    .toNow()
-                )
-                .replace('{2}', Number(dataLastFuel?.data?.liters).toString())
-                .replace('{3}', tString(`fuelType.${dataLastFuel?.data?.fuelType?.toLowerCase()}`))
-                .replace('{4}', Number(dataLastFuel?.data?.price).toString().replace(REGEX_SEPARATE_NUMBER, ','))
-                .replace('{5}', t('message.price'))}
-            </Typography.Text>
-          </Spin>
+          {dataLastFuel?.status == 200 && (
+            <>
+              <Typography.Text type='secondary'>{t('operationTab.previousTransaction')} </Typography.Text>
+              <Typography.Text>
+                {t('operationTab.fuelCaption')
+                  .replace(
+                    '{1}',
+                    dayjs(dataLastFuel?.data?.dateTime)
+                      .locale(language == 'en' ? 'en' : 'fa')
+                      .toNow()
+                  )
+                  .replace('{2}', Number(dataLastFuel?.data?.liters).toString())
+                  .replace('{3}', tString(`fuelType.${dataLastFuel?.data?.fuelType?.toLowerCase()}`))
+                  .replace('{4}', Number(dataLastFuel?.data?.price).toString().replace(REGEX_SEPARATE_NUMBER, ','))
+                  .replace('{5}', t('message.price'))}
+              </Typography.Text>
+            </>
+          )}
 
           <Button
             block

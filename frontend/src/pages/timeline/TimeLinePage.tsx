@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
-import { Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
+import { Result, Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
 import { useVehicleHistory } from '@services/history/historyQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
@@ -19,18 +19,17 @@ const TimeLinePage: React.FC = () => {
   const { t, tString, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [timeLine, setTimeLine] = useState<TimelineItemProps[]>([]);
+
   // query
   const { data: dataSource, isPending } = useVehicleHistory(true);
 
   useEffect(() => {
-    setTitle('timeline');
+    setTitle(t('timelineTab.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<BellIcon />);
   }, []);
 
   const handleEdit = (id: string) => {
-    // console.log(appRoute.page.fuelUpdate.replace(':id', id));
-
     navigate(appRoute.page.fuelUpdate.replace(':id', id));
   };
 
@@ -66,6 +65,16 @@ const TimeLinePage: React.FC = () => {
       setTimeLine(list);
     }
   }, [dataSource]);
+
+  if (dataSource?.histories?.length! <= 0) {
+    return (
+      <Result
+        status='404'
+        title={t('timelineTab.emptyTitle')}
+        subTitle={t('timelineTab.emptyDescription')}
+      />
+    );
+  }
 
   return (
     <>

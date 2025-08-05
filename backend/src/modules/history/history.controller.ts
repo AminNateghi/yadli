@@ -1,4 +1,4 @@
-import { Controller, Get, Query, UnauthorizedException } from '@nestjs/common';
+import { Controller, Get, UnauthorizedException } from '@nestjs/common';
 import { HistoryService } from './history.service';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
@@ -32,5 +32,4 @@ export class HistoryController {
     const currentUser = await this.checkUser(user.email);
     return this.historyService.lastFuel(currentUser.defaultVehicle!);
   }
-
 }

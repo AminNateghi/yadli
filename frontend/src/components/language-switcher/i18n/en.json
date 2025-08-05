@@ -206,6 +206,8 @@
     "ago": "",
     "fuelCaption": "{1} liters, {2} {3}, distance {4}",
     "expenseCaption": "{1} liters, {2}",
-    "serviceCaption": "{1} liters, {2}"
+    "serviceCaption": "{1} liters, {2}",
+    "emptyTitle": "No Data!",
+    "emptyDescription": "No operations recorded. Add one from the Operations page."
   }
 }

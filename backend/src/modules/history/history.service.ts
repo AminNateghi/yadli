@@ -97,7 +97,7 @@ export class HistoryService {
       },
     });
 
-    if (!result) throw new HttpException('Last fuel record not found', HttpStatus.NOT_FOUND);
+    if (!result) throw new HttpException('Last fuel record not found', HttpStatus.NO_CONTENT);
 
     const transformedResult: VehicleLastFuelResponse = {
       price: result.price,

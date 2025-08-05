@@ -257,4 +257,6 @@ interface TimelineTab {
   fuelCaption: string;
   expenseCaption: string;
   serviceCaption: string;
+  emptyTitle: string;
+  emptyDescription: string;
 }

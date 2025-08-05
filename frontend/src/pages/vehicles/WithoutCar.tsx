@@ -14,7 +14,8 @@ const WithoutVehicle: React.FC = () => {
 
   return (
     <Result
-      title={t('withoutVehicle.title')}
+      status='404'
+      subTitle={t('withoutVehicle.title')}
       extra={
         <Button
           type='primary'

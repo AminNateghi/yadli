@@ -206,6 +206,8 @@
     "ago": "پیش",
     "fuelCaption": "{1} لیتر, {2} {3}, مسافت {4}",
     "expenseCaption": "{1} liters, {2}",
-    "serviceCaption": "{1} liters, {2}"
+    "serviceCaption": "{1} liters, {2}",
+    "emptyTitle": "هیچی نداریم!",
+    "emptyDescription": "تا حالا هیچی ثبت نکردی، از صفحه عملیات یه مورد اضافه کن."
   }
 }
