@@ -34,6 +34,11 @@
     "gaseous": "Gaseous",
     "hybrid": "Hybrid"
   },
+  "historyType": {
+    "fuel": "Fuel",
+    "service": "Service",
+    "expense": "Expense"
+  },
   "language": {
     "title": "Change language (زبان)",
     "enFormal": "English",
@@ -190,5 +195,13 @@
     "previousTransaction": "Previous:",
     "fuelCaption": "{1} you put {2} liters of {3} in your car and paid {4} {5}.",
     "fuelAddButton": "Refueling"
+  },
+  "timelineTab": {
+    "title": "Timeline",
+    "description" : "",
+    "ago": "",
+    "fuelCaption": "{1} liters, {2} {3}, distance {4}",
+    "expenseCaption": "{1} liters, {2}",
+    "serviceCaption": "{1} liters, {2}"
   }
 }

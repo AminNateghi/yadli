@@ -1,10 +1,10 @@
 import {
   BaseResponse,
-  IRequestVehicle,
-  IResponseUserVehicles,
-  IResponseVehicle,
-  IVehicle,
-  IVehicleUpdate,
+  VehicleRequest,
+  UserVehiclesResponse,
+  VehicleResponse,
+  Vehicle,
+  VehicleUpdate,
 } from '@shared/dist';
 import api from '../../utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -22,12 +22,12 @@ const endPoint = {
 export const useVehicles = () =>
   useQuery({
     queryKey: ['vehicles'],
-    queryFn: () => api.get<IResponseUserVehicles[]>(endPoint.url).json(),
+    queryFn: () => api.get<UserVehiclesResponse[]>(endPoint.url).json(),
   });
 
 export const useVehicleCreate = () =>
   useMutation({
-    mutationFn: (payload: IVehicle) => api.post<BaseResponse<string>>(endPoint.url, { json: payload }).json(),
+    mutationFn: (payload: Vehicle) => api.post<BaseResponse<string>>(endPoint.url, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
@@ -35,7 +35,7 @@ export const useVehicleCreate = () =>
 
 export const useVehicleUpdate = () =>
   useMutation({
-    mutationFn: (payload: IVehicleUpdate) => api.patch(endPoint.url, { json: payload }).json(),
+    mutationFn: (payload: VehicleUpdate) => api.patch(endPoint.url, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
@@ -44,13 +44,13 @@ export const useVehicleUpdate = () =>
 export const useVehicleDetails = (enabled: boolean, id: string) =>
   useQuery({
     queryKey: ['vehicle-details', id],
-    queryFn: () => api.get<IResponseVehicle>(endPoint.details.replace('{id}', id)).json(),
+    queryFn: () => api.get<VehicleResponse>(endPoint.details.replace('{id}', id)).json(),
     enabled,
   });
 
 export const useVehicleDelete = () =>
   useMutation({
-    mutationFn: (payload: IRequestVehicle) => api.delete(endPoint.url, { searchParams: { ...payload } }).json(),
+    mutationFn: (payload: VehicleRequest) => api.delete(endPoint.url, { searchParams: { ...payload } }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
@@ -58,7 +58,7 @@ export const useVehicleDelete = () =>
 
 export const useVehicleDisabled = () =>
   useMutation({
-    mutationFn: (payload: IRequestVehicle) => api.patch(endPoint.disabled, { searchParams: { ...payload } }).json(),
+    mutationFn: (payload: VehicleRequest) => api.patch(endPoint.disabled, { searchParams: { ...payload } }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
@@ -66,9 +66,10 @@ export const useVehicleDisabled = () =>
 
 export const useVehicleDefault = () =>
   useMutation({
-    mutationFn: (payload: IRequestVehicle) => api.post(endPoint.default, { searchParams: { ...payload } }).json(),
+    mutationFn: (payload: VehicleRequest) => api.post(endPoint.default, { searchParams: { ...payload } }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['last-odometer'] });
       queryClient.invalidateQueries({ queryKey: ['last-fuel'] });
+      queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
     },
   });

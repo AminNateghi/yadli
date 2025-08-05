@@ -9,6 +9,7 @@ export interface TranslationKeys {
   message: Message;
   theme: Theme;
   language: Language;
+  historyType: HistoryType;
   navigation: Navigation;
   login: Login;
   code: Code;
@@ -26,6 +27,7 @@ export interface TranslationKeys {
   vehicleFuelCreate: VehicleFuel;
   vehicleFuelUpdate: VehicleFuel;
   operationTab: OperationTab;
+  timelineTab: TimelineTab;
 }
 
 interface Language {
@@ -33,6 +35,12 @@ interface Language {
   enFormal: string;
   faFormal: string;
   faInformal: string;
+}
+
+interface HistoryType {
+  fuel: string;
+  service: string;
+  expense: string;
 }
 
 interface VehicleSwitcher {
@@ -230,4 +238,13 @@ interface OperationTab {
   previousTransaction: string;
   fuelCaption: string;
   fuelAddButton: string;
+}
+
+interface TimelineTab {
+  title: string;
+  description: string;
+  ago: string;
+  fuelCaption: string;
+  expenseCaption: string;
+  serviceCaption: string;
 }

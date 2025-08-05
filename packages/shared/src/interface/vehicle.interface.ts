@@ -15,7 +15,7 @@ const FuelTypeEnum: {
 };
 export type FuelType = (typeof FuelTypeEnum)[keyof typeof FuelTypeEnum];
 
-export interface IVehicle {
+export interface Vehicle {
   name: string;
   brandName: string | null;
   modelName: string | null;
@@ -28,22 +28,22 @@ export interface IVehicle {
   disabled: boolean;
 }
 
-export interface IVehicleUpdate extends IVehicle {
+export interface VehicleUpdate extends Vehicle {
   id: string;
 }
 
-export interface IRequestVehicle {
+export interface VehicleRequest {
   id: string;
 }
 
 // ======== responses api ==========
-export interface IResponseUserVehicles {
+export interface UserVehiclesResponse {
   id: string;
   name: string;
   brandName: string | null;
   disabled: boolean;
 }
 
-export interface IResponseVehicle extends IVehicle {
+export interface VehicleResponse extends Vehicle {
   id: string;
 }

@@ -34,6 +34,11 @@
     "gaseous": "گازسوز",
     "hybrid": "هیبریدی"
   },
+  "historyType": {
+    "fuel": "سوخت‌گیری",
+    "service": "سرویس",
+    "expense": "هزینه"
+  },
   "language": {
     "title": "تغییر زبان (Language)",
     "enFormal": "انگلیسی (English)",
@@ -186,5 +191,13 @@
     "previousTransaction": "سوخت‌گیری قبلی:",
     "fuelCaption": "{1} گذشته، شما {2} لیتر {3} زدید و {4} {5} پرداخت کردید.",
     "fuelAddButton": "ثبت سوخت‌گیری جدید"
+  },
+  "timelineTab": {
+    "title": "فعالیت‌ها",
+    "description" : "",
+    "ago": "پیش",
+    "fuelCaption": "{1} لیتر, {2} {3}, مسافت {4}",
+    "expenseCaption": "{1} liters, {2}",
+    "serviceCaption": "{1} liters, {2}"
   }
 }

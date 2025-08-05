@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import type { BaseResponse, IResponseHistory, VehicleLastFuelResponse } from '@shared/dist';
+import type { BaseResponse, History, HistoryResponse, VehicleLastFuelResponse } from '@shared/dist';
 import { VehicleService } from '../vehicle/vehicle.service';
 import { PrismaService } from '../_orm/prisma.service';
 
@@ -7,7 +7,7 @@ import { PrismaService } from '../_orm/prisma.service';
 export class HistoryService {
   constructor(private readonly prisma: PrismaService, private readonly vehicleService: VehicleService) {}
 
-  async list(vehicleId: string, userId: string): Promise<IResponseHistory> {
+  async list(vehicleId: string, userId: string): Promise<HistoryResponse> {
     // Fetch the vehicle details
     const vehicle = await this.vehicleService.details({ id: vehicleId }, userId);
 
@@ -45,7 +45,21 @@ export class HistoryService {
       orderBy: { dateTime: 'desc' },
     });
 
-    return { vehicle, histories };
+    let result: History[] = [];
+    for (let i = 0; i < histories.length; i++) {
+      let distance = 0;
+      if (i > 0) {
+        const prevOdometer = histories[i - 1].odometer;
+        const currentOdometer = histories[i].odometer;
+        distance = currentOdometer - prevOdometer;
+      }
+      result.push({
+        ...histories[i],
+        distance,
+      });
+    }
+
+    return { vehicle, histories: result };
   }
 
   /**

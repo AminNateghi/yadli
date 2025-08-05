@@ -31,12 +31,12 @@ const ServiceTypeEnum: {
 };
 export type ServiceTypeEnum = (typeof ServiceTypeEnum)[keyof typeof ServiceTypeEnum];
 
-export interface IVehicleService extends ID {
+export interface VehicleService extends ID {
   type: ServiceTypeEnum;
 }
 
 export interface IRequestFormVehicleService {
-  service: IVehicleService;
+  service: VehicleService;
   vehicleId: string;
   dateTime: Date;
   odometer: number;
@@ -48,7 +48,7 @@ export interface IRequestFormVehicleService {
 export interface IRequestUpdateVehicleService extends IRequestFormVehicleService, ID {}
 
 export interface IResponseFormVehicleService {
-  service: IVehicleService;
+  service: VehicleService;
   vehicleId: string;
   dateTime: string;
   odometer: number;

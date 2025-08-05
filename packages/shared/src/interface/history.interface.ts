@@ -1,7 +1,7 @@
-import { IVehicleExpense } from './vehicle-expense.interface.js';
+import { VehicleExpense } from './vehicle-expense.interface.js';
 import { VehicleFuel } from './vehicle-fuel.interface.js';
-import { IVehicleService } from './vehicle-service.interface.js';
-import { IResponseVehicle } from './vehicle.interface.js';
+import { VehicleService } from './vehicle-service.interface.js';
+import { VehicleResponse } from './vehicle.interface.js';
 
 const HistoryTypeEnum: {
   Fuel: 'Fuel';
@@ -14,7 +14,7 @@ const HistoryTypeEnum: {
 };
 export type HistoryTypeEnum = (typeof HistoryTypeEnum)[keyof typeof HistoryTypeEnum];
 
-export interface IHistory {
+export interface History {
   id: string;
   historyType: HistoryTypeEnum;
   dateTime: Date;
@@ -22,16 +22,17 @@ export interface IHistory {
   price: number;
   place: string | null;
   note: string | null;
+  distance: number;
   fuel: VehicleFuel | null;
-  expense: IVehicleExpense | null;
-  service: IVehicleService | null;
+  expense: VehicleExpense | null;
+  service: VehicleService | null;
 }
 
-export interface IRequestHistory {
+export interface HistoryRequest {
   vehicleId: string;
 }
 
-export interface IResponseHistory {
-  histories: IHistory[] | null;
-  vehicle: IResponseVehicle | null;
+export interface HistoryResponse {
+  histories: History[] | null;
+  vehicle: VehicleResponse | null;
 }

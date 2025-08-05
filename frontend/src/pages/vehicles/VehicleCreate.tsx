@@ -9,7 +9,7 @@ import { useNavigationBarContext } from '@components/navigation-bar/NavigationCo
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseCreate } from '@services/expense/expenseQuery';
-import { IRequestFormVehicleExpense, IVehicle } from '@shared/dist';
+import { IRequestFormVehicleExpense, Vehicle } from '@shared/dist';
 
 const { TextArea } = Input;
 
@@ -18,7 +18,7 @@ const VehicleCreate: React.FC = () => {
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
-  const [formCreate] = Form.useForm<IVehicle>();
+  const [formCreate] = Form.useForm<Vehicle>();
   const [formExpense] = Form.useForm<IRequestFormVehicleExpense>();
 
   // Queries

@@ -25,12 +25,12 @@ const ExpenseTypeEnum: {
 };
 export type ExpenseTypeEnum = (typeof ExpenseTypeEnum)[keyof typeof ExpenseTypeEnum];
 
-export interface IVehicleExpense extends ID {
+export interface VehicleExpense extends ID {
   type: ExpenseTypeEnum;
 }
 
 export interface IRequestFormVehicleExpense {
-  expense: IVehicleExpense;
+  expense: VehicleExpense;
   vehicleId: string;
   dateTime: Date;
   odometer: number;
@@ -42,7 +42,7 @@ export interface IRequestFormVehicleExpense {
 export interface IRequestUpdateVehicleExpense extends IRequestFormVehicleExpense, ID {}
 
 export interface IResponseFormVehicleExpense {
-  expense: IVehicleExpense;
+  expense: VehicleExpense;
   vehicleId: string;
   dateTime: string;
   odometer: number;

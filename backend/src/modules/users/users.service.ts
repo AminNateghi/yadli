@@ -5,7 +5,7 @@ import type {
   ILoginResponse,
   IRequestUserDefault,
   IResponseUser,
-  IResponseUserVehicles,
+  UserVehiclesResponse,
   IUser,
   IUserWithCode,
 } from '@shared/dist';
@@ -27,8 +27,8 @@ export class UsersService {
     return user;
   }
 
-  private async userDefaultVehicle(userId: string, defaultVehicleId: string): Promise<IResponseUserVehicles> {
-    let vehicle: IResponseUserVehicles;
+  private async userDefaultVehicle(userId: string, defaultVehicleId: string): Promise<UserVehiclesResponse> {
+    let vehicle: UserVehiclesResponse;
 
     const userVehicles = await this.prisma.vehicle.findMany({
       where: { userId: userId },

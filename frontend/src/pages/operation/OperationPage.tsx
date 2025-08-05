@@ -14,10 +14,9 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 dayjs.extend(relativeTime);
-dayjs.locale('fa');
 
 const OperationPage: React.FC = () => {
-  const { t, tString } = useTranslation();
+  const { t, tString, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const navigate = useNavigateFunction();
 
@@ -49,7 +48,12 @@ const OperationPage: React.FC = () => {
             <Typography.Text type='secondary'>{t('operationTab.previousTransaction')} </Typography.Text>
             <Typography.Text>
               {t('operationTab.fuelCaption')
-                .replace('{1}', dayjs(dataLastFuel?.data?.dateTime).toNow())
+                .replace(
+                  '{1}',
+                  dayjs(dataLastFuel?.data?.dateTime)
+                    .locale(language == 'en' ? 'en' : 'fa')
+                    .toNow()
+                )
                 .replace('{2}', Number(dataLastFuel?.data?.liters).toString())
                 .replace('{3}', tString(`fuelType.${dataLastFuel?.data?.fuelType?.toLowerCase()}`))
                 .replace('{4}', Number(dataLastFuel?.data?.price).toString().replace(REGEX_SEPARATE_NUMBER, ','))

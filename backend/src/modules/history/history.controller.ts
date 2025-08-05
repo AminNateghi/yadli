@@ -1,7 +1,6 @@
 import { Controller, Get, Query, UnauthorizedException } from '@nestjs/common';
 import { HistoryService } from './history.service';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
-import type { IRequestHistory } from '@shared/dist';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 import { PrismaService } from './../_orm/prisma.service';
 
@@ -17,9 +16,9 @@ export class HistoryController {
   }
 
   @Get()
-  async histories(@CurrentUser() user: { email: string }, @Query() payload: IRequestHistory) {
+  async histories(@CurrentUser() user: { email: string }) {
     const currentUser = await this.checkUser(user.email);
-    return this.historyService.list(payload.vehicleId, currentUser.id);
+    return this.historyService.list(currentUser.defaultVehicle!, currentUser.id);
   }
 
   @Get('last-odometer')

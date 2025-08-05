@@ -4,7 +4,7 @@ import { Button, Divider, Form, Input, InputNumber, Select, Space } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import type { IVehicle } from '@shared/dist';
+import type { Vehicle } from '@shared/dist';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { showMessage } from '@utils/commonUtils';
@@ -20,7 +20,7 @@ const VehicleUpdate: React.FC = () => {
   const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
-  const [form] = Form.useForm<IVehicle>();
+  const [form] = Form.useForm<Vehicle>();
 
   // Queries
   const { mutate: update, isPending: isPendingUpdate } = useVehicleUpdate();

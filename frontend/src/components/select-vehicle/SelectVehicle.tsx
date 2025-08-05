@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Button, Modal, Radio, Flex } from 'antd';
-import type { IResponseUserVehicles } from '@shared/dist';
+import type { UserVehiclesResponse } from '@shared/dist';
 import { useVehicleDefault, useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
@@ -9,7 +9,7 @@ const DEFAULT_VEHICLE_KEY = 'default-vehicle';
 export const SelectVehicle: React.FC = () => {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
-  const [selected, setSelected] = useState<IResponseUserVehicles | undefined>(undefined);
+  const [selected, setSelected] = useState<UserVehiclesResponse | undefined>(undefined);
 
   // queries
   const { data, isFetching } = useVehicles();

@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
-import type { IVehicle, IVehicleUpdate, IRequestVehicle } from '@shared/dist';
+import type { Vehicle, VehicleUpdate, VehicleRequest } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 import { PrismaService } from './../_orm/prisma.service';
@@ -23,37 +23,37 @@ export class VehicleController {
   }
 
   @Post()
-  async create(@CurrentUser() user: { email: string }, @Body() payload: IVehicle) {
+  async create(@CurrentUser() user: { email: string }, @Body() payload: Vehicle) {
     const currentUser = await this.checkUser(user.email);
     return this.vehicleService.create(payload, currentUser.id);
   }
 
   @Patch()
-  async update(@CurrentUser() user: { email: string }, @Body() payload: IVehicleUpdate) {
+  async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleUpdate) {
     await this.checkUser(user.email);
     return this.vehicleService.update(payload);
   }
 
   @Get(':id')
-  async view(@CurrentUser() user: { email: string }, @Param() payload: IRequestVehicle) {
+  async view(@CurrentUser() user: { email: string }, @Param() payload: VehicleRequest) {
     const currentUser = await this.checkUser(user.email);
     return this.vehicleService.details({ id: payload.id }, currentUser.id);
   }
 
   @Delete()
-  async delete(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+  async delete(@CurrentUser() user: { email: string }, @Query() payload: VehicleRequest) {
     await this.checkUser(user.email);
     return this.vehicleService.delete(payload);
   }
 
   @Patch('disabled')
-  async disabled(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+  async disabled(@CurrentUser() user: { email: string }, @Query() payload: VehicleRequest) {
     await this.checkUser(user.email);
     return this.vehicleService.disabled(payload);
   }
 
   @Post('default')
-  async default(@CurrentUser() user: { email: string }, @Query() payload: IRequestVehicle) {
+  async default(@CurrentUser() user: { email: string }, @Query() payload: VehicleRequest) {
     const currentUser = await this.checkUser(user.email);
     return this.vehicleService.default(payload, currentUser.id);
   }
