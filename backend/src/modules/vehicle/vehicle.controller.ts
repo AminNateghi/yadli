@@ -52,9 +52,15 @@ export class VehicleController {
     return this.vehicleService.disabled(payload);
   }
 
-  @Post('default')
-  async default(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+  @Get('default')
+  async default(@CurrentUser() user: { email: string }) {
     const currentUser = await this.checkUser(user.email);
-    return this.vehicleService.default(payload, currentUser.id);
+    return this.vehicleService.default(currentUser.id);
+  }
+
+  @Post('default-update')
+  async defaultUpdate(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+    const currentUser = await this.checkUser(user.email);
+    return this.vehicleService.defaultUpdate(payload, currentUser.id);
   }
 }

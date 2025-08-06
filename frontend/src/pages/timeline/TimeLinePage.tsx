@@ -65,11 +65,11 @@ const TimeLinePage: React.FC = () => {
       });
       setTimeLine(list);
     }
-  }, [dataSource]);
 
-  if (!dataSource?.vehicle) {
-    navigate(appRoute.page.emptyParking);
-  }
+    if (dataSource?.histories?.length! <= 0) {
+      navigate(appRoute.page.emptyParking);
+    }
+  }, [dataSource]);
 
   if (dataSource?.histories?.length! <= 0) {
     return (

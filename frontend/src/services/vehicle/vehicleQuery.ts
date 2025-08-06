@@ -1,11 +1,4 @@
-import {
-  BaseResponse,
-  UserVehiclesResponse,
-  VehicleResponse,
-  Vehicle,
-  VehicleUpdate,
-  ById,
-} from '@shared/dist';
+import { BaseResponse, UserVehiclesResponse, VehicleResponse, Vehicle, VehicleUpdate, ById } from '@shared/dist';
 import api from '../../utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { queryClient } from '@utils/queryClient';
@@ -17,12 +10,13 @@ const endPoint = {
   details: serviceName + '/{id}',
   disabled: serviceName + '/disabled',
   default: serviceName + '/default',
+  defaultUpdate: serviceName + '/default-update',
 };
 
 export const useVehicles = () =>
   useQuery({
     queryKey: ['vehicles'],
-    queryFn: () => api.get<UserVehiclesResponse[]>(endPoint.url).json(),
+    queryFn: () => api.get<UserVehiclesResponse>(endPoint.url).json(),
   });
 
 export const useVehicleCreate = () =>
@@ -65,8 +59,14 @@ export const useVehicleDisabled = () =>
   });
 
 export const useVehicleDefault = () =>
+  useQuery({
+    queryKey: ['vehicle-default'],
+    queryFn: () => api.get<VehicleResponse>(endPoint.default).json(),
+  });
+
+export const useVehicleDefaultUpdate = () =>
   useMutation({
-    mutationFn: (payload: ById) => api.post(endPoint.default, { searchParams: { ...payload } }).json(),
+    mutationFn: (payload: ById) => api.post(endPoint.defaultUpdate, { searchParams: { ...payload } }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['last-odometer'] });
       queryClient.invalidateQueries({ queryKey: ['last-fuel'] });

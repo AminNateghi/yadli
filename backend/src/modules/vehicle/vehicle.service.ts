@@ -1,12 +1,20 @@
 import { HttpException, HttpStatus, Injectable, Scope } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
-import { UserVehiclesResponse, VehicleResponse, Vehicle, BaseResponse, VehicleUpdate, ById } from '@shared/dist';
+import {
+  UserVehiclesResponse,
+  VehicleResponse,
+  Vehicle,
+  BaseResponse,
+  VehicleUpdate,
+  ById,
+  VehicleItem,
+} from '@shared/dist';
 
 @Injectable({ scope: Scope.REQUEST })
 export class VehicleService {
   constructor(private prisma: PrismaService) {}
 
-  async userVehicles(userId: string): Promise<UserVehiclesResponse[]> {
+  async userVehicles(userId: string): Promise<UserVehiclesResponse> {
     const list = await this.prisma.vehicle.findMany({
       where: {
         userId: userId,
@@ -19,7 +27,9 @@ export class VehicleService {
         disabled: true,
       },
     });
-    return list ?? [];
+    const defaultV = (await this.default(userId)).data;
+
+    return { vehicles: list, defaultVehicle: defaultV! };
   }
 
   async details(payload: ById, userId: string): Promise<VehicleResponse | null> {
@@ -57,7 +67,7 @@ export class VehicleService {
     });
 
     // set new vehicle as default
-    this.default({ id: result.id }, userId);
+    this.defaultUpdate({ id: result.id }, userId);
 
     return result ? { data: result.id, status: HttpStatus.OK } : HttpStatus.CONFLICT;
   }
@@ -80,16 +90,16 @@ export class VehicleService {
     const user = await this.prisma.user.findFirst({ where: { id: userId } });
     if (user?.defaultVehicle == payload.id) {
       // set default vehicle as null
-      this.default({ id: '' }, userId);
+      this.defaultUpdate({ id: '' }, userId);
     }
     const result = await this.prisma.vehicle.delete({
       where: { id: payload.id },
     });
 
     const userVehicle = await this.userVehicles(userId);
-    if (userVehicle.length > 0) {
+    if (userVehicle?.vehicles?.length > 0) {
       // set default vehicle
-      this.default({ id: userVehicle[userVehicle.length - 1].id }, userId);
+      this.defaultUpdate({ id: userVehicle.vehicles[userVehicle?.vehicles.length - 1].id }, userId);
     }
 
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
@@ -112,7 +122,34 @@ export class VehicleService {
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
-  async default(payload: ById, userId: string): Promise<BaseResponse<null>> {
+  async default(userId: string): Promise<BaseResponse<VehicleItem>> {
+    const user = await this.prisma.user.findFirst({
+      where: { id: userId },
+      select: { defaultVehicle: true },
+    });
+
+    if (user?.defaultVehicle) {
+      const defaultVehicle = await this.prisma.vehicle.findFirst({
+        where: { id: user.defaultVehicle },
+        select: { id: true, brandName: true, disabled: true, name: true },
+      });
+
+      if (defaultVehicle) {
+        return {
+          status: HttpStatus.OK,
+          data: {
+            ...defaultVehicle,
+          },
+        };
+      }
+    } else {
+      throw new HttpException('No default vehicle!', HttpStatus.NOT_FOUND);
+    }
+
+    throw new HttpException('Error on default vehicle!', HttpStatus.INTERNAL_SERVER_ERROR);
+  }
+
+  async defaultUpdate(payload: ById, userId: string): Promise<BaseResponse<null>> {
     const result = await this.prisma.user.update({
       where: { id: userId },
       data: { defaultVehicle: payload.id },

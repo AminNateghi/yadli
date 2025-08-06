@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Button, Modal, Radio, Flex } from 'antd';
-import type { UserVehiclesResponse } from '@shared/dist';
-import { useVehicleDefault, useVehicles } from '@services/vehicle/vehicleQuery';
+import type { VehicleItem } from '@shared/dist';
+import { useVehicleDefaultUpdate, useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
@@ -12,11 +12,11 @@ export const SelectVehicle: React.FC = () => {
   const navigate = useNavigateFunction();
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
-  const [selected, setSelected] = useState<UserVehiclesResponse | undefined>(undefined);
+  const [selected, setSelected] = useState<VehicleItem | undefined>(undefined);
 
   // queries
   const { data, isFetching } = useVehicles();
-  const { mutate: save, isPending } = useVehicleDefault();
+  const { mutate: save, isPending } = useVehicleDefaultUpdate();
 
   useEffect(() => {
     const storedVehicle = localStorage.getItem(DEFAULT_VEHICLE_KEY);
@@ -30,9 +30,19 @@ export const SelectVehicle: React.FC = () => {
     }
   }, []);
 
-  const handleChange = (ev: any) => {
-    const value = ev.target.value;
-    const item = data?.find(m => m.id === value);
+  useEffect(() => {
+    if (!data) {
+      // if data dose not exist
+      localStorage.removeItem('DEFAULT_VEHICLE_KEY');
+      navigate(appRoute.page.emptyParking);
+    }
+    if (data?.defaultVehicle) {
+      setSelected(data.defaultVehicle);
+    }
+  }, [data]);
+
+  const handleChange = (vehicleId: any) => {
+    const item = data?.vehicles?.find(m => m.id === vehicleId);
     if (item) {
       setSelected(item);
       localStorage.setItem(DEFAULT_VEHICLE_KEY, JSON.stringify(item));
@@ -40,10 +50,6 @@ export const SelectVehicle: React.FC = () => {
       setVisible(false);
     }
   };
-
-  if (data?.length! <= 0) {
-    navigate(appRoute.page.emptyParking);
-  }
 
   return (
     <>
@@ -73,10 +79,10 @@ export const SelectVehicle: React.FC = () => {
         destroyOnHidden
       >
         <Radio.Group
-          onChange={ev => handleChange(ev)}
+          onChange={ev => handleChange(ev.target.value)}
           value={selected?.id}
           style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}
-          options={data?.filter(m => m.disabled == false).map(m => ({ value: m.id, label: m.name }))}
+          options={data?.vehicles?.filter(m => m.disabled == false).map(m => ({ value: m.id, label: m.name }))}
         />
       </Modal>
     </>

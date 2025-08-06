@@ -29,6 +29,12 @@ const Vehicles: React.FC = () => {
     );
   }, []);
 
+  useEffect(() => {
+    if (data?.vehicles?.length == 0) {
+      navigate(appRoute.page.emptyParking);
+    }
+  }, [data, navigate]);
+
   // methods
   const handleNewVehicle = () => {
     navigate(appRoute.page.vehicleCreate);
@@ -38,10 +44,6 @@ const Vehicles: React.FC = () => {
     navigate(appRoute.page.vehicleUpdate.replace(':id', id));
   };
 
-  if (data?.length == 0) {
-    navigate(appRoute.page.emptyParking);
-  }
-
   return (
     <Card
       title={t('vehicles.listTitle')}
@@ -49,7 +51,7 @@ const Vehicles: React.FC = () => {
     >
       <List
         itemLayout='horizontal'
-        dataSource={data}
+        dataSource={data?.vehicles}
         loading={isFetching}
         renderItem={vehicle => (
           <List.Item

@@ -34,6 +34,11 @@ export interface VehicleUpdate extends Vehicle {
 
 // ======== responses api ==========
 export interface UserVehiclesResponse {
+  vehicles: VehicleItem[];
+  defaultVehicle: VehicleItem;
+}
+
+export interface VehicleItem {
   id: string;
   name: string;
   brandName: string | null;
