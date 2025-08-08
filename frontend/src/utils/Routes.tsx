@@ -66,7 +66,7 @@ const AppRoutes: React.FC = () => {
             <Route
               index
               path='*'
-              element={<Navigate to={appRoute.login} />}
+              element={<Navigate to={appRoute.tab.dashboard} />}
             />
           </Route>
 

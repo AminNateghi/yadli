@@ -2,7 +2,7 @@ import ky from 'ky';
 import { getRefreshToken, getToken, removeTokens, setRefreshToken, setToken } from './authUtils';
 import { useNavigateFunction } from './navigation';
 import { appRoute } from './appRouter';
-import { ITokens } from '../../../domain/src';
+import { ITokens } from '@shared/dist';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 

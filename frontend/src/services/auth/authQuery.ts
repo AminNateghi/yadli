@@ -6,8 +6,9 @@ const serviceName = 'auth';
 
 const endPoint = {
   login: serviceName + '/login',
-  code: serviceName + '/verifyCode',
-  refreshToken: serviceName + '/refreshToken',
+  code: serviceName + '/verify-code',
+  refreshToken: serviceName + '/refresh-token',
+  verifyToken: serviceName + '/verify-token',
 };
 
 export const useLogin = () =>

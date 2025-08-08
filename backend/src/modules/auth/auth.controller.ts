@@ -13,17 +13,17 @@ export class AuthController {
     return await this.authService.login(payload);
   }
 
-  @Post('verifyCode')
+  @Post('verify-code')
   public async verifyCode(@Body() payload: IVerifyCode) {
     return await this.authService.verifyCode(payload);
   }
 
-  @Post('refreshToken')
+  @Post('refresh-token')
   public async refreshTokens(@Body() payload: IRefreshToken) {
     return await this.authService.refreshTokens(payload);
   }
 
-  @Post('verifyToken')
+  @Post('verify-token')
   public async verifyToken(@Body() token: IVerifyToken) {
     return await this.authService.tokenVerify(token);
   }

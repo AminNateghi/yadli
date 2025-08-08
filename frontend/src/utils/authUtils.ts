@@ -1,6 +1,31 @@
+import ky from 'ky';
+
 export const AUTH_TOKEN_KEY = 'token';
 export const AUTH_REFRESH_TOKEN_KEY = 'refresh-token';
 export const USER_KEY = 'user';
+
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+export const isAuthenticated = async (): Promise<boolean> => {
+  const token = getToken();
+  try {
+    if (token) {
+      return await ky
+        .post<boolean>(`${BASE_URL}/auth/verify-token`, {
+          json: { token },
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+        })
+        .json();
+    } else {
+      return false;
+    }
+  } catch (error) {
+    return false;
+  }
+};
 
 export const setToken = (token: string, rememberMe: boolean): void => {
   if (rememberMe) localStorage.setItem(AUTH_TOKEN_KEY, token);
