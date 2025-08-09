@@ -3,15 +3,12 @@ import { Button, Modal, Radio, Flex } from 'antd';
 import type { VehicleItem } from '@shared/dist';
 import { useVehicleDefaultUpdate, useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import EmptyParking from '@pages/vehicles/EmptyParking';
+import { useVehicleContext } from './VehicleContext';
 
 const DEFAULT_VEHICLE_KEY = 'default-vehicle';
 
-interface Props {
-  onExistVehicle: () => void;
-}
-
-export const SelectVehicle: React.FC<Props> = ({ onExistVehicle }) => {
+export const SelectVehicle: React.FC = () => {
+  const { setEmptyParking, setDefaultVehicle } = useVehicleContext();
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState<VehicleItem | undefined>(undefined);
@@ -38,6 +35,10 @@ export const SelectVehicle: React.FC<Props> = ({ onExistVehicle }) => {
     }
   }, [data]);
 
+  useEffect(() => {
+    if (selected) setDefaultVehicle(selected);
+  }, [selected]);
+
   const handleChange = (vehicleId: any) => {
     const item = data?.vehicles?.find(m => m.id === vehicleId);
     if (item) {
@@ -50,12 +51,11 @@ export const SelectVehicle: React.FC<Props> = ({ onExistVehicle }) => {
 
   if (data?.vehicles.length! == 0) {
     localStorage.removeItem('DEFAULT_VEHICLE_KEY');
-    return <EmptyParking />;
+    setEmptyParking(true);
   }
 
   return (
     <>
-      {onExistVehicle()}
       <Button
         loading={isFetching || isPending}
         block

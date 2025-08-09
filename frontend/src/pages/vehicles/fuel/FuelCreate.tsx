@@ -11,11 +11,14 @@ import { VehicleFuelCreate } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { FuelFormItems } from './FuelFormItems';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
+import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
+import EmptyParking from '../EmptyParking';
 
 export const FuelCreate: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
 
   const [form] = Form.useForm<VehicleFuelCreate>();
@@ -74,21 +77,23 @@ export const FuelCreate: React.FC = () => {
       });
   };
 
+  if (emptyParking) {
+    return <EmptyParking />;
+  }
+
   return (
     <>
-      <SelectVehicle
-        onExistVehicle={() => (
-          <Form
-            form={form}
-            layout='horizontal'
-            requiredMark={false}
-            labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
-            wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
-          >
-            <FuelFormItems form={form} />
-          </Form>
-        )}
-      />
+      <SelectVehicle />
+
+      <Form
+        form={form}
+        layout='horizontal'
+        requiredMark={false}
+        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
+        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+      >
+        <FuelFormItems form={form} />
+      </Form>
     </>
   );
 };

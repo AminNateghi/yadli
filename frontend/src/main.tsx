@@ -5,6 +5,7 @@ import { LanguageProvider } from '@components/language-switcher/LanguageProvider
 import { ThemeProvider } from '@components/theme-switcher/ThemeProvider';
 import { HeaderBarProvider } from '@components/header-bar/HeaderBarContext';
 import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
+import { VehicleProvider } from '@components/select-vehicle/VehicleContext';
 import AppRoutes from './utils/Routes';
 import '@ant-design/v5-patch-for-react-19';
 import '@assets/styles/styles.scss';
@@ -25,7 +26,9 @@ root.render(
           <NavigationBarProvider>
             <HeaderBarProvider>
               <LanguageProvider>
-                <AppRoutes />
+                <VehicleProvider>
+                  <AppRoutes />
+                </VehicleProvider>
               </LanguageProvider>
             </HeaderBarProvider>
           </NavigationBarProvider>

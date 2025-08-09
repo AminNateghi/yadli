@@ -8,17 +8,20 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
 import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
+import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
+import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
+import EmptyParking from '@pages/vehicles/EmptyParking';
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
-import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
   const navigate = useNavigateFunction();
   const { t, tString, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { emptyParking } = useVehicleContext();
   const [timeLine, setTimeLine] = useState<TimelineItemProps[]>([]);
 
   // query
@@ -67,22 +70,20 @@ const TimeLinePage: React.FC = () => {
     }
   }, [dataSource]);
 
-  // if (dataSource?.histories?.length! <= 0) {
-  //   return <EmptyParking />;
-  // }
+  if (emptyParking) {
+    return <EmptyParking />;
+  }
 
   return (
     <>
-      <SelectVehicle
-        onExistVehicle={() => (
-          <Spin spinning={isPending}>
-            <Timeline
-              style={{ marginTop: '1rem' }}
-              items={timeLine}
-            />
-          </Spin>
-        )}
-      />
+      <SelectVehicle />
+
+      <Spin spinning={isPending}>
+        <Timeline
+          style={{ marginTop: '1rem' }}
+          items={timeLine}
+        />
+      </Spin>
     </>
   );
 };
