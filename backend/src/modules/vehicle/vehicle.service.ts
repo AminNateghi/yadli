@@ -122,7 +122,7 @@ export class VehicleService {
     return result?.id ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }
 
-  async default(userId: string): Promise<BaseResponse<VehicleItem>> {
+  async default(userId: string): Promise<BaseResponse<VehicleItem | null>> {
     const user = await this.prisma.user.findFirst({
       where: { id: userId },
       select: { defaultVehicle: true },
@@ -142,8 +142,12 @@ export class VehicleService {
           },
         };
       }
-    } else {
-      throw new HttpException('No default vehicle!', HttpStatus.NOT_FOUND);
+    }
+    else {
+      return {
+        status: HttpStatus.OK,
+        data: null
+      }
     }
 
     throw new HttpException('Error on default vehicle!', HttpStatus.INTERNAL_SERVER_ERROR);

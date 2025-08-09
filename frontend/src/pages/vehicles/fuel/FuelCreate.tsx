@@ -76,17 +76,19 @@ export const FuelCreate: React.FC = () => {
 
   return (
     <>
-      <SelectVehicle />
-
-      <Form
-        form={form}
-        layout='horizontal'
-        requiredMark={false}
-        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
-        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
-      >
-        <FuelFormItems form={form} />
-      </Form>
+      <SelectVehicle
+        onExistVehicle={() => (
+          <Form
+            form={form}
+            layout='horizontal'
+            requiredMark={false}
+            labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
+            wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+          >
+            <FuelFormItems form={form} />
+          </Form>
+        )}
+      />
     </>
   );
 };

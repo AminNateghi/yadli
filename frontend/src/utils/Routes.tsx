@@ -15,7 +15,6 @@ import VehicleUpdate from '@pages/vehicles/VehicleUpdate';
 import VehicleCreate from '@pages/vehicles/VehicleCreate';
 import { FuelUpdate } from '@pages/vehicles/fuel/FuelUpdate';
 import { FuelCreate } from '@pages/vehicles/fuel/FuelCreate';
-import EmptyParking from '@pages/vehicles/EmptyParking';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -115,10 +114,6 @@ const AppRoutes: React.FC = () => {
             path={appRoute.sectionPage}
             element={<MainLayout />}
           >
-            <Route
-              path={appRoute.page.emptyParking}
-              element={suspenseUtils(<EmptyParking />)}
-            />
             <Route
               path={appRoute.page.vehicles}
               element={suspenseUtils(<Vehicles />)}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
-import { Result, Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
+import { Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
 import { useVehicleHistory } from '@services/history/historyQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
@@ -65,32 +65,24 @@ const TimeLinePage: React.FC = () => {
       });
       setTimeLine(list);
     }
-
-    if (dataSource?.histories?.length! <= 0) {
-      navigate(appRoute.page.emptyParking);
-    }
   }, [dataSource]);
 
-  if (dataSource?.histories?.length! <= 0) {
-    return (
-      <Result
-        status='404'
-        title={t('timelineTab.emptyTitle')}
-        subTitle={t('timelineTab.emptyDescription')}
-      />
-    );
-  }
+  // if (dataSource?.histories?.length! <= 0) {
+  //   return <EmptyParking />;
+  // }
 
   return (
     <>
-      <SelectVehicle />
-
-      <Spin spinning={isPending}>
-        <Timeline
-          style={{ marginTop: '1rem' }}
-          items={timeLine}
-        />
-      </Spin>
+      <SelectVehicle
+        onExistVehicle={() => (
+          <Spin spinning={isPending}>
+            <Timeline
+              style={{ marginTop: '1rem' }}
+              items={timeLine}
+            />
+          </Spin>
+        )}
+      />
     </>
   );
 };

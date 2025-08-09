@@ -7,6 +7,7 @@ import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
+import EmptyParking from './EmptyParking';
 
 const Vehicles: React.FC = () => {
   const navigate = useNavigate();
@@ -29,12 +30,6 @@ const Vehicles: React.FC = () => {
     );
   }, []);
 
-  useEffect(() => {
-    if (data?.vehicles?.length == 0) {
-      navigate(appRoute.page.emptyParking);
-    }
-  }, [data, navigate]);
-
   // methods
   const handleNewVehicle = () => {
     navigate(appRoute.page.vehicleCreate);
@@ -43,6 +38,10 @@ const Vehicles: React.FC = () => {
   const handleClick = (id: string) => {
     navigate(appRoute.page.vehicleUpdate.replace(':id', id));
   };
+
+  if (data?.vehicles?.length == 0) {
+    return <EmptyParking />;
+  }
 
   return (
     <Card

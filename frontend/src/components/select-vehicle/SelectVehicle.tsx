@@ -3,13 +3,15 @@ import { Button, Modal, Radio, Flex } from 'antd';
 import type { VehicleItem } from '@shared/dist';
 import { useVehicleDefaultUpdate, useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useNavigateFunction } from '@utils/navigation';
-import { appRoute } from '@utils/appRouter';
+import EmptyParking from '@pages/vehicles/EmptyParking';
 
 const DEFAULT_VEHICLE_KEY = 'default-vehicle';
 
-export const SelectVehicle: React.FC = () => {
-  const navigate = useNavigateFunction();
+interface Props {
+  onExistVehicle: () => void;
+}
+
+export const SelectVehicle: React.FC<Props> = ({ onExistVehicle }) => {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState<VehicleItem | undefined>(undefined);
@@ -31,11 +33,6 @@ export const SelectVehicle: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!data) {
-      // if data dose not exist
-      localStorage.removeItem('DEFAULT_VEHICLE_KEY');
-      navigate(appRoute.page.emptyParking);
-    }
     if (data?.defaultVehicle) {
       setSelected(data.defaultVehicle);
     }
@@ -51,8 +48,14 @@ export const SelectVehicle: React.FC = () => {
     }
   };
 
+  if (data?.vehicles.length! == 0) {
+    localStorage.removeItem('DEFAULT_VEHICLE_KEY');
+    return <EmptyParking />;
+  }
+
   return (
     <>
+      {onExistVehicle()}
       <Button
         loading={isFetching || isPending}
         block

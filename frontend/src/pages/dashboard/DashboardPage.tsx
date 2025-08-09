@@ -15,7 +15,7 @@ const DashboardPage: React.FC = () => {
 
   return (
     <>
-    <SelectVehicle />
+    <SelectVehicle onExistVehicle={()=> (<></>)}/>
     </>
   );
 };
