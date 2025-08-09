@@ -1,8 +1,6 @@
 import React, { lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router';
-import { QueryClientProvider } from '@tanstack/react-query';
 import { suspenseUtils } from './suspenseUtils';
-import { queryClient } from './queryClient';
 import { setNavigateFunction } from './navigation';
 import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
@@ -57,87 +55,85 @@ const AppRoutes: React.FC = () => {
   // #endregion
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <NavigationSetter />
-        <Routes>
-          <Route>
-            <Route
-              index
-              path='*'
-              element={<Navigate to={appRoute.tab.dashboard} />}
-            />
-          </Route>
-
+    <BrowserRouter>
+      <NavigationSetter />
+      <Routes>
+        <Route>
           <Route
-            path={appRoute.sectionOther}
-            element={<AuthLayout />}
-          >
-            <Route
-              index
-              path={appRoute.notFound}
-              // element={suspenseUtils(<NotFoundPage />)}
-            />
-          </Route>
+            index
+            path='*'
+            element={<Navigate to={appRoute.tab.dashboard} />}
+          />
+        </Route>
 
+        <Route
+          path={appRoute.sectionOther}
+          element={<AuthLayout />}
+        >
           <Route
-            path={appRoute.sectionAuth}
-            element={<AuthLayout />}
-          >
-            <Route
-              index
-              path={appRoute.login}
-              element={suspenseUtils(<LoginPage />)}
-            />
-          </Route>
+            index
+            path={appRoute.notFound}
+            // element={suspenseUtils(<NotFoundPage />)}
+          />
+        </Route>
 
+        <Route
+          path={appRoute.sectionAuth}
+          element={<AuthLayout />}
+        >
           <Route
-            path={appRoute.sectionTab}
-            element={<MainLayout />}
-          >
-            <Route
-              index
-              path={appRoute.tab.dashboard}
-              element={suspenseUtils(<DashboardPage />)}
-            />
-            <Route
-              path={appRoute.tab.operation}
-              element={suspenseUtils(<OperationPage />)}
-            />
-            <Route
-              path={appRoute.tab.timeline}
-              element={suspenseUtils(<TimeLinePage />)}
-            />
-          </Route>
+            index
+            path={appRoute.login}
+            element={suspenseUtils(<LoginPage />)}
+          />
+        </Route>
 
+        <Route
+          path={appRoute.sectionTab}
+          element={<MainLayout />}
+        >
           <Route
-            path={appRoute.sectionPage}
-            element={<MainLayout />}
-          >
-            <Route
-              path={appRoute.page.vehicles}
-              element={suspenseUtils(<Vehicles />)}
-            />
-            <Route
-              path={appRoute.page.vehicleCreate}
-              element={suspenseUtils(<VehicleCreate />)}
-            />
-            <Route
-              path={appRoute.page.vehicleUpdate}
-              element={suspenseUtils(<VehicleUpdate />)}
-            />
-            <Route
-              path={appRoute.page.fuelCreate}
-              element={suspenseUtils(<FuelCreate />)}
-            />
-            <Route
-              path={appRoute.page.fuelUpdate}
-              element={suspenseUtils(<FuelUpdate />)}
-            />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </QueryClientProvider>
+            index
+            path={appRoute.tab.dashboard}
+            element={suspenseUtils(<DashboardPage />)}
+          />
+          <Route
+            path={appRoute.tab.operation}
+            element={suspenseUtils(<OperationPage />)}
+          />
+          <Route
+            path={appRoute.tab.timeline}
+            element={suspenseUtils(<TimeLinePage />)}
+          />
+        </Route>
+
+        <Route
+          path={appRoute.sectionPage}
+          element={<MainLayout />}
+        >
+          <Route
+            path={appRoute.page.vehicles}
+            element={suspenseUtils(<Vehicles />)}
+          />
+          <Route
+            path={appRoute.page.vehicleCreate}
+            element={suspenseUtils(<VehicleCreate />)}
+          />
+          <Route
+            path={appRoute.page.vehicleUpdate}
+            element={suspenseUtils(<VehicleUpdate />)}
+          />
+          <Route
+            path={appRoute.page.fuelCreate}
+            element={suspenseUtils(<FuelCreate />)}
+          />
+          <Route
+            path={appRoute.page.fuelUpdate}
+            element={suspenseUtils(<FuelUpdate />)}
+          />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 };
 

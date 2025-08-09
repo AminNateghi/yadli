@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Button, Modal, Radio, Flex } from 'antd';
 import type { VehicleItem } from '@shared/dist';
-import { useVehicleDefaultUpdate, useVehicles } from '@services/vehicle/vehicleQuery';
+import { useVehicleDefaultUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleContext } from './VehicleContext';
 
 const DEFAULT_VEHICLE_KEY = 'default-vehicle';
 
 export const SelectVehicle: React.FC = () => {
-  const { setEmptyParking, setDefaultVehicle } = useVehicleContext();
+  const { vehicles, defaultVehicle, isLoading } = useVehicleContext();
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState<VehicleItem | undefined>(undefined);
 
   // queries
-  const { data, isFetching } = useVehicles();
   const { mutate: save, isPending } = useVehicleDefaultUpdate();
 
   useEffect(() => {
@@ -27,20 +26,14 @@ export const SelectVehicle: React.FC = () => {
         localStorage.removeItem(DEFAULT_VEHICLE_KEY);
       }
     }
-  }, []);
 
-  useEffect(() => {
-    if (data?.defaultVehicle) {
-      setSelected(data.defaultVehicle);
+    if (defaultVehicle) {
+      setSelected(defaultVehicle);
     }
-  }, [data]);
-
-  useEffect(() => {
-    if (selected) setDefaultVehicle(selected);
-  }, [selected]);
+  }, [defaultVehicle]);
 
   const handleChange = (vehicleId: any) => {
-    const item = data?.vehicles?.find(m => m.id === vehicleId);
+    const item = vehicles?.find(m => m.id === vehicleId);
     if (item) {
       setSelected(item);
       localStorage.setItem(DEFAULT_VEHICLE_KEY, JSON.stringify(item));
@@ -49,15 +42,10 @@ export const SelectVehicle: React.FC = () => {
     }
   };
 
-  if (data?.vehicles.length! == 0) {
-    localStorage.removeItem('DEFAULT_VEHICLE_KEY');
-    setEmptyParking(true);
-  }
-
   return (
     <>
       <Button
-        loading={isFetching || isPending}
+        loading={isLoading || isPending}
         block
         type='dashed'
         onClick={() => setVisible(true)}
@@ -85,7 +73,7 @@ export const SelectVehicle: React.FC = () => {
           onChange={ev => handleChange(ev.target.value)}
           value={selected?.id}
           style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}
-          options={data?.vehicles?.filter(m => m.disabled == false).map(m => ({ value: m.id, label: m.name }))}
+          options={vehicles?.filter(m => m.disabled == false).map(m => ({ value: m.id, label: m.name }))}
         />
       </Modal>
     </>
