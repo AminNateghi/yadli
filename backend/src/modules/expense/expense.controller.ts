@@ -1,31 +1,42 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
 import { ExpenseService } from './expense.service';
-import type { ById, IRequestFormVehicleExpense, IRequestUpdateVehicleExpense } from '@shared/dist';
+import type { ById, VehicleExpenseRequest, VehicleExpenseUpdateRequest } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
+import { PrismaService } from './../_orm/prisma.service';
 
 @AuthGuard(RolesType.User)
 @Controller('expense')
 export class ExpenseController {
-  constructor(private expenseService: ExpenseService) {}
+  constructor(private expenseService: ExpenseService, private readonly prisma: PrismaService) {}
+
+  private async checkUser(userEmail: string) {
+    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
+    if (!user) throw new UnauthorizedException('Access denied!');
+    return user;
+  }
 
   @Post('create')
-  create(@CurrentUser() user: { email: string }, @Body() payload: IRequestFormVehicleExpense) {
-    return this.expenseService.create(payload, user.email);
+  async create(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseRequest) {
+    const currentUser = await this.checkUser(user.email);
+    return this.expenseService.create(payload, currentUser.defaultVehicle!);
   }
 
   @Patch('update')
-  update(@CurrentUser() user: { email: string }, @Body() payload: IRequestUpdateVehicleExpense) {
-    return this.expenseService.update(payload, user.email);
+  async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseUpdateRequest) {
+    await this.checkUser(user.email);
+    return this.expenseService.update(payload);
   }
 
   @Get('view')
-  view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
-    return this.expenseService.findById(payload, user.email);
+  async view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+    await this.checkUser(user.email);
+    return this.expenseService.findById(payload);
   }
 
   @Delete('delete')
-  delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
-    return this.expenseService.delete(payload, user.email);
+  async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+    await this.checkUser(user.email);
+    return this.expenseService.delete(payload);
   }
 }

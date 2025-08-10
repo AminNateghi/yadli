@@ -35,9 +35,9 @@ importers:
       antd:
         specifier: ^5.26.6
         version: 5.26.7(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      antd-jalali:
-        specifier: ^2.0.1
-        version: 2.0.1(antd@5.26.7(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      antd-jalali-fixed:
+        specifier: ^2.1.1
+        version: 2.1.1(antd@5.26.7(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       argon2:
         specifier: ^0.43.1
         version: 0.43.1
@@ -2909,8 +2909,8 @@ packages:
     resolution: {integrity: sha512-bN798gFfQX+viw3R7yrGWRqnrN2oRkEkUjjl4JNn4E8GxxbjtG3FbrEIIY3l8/hrwUwIeCZvi4QuOTP4MErVug==}
     engines: {node: '>=12'}
 
-  antd-jalali@2.0.1:
-    resolution: {integrity: sha512-M8uo0qHPQhC6UeezVmKq0COIonW4gOL6POrEgoLbz0KtLfyF2zMq7wLuNcF3feEjj75JoVkxy9jxID+/yyCEjQ==}
+  antd-jalali-fixed@2.1.1:
+    resolution: {integrity: sha512-ShD+DbI91aYlSxYaylUUg6mVnDnO/It1GUZNfMgVwmPRXABioE/NjLcMZ+x6MLlYD+a9AvA2Z4p4axzsnidemQ==}
     peerDependencies:
       antd: ^5.18.3
       react: ^18.3.1
@@ -4652,8 +4652,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  jalaliday@2.3.0:
-    resolution: {integrity: sha512-B/m3TqsRrTFED/HBDqON6rPKe0MpoLxNICZ5uZeZ/scHJUHKQNr1n+wdZSj8MxrY1Bmo05gllZeNEw4beXd2oQ==}
+  jalali-plugin-dayjs@1.1.4:
+    resolution: {integrity: sha512-d62QGMTufGQ1TSov4a85gBU58PA8aL6wVQs9BnC3+d/VA+v4Sq0OqM3o6RoY+/VZjliYJroGIPwlSVf7uLnZ3w==}
 
   jest-circus@30.0.5:
     resolution: {integrity: sha512-h/sjXEs4GS+NFFfqBDYT7y5Msfxh04EwWLhQi0F8kuWpe+J/7tICSlswU8qvBqumR3kFgHbfu7vU6qruWWBPug==}
@@ -10905,18 +10905,13 @@ snapshots:
 
   ansi-styles@6.2.1: {}
 
-  antd-jalali@2.0.1(antd@5.26.7(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
+  antd-jalali-fixed@2.1.1(antd@5.26.7(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
     dependencies:
       antd: 5.26.7(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       dayjs: 1.11.13
-      jalaliday: 2.3.0
-      rc-picker: 4.11.3(dayjs@1.11.13)(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      jalali-plugin-dayjs: 1.1.4
       react: 19.0.0
       react-dom: 19.0.0(react@19.0.0)
-    transitivePeerDependencies:
-      - date-fns
-      - luxon
-      - moment
 
   antd@5.26.7(luxon@3.7.1)(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
     dependencies:
@@ -12971,7 +12966,7 @@ snapshots:
       filelist: 1.0.4
       minimatch: 3.1.2
 
-  jalaliday@2.3.0: {}
+  jalali-plugin-dayjs@1.1.4: {}
 
   jest-circus@30.0.5(babel-plugin-macros@3.1.0):
     dependencies:

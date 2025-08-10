@@ -1,26 +1,12 @@
-import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
-import {
-  BaseResponse,
-  ById,
-  IRequestFormVehicleExpense,
-  IRequestUpdateVehicleExpense,
-  IResponseFormVehicleExpense,
-} from '@shared/dist';
+import { BaseResponse, ById, VehicleExpenseUpdateRequest, VehicleExpenseRequest } from '@shared/dist';
 
 @Injectable()
 export class ExpenseService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private async checkUser(userEmail: string) {
-    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
-    if (!user) throw new UnauthorizedException('Access denied!');
-    return user;
-  }
-
-  async findById(payload: ById, userEmail: string): Promise<IResponseFormVehicleExpense> {
-    await this.checkUser(userEmail);
-
+  async findById(payload: ById): Promise<VehicleExpenseRequest> {
     const result = await this.prisma.historyVehicle.findFirst({
       where: { id: payload.id },
       include: {
@@ -46,10 +32,7 @@ export class ExpenseService {
     };
   }
 
-  async create(payload: IRequestFormVehicleExpense, userEmail: string): Promise<BaseResponse<null>> {
-    const user = await this.checkUser(userEmail);
-    const vehicleId = payload.vehicleId || user.defaultVehicle;
-
+  async create(payload: VehicleExpenseRequest, defaultVehicleId: string): Promise<BaseResponse<null>> {
     await this.prisma.historyVehicle.create({
       data: {
         historyType: 'Expense',
@@ -59,16 +42,14 @@ export class ExpenseService {
         note: payload.note,
         place: payload.place,
         expense: { create: payload.expense },
-        vehicle: { connect: { id: vehicleId! } },
+        vehicle: { connect: { id: defaultVehicleId } },
       },
     });
 
     return { data: null, status: HttpStatus.OK };
   }
 
-  async update(payload: IRequestUpdateVehicleExpense, userEmail: string): Promise<HttpStatus> {
-    await this.checkUser(userEmail);
-
+  async update(payload: VehicleExpenseUpdateRequest): Promise<HttpStatus> {
     await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {
@@ -84,9 +65,7 @@ export class ExpenseService {
     return HttpStatus.OK;
   }
 
-  async delete(payload: ById, userEmail: string): Promise<HttpStatus> {
-    await this.checkUser(userEmail);
-
+  async delete(payload: ById): Promise<HttpStatus> {
     const result = await this.prisma.historyVehicle.delete({ where: { id: payload.id } });
     return result ? HttpStatus.OK : HttpStatus.INTERNAL_SERVER_ERROR;
   }

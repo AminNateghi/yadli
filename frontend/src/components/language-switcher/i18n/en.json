@@ -42,6 +42,18 @@
     "service": "Service",
     "expense": "Expense"
   },
+  "expenseType": {
+    "other": "Other",
+    "fine": "Fine",
+    "reimbursement": "Reimbursement",
+    "insurances": "Insurances",
+    "parking": "Parking",
+    "tax": "Tax",
+    "tolls": "Tolls",
+    "registration": "Registration",
+    "buy": "Buy",
+    "sell": "Sell"
+  },
   "language": {
     "title": "Change language (زبان)",
     "enFormal": "English",
@@ -205,7 +217,7 @@
     "description": "",
     "ago": "",
     "fuelCaption": "{1} liters, {2} {3}, distance {4}",
-    "expenseCaption": "{1} liters, {2}",
+    "expenseCaption": "{1}",
     "serviceCaption": "{1} liters, {2}",
     "emptyTitle": "No Data!",
     "emptyDescription": "No operations recorded. Add one from the Operations page."

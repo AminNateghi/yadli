@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
-import { Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
+import { Divider, Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
 import { useVehicleHistory } from '@services/history/historyQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
@@ -15,6 +15,7 @@ import EmptyParking from '@pages/vehicles/EmptyParking';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
+import { HistoryTypeEnum } from '@shared/dist';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
@@ -33,8 +34,8 @@ const TimeLinePage: React.FC = () => {
     setRightButtons(<BellIcon />);
   }, []);
 
-  const handleEdit = (id: string) => {
-    navigate(appRoute.page.fuelUpdate.replace(':id', id));
+  const handleEdit = (id: string, historyType: HistoryTypeEnum) => {
+    if (historyType == 'Fuel') navigate(appRoute.page.fuelUpdate.replace(':id', id));
   };
 
   useEffect(() => {
@@ -44,24 +45,36 @@ const TimeLinePage: React.FC = () => {
         const child = (
           <Space
             direction='vertical'
-            onClick={() => handleEdit(history.id)}
+            onClick={() => handleEdit(history.id, history.historyType)}
           >
             <Space>
               <Typography.Text strong>
                 {dayjs(history.dateTime)
                   .locale(language == 'en' ? 'en' : 'fa')
-                  .toNow(true)}{' '}
+                  .toNow()}{' '}
                 {t('timelineTab.ago')}
               </Typography.Text>
+              <Divider type='vertical' />
               <Typography.Text>{tString('historyType.' + history.historyType.toLowerCase())}</Typography.Text>
+              <Divider type='vertical' />
+              <Typography.Text>{tString('expenseType.' + history.expense?.type.toLowerCase())}</Typography.Text>
             </Space>
-            <Typography.Text>
-              {t('timelineTab.fuelCaption')
-                .replace('{1}', Number(history.fuel?.liters).toString())
-                .replace('{2}', history.price?.toString().replace(REGEX_SEPARATE_NUMBER, ','))
-                .replace('{3}', t('message.price'))
-                .replace('{4}', history.distance?.toString())}
-            </Typography.Text>
+
+            {history.historyType == 'Fuel' && (
+              <Typography.Text>
+                {t('timelineTab.fuelCaption')
+                  .replace('{1}', Number(history.fuel?.liters).toString())
+                  .replace('{2}', history.price?.toString().replace(REGEX_SEPARATE_NUMBER, ','))
+                  .replace('{3}', t('message.price'))
+                  .replace('{4}', history.distance?.toString())}
+              </Typography.Text>
+            )}
+
+            {history.historyType == 'Expense' && (
+              <Typography.Text>
+                {history.price?.toString().replace(REGEX_SEPARATE_NUMBER, ',')} {t('message.price')}
+              </Typography.Text>
+            )}
           </Space>
         );
         list.push({ children: child });

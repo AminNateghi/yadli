@@ -5,7 +5,7 @@ import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleFuelForm } from '@shared/dist';
 import { safeDivision } from '@utils/commonUtils';
-import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali';
+import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali-fixed';
 import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
 

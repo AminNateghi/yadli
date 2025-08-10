@@ -29,19 +29,7 @@ export interface VehicleExpense extends ID {
   type: ExpenseTypeEnum;
 }
 
-export interface IRequestFormVehicleExpense {
-  expense: VehicleExpense;
-  vehicleId: string;
-  dateTime: Date;
-  odometer: number;
-  price: number;
-  place?: string;
-  note?: string;
-}
-
-export interface IRequestUpdateVehicleExpense extends IRequestFormVehicleExpense, ID {}
-
-export interface IResponseFormVehicleExpense {
+export interface VehicleExpenseRequest {
   expense: VehicleExpense;
   vehicleId: string;
   dateTime: string;
@@ -50,3 +38,5 @@ export interface IResponseFormVehicleExpense {
   place?: string;
   note?: string;
 }
+
+export interface VehicleExpenseUpdateRequest extends VehicleExpenseRequest, ID {}

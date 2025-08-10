@@ -11,7 +11,7 @@
     "kw": "کیلووات",
     "price": "تومن",
     "welcome": "خوش اومدی!",
-    "validationFailed": "یسری فیلدها رو ننوشتی!",
+    "validationFailed": "یسری چیزا رو ننوشتی!",
     "yearInvalid": "سال اشتباهه!",
     "confirm": "باشه",
     "ok": "اوکی",
@@ -41,6 +41,18 @@
     "fuel": "سوخت‌گیری",
     "service": "سرویس",
     "expense": "هزینه"
+  },
+  "expenseType": {
+    "other": "سایر",
+    "fine": "جریمه",
+    "reimbursement": "پرداخت قسط",
+    "insurances": "بیمه",
+    "parking": "پارکینگ",
+    "tax": "مالیات",
+    "tolls": "عوارض",
+    "registration": "هزینه‌های ثبت/تعویض پلاک",
+    "buy": "خرید ماشین",
+    "sell": "فروش ماشین"
   },
   "language": {
     "title": "تغییر زبان (Language)",

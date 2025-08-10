@@ -10,6 +10,7 @@ export interface TranslationKeys {
   theme: Theme;
   language: Language;
   historyType: HistoryType;
+  expenseType: ExpenseType;
   navigation: Navigation;
   login: Login;
   code: Code;
@@ -259,4 +260,17 @@ interface TimelineTab {
   serviceCaption: string;
   emptyTitle: string;
   emptyDescription: string;
+}
+
+interface ExpenseType {
+  other: string;
+  fine: string;
+  reimbursement: string;
+  insurances: string;
+  parking: string;
+  tax: string;
+  tolls: string;
+  registration: string;
+  buy: string;
+  sell: string;
 }

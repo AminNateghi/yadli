@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Button, ConfigProvider, DatePicker, Divider, Form, Input, InputNumber, Select } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -9,11 +9,11 @@ import { useNavigationBarContext } from '@components/navigation-bar/NavigationCo
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseCreate } from '@services/expense/expenseQuery';
-import { IRequestFormVehicleExpense, Vehicle } from '@shared/dist';
-import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali';
+import { VehicleExpenseRequest, Vehicle } from '@shared/dist';
+import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali-fixed';
+import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
-import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 
 const { TextArea } = Input;
 
@@ -22,8 +22,9 @@ const VehicleCreate: React.FC = () => {
   const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
+  const [selectedDate, setSelectedDate] = useState<string>('');
   const [formCreate] = Form.useForm<Vehicle>();
-  const [formExpense] = Form.useForm<IRequestFormVehicleExpense>();
+  const [formExpense] = Form.useForm<VehicleExpenseRequest>();
 
   // Queries
   const { mutate: create, isPending: isPendingCreate } = useVehicleCreate();
@@ -66,15 +67,19 @@ const VehicleCreate: React.FC = () => {
       ]);
 
       // Create new vehicle
-
       create(valuesCreate, {
         onSuccess(res) {
-          if (res?.status === 200) {
+          if (res?.status >= 200 && res?.status < 300 ) {
             const vehicleId = res.data;
-            const payload: IRequestFormVehicleExpense = {
+
+            const payload: VehicleExpenseRequest = {
               ...valuesExpense,
               vehicleId: vehicleId!,
+              dateTime: dayjs(selectedDate!).toISOString(),
+              expense: { type: 'Buy' },
             };
+            delete (payload as any).date;
+
             createExpense(payload, {
               onSuccess(resExpense) {
                 if (resExpense.status == 200) {
@@ -183,14 +188,14 @@ const VehicleCreate: React.FC = () => {
         {language == 'en' ? (
           <Form.Item
             label={t('vehicleCreate.date')}
-            name='date'
+            // name='dateTime'
             rules={[{ required: true, message: t('message.required') }]}
           >
             <DatePicker
               style={{ width: '100%' }}
               placeholder={t('vehicleCreate.datePlaceholder')}
               onChange={value => {
-                console.log(value);
+                setSelectedDate(dayjs(value).toJSON());
               }}
             />
           </Form.Item>
@@ -205,9 +210,8 @@ const VehicleCreate: React.FC = () => {
               <DatePickerJalali
                 style={{ width: '100%' }}
                 placeholder={t('vehicleCreate.datePlaceholder')}
-                onChange={(value: any) => {
-                  console.log(dayjs(value));
-                  formExpense.setFieldValue('dateTime', dayjs(value));
+                onChange={value => {
+                  setSelectedDate(dayjs(value).toJSON());
                 }}
               />
             </Form.Item>

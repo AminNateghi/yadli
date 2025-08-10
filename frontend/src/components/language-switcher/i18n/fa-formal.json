@@ -42,6 +42,18 @@
     "service": "سرویس",
     "expense": "هزینه"
   },
+  "expenseType": {
+    "other": "سایر موارد",
+    "fine": "جریمه",
+    "reimbursement": "پرداخت قسط",
+    "insurances": "بیمه",
+    "parking": "پارکینگ",
+    "tax": "مالیات",
+    "tolls": "عوارض",
+    "registration": "هزینه‌های ثبت/تعویض پلاک",
+    "buy": "خرید ماشین",
+    "sell": "فروش ماشین"
+  },
   "language": {
     "title": "تغییر زبان (Language)",
     "enFormal": "انگلیسی (English)",

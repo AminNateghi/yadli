@@ -46,6 +46,8 @@ export class FuelService {
   }
 
   async create(payload: VehicleFuelCreate, defaultVehicle: string): Promise<BaseResponse<ById>> {
+    const { price = 0, liters = 0, fullTank = false } = payload.fuel || {};
+
     const result = await this.prisma.historyVehicle.create({
       data: {
         historyType: 'Fuel',
@@ -54,7 +56,13 @@ export class FuelService {
         price: payload.price,
         note: payload.note,
         place: payload.place,
-        fuel: { create: payload.fuel },
+        fuel: {
+          create: {
+            price,
+            liters,
+            fullTank,
+          },
+        },
         vehicle: { connect: { id: defaultVehicle } },
       },
     });
