@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
-import { Button, Form, Input } from "antd";
-import { setRefreshToken, setToken } from "@utils/authUtils";
-import { useTranslation } from "@components/language-switcher/useTranslation";
-import { useLogin, useVerifyCode } from "@services/auth/authQuery";
-import { showMessage } from "@utils/commonUtils";
-import { appRoute } from "@utils/appRouter";
-import { IVerifyCode } from "@shared/dist";
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { Button, Form, Input } from 'antd';
+import { setRefreshToken, setToken } from '@utils/authUtils';
+import { useTranslation } from '@components/language-switcher/useTranslation';
+import { useLogin, useVerifyCode } from '@services/auth/authQuery';
+import { showMessage } from '@utils/commonUtils';
+import { appRoute } from '@utils/appRouter';
+import { IVerifyCode } from '@shared/dist';
+import { queryClient } from '@utils/queryClient';
 
 interface Props {
   email: string;
@@ -26,7 +27,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
   useEffect(() => {
     if (isTimerActive && timer > 0) {
       const interval = setInterval(() => {
-        setTimer((prev) => prev - 1);
+        setTimer(prev => prev - 1);
       }, 1000);
 
       return () => clearInterval(interval);
@@ -37,21 +38,20 @@ const CodeForm: React.FC<Props> = ({ email }) => {
 
   // events
   const onFinish = (values: IVerifyCode) => {
-    console.log(values, email);
-
     send(
       { email: email, code: values.code },
       {
-        onSuccess: (res) => {
+        onSuccess: res => {
           if (res?.accessToken) {
             setToken(res.accessToken, true);
             setRefreshToken(res.refreshToken, true);
-            showMessage({ content: t("message.welcome"), status: "info" });
+            showMessage({ content: t('message.welcome'), status: 'info' });
+            queryClient.invalidateQueries({ queryKey: ['vehicles'] });
             navigate(appRoute.tab.dashboard);
           } else {
             showMessage({
-              content: t("code.codeIncorrect"),
-              status: "warning",
+              content: t('code.codeIncorrect'),
+              status: 'warning',
             });
           }
         },
@@ -74,37 +74,50 @@ const CodeForm: React.FC<Props> = ({ email }) => {
   return (
     <Form
       form={form}
-      name="token_form"
-      layout="horizontal"
+      name='token_form'
+      layout='horizontal'
       onFinish={onFinish}
       requiredMark={false}
     >
-      <h2>{t("code.title")}</h2>
-      <h4>{t("code.subTitle")}</h4>
+      <h2>{t('code.title')}</h2>
+      <h4>{t('code.subTitle')}</h4>
 
       <Form.Item
-        name="code"
-        rules={[{ required: true, message: t("message.required") }]}
+        name='code'
+        rules={[{ required: true, message: t('message.required') }]}
       >
-        <Input.OTP autoFocus length={5} dir="ltr" />
+        <Input.OTP
+          autoFocus
+          length={5}
+          dir='ltr'
+        />
       </Form.Item>
 
       <Form.Item>
-        <Button block type="primary" htmlType="submit" loading={loading}>
-          {t("code.submit")}
+        <Button
+          block
+          type='primary'
+          htmlType='submit'
+          loading={loading}
+        >
+          {t('code.submit')}
         </Button>
       </Form.Item>
       {!isTimerActive && (
         <Form.Item>
-          <Button block onClick={handleResend} loading={loadingAgain}>
-            {t("code.sendAgain")}
+          <Button
+            block
+            onClick={handleResend}
+            loading={loadingAgain}
+          >
+            {t('code.sendAgain')}
           </Button>
         </Form.Item>
       )}
 
       {isTimerActive && timer > 0 && (
-        <div style={{ textAlign: "center", marginTop: 8 }}>
-          {t("code.timerMessage").replace("{0}", timer.toString())}
+        <div style={{ textAlign: 'center', marginTop: 8 }}>
+          {t('code.timerMessage').replace('{0}', timer.toString())}
         </div>
       )}
     </Form>

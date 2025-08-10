@@ -9,8 +9,8 @@ import DashboardPage from '@pages/dashboard/DashboardPage';
 import OperationPage from '@pages/operation/OperationPage';
 import TimeLinePage from '@pages/timeline/TimeLinePage';
 import Vehicles from '@pages/vehicles/Vehicles';
-import VehicleUpdate from '@pages/vehicles/VehicleUpdate';
-import VehicleCreate from '@pages/vehicles/VehicleCreate';
+import VehicleUpdate from '@pages/vehicles/vehicle/VehicleUpdate';
+import VehicleCreate from '@pages/vehicles/vehicle/VehicleCreate';
 import { FuelUpdate } from '@pages/vehicles/fuel/FuelUpdate';
 import { FuelCreate } from '@pages/vehicles/fuel/FuelCreate';
 
