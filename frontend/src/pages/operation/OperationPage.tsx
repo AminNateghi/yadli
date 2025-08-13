@@ -37,6 +37,10 @@ const OperationPage: React.FC = () => {
     navigate(appRoute.page.fuelCreate);
   };
 
+  const handleNewExpense = () => {
+    navigate(appRoute.page.expenseCreate);
+  };
+
   if (emptyParking) {
     return <EmptyParking />;
   }
@@ -78,6 +82,25 @@ const OperationPage: React.FC = () => {
             onClick={handleNewFuel}
           >
             {t('operationTab.fuelAddButton')}
+          </Button>
+        </Space>
+      </Card>
+
+        <Card
+        title={'expense title'}
+        size='small'
+      >
+        <Space
+          direction='vertical'
+          style={{ width: '100%' }}
+        >
+
+          <Button
+            block
+            type='primary'
+            onClick={handleNewExpense}
+          >
+            expense
           </Button>
         </Space>
       </Card>

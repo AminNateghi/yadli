@@ -221,5 +221,17 @@
     "serviceCaption": "{1} liters, {2}",
     "emptyTitle": "هیچی نداریم!",
     "emptyDescription": "تا حالا هیچی ثبت نکردی، از صفحه عملیات یه مورد اضافه کن."
+  },
+  "expenseCreate": {
+    "title": "هزینه جدید"
+  },
+  "expenseUpdate": {
+    "title": "ویرایش هزینه"
+  },
+  "expenseForm": {
+    "expenseType": "نوع هزینه",
+    "price": "مبلغ",
+    "expenseTypePlaceholder": "انتخاب کن",
+    "pricePlaceholder": "پولی که دادی"
   }
 }

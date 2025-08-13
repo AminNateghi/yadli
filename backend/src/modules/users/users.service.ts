@@ -28,7 +28,7 @@ export class UsersService {
   }
 
   private async userDefaultVehicle(userId: string, defaultVehicleId: string): Promise<UserVehiclesResponse> {
-    let vehicle: UserVehiclesResponse;
+    let result: UserVehiclesResponse;
 
     const userVehicles = await this.prisma.vehicle.findMany({
       where: { userId: userId },
@@ -36,6 +36,7 @@ export class UsersService {
         id: true,
         name: true,
         brandName: true,
+        disabled: true,
       },
     });
 
@@ -46,34 +47,26 @@ export class UsersService {
           id: true,
           name: true,
           brandName: true,
+          disabled: true,
         },
       });
       if (vehicleInfo) {
-        vehicle = vehicleInfo;
+        result = {
+          defaultVehicle: vehicleInfo,
+          vehicles: userVehicles,
+        };
       } else if (userVehicles && userVehicles?.length > 0) {
         const firstVehicle = userVehicles[0];
         if (firstVehicle) {
-          vehicle = {
-            id: firstVehicle.id,
-            name: firstVehicle.name,
-            brandName: firstVehicle.brandName,
+          result = {
+            defaultVehicle: firstVehicle,
+            vehicles: userVehicles,
           };
         }
       }
     }
-    // else {
-    // user not set default vehicle
-    // if (userVehicles?.length > 0 && vehicle ) {
-    //   await this.updateDefaults({ vehicle: vehicle.id }, userEmail);
-    //   vehicle = {
-    //     id: userVehicles.at(0).id,
-    //     name: userVehicles.at(0).name,
-    //     brandName: userVehicles.at(0).brandName,
-    //   };
-    // }
-    // }
 
-    return vehicle!;
+    return result!;
   }
 
   async view(userEmail: string): Promise<IResponseUser> {

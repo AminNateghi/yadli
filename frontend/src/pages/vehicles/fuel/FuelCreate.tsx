@@ -9,12 +9,12 @@ import { appRoute } from '@utils/appRouter';
 import { useVehicleFuelCreate } from '@services/fuel/fuelQuery';
 import { VehicleFuelCreate } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
-import { FuelFormItems } from './FuelFormItems';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
+import FuelFormItems from './FuelFormItems';
 import EmptyParking from '../EmptyParking';
 
-export const FuelCreate: React.FC = () => {
+const FuelCreate: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
@@ -97,3 +97,5 @@ export const FuelCreate: React.FC = () => {
     </>
   );
 };
+
+export default FuelCreate;

@@ -9,7 +9,7 @@ export interface VehicleFuel {
 
 export interface VehicleFuelForm {
   fuel?: Partial<Omit<VehicleFuel, 'id'>>;
-  dateTime: Date;
+  dateTime: string;
   odometer: number;
   price: number;
   place?: string;

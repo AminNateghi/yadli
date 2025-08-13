@@ -28,7 +28,7 @@ const api = ky.create({
       async (request, _, response) => {
         if (response.status === 401) {
           // If a refresh token request itself fails with 401, don't try to refresh again
-          if (request.url.includes('auth/refreshToken')) {
+          if (request.url.includes('auth/refresh-token')) {
             console.error('Refresh token request failed with 401. Logging out.');
             removeTokensAndRedirect();
             throw new Error('Refresh token invalid or expired.');
@@ -57,7 +57,6 @@ const api = ky.create({
           } catch (refreshError) {
             isRefreshing = false;
             refreshPromise = null;
-            console.error('Error refreshing token:', refreshError);
             removeTokensAndRedirect();
             throw refreshError;
           }

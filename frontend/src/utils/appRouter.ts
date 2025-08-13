@@ -22,6 +22,8 @@ interface AppRoute {
     vehicleUpdate: string;
     fuelCreate: string;
     fuelUpdate: string;
+    expenseCreate: string;
+    expenseUpdate: string;
   };
 
   notFound: string;
@@ -47,6 +49,8 @@ export const appRoute: AppRoute = {
     vehicleUpdate: sectionPage + '/vehicle/form/:id',
     fuelCreate: sectionPage + '/vehicle/fuel',
     fuelUpdate: sectionPage + '/vehicle/fuel/:id',
+    expenseCreate: sectionPage + '/vehicle/expense',
+    expenseUpdate: sectionPage + '/vehicle/expense/:id',
   },
 
   notFound: sectionOther + '/not-found',

@@ -6,7 +6,7 @@ import { BaseResponse, ById, VehicleExpenseUpdateRequest, VehicleExpenseRequest 
 export class ExpenseService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findById(payload: ById): Promise<VehicleExpenseRequest> {
+  async findById(payload: ById): Promise<BaseResponse<VehicleExpenseRequest>> {
     const result = await this.prisma.historyVehicle.findFirst({
       where: { id: payload.id },
       include: {
@@ -22,13 +22,16 @@ export class ExpenseService {
     if (!result) throw new HttpException('Expense record not found', HttpStatus.NOT_FOUND);
 
     return {
-      dateTime: result.dateTime.toISOString(),
-      vehicleId: result.vehicleId!,
-      expense: result.expense!,
-      odometer: result.odometer,
-      price: result.price,
-      note: result.note!,
-      place: result.place!,
+      status: HttpStatus.OK,
+      data: {
+        dateTime: result.dateTime.toISOString(),
+        vehicleId: result.vehicleId!,
+        expense: result.expense!,
+        odometer: result.odometer,
+        price: result.price,
+        note: result.note!,
+        place: result.place!,
+      },
     };
   }
 

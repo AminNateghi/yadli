@@ -16,25 +16,25 @@ export class ExpenseController {
     return user;
   }
 
-  @Post('create')
+  @Post()
   async create(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseRequest) {
     const currentUser = await this.checkUser(user.email);
     return this.expenseService.create(payload, currentUser.defaultVehicle!);
   }
 
-  @Patch('update')
+  @Patch()
   async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseUpdateRequest) {
     await this.checkUser(user.email);
     return this.expenseService.update(payload);
   }
 
-  @Get('view')
+  @Get()
   async view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     await this.checkUser(user.email);
     return this.expenseService.findById(payload);
   }
 
-  @Delete('delete')
+  @Delete()
   async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     await this.checkUser(user.email);
     return this.expenseService.delete(payload);

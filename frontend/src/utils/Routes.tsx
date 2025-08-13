@@ -11,8 +11,10 @@ import TimeLinePage from '@pages/timeline/TimeLinePage';
 import Vehicles from '@pages/vehicles/Vehicles';
 import VehicleUpdate from '@pages/vehicles/vehicle/VehicleUpdate';
 import VehicleCreate from '@pages/vehicles/vehicle/VehicleCreate';
-import { FuelUpdate } from '@pages/vehicles/fuel/FuelUpdate';
-import { FuelCreate } from '@pages/vehicles/fuel/FuelCreate';
+import FuelUpdate from '@pages/vehicles/fuel/FuelUpdate';
+import FuelCreate from '@pages/vehicles/fuel/FuelCreate';
+import ExpenseCreate from '@pages/vehicles/expense/ExpenseCreate';
+import ExpenseUpdate from '@pages/vehicles/expense/ExpenseUpdate';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -130,6 +132,14 @@ const AppRoutes: React.FC = () => {
           <Route
             path={appRoute.page.fuelUpdate}
             element={suspenseUtils(<FuelUpdate />)}
+          />
+          <Route
+            path={appRoute.page.expenseCreate}
+            element={suspenseUtils(<ExpenseCreate />)}
+          />
+          <Route
+            path={appRoute.page.expenseUpdate}
+            element={suspenseUtils(<ExpenseUpdate />)}
           />
         </Route>
       </Routes>

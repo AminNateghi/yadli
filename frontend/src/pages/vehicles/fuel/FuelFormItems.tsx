@@ -13,7 +13,7 @@ interface Props {
   form: FormInstance<VehicleFuelForm>;
 }
 
-export const FuelFormItems: React.FC<Props> = ({ form }) => {
+const FuelFormItems: React.FC<Props> = ({ form }) => {
   const { t, language } = useTranslation();
 
   // query
@@ -170,3 +170,5 @@ export const FuelFormItems: React.FC<Props> = ({ form }) => {
     </>
   );
 };
+
+export default FuelFormItems;

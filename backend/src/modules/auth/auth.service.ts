@@ -45,38 +45,51 @@ export class AuthService {
   }
 
   async login(userDto: ILogin): Promise<HttpStatus> {
+    // // Except Amin
+    // if (userDto.email == 'amin@yad.li') {
+    //   const gen = await this.generateEmailCode({ email: userDto.email });
+    //   if (gen) Logger.log(`LOGIN CODE: ${gen.code}`);
+    //   return HttpStatus.OK;
+    // }
+
     try {
-      // Except Amin
-      if (userDto.email == 'amin@yad.li') {
-        const gen = await this.generateEmailCode({ email: userDto.email });
-        if (gen) Logger.log(`LOGIN CODE: ${gen.code}`);
-        return HttpStatus.OK;
+      // First, try to find an existing user
+      let user = await this.usersService.viewByEmail(userDto.email);
+      let newUser = false;
+
+      if (!user) {
+        // If no user is found, create a new one
+        await this.usersService.create(userDto);
+        newUser = true;
       }
 
-      throw new HttpException('TODO: implement new uer', HttpStatus.NOT_FOUND);
+      // Check if the user is disabled
+      if (user?.disabled) {
+        throw new HttpException('User account is disabled', HttpStatus.FORBIDDEN);
+      }
 
-      // let newUser;
-      // const user = await this.usersService.viewByEmail(userDto.email);
+      // Generate an email code for both new and existing users
+      const gen = await this.generateEmailCode(userDto);
+      if (gen?.email) {
+        // Uncomment the line below to send the email with the code
+        // await this.notificationService.sendEmailToken(gen.email, gen.code);
 
-      // if (!user) {
-      //   // new user
-      //   newUser = await this.usersService.create(userDto);
-      // }
-      // if (user?.disabled) {
-      //   return HttpStatus.FORBIDDEN;
-      // }
+        // Log the code for local development/testing purposes
+        if (newUser) {
+          Logger.log(`New user created. LOGIN CODE for ${gen.email}: ${gen.code}`);
+        } else {
+          Logger.log(`Existing user login. LOGIN CODE for ${gen.email}: ${gen.code}`);
+        }
+      }
 
-      // if (newUser || user) {
-      //   const gen = await this.generateEmailCode(userDto);
-      //   if (gen?.email) {
-      //     await this.notificationService.sendEmailToken(gen.email, gen.code);
-      //   }
-      // }
-
-      // return HttpStatus.OK;
+      return HttpStatus.OK;
     } catch (error) {
       Logger.error(error);
-      throw new HttpException('', HttpStatus.INTERNAL_SERVER_ERROR);
+      // Re-throw the specific exception or a generic one if it's an unknown error
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      throw new HttpException('An unexpected error occurred during login', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
 

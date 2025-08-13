@@ -7,22 +7,21 @@ import { useNavigationBarContext } from '@components/navigation-bar/NavigationCo
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleFuelById, useVehicleFuelUpdate } from '@services/fuel/fuelQuery';
-import { FuelFormItems } from './FuelFormItems';
 import { VehicleFuelUpdate } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
+import FuelFormItems from './FuelFormItems';
 import FuelDeleteModal from './FuelDeleteModal';
 
-export const FuelUpdate: React.FC = () => {
+const FuelUpdate: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
-  const isEditMode = !!id;
   const [form] = Form.useForm<VehicleFuelUpdate>();
 
   // query
-  const { data: dataSource, isFetching } = useVehicleFuelById(isEditMode, id!);
+  const { data: dataSource, isFetching } = useVehicleFuelById(true, id!);
   const { mutate: update, isPending: isPendingUpdate } = useVehicleFuelUpdate();
 
   // Effect
@@ -39,7 +38,7 @@ export const FuelUpdate: React.FC = () => {
   }, [dataSource]);
 
   useEffect(() => {
-    setTitle(t('vehicleFuelCreate.title'));
+    setTitle(t('vehicleFuelUpdate.title'));
 
     setLeftButtons(
       <Button
@@ -107,3 +106,5 @@ export const FuelUpdate: React.FC = () => {
     </>
   );
 };
+
+export default FuelUpdate;

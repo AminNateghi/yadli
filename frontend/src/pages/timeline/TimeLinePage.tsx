@@ -36,6 +36,7 @@ const TimeLinePage: React.FC = () => {
 
   const handleEdit = (id: string, historyType: HistoryTypeEnum) => {
     if (historyType == 'Fuel') navigate(appRoute.page.fuelUpdate.replace(':id', id));
+    if (historyType == 'Expense') navigate(appRoute.page.expenseUpdate.replace(':id', id));
   };
 
   useEffect(() => {

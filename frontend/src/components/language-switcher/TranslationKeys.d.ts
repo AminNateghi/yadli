@@ -30,6 +30,9 @@ export interface TranslationKeys {
   vehicleFuelDelete: VehicleFuelDelete;
   operationTab: OperationTab;
   timelineTab: TimelineTab;
+  expenseForm: ExpenseForm;
+  expenseCreate: ExpenseCreate;
+  expenseUpdate: ExpenseUpdate;
 }
 
 interface Language {
@@ -273,4 +276,19 @@ interface ExpenseType {
   registration: string;
   buy: string;
   sell: string;
+}
+
+interface ExpenseForm {
+  expenseType: string;
+  price: string;
+  expenseTypePlaceholder: string;
+  pricePlaceholder: string;
+}
+
+interface ExpenseCreate {
+  title: string;
+}
+
+interface ExpenseUpdate {
+  title: string;
 }

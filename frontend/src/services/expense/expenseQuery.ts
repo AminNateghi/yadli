@@ -1,15 +1,21 @@
 import api from '../../utils/httpClient';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { BaseResponse, VehicleExpenseRequest } from '@shared/dist';
 
-const serviceName = 'expense';
+const endPoint = 'expense';
 
-const endPoint = {
-  create: serviceName + '/create',
-};
+// const endPoint = {
+//   create: serviceName + '/create',
+// };
+
+export const useVehicleExpenseById = (enabled: boolean, id: string) =>
+  useQuery({
+    queryKey: ['expense', id],
+    queryFn: () => api.get<BaseResponse<VehicleExpenseRequest>>(endPoint, { searchParams: { id } }).json(),
+    enabled,
+  });
 
 export const useVehicleExpenseCreate = () =>
   useMutation({
-    mutationFn: (payload: VehicleExpenseRequest) =>
-      api.post<BaseResponse<null>>(endPoint.create, { json: payload }).json(),
+    mutationFn: (payload: VehicleExpenseRequest) => api.post<BaseResponse<null>>(endPoint, { json: payload }).json(),
   });

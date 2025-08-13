@@ -221,5 +221,17 @@
     "serviceCaption": "{1} liters, {2}",
     "emptyTitle": "No Data!",
     "emptyDescription": "No operations recorded. Add one from the Operations page."
+  },
+  "expenseCreate": {
+    "title": "Add Expense"
+  },
+  "expenseUpdate": {
+    "title": "Edit Expense"
+  },
+  "expenseForm": {
+    "expenseType": "Expense type",
+    "expenseTypePlaceholder": "Choose one",
+    "price": "Price",
+    "pricePlaceholder": "Price"
   }
 }
