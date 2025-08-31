@@ -90,6 +90,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
           autoFocus
           length={5}
           dir='ltr'
+          onChange={value => onFinish({ code: Number(value), email: email })}
         />
       </Form.Item>
 
