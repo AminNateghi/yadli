@@ -10,7 +10,6 @@ import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseCreate } from '@services/expense/expenseQuery';
 import { VehicleExpenseRequest, Vehicle } from '@shared/dist';
-import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali-fixed';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
@@ -69,7 +68,7 @@ const VehicleCreate: React.FC = () => {
       // Create new vehicle
       create(valuesCreate, {
         onSuccess(res) {
-          if (res?.status >= 200 && res?.status < 300 ) {
+          if (res?.success) {
             const vehicleId = res.data;
 
             const payload: VehicleExpenseRequest = {
@@ -82,7 +81,7 @@ const VehicleCreate: React.FC = () => {
 
             createExpense(payload, {
               onSuccess(resExpense) {
-                if (resExpense.status == 200) {
+                if (resExpense.success) {
                   showMessage({ content: t('vehicleCreate.toastSuccess'), status: 'success' });
                   navigate(appRoute.page.vehicles);
                 }
@@ -201,19 +200,12 @@ const VehicleCreate: React.FC = () => {
           </Form.Item>
         ) : (
           <ConfigProvider locale={fa_IR}>
-            <JalaliLocaleListener />
             <Form.Item
               label={t('vehicleCreate.date')}
               name='date'
               rules={[{ required: true, message: t('message.required') }]}
             >
-              <DatePickerJalali
-                style={{ width: '100%' }}
-                placeholder={t('vehicleCreate.datePlaceholder')}
-                onChange={value => {
-                  setSelectedDate(dayjs(value).toJSON());
-                }}
-              />
+              <Input />
             </Form.Item>
           </ConfigProvider>
         )}

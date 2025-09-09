@@ -32,7 +32,7 @@ const FuelUpdate: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (dataSource?.status == 200) {
+    if (dataSource?.success) {
       form.setFieldsValue({ ...dataSource.data });
     }
   }, [dataSource]);

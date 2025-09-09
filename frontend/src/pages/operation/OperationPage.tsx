@@ -57,7 +57,7 @@ const OperationPage: React.FC = () => {
           direction='vertical'
           style={{ width: '100%' }}
         >
-          {dataLastFuel?.status == 200 && (
+          {dataLastFuel?.success && (
             <>
               <Typography.Text type='secondary'>{t('operationTab.previousTransaction')} </Typography.Text>
               <Typography.Text>
@@ -86,7 +86,7 @@ const OperationPage: React.FC = () => {
         </Space>
       </Card>
 
-        <Card
+      <Card
         title={'expense title'}
         size='small'
       >
@@ -94,7 +94,6 @@ const OperationPage: React.FC = () => {
           direction='vertical'
           style={{ width: '100%' }}
         >
-
           <Button
             block
             type='primary'

@@ -13,8 +13,6 @@ import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useVehicleExpenseById, useVehicleExpenseCreate } from '@services/expense/expenseQuery';
 import EmptyParking from '../EmptyParking';
 import ExpenseFormItems from './ExpenseFormItems';
-import { useJalaliLocaleListener } from 'antd-jalali-fixed';
-import dayjs from 'dayjs';
 
 const ExpenseUpdate: React.FC = () => {
   const navigate = useNavigate();
@@ -26,7 +24,7 @@ const ExpenseUpdate: React.FC = () => {
 
   const [form] = Form.useForm<VehicleExpenseRequest>();
 
-  useJalaliLocaleListener();
+  console.log(form.getFieldsValue());
 
   // query
   const { data: dataSource, isFetching } = useVehicleExpenseById(true, id!);
@@ -39,7 +37,7 @@ const ExpenseUpdate: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (dataSource?.status == 200) {
+    if (dataSource?.success) {
       form.setFieldsValue({ ...dataSource.data });
     }
   }, [dataSource]);
@@ -104,7 +102,10 @@ const ExpenseUpdate: React.FC = () => {
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
         {}
-        <ExpenseFormItems form={form} />
+        <ExpenseFormItems
+          form={form}
+          editMode={true}
+        />
       </Form>
     </>
   );

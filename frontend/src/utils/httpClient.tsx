@@ -5,7 +5,7 @@ import { appRoute } from './appRouter';
 import { ITokens } from '@shared/dist';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
+const urlRefreshToken = '/auth/refresh-token';
 let isRefreshing = false;
 let refreshPromise: Promise<ITokens | null> | null = null;
 
@@ -28,7 +28,7 @@ const api = ky.create({
       async (request, _, response) => {
         if (response.status === 401) {
           // If a refresh token request itself fails with 401, don't try to refresh again
-          if (request.url.includes('auth/refresh-token')) {
+          if (request.url.includes(urlRefreshToken)) {
             console.error('Refresh token request failed with 401. Logging out.');
             removeTokensAndRedirect();
             throw new Error('Refresh token invalid or expired.');
@@ -84,7 +84,7 @@ async function renewToken(): Promise<ITokens | null> {
 
   try {
     const newToken = await ky
-      .post<ITokens>(`${BASE_URL}/auth/refreshToken`, {
+      .post<ITokens>(`${BASE_URL}${urlRefreshToken}`, {
         json: { refreshToken: currentRefreshToken },
         headers: {
           'Content-Type': 'application/json',

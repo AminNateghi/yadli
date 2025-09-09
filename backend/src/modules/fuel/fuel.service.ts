@@ -31,7 +31,7 @@ export class FuelService {
     if (!result) throw new HttpException('Fuel record not found', HttpStatus.NOT_FOUND);
 
     return {
-      status: HttpStatus.OK,
+      success: true,
       data: {
         id: result.id,
         fuel: result.fuel!,
@@ -69,7 +69,7 @@ export class FuelService {
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
-    return { status: HttpStatus.OK, data: { id: result.id } };
+    return { success: true, data: { id: result.id } };
   }
 
   async update(payload: VehicleFuelUpdate): Promise<BaseResponse<ById>> {
@@ -87,7 +87,7 @@ export class FuelService {
 
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 
-    return { status: HttpStatus.OK, data: { id: result.id } };
+    return { success: true, data: { id: result.id } };
   }
 
   async delete(payload: ById): Promise<BaseResponse<null>> {
@@ -95,6 +95,6 @@ export class FuelService {
 
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 
-    return { status: HttpStatus.OK };
+    return { success: true };
   }
 }

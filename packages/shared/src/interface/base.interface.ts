@@ -8,5 +8,5 @@ export interface ID {
 
 export interface BaseResponse<T> {
   data?: T;
-  status: number;
+  success: boolean;
 }

@@ -5,9 +5,9 @@ import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleFuelForm } from '@shared/dist';
 import { safeDivision } from '@utils/commonUtils';
-import { DatePicker as DatePickerJalali, JalaliLocaleListener } from 'antd-jalali-fixed';
 import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
+// import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 
 interface Props {
   form: FormInstance<VehicleFuelForm>;
@@ -64,20 +64,12 @@ const FuelFormItems: React.FC<Props> = ({ form }) => {
         </Form.Item>
       ) : (
         <ConfigProvider locale={fa_IR}>
-          <JalaliLocaleListener />
           <Form.Item
             label={t('vehicle.date')}
             name='date'
             rules={[{ required: true, message: t('message.required') }]}
           >
-            <DatePickerJalali
-              style={{ width: '100%' }}
-              placeholder={t('vehicle.datePlaceholder')}
-              onChange={(value: any) => {
-                console.log(dayjs(value));
-                form.setFieldValue('dateTime', dayjs(value));
-              }}
-            />
+            {/* <PersianDatePicker /> */}
           </Form.Item>
         </ConfigProvider>
       )}

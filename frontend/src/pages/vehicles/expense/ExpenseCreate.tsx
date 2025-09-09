@@ -92,7 +92,10 @@ const ExpenseCreate: React.FC = () => {
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
-        <ExpenseFormItems form={form} />
+        <ExpenseFormItems
+          form={form}
+          editMode={false}
+        />
       </Form>
     </>
   );

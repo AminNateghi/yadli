@@ -69,7 +69,7 @@ export class VehicleService {
     // set new vehicle as default
     this.defaultUpdate({ id: result.id }, userId);
 
-    return result ? { data: result.id, status: HttpStatus.OK } : HttpStatus.CONFLICT;
+    return result ? { data: result.id, success: true } : HttpStatus.CONFLICT;
   }
 
   async update(payload: VehicleUpdate): Promise<HttpStatus> {
@@ -136,18 +136,14 @@ export class VehicleService {
 
       if (defaultVehicle) {
         return {
-          status: HttpStatus.OK,
+          success: true,
           data: {
             ...defaultVehicle,
           },
         };
       }
-    }
-    else {
-      return {
-        status: HttpStatus.OK,
-        data: null
-      }
+    } else {
+      return { success: true };
     }
 
     throw new HttpException('Error on default vehicle!', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -162,6 +158,6 @@ export class VehicleService {
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
-    return { status: HttpStatus.OK };
+    return { success: true };
   }
 }

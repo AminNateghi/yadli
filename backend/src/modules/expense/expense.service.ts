@@ -22,7 +22,7 @@ export class ExpenseService {
     if (!result) throw new HttpException('Expense record not found', HttpStatus.NOT_FOUND);
 
     return {
-      status: HttpStatus.OK,
+      success: true,
       data: {
         dateTime: result.dateTime.toISOString(),
         vehicleId: result.vehicleId!,
@@ -49,7 +49,7 @@ export class ExpenseService {
       },
     });
 
-    return { data: null, status: HttpStatus.OK };
+    return { success: true };
   }
 
   async update(payload: VehicleExpenseUpdateRequest): Promise<HttpStatus> {

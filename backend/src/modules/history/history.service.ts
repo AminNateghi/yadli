@@ -107,6 +107,6 @@ export class HistoryService {
       fuelType: result.vehicle?.fuelType!,
     };
 
-    return { data: transformedResult, status: HttpStatus.OK };
+    return { data: transformedResult, success: true };
   }
 }
