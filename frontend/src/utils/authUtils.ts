@@ -1,4 +1,5 @@
 import ky from 'ky';
+import { appRoute } from './appRouter';
 
 export const AUTH_TOKEN_KEY = 'token';
 export const AUTH_REFRESH_TOKEN_KEY = 'refresh-token';
@@ -75,4 +76,9 @@ export const getTokenFromStore = (): tokenFromStore => {
   if (local) return 'localStorage';
   else if (session) return 'sessionStorage';
   return 'none';
+};
+
+export const logout = () => {
+  removeTokens();
+  window.location.href = appRoute.login;
 };

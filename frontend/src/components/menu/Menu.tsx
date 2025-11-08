@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher';
 import { appRoute } from '@utils/appRouter';
 import { useTranslation } from '@components/language-switcher/useTranslation';
+import { logout } from '@utils/authUtils';
 
 export const Menu: React.FC = () => {
   const { language } = useTranslation();
@@ -15,6 +16,10 @@ export const Menu: React.FC = () => {
   const handleNavigate = (path: string) => {
     setVisible(false);
     navigate(path);
+  };
+
+  const handleExit = () => {
+    logout();
   };
 
   return (
@@ -43,7 +48,7 @@ export const Menu: React.FC = () => {
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />
           <Divider style={{ margin: 0 }} />
-          <Button>Exit</Button>
+          <Button onClick={handleExit}>Exit</Button>
         </Space>
       </Drawer>
     </>
