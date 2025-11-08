@@ -1,5 +1,11 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import type { BaseResponse, History, HistoryResponse, VehicleLastFuelResponse } from '@shared/dist';
+import type {
+  BaseResponse,
+  History,
+  HistoryResponse,
+  VehicleLastExpenseResponse,
+  VehicleLastFuelResponse,
+} from '@shared/dist';
 import { VehicleService } from '../vehicle/vehicle.service';
 import { PrismaService } from '../_orm/prisma.service';
 
@@ -105,6 +111,32 @@ export class HistoryService {
       fullTank: result.fuel?.fullTank!,
       liters: result.fuel?.liters!,
       fuelType: result.vehicle?.fuelType!,
+    };
+
+    return { data: transformedResult, success: true };
+  }
+
+  async lastExpense(defaultVehicleId: string): Promise<BaseResponse<VehicleLastExpenseResponse>> {
+    const result = await this.prisma.historyVehicle.findFirst({
+      where: { vehicleId: defaultVehicleId, historyType: 'Expense' },
+      orderBy: { dateTime: 'desc' },
+      select: {
+        price: true,
+        dateTime: true,
+        expense: {
+          select: {
+            type: true,
+          },
+        },
+      },
+    });
+
+    if (!result) throw new HttpException('Last expense record not found', HttpStatus.NO_CONTENT);
+
+    const transformedResult: VehicleLastExpenseResponse = {
+      price: result.price,
+      dateTime: result.dateTime.toISOString(),
+      expenseType: result.expense?.type!,
     };
 
     return { data: transformedResult, success: true };

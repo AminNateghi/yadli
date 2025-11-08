@@ -3,10 +3,10 @@ import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
-import { Button, Card, Space, Typography } from 'antd';
+import { Button, Card, Space, Spin, Typography } from 'antd';
 import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
-import { useVehicleLastFuel } from '@services/history/historyQuery';
+import { useVehicleLastExpense, useVehicleLastFuel } from '@services/history/historyQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
@@ -25,7 +25,8 @@ const OperationPage: React.FC = () => {
   const navigate = useNavigateFunction();
 
   // query
-  const { data: dataLastFuel } = useVehicleLastFuel(true);
+  const { data: dataLastFuel, isFetching: isFetchingFuel } = useVehicleLastFuel(true);
+  const { data: dataLastExpense, isFetching: isFetchingExpense } = useVehicleLastExpense(true);
 
   useEffect(() => {
     setTitle(t('operationTab.title'));
@@ -57,9 +58,11 @@ const OperationPage: React.FC = () => {
           direction='vertical'
           style={{ width: '100%' }}
         >
-          {dataLastFuel?.success && (
+          {isFetchingFuel ? (
+            <Spin style={{ width: '100%' }} />
+          ) : (
             <>
-              <Typography.Text type='secondary'>{t('operationTab.previousTransaction')} </Typography.Text>
+              <Typography.Text type='secondary'>{t('operationTab.fuelPreviousTransaction')} </Typography.Text>
               <Typography.Text>
                 {t('operationTab.fuelCaption')
                   .replace(
@@ -87,19 +90,39 @@ const OperationPage: React.FC = () => {
       </Card>
 
       <Card
-        title={'expense title'}
+        title={t('operationTab.expenseTitle')}
         size='small'
       >
         <Space
           direction='vertical'
           style={{ width: '100%' }}
         >
+          {isFetchingExpense ? (
+            <Spin style={{ width: '100%' }} />
+          ) : (
+            <>
+              <Typography.Text type='secondary'>{t('operationTab.expensePreviousTransaction')} </Typography.Text>
+              <Typography.Text>
+                {t('operationTab.expenseCaption')
+                  .replace(
+                    '{1}',
+                    dayjs(dataLastExpense?.data?.dateTime)
+                      .locale(language == 'en' ? 'en' : 'fa')
+                      .toNow(true)
+                  )
+                  .replace('{2}', tString(`expenseType.${dataLastExpense?.data?.expenseType?.toLowerCase()}`))
+                  .replace('{3}', Number(dataLastExpense?.data?.price).toString().replace(REGEX_SEPARATE_NUMBER, ','))
+                  .replace('{4}', t('message.price'))}
+              </Typography.Text>
+            </>
+          )}
+
           <Button
             block
             type='primary'
             onClick={handleNewExpense}
           >
-            expense
+            {t('operationTab.expenseAddButton')}
           </Button>
         </Space>
       </Card>

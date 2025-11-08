@@ -249,9 +249,13 @@ interface VehicleFuelDelete {
 interface OperationTab {
   title: string;
   fuelTitle: string;
-  previousTransaction: string;
+  fuelPreviousTransaction: string;
   fuelCaption: string;
   fuelAddButton: string;
+  expenseTitle: string;
+  expensePreviousTransaction: string;
+  expenseCaption: string;
+  expenseAddButton: string;
 }
 
 interface TimelineTab {

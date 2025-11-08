@@ -1,3 +1,4 @@
+import { ExpenseType } from './vehicle-expense.interface.js';
 import { FuelType } from './vehicle.interface.js';
 
 export interface VehicleFuel {
@@ -39,4 +40,10 @@ export interface VehicleLastFuelResponse {
   fuelType: FuelType;
   liters: number;
   fullTank: boolean;
+}
+
+export interface VehicleLastExpenseResponse {
+  price: number;
+  dateTime: string;
+  expenseType: ExpenseType;
 }

@@ -23,10 +23,10 @@ const ExpenseTypeEnum: {
   Buy: 'Buy',
   Sell: 'Sell',
 };
-export type ExpenseTypeEnum = (typeof ExpenseTypeEnum)[keyof typeof ExpenseTypeEnum];
+export type ExpenseType = (typeof ExpenseTypeEnum)[keyof typeof ExpenseTypeEnum];
 
 export interface VehicleExpense extends ID {
-  type: ExpenseTypeEnum;
+  type: ExpenseType;
 }
 
 export interface VehicleExpenseForm {

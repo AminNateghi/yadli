@@ -207,10 +207,14 @@
   },
   "operationTab": {
     "title": "Operation",
-    "fuelTitle": " Fuel",
-    "previousTransaction": "Previous:",
+    "fuelTitle": "Fuel",
+    "fuelPreviousTransaction": "Previous Fuel:",
     "fuelCaption": "{1} you put {2} liters of {3} in your car and paid {4} {5}.",
-    "fuelAddButton": "Refueling"
+    "fuelAddButton": "Refueling",
+    "expenseTitle": "Expense",
+    "expensePreviousTransaction": "Previous Expense:",
+    "expenseCaption": "You spent {1} on {2} {3} {4}.",
+    "expenseAddButton": "Expense"
   },
   "timelineTab": {
     "title": "Timeline",
