@@ -26,6 +26,7 @@ const FuelUpdate: React.FC = () => {
 
   // Effect
   useEffect(() => {
+    setTitle(t('vehicleFuelUpdate.title'));
     setNavigationVisible(false);
 
     return () => setNavigationVisible(true);
@@ -69,7 +70,7 @@ const FuelUpdate: React.FC = () => {
             {
               onSettled(response) {
                 showMessage({ content: t('message.toastEdit'), status: 'success' });
-                navigate(appRoute.page.vehicles);
+                navigate(appRoute.tab.timeline);
               },
               onError() {
                 showMessage({ content: t('message.toastError'), status: 'error' });
@@ -92,7 +93,10 @@ const FuelUpdate: React.FC = () => {
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
-        <FuelFormItems form={form} />
+        <FuelFormItems
+          editMode
+          form={form}
+        />
       </Form>
 
       <Divider type='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>

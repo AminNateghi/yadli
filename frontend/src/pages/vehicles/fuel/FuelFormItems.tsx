@@ -1,19 +1,18 @@
 import React from 'react';
-import { Checkbox, ConfigProvider, DatePicker, Form, FormInstance, Input, InputNumber } from 'antd';
+import { Checkbox, DatePicker, Form, FormInstance, Input, InputNumber } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleFuelForm } from '@shared/dist';
 import { safeDivision } from '@utils/commonUtils';
-import fa_IR from 'antd/locale/fa_IR';
-import dayjs from 'dayjs';
-// import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
+import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 
 interface Props {
+  editMode: boolean;
   form: FormInstance<VehicleFuelForm>;
 }
 
-const FuelFormItems: React.FC<Props> = ({ form }) => {
+const FuelFormItems: React.FC<Props> = ({ form, editMode }) => {
   const { t, language } = useTranslation();
 
   // query
@@ -51,7 +50,7 @@ const FuelFormItems: React.FC<Props> = ({ form }) => {
       {language == 'en' ? (
         <Form.Item
           label={t('vehicle.date')}
-          name='date'
+          name='dateTime'
           rules={[{ required: true, message: t('message.required') }]}
         >
           <DatePicker
@@ -63,27 +62,29 @@ const FuelFormItems: React.FC<Props> = ({ form }) => {
           />
         </Form.Item>
       ) : (
-        <ConfigProvider locale={fa_IR}>
-          <Form.Item
-            label={t('vehicle.date')}
-            name='date'
-            rules={[{ required: true, message: t('message.required') }]}
-          >
-            {/* <PersianDatePicker /> */}
-          </Form.Item>
-        </ConfigProvider>
+        <Form.Item
+          label={t('vehicle.date')}
+          name='dateTime'
+          rules={[{ required: true, message: t('message.required') }]}
+        >
+          <PersianDatePicker onChange={value => form.setFieldValue('dateTime', value?.date.toISOString())} />
+        </Form.Item>
       )}
 
       <Form.Item
         label={t('vehicle.odometer')}
         name='odometer'
-        extra={`${t('vehicle.lastOdometer')} ${dataLastOdometer?.toString().replace(REGEX_SEPARATE_NUMBER, ',')}`}
+        extra={
+          editMode
+            ? ''
+            : `${t('vehicle.lastOdometer')} ${dataLastOdometer?.toString().replace(REGEX_SEPARATE_NUMBER, ',')}`
+        }
         rules={[{ required: true, message: t('message.required') }]}
       >
         <InputNumber
           placeholder={t('vehicle.odometerPlaceholder')}
           suffix={t('message.km')}
-          min={Number(dataLastOdometer) + 1}
+          min={editMode ? undefined : Number(dataLastOdometer) + 1}
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           precision={0}

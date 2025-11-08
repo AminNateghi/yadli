@@ -66,7 +66,7 @@ const OperationPage: React.FC = () => {
                     '{1}',
                     dayjs(dataLastFuel?.data?.dateTime)
                       .locale(language == 'en' ? 'en' : 'fa')
-                      .toNow()
+                      .toNow(true)
                   )
                   .replace('{2}', Number(dataLastFuel?.data?.liters).toString())
                   .replace('{3}', tString(`fuelType.${dataLastFuel?.data?.fuelType?.toLowerCase()}`))

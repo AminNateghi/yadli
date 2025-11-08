@@ -195,10 +195,10 @@
     "message": "آیا می‌خواهید خودرو را فعال کنید؟"
   },
   "vehicleFuelCreate": {
-    "title": "ثبت سوخت"
+    "title": "ثبت سوخت‌گیری"
   },
   "vehicleFuelUpdate": {
-    "title": "ویرایش سوخت"
+    "title": "ویرایش سوخت‌گیری"
   },
   "vehicleFuelDelete": {
     "title": "حذف سوخت‌گیری",

@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -10,12 +11,10 @@ import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
+import { HistoryTypeEnum } from '@shared/dist';
 import EmptyParking from '@pages/vehicles/EmptyParking';
-
-import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
-import { HistoryTypeEnum } from '@shared/dist';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
@@ -57,8 +56,12 @@ const TimeLinePage: React.FC = () => {
               </Typography.Text>
               <Divider type='vertical' />
               <Typography.Text>{tString('historyType.' + history.historyType.toLowerCase())}</Typography.Text>
-              <Divider type='vertical' />
-              <Typography.Text>{tString('expenseType.' + history.expense?.type.toLowerCase())}</Typography.Text>
+              {history.historyType == 'Expense' && (
+                <>
+                  <Divider type='vertical' />
+                  <Typography.Text>{tString('expenseType.' + history.expense?.type.toLowerCase())}</Typography.Text>
+                </>
+              )}
             </Space>
 
             {history.historyType == 'Fuel' && (

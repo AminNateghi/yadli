@@ -195,10 +195,10 @@
     "message": "این ماشینو دوباره فعال می‌کنی؟"
   },
   "vehicleFuelCreate": {
-    "title": "ثبت سوخت"
+    "title": "‌ثبت سوخت‌گیری"
   },
   "vehicleFuelUpdate": {
-    "title": "Edit Fuel"
+    "title": "ویرایش سوخت‌گیری"
   },
   "vehicleFuelDelete": {
     "title": "حذف سوخت‌گیری",
@@ -209,7 +209,7 @@
     "title": "عملیات",
     "fuelTitle": " سوخت",
     "previousTransaction": "سوخت‌گیری قبلی:",
-    "fuelCaption": "{1} گذشته، شما {2} لیتر {3} زدی و {4} {5} پول دادی.",
+    "fuelCaption": "{1} پیش شما {2} لیتر {3} زدی و {4} {5} پول دادی.",
     "fuelAddButton": "ثبت سوخت‌گیری"
   },
   "timelineTab": {
