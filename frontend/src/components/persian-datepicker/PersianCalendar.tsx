@@ -20,43 +20,33 @@ interface Props {
 }
 
 const PersianCalendar: React.FC<Props> = ({ minDate, maxDate, value, onSelect, onClickOutside }) => {
-  const { selectedDate, setSelectedDate, calendarMode, setCalendarMode } = usePersianDateContext();
+  const { selectedDate, setSelectedDate, calendarMode, setCalendarMode, setDefaultDate } = usePersianDateContext();
   const wrapperRef = useRef<HTMLDivElement>(null);
-
-  // const [selectedDay, setSelectedDay] = useState<number | null>(value?.day || null);
-
-  const selectDay = useCallback(
-    (day: number) => {
-      // Check if the selected day is in a different month
-      if (day && day !== selectedDate?.day) {
-        setSelectedDate({ ...selectedDate!, day: day });
-      }
-      setSelectedDate({ ...selectedDate, day: day ?? 1 });
-    },
-    [selectedDate]
-  );
 
   const handleClickOnDay = useCallback(
     (day: number) => {
-      selectDay(day);
+      // 1. Define the final new date object (using current year/month from context state)
+      const newSelectedDate: DateProps = { year: selectedDate.year, month: selectedDate.month, day: day };
+
+      // 2. Update context state
+      setSelectedDate(newSelectedDate);
+
+      // 3. Fire onSelect with the guaranteed correct, new date object
       if (onSelect) {
-        onSelect({ year: selectedDate?.year!, month: selectedDate?.month!, day: day });
+        onSelect(newSelectedDate);
       }
     },
-    [selectDay, onSelect]
+    [onSelect, selectedDate.year, selectedDate.month, setSelectedDate]
   );
 
+  // Update logic to use setDefaultDate for robust initial/prop value handling
   useEffect(() => {
-    if (value && value?.day !== selectedDate.day) {
-      selectDay(value.day);
-    } else if (value && value?.month !== selectedDate?.month) {
-      setSelectedDate({ ...selectedDate, month: value.month });
-    } else if (minDate && minDate !== selectedDate && selectedDate == minDate) {
-      setSelectedDate({ ...selectedDate, month: minDate.month });
+    if (value) {
+      setDefaultDate(value);
     }
-  }, [value, minDate]);
+  }, [value, setDefaultDate]);
 
-  // Handle "click outside" logic with hooks
+  // Handle "click outside" logic
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
@@ -71,11 +61,14 @@ const PersianCalendar: React.FC<Props> = ({ minDate, maxDate, value, onSelect, o
       setCalendarMode('days');
       document.removeEventListener('mousedown', handleOutsideClick);
     };
-  }, [onClickOutside]);
+  }, [onClickOutside, setCalendarMode]);
 
-  const days = useMemo(() => jalaliMonthLength(selectedDate?.year!, selectedDate?.month!), [selectedDate]);
+  const days = useMemo(
+    () => jalaliMonthLength(selectedDate.year, selectedDate.month),
+    [selectedDate.year, selectedDate.month]
+  );
 
-  // Render logic as a single function
+  // Render functions
   const renderMonthSelector = () => {
     return <MonthSelector />;
   };
@@ -93,17 +86,25 @@ const PersianCalendar: React.FC<Props> = ({ minDate, maxDate, value, onSelect, o
       );
     }
 
+    // Min/Max day checks:
+    const isCurrentMonthMin = minDate && minDate.year === selectedDate.year && minDate.month === selectedDate.month;
+    const isCurrentMonthMax = maxDate && maxDate.year === selectedDate.year && maxDate.month === selectedDate.month;
+
+    // Fixed non-null assertion issue by using ternary operator (since the checks confirm minDate/maxDate exist)
+    const minDay = isCurrentMonthMin ? minDate!.day : 1;
+    const maxDay = isCurrentMonthMax ? maxDate!.day : days;
+
     for (let day = 1; day <= days; day++) {
-      const isCurrentMonth = selectedDate?.month === selectedDate?.month;
-      const isDisabled = (minDate ? day < minDate.day : false) || (maxDate ? day > maxDate.day : false);
-      const isSelected = selectedDate.day ? selectedDate.day == day : false;
+      const isDisabled = day < minDay || day > maxDay;
+      // selectedDate is guaranteed to be a valid DateProps object
+      const isSelected = selectedDate.day === day;
 
       list.push(
         <Day
           key={day}
           day={day}
           disabled={isDisabled}
-          // selected={isSelected}
+          isSelected={isSelected}
           onClick={handleClickOnDay}
         />
       );
@@ -114,13 +115,8 @@ const PersianCalendar: React.FC<Props> = ({ minDate, maxDate, value, onSelect, o
   const renderDays = () => {
     return (
       <>
-        <MonthsViewHeading
-        // styles={styles}
-        // month={selectedDate?.month!}
-        />
-        <WeekHeader
-        // styles={styles}
-        />
+        <MonthsViewHeading />
+        <WeekHeader />
         <div className={styles.daysContainer}>{renderDaysItem()}</div>
       </>
     );

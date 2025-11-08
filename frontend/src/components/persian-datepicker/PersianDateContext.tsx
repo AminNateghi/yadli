@@ -1,13 +1,17 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+// fileName: PersianDateContext.tsx
+import React, { createContext, useState, useContext, useEffect, useMemo, Dispatch, SetStateAction } from 'react';
 import { DateProps, normalizeMonth, toJalali } from './components/jalaliUtils';
 
-export type CalendarMode = 'days' | 'monthSelector';
+export type CalendarMode = 'days' | 'monthSelector' | 'yearSelector';
 
 type PersianDateContextType = {
-  defaultDate: DateProps;
-  setDefaultDate: (date: DateProps) => void;
+  defaultDate: DateProps | undefined;
+  setDefaultDate: (date: DateProps | undefined) => void;
   selectedDate: DateProps;
-  setSelectedDate: (date: DateProps) => void;
+  // FIX: Use React's SetStateAction type to allow both:
+  // 1. setSelectedDate(DateProps)
+  // 2. setSelectedDate(prev => DateProps)
+  setSelectedDate: Dispatch<SetStateAction<DateProps>>;
   calendarMode: CalendarMode;
   setCalendarMode: (mode: CalendarMode) => void;
   nextMonth: () => void;
@@ -15,6 +19,14 @@ type PersianDateContextType = {
   nextYear: () => void;
   prevYear: () => void;
 };
+
+// Define a safe fallback date (e.g., today's date)
+const getTodayJalali = (): DateProps => {
+  const now = new Date();
+  return toJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+};
+
+const initialDate: DateProps = getTodayJalali();
 
 const PersianDateContext = createContext<PersianDateContextType | undefined>(undefined);
 
@@ -26,61 +38,62 @@ export const usePersianDateContext = () => {
   return context;
 };
 
-export const PersianDateProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [defaultDate, setDefaultDate] = useState<DateProps>();
-  const [selectedDate, setSelectedDate] = useState<DateProps>(defaultDate!);
+export const PersianDateProvider: React.FC<{
+  children: React.ReactNode;
+  initialDateProp?: DateProps | null;
+}> = ({ children, initialDateProp }) => {
+  const initialSelectedDate = initialDateProp && initialDateProp.year ? initialDateProp : initialDate;
+
+  const [defaultDate, setDefaultDate] = useState<DateProps | undefined>(initialDateProp || undefined);
+  const [selectedDate, setSelectedDate] = useState<DateProps>(initialSelectedDate);
   const [mode, setCalendarMode] = useState<CalendarMode>('days');
 
   useEffect(() => {
-    if (defaultDate) {
-      setSelectedDate(defaultDate);
-    } else {
-      const now = new Date();
-      const nowJalali = toJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
-      setSelectedDate(nowJalali);
+    if (defaultDate && defaultDate.year) {
+      if (
+        defaultDate.year !== selectedDate.year ||
+        defaultDate.month !== selectedDate.month ||
+        defaultDate.day !== selectedDate.day
+      ) {
+        setSelectedDate(defaultDate);
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultDate]);
 
-  useEffect(() => {
-    console.log({ selectedDate });
-  }, [selectedDate]);
-
   const nextMonth = () => {
-    const normalized = normalizeMonth(selectedDate?.year!, selectedDate?.month! + 1);
-    setSelectedDate(prev => ({ ...prev!, month: normalized.month }));
+    const { year, month } = normalizeMonth(selectedDate.year, selectedDate.month + 1);
+    setSelectedDate(prev => ({ ...prev, year, month }));
   };
 
   const prevMonth = () => {
-    const normalized = normalizeMonth(selectedDate?.year!, selectedDate?.month! - 1);
-    setSelectedDate(prev => ({ ...prev!, month: normalized.month }));
+    const { year, month } = normalizeMonth(selectedDate.year, selectedDate.month - 1);
+    setSelectedDate(prev => ({ ...prev, year, month }));
   };
 
   const nextYear = () => {
-    const normalized = normalizeMonth(selectedDate?.year! + 1, selectedDate?.month!);
-    setSelectedDate(prev => ({ ...prev!, year: normalized.year }));
+    setSelectedDate(prev => ({ ...prev, year: prev.year + 1 }));
   };
 
   const prevYear = () => {
-    const normalized = normalizeMonth(selectedDate?.year! - 1, selectedDate?.month!);
-    setSelectedDate(prev => ({ ...prev!, year: normalized.year }));
+    setSelectedDate(prev => ({ ...prev, year: prev.year - 1 }));
   };
 
-  return (
-    <PersianDateContext.Provider
-      value={{
-        defaultDate: defaultDate!,
-        setDefaultDate,
-        selectedDate: selectedDate!,
-        setSelectedDate,
-        calendarMode: mode,
-        setCalendarMode,
-        nextMonth,
-        prevMonth,
-        nextYear,
-        prevYear,
-      }}
-    >
-      {children}
-    </PersianDateContext.Provider>
+  const contextValue = useMemo(
+    () => ({
+      defaultDate,
+      setDefaultDate,
+      selectedDate,
+      setSelectedDate,
+      calendarMode: mode,
+      setCalendarMode,
+      nextMonth,
+      prevMonth,
+      nextYear,
+      prevYear,
+    }),
+    [defaultDate, selectedDate, mode]
   );
+
+  return <PersianDateContext.Provider value={contextValue}>{children}</PersianDateContext.Provider>;
 };

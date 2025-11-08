@@ -1,124 +1,105 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Input, InputRef } from 'antd';
-import { DateProps } from '@components/persian-datepicker/components/jalaliUtils';
+import { DateProps, toGregorian } from '@components/persian-datepicker/components/jalaliUtils';
 import { PersianDateProvider } from './PersianDateContext';
 import PersianCalendar from './PersianCalendar';
 
 interface Props {
-  value?: DateProps;
+  value?: DateProps | null;
   defaultValue?: DateProps;
-  min?: DateProps;
-  max?: DateProps;
+  minDate?: DateProps;
+  maxDate?: DateProps;
   defaultMonth?: DateProps;
   readonly?: boolean;
   disabled?: boolean;
-  onChange?: (date: DateProps | string) => void;
+  returnAsGregorian?: boolean;
+  onChange?: (date: string) => void;
   onFocus?: () => void;
   onBlur?: (event: React.FocusEvent) => void;
 }
 
+// Ensure GregorianDate type is accurate (using gy, gm, gd)
+type GregorianDate = { gy: number; gm: number; gd: number };
+
+// Type guard for Jalali DateProps (uses year, month, day)
+function isJalaliDateProps(object: any): object is DateProps {
+  return typeof object === 'object' && object !== null && 'year' in object && 'month' in object && 'day' in object;
+}
+
+// Type guard for GregorianDate (uses gy, gm, gd)
+function isGregorianDate(object: any): object is GregorianDate {
+  return typeof object === 'object' && object !== null && 'gy' in object && 'gm' in object && 'gd' in object;
+}
+
+const formatDate = (date: DateProps | GregorianDate): string => {
+  // 1. Check if it's a JALALI date (for display in Input)
+  if (isJalaliDateProps(date)) {
+    const { year, month, day } = date;
+    return `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+  }
+
+  // 2. Check if it's a GREGORIAN date (for onChange output)
+  if (isGregorianDate(date)) {
+    const { gy, gm, gd } = date;
+    return `${gy}-${gm.toString().padStart(2, '0')}-${gd.toString().padStart(2, '0')}`;
+  }
+
+  // 3. date as string ext: 2020-01-20
+  return date;
+};
+
 const PersianDatePicker: React.FC<Props> = ({
   value,
   defaultValue,
-  min,
-  max,
+  minDate: min,
+  maxDate: max,
   readonly = false,
   disabled = false,
+  returnAsGregorian = false,
   onChange,
   onFocus,
   onBlur,
 }) => {
-  const initialDisplayValue = defaultValue ? formatJalali(defaultValue) : '';
+  const initialDate = value || defaultValue || null;
+  const initialDisplayValue = initialDate ? formatDate(initialDate) : '';
   const inputRef = useRef<InputRef | null>(null);
 
   const [isOpen, setOpen] = useState<boolean>(false);
-  const [momentValue, setMomentValue] = useState<DateProps | null>(defaultValue!);
+  const [momentValue, setMomentValue] = useState<DateProps | null>(initialDate);
   const [inputValue, setInputValue] = useState<string>(initialDisplayValue);
 
-  type JalaliDateString = `${number}-${number}-${number}`; // e.g. "1404-01-19"
-
-  function formatJalali(date: DateProps): JalaliDateString {
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${date.year}-${pad(date.month)}-${pad(date.day)}` as JalaliDateString;
-  }
-
+  // Sync state with value prop
   useEffect(() => {
-    console.log('value:', value);
-
-    if (value !== undefined && value !== momentValue) {
-      updateDateValue(value);
-    }
+    setMomentValue(value || null);
+    setInputValue(value ? formatDate(value) : '');
   }, [value]);
 
-  const updateDateValue = useCallback(
-    (newValue: DateProps | null) => {
-      if (onChange) {
-        onChange(newValue || '');
+  const updateDateValue = (newValue: DateProps | null) => {
+    if (onChange) {
+      if (newValue) {
+        const gregorian = toGregorian(newValue.year, newValue.month, newValue.day);
+        if (returnAsGregorian) {
+          onChange(formatDate(gregorian));
+          setMomentValue(gregorian);
+          setInputValue(formatDate(gregorian));
+        } else {
+          onChange(formatDate(newValue));
+          setMomentValue(newValue);
+          setInputValue(formatDate(newValue));
+        }
+      } else {
+        onChange('');
       }
-      setMomentValue(newValue);
-      setInputValue(newValue ? formatJalali(newValue) : '');
-    },
-    [onChange]
-  );
-
-  const handleFocus = useCallback(() => {
-    setOpen(true);
-    if (onFocus) onFocus();
-  }, [onFocus]);
-
-  const handleBlur = useCallback(
-    (event: React.FocusEvent) => {
-      if (isOpen) {
-        // Re-focus the input if the calendar is open
-        inputRef.current?.focus();
-      } else if (onBlur) {
-        onBlur(event);
-      }
-
-      if (momentValue) {
-        setInputValue(formatJalali(momentValue));
-      }
-    },
-    [isOpen, momentValue, onBlur]
-  );
-
-  const handleClickOutsideCalendar = useCallback(() => {
-    setOpen(false);
-  }, []);
+    }
+  };
 
   const handleSelectDay = useCallback(
-    (selectedDay: DateProps) => {
-      // let newMomentValue = selectedDay
-
-      // if (momentValue) {
-      //   // Preserve time from the old value
-      //   newMomentValue = ({
-      //     hour: momentValue.hours(),
-      //     minute: momentValue.minutes(),
-      //     second: momentValue.seconds()
-      //   });
-      // }
-
-      // updateMomentValue(newMomentValue);
-      updateDateValue({ ...selectedDay });
+    (selectedDate: DateProps) => {
+      updateDateValue(selectedDate);
       setOpen(false);
     },
-    [momentValue, updateDateValue]
+    [updateDateValue]
   );
-
-  const handleInputChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    const newInputValue = event.target.value;
-    // const newMomentValue = moment(newInputValue, inputFormat);
-
-    // TODO
-    console.log(newInputValue);
-
-    if (newInputValue) {
-      // setMomentValue(newMomentValue);
-    }
-
-    setInputValue(newInputValue);
-  }, []);
 
   const handleInputClick = useCallback(() => {
     if (!disabled) {
@@ -126,7 +107,16 @@ const PersianDatePicker: React.FC<Props> = ({
     }
   }, [disabled]);
 
-  // Render functions moved inside the component body
+  const handleOutsideClick = useCallback(() => {
+    setOpen(false);
+  }, []);
+
+  const handleFocus = onFocus;
+  const handleBlur = onBlur;
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(event.target.value);
+  };
+
   const renderInput = () => {
     return (
       <Input
@@ -144,21 +134,24 @@ const PersianDatePicker: React.FC<Props> = ({
   };
 
   const renderCalendar = () => {
+    if (!isOpen) return null;
     return (
       <PersianCalendar
         minDate={min}
         maxDate={max}
         value={momentValue}
         onSelect={handleSelectDay}
-        onClickOutside={handleClickOutsideCalendar}
+        onClickOutside={handleOutsideClick}
       />
     );
   };
 
   return (
-    <PersianDateProvider>
-      {renderInput()}
-      {isOpen && renderCalendar()}
+    <PersianDateProvider initialDateProp={momentValue || defaultValue}>
+      <div style={{ position: 'relative' }}>
+        {renderInput()}
+        {renderCalendar()}
+      </div>
     </PersianDateProvider>
   );
 };

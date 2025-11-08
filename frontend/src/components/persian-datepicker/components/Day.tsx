@@ -1,19 +1,16 @@
 import React from 'react';
 import { Button } from 'antd';
 import { toPersianDigits } from '@components/persian-datepicker/components/jalaliUtils';
-import { usePersianDateContext } from '../PersianDateContext';
+import styles from './../PersianCalendar.module.scss';
 
 interface DayProps {
   day: number;
   disabled?: boolean;
+  isSelected?: boolean;
   onClick?: (day: number) => void;
 }
 
-const Day: React.FC<DayProps> = ({ day, disabled = false, onClick }) => {
-  const { selectedDate, defaultDate } = usePersianDateContext();
-
-  const selected = selectedDate.day == day && defaultDate?.month == selectedDate?.month;
-
+const Day: React.FC<DayProps> = ({ day, disabled = false, onClick, isSelected = false }) => {
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -26,10 +23,11 @@ const Day: React.FC<DayProps> = ({ day, disabled = false, onClick }) => {
 
   return (
     <Button
-      type={selected ? 'primary' : 'default'}
       onClick={handleClick}
       disabled={disabled}
       size='small'
+      type={isSelected ? 'primary' : 'default'}
+      className={styles.dayButton}
     >
       {toPersianDigits(day)}
     </Button>

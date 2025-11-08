@@ -1,15 +1,15 @@
 import React from 'react';
+import { Button } from 'antd';
 import { persianMonthNames } from '@components/persian-datepicker/components/jalaliUtils';
 import { usePersianDateContext } from '../PersianDateContext';
 import YearsViewHeading from './YearsViewHeading';
 import styles from './../PersianCalendar.module.scss';
-import { Button } from 'antd';
 
 const MonthSelector: React.FC = () => {
   const { setCalendarMode, setSelectedDate, selectedDate } = usePersianDateContext();
 
   const handleClick = (monthNo: number) => {
-    setSelectedDate({ ...selectedDate!, month: monthNo });
+    setSelectedDate(prev => ({ ...prev, month: monthNo }));
     setCalendarMode('days');
   };
 
@@ -18,12 +18,16 @@ const MonthSelector: React.FC = () => {
       <YearsViewHeading />
       <div className={styles.months}>
         {persianMonthNames.map((name, key) => {
+          const monthIndex = key + 1;
+          const isSelected = selectedDate.month === monthIndex;
+
           return (
             <Button
               key={key}
-              type={selectedDate.month ? 'default' : 'primary'}
-              onClick={() => handleClick(key + 1)}
+              onClick={() => handleClick(monthIndex)}
               size='small'
+              type={isSelected ? 'primary' : 'default'}
+              className={styles.monthBtn}
             >
               {name}
             </Button>
