@@ -9,7 +9,6 @@ export const ThemeSwitcher: React.FC = () => {
   const [visible, setVisible] = useState(false);
 
   const handleThemeChange = (value: string) => {
-    console.log(value);
     setMode(value as THEME_MODE);
   };
 

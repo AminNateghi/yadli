@@ -96,7 +96,7 @@ async function renewToken(): Promise<ITokens | null> {
     if (newToken?.accessToken && newToken?.refreshToken) {
       setToken(newToken.accessToken, true);
       setRefreshToken(newToken.refreshToken, true);
-      console.log('Token successfully refreshed.');
+      console.info('Token successfully refreshed.');
       return newToken;
     } else {
       console.error('Invalid token structure received after refresh.');
