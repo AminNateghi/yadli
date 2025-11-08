@@ -9,7 +9,7 @@ import { useNavigationBarContext } from '@components/navigation-bar/NavigationCo
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseCreate } from '@services/expense/expenseQuery';
-import { VehicleExpenseRequest, Vehicle } from '@shared/dist';
+import { VehicleExpenseForm, Vehicle } from '@shared/dist';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
@@ -23,7 +23,7 @@ const VehicleCreate: React.FC = () => {
   const { setNavigationVisible } = useNavigationBarContext();
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [formCreate] = Form.useForm<Vehicle>();
-  const [formExpense] = Form.useForm<VehicleExpenseRequest>();
+  const [formExpense] = Form.useForm<VehicleExpenseForm>();
 
   // Queries
   const { mutate: create, isPending: isPendingCreate } = useVehicleCreate();
@@ -71,7 +71,7 @@ const VehicleCreate: React.FC = () => {
           if (res?.success) {
             const vehicleId = res.data;
 
-            const payload: VehicleExpenseRequest = {
+            const payload: VehicleExpenseForm = {
               ...valuesExpense,
               vehicleId: vehicleId!,
               dateTime: dayjs(selectedDate!).toISOString(),

@@ -29,7 +29,7 @@ export interface VehicleExpense extends ID {
   type: ExpenseTypeEnum;
 }
 
-export interface VehicleExpenseRequest {
+export interface VehicleExpenseForm {
   expense: VehicleExpense;
   vehicleId: string;
   dateTime: string;
@@ -39,4 +39,14 @@ export interface VehicleExpenseRequest {
   note?: string;
 }
 
-export interface VehicleExpenseUpdateRequest extends VehicleExpenseRequest, ID {}
+export interface VehicleExpenseCreate extends VehicleExpenseForm {}
+
+export interface VehicleExpenseUpdate extends VehicleExpenseForm {
+  id?: string;
+}
+
+export interface VehicleExpenseResponse extends VehicleExpenseForm {
+  id: string;
+}
+
+export interface VehicleExpenseUpdateRequest extends VehicleExpenseForm, ID {}

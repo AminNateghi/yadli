@@ -6,11 +6,11 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
-import { VehicleExpenseRequest } from '@shared/dist';
+import { VehicleExpenseForm } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useVehicleExpenseById, useVehicleExpenseCreate } from '@services/expense/expenseQuery';
+import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expense/expenseQuery';
 import EmptyParking from '../EmptyParking';
 import ExpenseFormItems from './ExpenseFormItems';
 
@@ -22,13 +22,11 @@ const ExpenseUpdate: React.FC = () => {
   const { setNavigationVisible } = useNavigationBarContext();
   const { id } = useParams<{ id: string }>();
 
-  const [form] = Form.useForm<VehicleExpenseRequest>();
-
-  console.log(form.getFieldsValue());
+  const [form] = Form.useForm<VehicleExpenseForm>();
 
   // query
+  const { mutate: save, isPending } = useVehicleExpenseUpdate();
   const { data: dataSource, isFetching } = useVehicleExpenseById(true, id!);
-  const { mutate: save, isPending } = useVehicleExpenseCreate();
 
   // Effect
   useEffect(() => {
@@ -69,7 +67,7 @@ const ExpenseUpdate: React.FC = () => {
       .validateFields()
       .then(values => {
         save(
-          { ...values },
+          { ...values, id: dataSource?.data?.id },
           {
             onSettled() {
               showMessage({ content: t('message.toastSave'), status: 'success' });

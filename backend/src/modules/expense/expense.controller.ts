@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
 import { ExpenseService } from './expense.service';
-import type { ById, VehicleExpenseRequest, VehicleExpenseUpdateRequest } from '@shared/dist';
+import type { ById, VehicleExpenseForm, VehicleExpenseUpdateRequest } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 import { PrismaService } from './../_orm/prisma.service';
@@ -17,7 +17,7 @@ export class ExpenseController {
   }
 
   @Post()
-  async create(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseRequest) {
+  async create(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseForm) {
     const currentUser = await this.checkUser(user.email);
     return this.expenseService.create(payload, currentUser.defaultVehicle!);
   }

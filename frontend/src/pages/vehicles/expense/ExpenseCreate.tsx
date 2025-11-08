@@ -6,7 +6,7 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
-import { VehicleExpenseRequest } from '@shared/dist';
+import { VehicleExpenseForm } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
@@ -21,7 +21,7 @@ const ExpenseCreate: React.FC = () => {
   const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
 
-  const [form] = Form.useForm<VehicleExpenseRequest>();
+  const [form] = Form.useForm<VehicleExpenseForm>();
 
   // query
   const { mutate: save, isPending } = useVehicleExpenseCreate();
@@ -59,6 +59,8 @@ const ExpenseCreate: React.FC = () => {
     form
       .validateFields()
       .then(values => {
+        console.log(values);
+
         save(
           { ...values },
           {

@@ -1,12 +1,12 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
-import { BaseResponse, ById, VehicleExpenseUpdateRequest, VehicleExpenseRequest } from '@shared/dist';
+import { BaseResponse, ById, VehicleExpenseCreate, VehicleExpenseResponse, VehicleExpenseUpdate } from '@shared/dist';
 
 @Injectable()
 export class ExpenseService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findById(payload: ById): Promise<BaseResponse<VehicleExpenseRequest>> {
+  async findById(payload: ById): Promise<BaseResponse<VehicleExpenseResponse>> {
     const result = await this.prisma.historyVehicle.findFirst({
       where: { id: payload.id },
       include: {
@@ -24,6 +24,7 @@ export class ExpenseService {
     return {
       success: true,
       data: {
+        id: result.id,
         dateTime: result.dateTime.toISOString(),
         vehicleId: result.vehicleId!,
         expense: result.expense!,
@@ -35,7 +36,7 @@ export class ExpenseService {
     };
   }
 
-  async create(payload: VehicleExpenseRequest, defaultVehicleId: string): Promise<BaseResponse<null>> {
+  async create(payload: VehicleExpenseCreate, defaultVehicleId: string): Promise<BaseResponse<null>> {
     await this.prisma.historyVehicle.create({
       data: {
         historyType: 'Expense',
@@ -52,7 +53,7 @@ export class ExpenseService {
     return { success: true };
   }
 
-  async update(payload: VehicleExpenseUpdateRequest): Promise<HttpStatus> {
+  async update(payload: VehicleExpenseUpdate): Promise<HttpStatus> {
     await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {

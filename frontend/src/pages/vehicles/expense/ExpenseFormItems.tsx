@@ -1,17 +1,17 @@
-import React, {  } from 'react';
+import React from 'react';
 import { DatePicker, Form, FormInstance, Input, InputNumber, Select } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
-import { VehicleExpenseRequest } from '@shared/dist';
+import { VehicleExpenseForm } from '@shared/dist';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 
 interface Props {
   editMode: boolean;
-  form: FormInstance<VehicleExpenseRequest>;
+  form: FormInstance<VehicleExpenseForm>;
 }
 
-const ExpenseFormItems: React.FC<Props> = ({ form , editMode}) => {
+const ExpenseFormItems: React.FC<Props> = ({ form, editMode }) => {
   const { t, language } = useTranslation();
 
   // query
@@ -47,16 +47,18 @@ const ExpenseFormItems: React.FC<Props> = ({ form , editMode}) => {
           name='dateTime'
           rules={[{ required: true, message: t('message.required') }]}
         >
-          <PersianDatePicker
-            onChange={value => console.log('selected Date:', value)}
-          />
+          <PersianDatePicker onChange={value => form.setFieldValue('dateTime', value?.date.toISOString())} />
         </Form.Item>
       )}
 
       <Form.Item
         label={t('vehicle.odometer')}
         name='odometer'
-        extra={editMode ? '' : `${t('vehicle.lastOdometer')} ${dataLastOdometer?.toString().replace(REGEX_SEPARATE_NUMBER, ',')}`}
+        extra={
+          editMode
+            ? ''
+            : `${t('vehicle.lastOdometer')} ${dataLastOdometer?.toString().replace(REGEX_SEPARATE_NUMBER, ',')}`
+        }
         rules={[{ required: true, message: t('message.required') }]}
       >
         <InputNumber
