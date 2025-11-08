@@ -46,17 +46,18 @@ const PersianDatePicker: React.FC<Props> = ({
   const [isOpen, setOpen] = useState<boolean>(false);
 
   const [currentJalaliValue, setCurrentJalaliValue] = useState<DateProps | null>(null);
-  const [currentDisplayValue, setCurrentDisplayValue] = useState<string>(formatDate(currentJalaliValue));
 
   useEffect(() => {
-    if (value !== undefined) {
+    if (value !== undefined && value !== null && value !== '') {
       const g = dayjs(value);
       if (g.isValid()) {
-        const jalali = toJalali(g.year(), g.month(), g.daysInMonth());
-
-        setCurrentDisplayValue(formatDate(jalali));
+        const jalali = toJalali(g.year(), g.month() + 1, g.date());
         setCurrentJalaliValue(jalali);
+      } else {
+        setCurrentJalaliValue(null);
       }
+    } else if (value === null || value === '') {
+      setCurrentJalaliValue(null);
     }
   }, [value]);
 
@@ -64,16 +65,15 @@ const PersianDatePicker: React.FC<Props> = ({
     if (onChange) {
       if (jalali) {
         const gregorian = toGregorian(jalali.year, jalali.month, jalali.day);
+        setCurrentJalaliValue(jalali);
 
         onChange({
           jalali: jalali,
           gregorian: gregorian as GregorianDateProps,
-          date: new Date(gregorian.year, gregorian.month, gregorian.day),
+          date: new Date(gregorian.year, gregorian.month - 1, gregorian.day),
         });
-        setCurrentDisplayValue(
-          `${jalali.year}-${jalali.month.toString().padStart(2, '0')}-${jalali.day.toString().padStart(2, '0')}`
-        );
       } else {
+        setCurrentJalaliValue(null);
         onChange(null);
       }
     }
@@ -103,7 +103,7 @@ const PersianDatePicker: React.FC<Props> = ({
         type='text'
         ref={inputRef}
         onClick={handleInputClick}
-        value={currentDisplayValue}
+        value={formatDate(currentJalaliValue)}
         readOnly={readonly}
         disabled={disabled}
       />
