@@ -10,8 +10,7 @@ const YearsViewHeading: React.FC = () => {
   return (
     <div className={styles.heading}>
       <Button
-        type='link'
-        title='سال قبل'
+        type='text'
         className={styles.prev}
         onClick={prevYear}
       >
@@ -24,8 +23,7 @@ const YearsViewHeading: React.FC = () => {
         {toPersianDigits(selectedDate.year)}
       </Button>
       <Button
-        type='link'
-        title='سال بعد'
+        type='text'
         className={styles.next}
         onClick={nextYear}
       >

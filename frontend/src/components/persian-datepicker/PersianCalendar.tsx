@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useCallback } from 'react';
+import { Button, Flex } from 'antd';
 import {
   DateProps,
   getMonthFirstWeekday,
   jalaliMonthLength,
+  toJalali,
 } from '@components/persian-datepicker/components/jalaliUtils';
 import { usePersianDateContext } from './PersianDateContext';
 import MonthsViewHeading from './components/MonthsViewHeading';
@@ -68,6 +70,13 @@ const PersianCalendar: React.FC<Props> = ({ minDate, maxDate, value, onSelect, o
     [selectedDate.year, selectedDate.month]
   );
 
+  const handleToday = () => {
+    const now = new Date();
+    const n = toJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    setDefaultDate(n);
+    onSelect!(n);
+  };
+
   // Render functions
   const renderMonthSelector = () => {
     return <MonthSelector />;
@@ -118,6 +127,15 @@ const PersianCalendar: React.FC<Props> = ({ minDate, maxDate, value, onSelect, o
         <MonthsViewHeading />
         <WeekHeader />
         <div className={styles.daysContainer}>{renderDaysItem()}</div>
+        <Flex justify='center'>
+          <Button
+            type='text'
+            style={{ marginTop: 5 }}
+            onClick={handleToday}
+          >
+            امروز
+          </Button>
+        </Flex>
       </>
     );
   };

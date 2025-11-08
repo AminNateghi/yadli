@@ -15,7 +15,7 @@ const MonthsViewHeading: React.FC = () => {
   return (
     <div className={styles.heading}>
       <Button
-        type='link'
+        type='text'
         className={styles.prev}
         onClick={prevMonth}
       >
@@ -29,7 +29,7 @@ const MonthsViewHeading: React.FC = () => {
       </Button>
 
       <Button
-        type='link'
+        type='text'
         className={styles.next}
         onClick={nextMonth}
       >

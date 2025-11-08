@@ -8,9 +8,6 @@ type PersianDateContextType = {
   defaultDate: DateProps | undefined;
   setDefaultDate: (date: DateProps | undefined) => void;
   selectedDate: DateProps;
-  // FIX: Use React's SetStateAction type to allow both:
-  // 1. setSelectedDate(DateProps)
-  // 2. setSelectedDate(prev => DateProps)
   setSelectedDate: Dispatch<SetStateAction<DateProps>>;
   calendarMode: CalendarMode;
   setCalendarMode: (mode: CalendarMode) => void;
