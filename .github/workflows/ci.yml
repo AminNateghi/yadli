@@ -51,6 +51,8 @@ jobs:
 
             echo "Installing dependencies and building..."
             pnpm install
+
+            echo "Config Application..."
             pnpm nx reset
             pnpm prisma migrate dev
             pnpm nx run @yadli/shared:typecheck
