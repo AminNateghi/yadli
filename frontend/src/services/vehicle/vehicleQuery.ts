@@ -71,5 +71,6 @@ export const useVehicleDefaultUpdate = () =>
       queryClient.invalidateQueries({ queryKey: ['last-odometer'] });
       queryClient.invalidateQueries({ queryKey: ['last-fuel'] });
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+      queryClient.invalidateQueries({ queryKey: ['report-summary'] });
     },
   });

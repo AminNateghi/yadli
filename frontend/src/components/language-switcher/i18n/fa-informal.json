@@ -237,5 +237,26 @@
     "price": "مبلغ",
     "expenseTypePlaceholder": "انتخاب کن",
     "pricePlaceholder": "پولی که دادی"
+  },
+  "dashboardTab": {
+    "totalRecords": "تعداد تراکنش‌ها",
+    "fromDate": "از تاریخ",
+    "toDate": "تا تاریخ",
+    "cost": "هزینه‌ها",
+    "totalCost": "جمع کل",
+    "costByKm": "میانگین هزینه در هر کیلومتر",
+    "costByDay": "میانگین هزینه در روز",
+    "distance": "مسافت",
+    "totalDistance": "مسافت کل",
+    "distanceDailyAverage": "میانگین روزانه",
+    "refueling": "سوخت‌گیری",
+    "refuelingTotalCost": "مبلغ کل سوخت‌گیری",
+    "refuelingTotalVolumes": "مقدار کل سوخت‌گیری",
+    "refuelingFillUps": "تعداد دفعات",
+    "refuelingByDay": "میانگین هزینه در روز",
+    "refuelingByKm": "میانگین هزینه در هر کیلومتر",
+    "refuelingDistanceBetweenFillUps": "مسافت بین هر سوخت‌گیری",
+    "refuelingFillUpsPerMonth": "میانگین تعداد سوخت‌گیری در ماه",
+    "refuelingGeneralAverage": "میانگین کل"
   }
 }

@@ -1,9 +1,14 @@
 import { message } from 'antd';
+import { REGEX_SEPARATE_NUMBER } from './_constant';
+import { NestedKeyOf, TranslationKeys } from '@components/language-switcher/TranslationKeys';
+
+type TranslationFunction = (key: NestedKeyOf<TranslationKeys>) => string;
 
 interface MessageResponse {
   status: 'info' | 'success' | 'error' | 'warning' | 'loading';
   content: string;
 }
+
 export const showMessage = (dataSource: MessageResponse) => {
   let duration = 3;
   if (dataSource.status === 'success') {
@@ -34,3 +39,18 @@ export const safeDivision = (numerator: number | undefined, denominator: number 
   return (numerator / denominator).toFixed(0);
 };
 
+export const separateNumber = (value?: number): string => {
+  return value ? value.toString().replace(REGEX_SEPARATE_NUMBER, ',') : '';
+};
+
+export const fieldAsMoney = (value: number | undefined, t: TranslationFunction): string => {
+  return value ? value.toString().replace(REGEX_SEPARATE_NUMBER, ',') + ' ' + t('message.price') : '';
+};
+
+export const fieldAsDistance = (value: number | undefined, t: TranslationFunction): string => {
+  return value ? value.toString().replace(REGEX_SEPARATE_NUMBER, ',') + ' ' + t('message.km') : '';
+};
+
+export const fieldAsLiter = (value: number | undefined, t: TranslationFunction): string => {
+  return value ? value.toString().replace(REGEX_SEPARATE_NUMBER, ',') + ' ' + t('message.liter') : '';
+};

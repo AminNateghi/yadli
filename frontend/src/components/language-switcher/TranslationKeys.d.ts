@@ -30,6 +30,7 @@ export interface TranslationKeys {
   vehicleFuelDelete: VehicleFuelDelete;
   operationTab: OperationTab;
   timelineTab: TimelineTab;
+  dashboardTab: DashboardTab;
   expenseForm: ExpenseForm;
   expenseCreate: ExpenseCreate;
   expenseUpdate: ExpenseUpdate;
@@ -295,4 +296,26 @@ interface ExpenseCreate {
 
 interface ExpenseUpdate {
   title: string;
+}
+
+interface DashboardTab {
+  totalRecords: string;
+  fromDate: string;
+  toDate: string;
+  cost: string;
+  totalCost: string;
+  costByKm: string;
+  costByDay: string;
+  distance: string;
+  totalDistance: string;
+  distanceDailyAverage: string;
+  refueling: string;
+  refuelingTotalCost: string;
+  refuelingTotalVolumes: string;
+  refuelingFillUps: string;
+  refuelingByDay: string;
+  refuelingByKm: string;
+  refuelingDistanceBetweenFillUps: string;
+  refuelingFillUpsPerMonth: string;
+  refuelingGeneralAverage: string;
 }

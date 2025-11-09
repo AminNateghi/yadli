@@ -237,5 +237,26 @@
     "expenseTypePlaceholder": "Choose one",
     "price": "Price",
     "pricePlaceholder": "Price"
+  },
+  "dashboardTab": {
+    "totalRecords": "Total Records",
+    "fromDate": "From Date",
+    "toDate": "To Date",
+    "cost": "Cost",
+    "totalCost": "Total Cost",
+    "costByKm": "By KM",
+    "costByDay": "By Day",
+    "distance": "Distance",
+    "totalDistance": "Total Distance",
+    "distanceDailyAverage": "Daily Average",
+    "refueling": "Refueling",
+    "refuelingTotalCost": "Total Cost",
+    "refuelingTotalVolumes": "Total Volumes",
+    "refuelingFillUps": "Fill-Ups",
+    "refuelingByDay": "By Day",
+    "refuelingByKm": "By KM",
+    "refuelingDistanceBetweenFillUps": "Distance Between Fill-Ups",
+    "refuelingFillUpsPerMonth": "Fill-Ups Per Month",
+    "refuelingGeneralAverage": "General Average"
   }
 }
