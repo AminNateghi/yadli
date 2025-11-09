@@ -1,0 +1,17 @@
+packages:
+  - packages/*
+  - frontend
+  - backend
+  - backend-e2e
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@parcel/watcher'
+  - '@prisma/client'
+  - '@prisma/engines'
+  - '@swc/core'
+  - argon2
+  - esbuild
+  - nx
+  - prisma
+  - unrs-resolver

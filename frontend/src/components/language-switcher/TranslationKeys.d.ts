@@ -1,0 +1,321 @@
+export type NestedKeyOf<T> = T extends object
+  ? {
+      [K in keyof T]: `${Exclude<K, symbol>}` | `${Exclude<K, symbol>}.${NestedKeyOf<T[K]>}`;
+    }[keyof T]
+  : '';
+
+export interface TranslationKeys {
+  app: App;
+  message: Message;
+  theme: Theme;
+  language: Language;
+  historyType: HistoryType;
+  expenseType: ExpenseType;
+  navigation: Navigation;
+  login: Login;
+  code: Code;
+  vehicleSwitcher: VehicleSwitcher;
+  vehicles: Vehicles;
+  vehicle: Vehicle;
+  withoutVehicle: WithoutVehicle;
+  vehicleForm: VehicleForm;
+  vehicleCreate: VehicleCreate;
+  vehicleUpdate: VehicleUpdate;
+  vehicleDelete: VehicleDelete;
+  vehicleDisable: VehicleDisable;
+  vehicleEnable: VehicleEnable;
+  fuelType: FuelType;
+  vehicleFuelCreate: VehicleFuel;
+  vehicleFuelUpdate: VehicleFuel;
+  vehicleFuelDelete: VehicleFuelDelete;
+  operationTab: OperationTab;
+  timelineTab: TimelineTab;
+  dashboardTab: DashboardTab;
+  expenseForm: ExpenseForm;
+  expenseCreate: ExpenseCreate;
+  expenseUpdate: ExpenseUpdate;
+}
+
+interface Language {
+  title: string;
+  enFormal: string;
+  faFormal: string;
+  faInformal: string;
+}
+
+interface HistoryType {
+  fuel: string;
+  service: string;
+  expense: string;
+}
+
+interface VehicleSwitcher {
+  selected: string;
+  empty: string;
+  chooseOne: string;
+}
+
+interface Vehicle {
+  name: string;
+  namePlaceholder: string;
+  brandName: string;
+  brandNamePlaceholder: string;
+  modelName: string;
+  modelNamePlaceholder: string;
+  year: string;
+  yearPlaceholder: string;
+  fuelType: string;
+  fuelTypePlaceholder: string;
+  tankCapacity: string;
+  tankCapacityPlaceholder: string;
+  licenseNo: string;
+  licenseNoPlaceHolder: string;
+  vin: string;
+  vinPlaceHolder: string;
+  note: string;
+  notePlaceholder: string;
+  price: string;
+  pricePlaceholder: string;
+  totalPrice: string;
+  totalPricePlaceholder: string;
+  liter: string;
+  literPlaceholder: string;
+  fullTank: string;
+  fullTankPlaceholder: string;
+  date: string;
+  datePlaceholder: string;
+  odometer: string;
+  odometerPlaceholder: string;
+  place: string;
+  placePlaceholder: string;
+  lastOdometer: string;
+  lastOdometerError: string;
+}
+
+interface VehicleCreate {
+  title: string;
+  toastSuccess: string;
+  toastError: string;
+  titleBuy: string;
+  odometer: string;
+  odometerPlaceholder: string;
+  price: string;
+  pricePlaceholder: string;
+  date: string;
+  datePlaceholder: string;
+  place: string;
+  placePlaceholder: string;
+}
+
+interface VehicleUpdate {
+  title: string;
+  toastSuccess: string;
+  toastError: string;
+  actionSection: string;
+}
+
+interface VehicleForm {
+  info: string;
+  name: string;
+  namePlaceholder: string;
+  brandName: string;
+  modelName: string;
+  modelNamePlaceholder: string;
+  year: string;
+  yearPlaceholder: string;
+  fuelType: string;
+  fuelTypePlaceholder: string;
+  tankCapacity: string;
+  licenseNo: string;
+  vin: string;
+  note: string;
+  optional: string;
+}
+
+interface Vehicles {
+  title: string;
+  edit: string;
+  listTitle: string;
+  disabled: string;
+}
+
+interface WithoutVehicle {
+  title: string;
+  add: string;
+}
+
+interface Code {
+  title: string;
+  subTitle: string;
+  timerMessage: string;
+  submit: string;
+  sendAgain: string;
+  codeIncorrect: string;
+}
+
+interface Login {
+  title: string;
+  subTitle: string;
+  email: string;
+  submit: string;
+}
+
+interface Navigation {
+  timeline: string;
+  dashboard: string;
+  operation: string;
+}
+
+interface Theme {
+  title: string;
+  dark: string;
+  light: string;
+  auto: string;
+}
+
+interface Message {
+  lang: string;
+  required: string;
+  emailMessage: string;
+  liter: string;
+  kw: string;
+  km: string;
+  price: string;
+  welcome: string;
+  validationFailed: string;
+  yearInvalid: string;
+  confirm: string;
+  ok: string;
+  close: string;
+  cancel: string;
+  yes: string;
+  no: string;
+  save: string;
+  add: string;
+  edit: string;
+  delete: string;
+  toastSuccess: string;
+  toastError: string;
+  toastSave: string;
+  toastEdit: string;
+  toastDelete: string;
+}
+
+interface App {
+  name: string;
+}
+
+interface FuelType {
+  other: string;
+  petrol: string;
+  electric: string;
+  diesel: string;
+  gaseous: string;
+  hybrid: string;
+}
+
+interface VehicleDelete {
+  title: string;
+  label: string;
+  success: string;
+  message: string;
+  subMessage: string;
+}
+
+interface VehicleDisable {
+  title: string;
+  label: string;
+  success: string;
+  message: string;
+  subMessage: string;
+}
+
+interface VehicleEnable {
+  title: string;
+  label: string;
+  success: string;
+  message: string;
+}
+
+interface VehicleFuel {
+  title: string;
+}
+
+interface VehicleFuelDelete {
+  title: string;
+  label: string;
+  message: string;
+}
+
+interface OperationTab {
+  title: string;
+  fuelTitle: string;
+  fuelPreviousTransaction: string;
+  fuelCaption: string;
+  fuelAddButton: string;
+  expenseTitle: string;
+  expensePreviousTransaction: string;
+  expenseCaption: string;
+  expenseAddButton: string;
+}
+
+interface TimelineTab {
+  title: string;
+  description: string;
+  ago: string;
+  fuelCaption: string;
+  expenseCaption: string;
+  serviceCaption: string;
+  emptyTitle: string;
+  emptyDescription: string;
+}
+
+interface ExpenseType {
+  other: string;
+  fine: string;
+  reimbursement: string;
+  insurances: string;
+  parking: string;
+  tax: string;
+  tolls: string;
+  registration: string;
+  buy: string;
+  sell: string;
+}
+
+interface ExpenseForm {
+  expenseType: string;
+  price: string;
+  expenseTypePlaceholder: string;
+  pricePlaceholder: string;
+}
+
+interface ExpenseCreate {
+  title: string;
+}
+
+interface ExpenseUpdate {
+  title: string;
+}
+
+interface DashboardTab {
+  totalRecords: string;
+  fromDate: string;
+  toDate: string;
+  cost: string;
+  totalCost: string;
+  costByKm: string;
+  costByDay: string;
+  distance: string;
+  totalDistance: string;
+  distanceDailyAverage: string;
+  refueling: string;
+  refuelingTotalCost: string;
+  refuelingTotalVolumes: string;
+  refuelingFillUps: string;
+  refuelingByDay: string;
+  refuelingByKm: string;
+  refuelingDistanceBetweenFillUps: string;
+  refuelingFillUpsPerMonth: string;
+  refuelingGeneralAverage: string;
+}

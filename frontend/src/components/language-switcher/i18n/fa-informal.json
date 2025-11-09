@@ -1,0 +1,262 @@
+{
+  "app": {
+    "name": "یادلی"
+  },
+  "message": {
+    "lang": "زبان (Language)",
+    "required": "اجباریه!",
+    "emailMessage": "یه ایمیل درست بنویس!",
+    "liter": "لیتر",
+    "km": "کیلومتر",
+    "kw": "کیلووات",
+    "price": "تومن",
+    "welcome": "خوش اومدی!",
+    "validationFailed": "یسری چیزا رو ننوشتی!",
+    "yearInvalid": "سال اشتباهه!",
+    "confirm": "باشه",
+    "ok": "اوکی",
+    "close": "ببند",
+    "cancel": "بیخیال",
+    "yes": "آره",
+    "no": "نه",
+    "save": "ذخیره",
+    "add": "جدید",
+    "edit": "ویرایش",
+    "delete": "حذف",
+    "toastSuccess": "انجام شد.",
+    "toastError": "به خطا خوردیم!",
+    "toastSave": "ذخیره شد.",
+    "toastEdit": "ویرایش شد.",
+    "toastDelete": "حذف شد."
+  },
+  "fuelType": {
+    "other": "سایر",
+    "petrol": "بنزین",
+    "electric": "برقی",
+    "diesel": "گازوئیل",
+    "gaseous": "گازسوز",
+    "hybrid": "هیبریدی"
+  },
+  "historyType": {
+    "fuel": "سوخت‌گیری",
+    "service": "سرویس",
+    "expense": "هزینه"
+  },
+  "expenseType": {
+    "other": "سایر",
+    "fine": "جریمه",
+    "reimbursement": "پرداخت قسط",
+    "insurances": "بیمه",
+    "parking": "پارکینگ",
+    "tax": "مالیات",
+    "tolls": "عوارض",
+    "registration": "هزینه‌های ثبت/تعویض پلاک",
+    "buy": "خرید ماشین",
+    "sell": "فروش ماشین"
+  },
+  "language": {
+    "title": "تغییر زبان (Language)",
+    "enFormal": "انگلیسی (English)",
+    "faFormal": "فارسی (رسمی)",
+    "faInformal": "فارسی (خودمونی)"
+  },
+  "theme": {
+    "title": "انتخاب قالب",
+    "dark": "تاریک",
+    "light": "روشن",
+    "auto": "اتومات"
+  },
+  "navigation": {
+    "timeline": "تاریخچه",
+    "dashboard": "داشبورد",
+    "operation": "عملیات"
+  },
+  "login": {
+    "title": "خوش اومدی!",
+    "subTitle": "ایمیلت رو بزن، کد ورود برات ارسال میشه.",
+    "email": "ایمیلت",
+    "submit": "ورود"
+  },
+  "code": {
+    "title": "کد ورود",
+    "subTitle": "کد ورود برات ایمیل شده، کد رو بزن تا وارد بشی.",
+    "timerMessage": "کد ورود می‌تونی دوباه بعد از {0} ثانیه بگیری",
+    "submit": "ورود",
+    "sendAgain": "کد نگرفتم",
+    "codeIncorrect": "کدی که زدی اشتباهه!"
+  },
+  "vehicleSwitcher": {
+    "selected": "ماشین انتخابی:",
+    "empty": "هیچ ماشینی انتخاب نکردی",
+    "chooseOne": "انتخاب ماشین"
+  },
+  "withoutVehicle": {
+    "title": "هیچی ماشین تو پارکینگ نداری! یه ماشین اضافه کن.",
+    "add": "اضافه کردن ماشین"
+  },
+  "vehicles": {
+    "title": "پارکینگ",
+    "edit": "ویرایش",
+    "listTitle": "ماشین‌های تو پارکینگت",
+    "noVehicles": "هیچی ماشین تو پارکینگ نداری! یدونه اضافه کن.",
+    "disabled": "غیرفعال"
+  },
+  "vehicle": {
+    "name": "اسم ماشین",
+    "namePlaceholder": "مثال: ماشین بابا",
+    "brandName": "اسم برند",
+    "brandNamePlaceholder": "اسم برند",
+    "modelName": "اسم مدل",
+    "modelNamePlaceholder": "مثال: پرادو دو در",
+    "year": "سال ساخت",
+    "yearPlaceholder": "مثال: ۱۳۹۶",
+    "fuelType": "نوع سوخت",
+    "fuelTypePlaceholder": "مثال: بنزین",
+    "tankCapacity": "حجم باک",
+    "tankCapacityPlaceholder": "حجم باک",
+    "licenseNo": "پلاک خودرو",
+    "licenseNoPlaceHolder": "پلاک خودرو",
+    "vin": "VIN شماره",
+    "vinPlaceHolder": "VIN شماره",
+    "note": "یادداشت",
+    "notePlaceholder": "",
+    "price": "قیمت هر لیتر",
+    "pricePlaceholder": "مثلا: ۳،۰۰۰",
+    "totalPrice": "قیمت کل",
+    "totalPricePlaceholder": "مثلا: ۹۰،۰۰۰",
+    "liter": "لیتر",
+    "literPlaceholder": "مثلا: ۳۰",
+    "fullTank": "باک پر کردی؟",
+    "fullTankPlaceholder": "باک پر کردی؟",
+    "date": "تاریخ",
+    "datePlaceholder": "چه تاریخی؟",
+    "odometer": "کیلومتر",
+    "odometerPlaceholder": "کیلومتر ماشینت",
+    "place": "کجا",
+    "placePlaceholder": "مثلا: لاهیجان",
+    "lastOdometer": "کیلومتر قبلی:",
+    "lastOdometerError": "کیلومتر کمتر از قبلی زدی!"
+  },
+  "vehicleForm": {
+    "info": "مشخصات ماشین",
+    "optional": "سایر مشخصات (اختیاری)",
+    "name": "اسم",
+    "namePlaceholder": "مثلا: ماشین دخترم",
+    "brandName": "اسم برند",
+    "modelName": "اسم مدل",
+    "modelNamePlaceholder": "مثلا: پرادو دو در",
+    "year": "سال ساخت",
+    "yearPlaceholder": "مثلا: ۱۳۹۶",
+    "fuelType": "نوع سوخت",
+    "fuelTypePlaceholder": "انتخاب کن",
+    "tankCapacity": "ظرفیت باک",
+    "licenseNo": "شماره پلاک",
+    "vin": "شماره VIN",
+    "note": "یادداشت"
+  },
+  "vehicleCreate": {
+    "title": "ماشین جدید",
+    "toastSuccess": "ماشینت اضافه شد",
+    "toastError": "به خطا خوردیم!",
+    "titleBuy": "اطلاعات خرید ماشین",
+    "odometer": "کیلومتر",
+    "odometerPlaceholder": "کیلومتر موفع خرید",
+    "price": "مبلغ",
+    "pricePlaceholder": "چند خریدی؟",
+    "date": "تاریخ خرید",
+    "datePlaceholder": "کی خریدی؟",
+    "place": "مکان",
+    "placePlaceholder": "کجا خریدی؟"
+  },
+  "vehicleUpdate": {
+    "title": "ویرایش ماشین",
+    "toastSuccess": "ماشین ویرایش شد",
+    "toastError": "به خطا خوردیم!",
+    "actionSection": "وضعیت‌ها"
+  },
+  "vehicleDelete": {
+    "title": "حذف ماشین",
+    "label": "اگه می‌خوای ماشینو حذفش کنی",
+    "success": "ماشین با تمام چیزمیزاش پاک شد.",
+    "message": "این ماشینو حذف میکنی؟",
+    "subMessage": "یادت باشه با حذف ماشین تمام چیزای که براش ثبت کردی، کامل پاک میشه و بعدش نمیشه چیزی برگردوند."
+  },
+  "vehicleDisable": {
+    "title": "غیرفعال کردن ماشین",
+    "label": "اگه می‌خوای ماشینو غیرفعال کنی",
+    "success": "ماشین غیرفعال شد.",
+    "message": "مطمئنی می‌خوای ماشینو غیرفعال کنی؟",
+    "subMessage": "یادت باشه بعد از غیرفعال کردن، ماشین تو لیست پارکینگ می‌بینی اما تو لیست خودروها دیگه نمیاد."
+  },
+  "vehicleEnable": {
+    "title": "فعال کردن ماشین",
+    "label": "اگه می‌خوای ماشین دوباره فعال بشه",
+    "success": "ماشین فعال شد.",
+    "message": "این ماشینو دوباره فعال می‌کنی؟"
+  },
+  "vehicleFuelCreate": {
+    "title": "‌ثبت سوخت‌گیری"
+  },
+  "vehicleFuelUpdate": {
+    "title": "ویرایش سوخت‌گیری"
+  },
+  "vehicleFuelDelete": {
+    "title": "حذف سوخت‌گیری",
+    "label": "اگه می‌خوای این آیتم حذف کنی",
+    "message": "واقعا می‌خوای حذفش کنی؟"
+  },
+  "operationTab": {
+    "title": "عملیات",
+    "fuelTitle": " سوخت",
+    "fuelPreviousTransaction": "سوخت‌گیری قبلی:",
+    "fuelCaption": "{1} پیش شما {2} لیتر {3} زدی و {4} {5} پول دادی.",
+    "fuelAddButton": "ثبت سوخت‌گیری",
+    "expenseTitle": "هزینه",
+    "expensePreviousTransaction": "هزینه قبلی:",
+    "expenseCaption": "{1} پیش برای {2} {3} {4} خرج کردید.",
+    "expenseAddButton": "ثبت خرج جدید"
+  },
+  "timelineTab": {
+    "title": "تاریخچه",
+    "description": "",
+    "ago": "پیش",
+    "fuelCaption": "{1} لیتر, {2} {3}, مسافت {4}",
+    "expenseCaption": "{1} liters, {2}",
+    "serviceCaption": "{1} liters, {2}",
+    "emptyTitle": "هیچی نداریم!",
+    "emptyDescription": "تا حالا هیچی ثبت نکردی، از صفحه عملیات یه مورد اضافه کن."
+  },
+  "expenseCreate": {
+    "title": "هزینه جدید"
+  },
+  "expenseUpdate": {
+    "title": "ویرایش هزینه"
+  },
+  "expenseForm": {
+    "expenseType": "نوع هزینه",
+    "price": "مبلغ",
+    "expenseTypePlaceholder": "انتخاب کن",
+    "pricePlaceholder": "پولی که دادی"
+  },
+  "dashboardTab": {
+    "totalRecords": "تعداد تراکنش‌ها",
+    "fromDate": "از تاریخ",
+    "toDate": "تا تاریخ",
+    "cost": "هزینه‌ها",
+    "totalCost": "جمع کل",
+    "costByKm": "میانگین هزینه در هر کیلومتر",
+    "costByDay": "میانگین هزینه در روز",
+    "distance": "مسافت",
+    "totalDistance": "مسافت کل",
+    "distanceDailyAverage": "میانگین روزانه",
+    "refueling": "سوخت‌گیری",
+    "refuelingTotalCost": "مبلغ کل سوخت‌گیری",
+    "refuelingTotalVolumes": "مقدار کل سوخت‌گیری",
+    "refuelingFillUps": "تعداد دفعات",
+    "refuelingByDay": "میانگین هزینه در روز",
+    "refuelingByKm": "میانگین هزینه در هر کیلومتر",
+    "refuelingDistanceBetweenFillUps": "مسافت بین هر سوخت‌گیری",
+    "refuelingFillUpsPerMonth": "میانگین تعداد سوخت‌گیری در ماه",
+    "refuelingGeneralAverage": "میانگین کل"
+  }
+}

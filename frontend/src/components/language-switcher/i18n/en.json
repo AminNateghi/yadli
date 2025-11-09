@@ -1,0 +1,262 @@
+{
+  "app": {
+    "name": "Yadli"
+  },
+  "message": {
+    "lang": "Language (زبان)",
+    "required": "Required!",
+    "emailMessage": "Please enter a valid email!",
+    "liter": "Liter",
+    "km": "km",
+    "kw": "kW",
+    "price": "$",
+    "welcome": "Welcome back!",
+    "validationFailed": "Form validation failed!",
+    "yearInvalid": "Year invalid!",
+    "confirm": "Confirm",
+    "ok": "Ok",
+    "close": "Close",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "toastSuccess": "Done.",
+    "toastError": "Error!",
+    "toastSave": "Saved.",
+    "toastEdit": "Edited.",
+    "toastDelete": "Deleted."
+  },
+  "fuelType": {
+    "other": "Other",
+    "petrol": "Petrol",
+    "electric": "Electric",
+    "diesel": "Diesel",
+    "gaseous": "Gaseous",
+    "hybrid": "Hybrid"
+  },
+  "historyType": {
+    "fuel": "Fuel",
+    "service": "Service",
+    "expense": "Expense"
+  },
+  "expenseType": {
+    "other": "Other",
+    "fine": "Fine",
+    "reimbursement": "Reimbursement",
+    "insurances": "Insurances",
+    "parking": "Parking",
+    "tax": "Tax",
+    "tolls": "Tolls",
+    "registration": "Registration",
+    "buy": "Buy",
+    "sell": "Sell"
+  },
+  "language": {
+    "title": "Change language (زبان)",
+    "enFormal": "English",
+    "faFormal": "فارسی (رسمی)",
+    "faInformal": "فارسی (خودمونی)"
+  },
+  "theme": {
+    "title": "Change Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "auto": "Auto"
+  },
+  "navigation": {
+    "timeline": "Timeline",
+    "dashboard": "Dashboard",
+    "operation": "Operation"
+  },
+  "login": {
+    "title": "Welcome!",
+    "subTitle": "Enter your email address, we send otp code to your email.",
+    "email": "Email",
+    "submit": "Submit"
+  },
+  "code": {
+    "title": "Token",
+    "subTitle": "Enter Token code",
+    "timerMessage": "Resend available in {0} seconds",
+    "submit": "Log in",
+    "sendAgain": "Send Again",
+    "codeIncorrect": "The code entered is incorrect."
+  },
+  "vehicleSwitcher": {
+    "selected": "Vehicle Selected:",
+    "empty": "No Vehicle Selected!",
+    "chooseOne": "Select a vehicle"
+  },
+  "vehicles": {
+    "title": "Vehicles",
+    "edit": "Edit",
+    "listTitle": "Your Vehicles",
+    "noVehicles": "You don't have a car. Add a car.",
+    "disabled": "Disabled"
+  },
+  "withoutVehicle": {
+    "title": "You don't have any cars. Add a car.",
+    "add": "Add a car"
+  },
+  "vehicle": {
+    "name": "Name",
+    "namePlaceholder": "Exp. My Car",
+    "brandName": "Brand name",
+    "brandNamePlaceholder": "Exp. Toyota",
+    "modelName": "Model name",
+    "modelNamePlaceholder": "Exp. Prado 2 Door",
+    "year": "Year",
+    "yearPlaceholder": "Exp. 2012",
+    "fuelType": "Fuel type",
+    "fuelTypePlaceholder": "Exp. Petrol",
+    "tankCapacity": "Tank Capacity",
+    "tankCapacityPlaceholder": "Tank Capacity",
+    "licenseNo": "License No.",
+    "licenseNoPlaceHolder": "License No.",
+    "vin": "VIN No.",
+    "vinPlaceHolder": "VIN No.",
+    "note": "Note",
+    "notePlaceholder": "Note",
+    "price": "Price / L",
+    "pricePlaceholder": "Price Per Liter",
+    "totalPrice": "Total Price",
+    "totalPricePlaceholder": "Total Price",
+    "liter": "Liter",
+    "literPlaceholder": "Liter",
+    "fullTank": "Full Tank?",
+    "fullTankPlaceholder": "Full Tank?",
+    "date": "Date",
+    "datePlaceholder": "Date",
+    "odometer": "Odometer",
+    "odometerPlaceholder": "Odometer",
+    "place": "Place",
+    "placePlaceholder": "Place",
+    "lastOdometer": "Last Odometer:",
+    "lastOdometerError": "The entered kilometer must be greater than before."
+  },
+  "vehicleForm": {
+    "info": "Vehicle info",
+    "optional": "Other Info (Optional)",
+    "name": "Name",
+    "namePlaceholder": "Exp. My Car",
+    "brandName": "Brand name",
+    "modelName": "Model name",
+    "modelNamePlaceholder": "Exp. Prado 2 Door",
+    "year": "Year",
+    "yearPlaceholder": "Exp. 2012",
+    "fuelType": "Fuel type",
+    "fuelTypePlaceholder": "Exp. Petrol",
+    "tankCapacity": "Tank Capacity",
+    "licenseNo": "License No.",
+    "vin": "VIN No.",
+    "note": "Note"
+  },
+  "vehicleCreate": {
+    "title": "Register Vehicle",
+    "toastSuccess": "Vehicle added",
+    "toastError": "Error on add!",
+    "titleBuy": "Buying Information",
+    "odometer": "Odometer",
+    "odometerPlaceholder": "Purchased Odometer",
+    "price": "Price",
+    "pricePlaceholder": "The Purchase Price",
+    "date": "Date",
+    "datePlaceholder": "Purchase Date",
+    "place": "Place",
+    "placePlaceholder": "Shopping Place"
+  },
+  "vehicleUpdate": {
+    "title": "Edit Vehicle",
+    "toastSuccess": "Vehicle edited",
+    "toastError": "Error on update!",
+    "actionSection": "Actions"
+  },
+  "vehicleDelete": {
+    "title": "Delete vehicle",
+    "label": "If you want to delete vehicle",
+    "success": "The vehicle was completely deleted along with its information.",
+    "message": "Are you sure you want to delete this vehicle?",
+    "subMessage": "Note: After deleting a vehicle, all information you have entered for it will be completely deleted and cannot be recovered."
+  },
+  "vehicleDisable": {
+    "title": "Disable vehicle",
+    "label": "If you want to disable vehicle",
+    "success": "The vehicle was completely disabled.",
+    "message": "Are you sure you want to disable this vehicle?",
+    "subMessage": "Note: After deactivating a vehicle, it will be removed from the vehicle list but will remain visible in the parking list."
+  },
+  "vehicleEnable": {
+    "title": "Enable vehicle",
+    "label": "If you want to enable vehicle",
+    "success": "The vehicle was completely enabled.",
+    "message": "Are you sure you want to enable this vehicle?"
+  },
+  "vehicleFuelCreate": {
+    "title": "Fuel"
+  },
+  "vehicleFuelUpdate": {
+    "title": "Edit Fuel"
+  },
+  "vehicleFuelDelete": {
+    "title": "Delete fuel",
+    "label": "If you want to delete fuel",
+    "message": "Are you sure you want to delete this fuel?"
+  },
+  "operationTab": {
+    "title": "Operation",
+    "fuelTitle": "Fuel",
+    "fuelPreviousTransaction": "Previous Fuel:",
+    "fuelCaption": "{1} you put {2} liters of {3} in your car and paid {4} {5}.",
+    "fuelAddButton": "Refueling",
+    "expenseTitle": "Expense",
+    "expensePreviousTransaction": "Previous Expense:",
+    "expenseCaption": "You spent {1} on {2} {3} {4}.",
+    "expenseAddButton": "Expense"
+  },
+  "timelineTab": {
+    "title": "Timeline",
+    "description": "",
+    "ago": "",
+    "fuelCaption": "{1} liters, {2} {3}, distance {4}",
+    "expenseCaption": "{1}",
+    "serviceCaption": "{1} liters, {2}",
+    "emptyTitle": "No Data!",
+    "emptyDescription": "No operations recorded. Add one from the Operations page."
+  },
+  "expenseCreate": {
+    "title": "Add Expense"
+  },
+  "expenseUpdate": {
+    "title": "Edit Expense"
+  },
+  "expenseForm": {
+    "expenseType": "Expense type",
+    "expenseTypePlaceholder": "Choose one",
+    "price": "Price",
+    "pricePlaceholder": "Price"
+  },
+  "dashboardTab": {
+    "totalRecords": "Total Records",
+    "fromDate": "From Date",
+    "toDate": "To Date",
+    "cost": "Cost",
+    "totalCost": "Total Cost",
+    "costByKm": "By KM",
+    "costByDay": "By Day",
+    "distance": "Distance",
+    "totalDistance": "Total Distance",
+    "distanceDailyAverage": "Daily Average",
+    "refueling": "Refueling",
+    "refuelingTotalCost": "Total Cost",
+    "refuelingTotalVolumes": "Total Volumes",
+    "refuelingFillUps": "Fill-Ups",
+    "refuelingByDay": "By Day",
+    "refuelingByKm": "By KM",
+    "refuelingDistanceBetweenFillUps": "Distance Between Fill-Ups",
+    "refuelingFillUpsPerMonth": "Fill-Ups Per Month",
+    "refuelingGeneralAverage": "General Average"
+  }
+}

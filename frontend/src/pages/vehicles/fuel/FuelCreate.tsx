@@ -1,0 +1,104 @@
+import React, { useEffect } from 'react';
+import { Button, Form } from 'antd';
+import { useNavigate } from 'react-router';
+import { useTranslation } from '@components/language-switcher/useTranslation';
+import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
+import { ArrowIcon } from '@assets/icons/ArrowIcon';
+import { appRoute } from '@utils/appRouter';
+import { useVehicleFuelCreate } from '@services/fuel/fuelQuery';
+import { VehicleFuelCreate } from '@shared/dist';
+import { showMessage } from '@utils/commonUtils';
+import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
+import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
+import FuelFormItems from './FuelFormItems';
+import EmptyParking from '../EmptyParking';
+
+const FuelCreate: React.FC = () => {
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { emptyParking } = useVehicleContext();
+  const { setNavigationVisible } = useNavigationBarContext();
+
+  const [form] = Form.useForm<VehicleFuelCreate>();
+
+  // query
+  const { mutate: save, isPending } = useVehicleFuelCreate();
+
+  // Effect
+  useEffect(() => {
+    setNavigationVisible(false);
+
+    return () => setNavigationVisible(true);
+  }, []);
+
+  useEffect(() => {
+    setTitle(t('vehicleFuelCreate.title'));
+
+    setLeftButtons(
+      <Button
+        type='link'
+        onClick={() => navigate(appRoute.tab.timeline)}
+        icon={<ArrowIcon rotate={90} />}
+      />
+    );
+
+    setRightButtons(
+      <Button
+        type='primary'
+        loading={isPending}
+        onClick={handleSave}
+      >
+        {t('message.save')}
+      </Button>
+    );
+  }, [isPending]);
+
+  const handleSave = () => {
+    form
+      .validateFields()
+      .then(values => {
+        save(
+          { ...values },
+          {
+            onSettled() {
+              showMessage({ content: t('message.toastSave'), status: 'success' });
+              navigate(appRoute.tab.timeline);
+            },
+            onError() {
+              showMessage({ content: t('message.toastError'), status: 'error' });
+            },
+          }
+        );
+      })
+      .catch(() => {
+        showMessage({ content: t('message.validationFailed'), status: 'warning' });
+      });
+  };
+
+  if (emptyParking) {
+    return <EmptyParking />;
+  }
+
+  return (
+    <>
+      <SelectVehicle />
+
+      <Form
+        form={form}
+        layout='horizontal'
+        requiredMark={false}
+        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
+        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+      >
+        <FuelFormItems
+          editMode={false}
+          form={form}
+        />
+      </Form>
+    </>
+  );
+};
+
+export default FuelCreate;

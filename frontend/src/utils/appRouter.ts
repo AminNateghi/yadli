@@ -1,0 +1,58 @@
+const sectionAuth = '/auth';
+const sectionTab = '/app';
+const sectionOther = '/other';
+const sectionPage = '/page';
+
+interface AppRoute {
+  sectionAuth: string;
+  sectionOther: string;
+  sectionTab: string;
+  sectionPage: string;
+
+  tab: {
+    dashboard: string;
+    operation: string;
+    timeline: string;
+  };
+
+  page: {
+    emptyParking: string;
+    vehicles: string;
+    vehicleCreate: string;
+    vehicleUpdate: string;
+    fuelCreate: string;
+    fuelUpdate: string;
+    expenseCreate: string;
+    expenseUpdate: string;
+  };
+
+  notFound: string;
+  login: string;
+}
+
+export const appRoute: AppRoute = {
+  sectionAuth: sectionAuth,
+  sectionOther: sectionOther,
+  sectionTab: sectionTab,
+  sectionPage: sectionPage,
+
+  tab: {
+    dashboard: sectionTab + '/dashboard',
+    operation: sectionTab + '/operation',
+    timeline: sectionTab + '/timeline',
+  },
+
+  page: {
+    emptyParking: sectionPage + '/empty',
+    vehicles: sectionPage + '/vehicles',
+    vehicleCreate: sectionPage + '/vehicle/form',
+    vehicleUpdate: sectionPage + '/vehicle/form/:id',
+    fuelCreate: sectionPage + '/vehicle/fuel',
+    fuelUpdate: sectionPage + '/vehicle/fuel/:id',
+    expenseCreate: sectionPage + '/vehicle/expense',
+    expenseUpdate: sectionPage + '/vehicle/expense/:id',
+  },
+
+  notFound: sectionOther + '/not-found',
+  login: sectionAuth + '/login',
+};

@@ -1,0 +1,64 @@
+.calendar {
+  width: 280px;
+  user-select: none;
+  background: var(--ant-color-bg-container);
+  padding: var(--ant-padding-xs);
+  border-radius: var(--ant-border-radius-lg);
+  box-shadow: var(--ant-box-shadow);
+  color: var(--ant-color-text-base);
+  z-index: 5;
+  position: absolute;
+
+  .heading {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .months {
+    text-align: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+    margin-top: 10px;
+    .monthBtn {
+      width: 100%;
+    }
+  }
+
+  .daysOfWeek {
+    text-align: center;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+    margin-top: 5px;
+  }
+
+  .years {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    max-height: 262px;
+    overflow-y: scroll;
+  }
+
+  .currentMonth {
+    background-color: blue;
+  }
+
+  .daysContainer {
+    margin-top: 5px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+
+    .days {
+      button {
+        width: 100%;
+      }
+
+      &.selected {
+        background: red !important;
+      }
+    }
+  }
+}

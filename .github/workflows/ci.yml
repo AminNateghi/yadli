@@ -61,8 +61,8 @@ jobs:
             pnpm install
             pnpm nx reset
             pnpm prisma migrate dev
-            pnpm nx build domain
-            pnpm nx build client
-            pnpm nx build server
+            pnpm nx run @yadli/shared:typecheck
+            pnpm nx run @yadli/frontend:build
+            pnpm nx run @yadli/backend:build
             cp -a ~/yadli_src/yadli/dist/apps/client/browser/. /var/www/html/client
 
