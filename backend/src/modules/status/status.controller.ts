@@ -16,6 +16,7 @@ export class StatusController {
     return {
       success: true,
       status: 'online',
+      version: '2.0.0',
       uptime: Number((now - this.startTime) / 1000).toFixed(0),
     };
   }
