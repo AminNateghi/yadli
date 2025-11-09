@@ -36,10 +36,7 @@ jobs:
           script: |
             echo "Starting deployment on VPS..."
 
-            APP_DIR="~/yadli_src/yadli/"
-            REPO_URL="git@github.com-yadli:AminNateghi/yadli.git"
-
-            cd  ${APP_DIR}
+            cd ~/yadli_src/yadli/
 
             export NVM_DIR=~/.nvm
             export DATABASE_URL=$DATABASE_URL
@@ -50,7 +47,7 @@ jobs:
             export MAILER_AUTH_PASSWORD=$MAILER_AUTH_PASSWORD
             source ~/.nvm/nvm.sh
 
-            git pull ${REPO_URL} main
+            git pull git@github.com-yadli:AminNateghi/yadli.git main
 
             echo "Installing dependencies and building..."
             pnpm install
