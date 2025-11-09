@@ -9,27 +9,13 @@ jobs:
   deploy:
     name: Deploy project
     runs-on: ubuntu-latest
-
-    # give permission to github
-    permissions:
-      deployments: write
+    environment: production
 
     steps:
       - name: Checkout Repository
         uses: 'actions/checkout@v4'
-        # with:
-        #   ref: main
-        #   token: ${{ secrets.REPO_PAT }}
 
-      # - name: Create GitHub deployment
-      #   uses: chrnorm/deployment-action@v2
-      #   id: deployment
-      #   with:
-      #     token: '${{ github.token }}'
-      #     environment-url: ${{ vars.APP_URL }}
-      #     environment: production
-
-      - name: Setup SSH Key and Deploy on Server
+      - name: Deploy to Server
         uses: appleboy/ssh-action@v1.0.3
         env:
           # secrets in ecosystem.config.js in host open by nano
@@ -48,7 +34,13 @@ jobs:
           script_stop: true # Stop script after first failure
           envs: DATABASE_URL
           script: |
-            cd ~/yadli_src/yadli/
+            echo "Starting deployment on VPS..."
+
+            APP_DIR="~/yadli_src/yadli/"
+            REPO_URL="git@github.com-yadli:AminNateghi/yadli.git"
+
+            cd  ${APP_DIR}
+
             export NVM_DIR=~/.nvm
             export DATABASE_URL=$DATABASE_URL
             export MAILER_HOST=$MAILER_HOST
@@ -57,7 +49,10 @@ jobs:
             export MAILER_AUTH_USER=$MAILER_AUTH_USER
             export MAILER_AUTH_PASSWORD=$MAILER_AUTH_PASSWORD
             source ~/.nvm/nvm.sh
-            git pull
+
+            git pull ${REPO_URL} main
+
+            echo "Installing dependencies and building..."
             pnpm install
             pnpm nx reset
             pnpm prisma migrate dev
