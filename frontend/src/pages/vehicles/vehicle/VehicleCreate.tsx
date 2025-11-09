@@ -13,6 +13,7 @@ import { VehicleExpenseForm, Vehicle } from '@shared/dist';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
+import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 
 const { TextArea } = Input;
 
@@ -21,7 +22,6 @@ const VehicleCreate: React.FC = () => {
   const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
-  const [selectedDate, setSelectedDate] = useState<string>('');
   const [formCreate] = Form.useForm<Vehicle>();
   const [formExpense] = Form.useForm<VehicleExpenseForm>();
 
@@ -74,7 +74,7 @@ const VehicleCreate: React.FC = () => {
             const payload: VehicleExpenseForm = {
               ...valuesExpense,
               vehicleId: vehicleId!,
-              dateTime: dayjs(selectedDate!).toISOString(),
+              dateTime: dayjs(valuesExpense.dateTime).toISOString(),
               expense: { type: 'Buy' },
             };
             delete (payload as any).date;
@@ -187,28 +187,27 @@ const VehicleCreate: React.FC = () => {
         {language == 'en' ? (
           <Form.Item
             label={t('vehicleCreate.date')}
-            // name='dateTime'
+            name='dateTime'
             rules={[{ required: true, message: t('message.required') }]}
           >
             <DatePicker
               style={{ width: '100%' }}
               placeholder={t('vehicleCreate.datePlaceholder')}
-              onChange={value => {
-                setSelectedDate(dayjs(value).toJSON());
-              }}
             />
           </Form.Item>
         ) : (
-          <ConfigProvider locale={fa_IR}>
-            <Form.Item
-              label={t('vehicleCreate.date')}
-              name='date'
-              rules={[{ required: true, message: t('message.required') }]}
-            >
-              <Input />
-            </Form.Item>
-          </ConfigProvider>
+          <Form.Item
+            label={t('vehicleCreate.date')}
+            name='dateTime'
+            rules={[{ required: true, message: t('message.required') }]}
+          >
+            <PersianDatePicker
+              placeholder={t('vehicleCreate.datePlaceholder')}
+              onChange={value => formExpense.setFieldValue('dateTime', value?.date?.toISOString())}
+            />
+          </Form.Item>
         )}
+
         <Form.Item
           label={t('vehicleCreate.price')}
           name='price'

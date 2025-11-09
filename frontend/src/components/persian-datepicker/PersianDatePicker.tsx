@@ -18,6 +18,7 @@ interface Props {
   defaultMonth?: DateProps;
   readonly?: boolean;
   disabled?: boolean;
+  placeholder?: string;
   onChange?: (date: { jalali: DateProps; gregorian: GregorianDateProps; date: Date } | null) => void;
 }
 
@@ -40,6 +41,7 @@ const PersianDatePicker: React.FC<Props> = ({
   maxDate: max,
   readonly = false,
   disabled = false,
+  placeholder,
   onChange,
 }) => {
   const inputRef = useRef<InputRef | null>(null);
@@ -104,6 +106,7 @@ const PersianDatePicker: React.FC<Props> = ({
         ref={inputRef}
         onClick={handleInputClick}
         value={formatDate(currentJalaliValue)}
+        placeholder={placeholder}
         readOnly={readonly}
         disabled={disabled}
       />
