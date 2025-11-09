@@ -17,19 +17,19 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: 'actions/checkout@v4'
-        with:
-          ref: main
-          token: ${{ secrets.REPO_PAT }}
+        # with:
+        #   ref: main
+        #   token: ${{ secrets.REPO_PAT }}
 
-      - name: Create GitHub deployment
-        uses: chrnorm/deployment-action@v2
-        id: deployment
-        with:
-          token: '${{ github.token }}'
-          environment-url: ${{ vars.APP_URL }}
-          environment: production
+      # - name: Create GitHub deployment
+      #   uses: chrnorm/deployment-action@v2
+      #   id: deployment
+      #   with:
+      #     token: '${{ github.token }}'
+      #     environment-url: ${{ vars.APP_URL }}
+      #     environment: production
 
-      - name: Set up SSH Key and Deploy on Server
+      - name: Setup SSH Key and Deploy on Server
         uses: appleboy/ssh-action@v1.0.3
         env:
           # secrets in ecosystem.config.js in host open by nano
