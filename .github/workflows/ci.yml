@@ -60,14 +60,6 @@ jobs:
             pnpm nx run @yadli/backend:build
             cp -a ~/yadli_src/yadli/frontend/dist/. /var/www/html/client
 
-            echo "Restarting application via PM2..."
-            pm2 status | grep -w "yadli"
-            if [ $? -eq 0 ]; then
-              pm2 restart ecosystem.config.js
-            else
-              pm2 start ecosystem.config.js
-            fi
-
             echo "Deployment complete!"
 
 
