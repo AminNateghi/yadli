@@ -13,7 +13,7 @@ import type {
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
 import { Environment } from '../../environments/environment.interface';
-// import { NotificationService } from '../notification/notification.service';
+import { NotificationService } from 'modules/notification/notification.service';
 import { RolesType } from './jwt/roles.decorator';
 
 @Injectable()
@@ -21,7 +21,7 @@ export class AuthService {
   constructor(
     private readonly configService: ConfigService<Environment>,
     private readonly jwtService: JwtService,
-    // private readonly notificationService: NotificationService,
+    private readonly notificationService: NotificationService,
     private readonly usersService: UsersService,
     private readonly hashingService: HashingService
   ) {}
@@ -45,13 +45,6 @@ export class AuthService {
   }
 
   async login(userDto: ILogin): Promise<HttpStatus> {
-    // // Except Amin
-    // if (userDto.email == 'amin@yad.li') {
-    //   const gen = await this.generateEmailCode({ email: userDto.email });
-    //   if (gen) Logger.log(`LOGIN CODE: ${gen.code}`);
-    //   return HttpStatus.OK;
-    // }
-
     try {
       // First, try to find an existing user
       let user = await this.usersService.viewByEmail(userDto.email);
@@ -71,8 +64,12 @@ export class AuthService {
       // Generate an email code for both new and existing users
       const gen = await this.generateEmailCode(userDto);
       if (gen?.email) {
-        // Uncomment the line below to send the email with the code
-        // await this.notificationService.sendEmailToken(gen.email, gen.code);
+        try {
+          const mode = process.env.NODE_ENV;
+          if (mode == 'production') await this.notificationService.sendEmailToken(gen.email, gen.code);
+        } catch (error) {
+          Logger.log(`Error on NotificationService:`, error);
+        }
 
         // Log the code for local development/testing purposes
         if (newUser) {
