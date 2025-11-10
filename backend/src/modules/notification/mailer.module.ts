@@ -21,7 +21,7 @@ import { Environment } from '../../environments/environment.interface';
           },
         },
         template: {
-          dir: join(__dirname, '..', '/assets/templates'), // Path email templates
+          dir: join(__dirname, '..', '/dist/assets/templates'), // Path email templates
           adapter: new HandlebarsAdapter(),
           options: {
             strict: true,
