@@ -25,21 +25,28 @@ const CodeForm: React.FC<Props> = ({ email }) => {
   const { mutate: sendAgain, isPending: loadingAgain } = useLogin();
 
   useEffect(() => {
+    let interval: NodeJS.Timeout | undefined;
+
     if (isTimerActive && timer > 0) {
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         setTimer(prev => prev - 1);
       }, 1000);
-
-      return () => clearInterval(interval);
     } else if (timer === 0) {
       setIsTimerActive(false);
     }
+
+    // Cleanup function to clear the interval
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
   }, [timer, isTimerActive]);
 
   // events
   const onFinish = (values: IVerifyCode) => {
     send(
-      { email: email, code: values.code },
+      { email: email, code: Number(values.code) },
       {
         onSuccess: res => {
           if (res?.accessToken) {
@@ -86,11 +93,11 @@ const CodeForm: React.FC<Props> = ({ email }) => {
         name='code'
         rules={[{ required: true, message: t('message.required') }]}
       >
-        <Input.OTP
+        <Input
           autoFocus
-          length={5}
+          maxLength={5}
           dir='ltr'
-          onChange={value => onFinish({ code: Number(value), email: email })}
+          style={{ width: '100%' }}
         />
       </Form.Item>
 

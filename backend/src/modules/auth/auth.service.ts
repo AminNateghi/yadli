@@ -9,8 +9,6 @@ import {
   type ITokens,
   type IVerifyToken,
   type IVerifyCode,
-  DEFAULT_LANGUAGE,
-  LANGUAGE,
 } from '@shared/dist';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
