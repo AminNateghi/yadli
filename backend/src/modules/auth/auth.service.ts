@@ -68,7 +68,7 @@ export class AuthService {
       if (gen?.email) {
         try {
           const mode = process.env.NODE_ENV;
-          const language = (user?.defaultLanguage ?? DEFAULT_LANGUAGE) as LANGUAGE;
+          const language = user?.defaultLanguage ?? 'fa-formal';
           if (mode == 'production') await this.notificationService.sendEmailToken(gen.email, gen.code, language);
         } catch (error) {
           Logger.log(`Error on NotificationService:`, error);

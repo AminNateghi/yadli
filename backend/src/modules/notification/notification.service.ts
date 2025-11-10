@@ -1,7 +1,6 @@
 import { MailerService } from '@nestjs-modules/mailer';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { LANGUAGE } from '@shared/dist';
 import { Environment } from '../../environments/environment.interface';
 
 // export type EmailTemplate = 'activation-email' | 'welcome-email' | 'login-code-email';
@@ -38,7 +37,7 @@ export class NotificationService {
   //   }
   // }
 
-  async sendEmailToken(to: string, code: number, defaultLanguage: LANGUAGE): Promise<boolean> {
+  async sendEmailToken(to: string, code: number, defaultLanguage: string): Promise<boolean> {
     try {
       const from = this.configService.get('mailerAuthUser');
 
