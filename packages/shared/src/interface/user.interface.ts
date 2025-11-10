@@ -25,6 +25,7 @@ export interface ILoginCheck extends ILogin {
   mobileConfirmed: boolean;
   emailActivationToken: string | null;
   disabled: boolean;
+  defaultLanguage: string | null;
 }
 
 export interface ILoginVerify {

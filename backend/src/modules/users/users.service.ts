@@ -102,11 +102,11 @@ export class UsersService {
     }
 
     const result = await this.prisma.user.create({
-      data: { email: user.email },
+      data: { email: user.email, defaultLanguage: 'fa-formal' },
       select: {
         id: true,
         email: true,
-        emailActivationToken: true,
+        emailActivationToken: false,
       },
     });
 
@@ -182,6 +182,7 @@ export class UsersService {
         mobileConfirmed: true,
         disabled: true,
         emailActivationToken: true,
+        defaultLanguage: true,
       },
     });
     return user;

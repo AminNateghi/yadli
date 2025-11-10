@@ -4,49 +4,49 @@ import { ConfigService } from '@nestjs/config';
 import { LANGUAGE } from '@shared/dist';
 import { Environment } from '../../environments/environment.interface';
 
-export type EmailTemplate = 'activation-email' | 'welcome-email' | 'login-code-email';
+// export type EmailTemplate = 'activation-email' | 'welcome-email' | 'login-code-email';
 
-export interface INotificationEmail {
-  to: string;
-  from?: string;
-  subject: string;
-  template: EmailTemplate;
-  language: LANGUAGE;
-  context: any;
-}
+// export interface INotificationEmail {
+//   to: string;
+//   from?: string;
+//   subject: string;
+//   template: EmailTemplate;
+//   language: LANGUAGE;
+//   context: any;
+// }
 
 @Injectable()
 export class NotificationService {
   constructor(private readonly mailerService: MailerService, private configService: ConfigService<Environment>) {}
 
-  async sendEmail(payload: INotificationEmail) {
-    try {
-      const template = `${payload.template}_${payload.language}`;
-      const from = payload.from ?? this.configService.get('mailerAuthUser');
+  // async sendEmail(payload: INotificationEmail) {
+  //   try {
+  //     const template = `${payload.template}_${payload.language}`;
+  //     const from = payload.from ?? this.configService.get('mailerAuthUser');
 
-      await this.mailerService.sendMail({
-        to: payload.to,
-        from: `Yad.li <${from}>`,
-        subject: payload.subject,
-        template: template,
-        context: {
-          ...payload.context,
-        },
-      });
-    } catch (error) {
-      Logger.error('NotificationService.sendEmail', error);
-    }
-  }
+  //     await this.mailerService.sendMail({
+  //       to: payload.to,
+  //       from: `Yad.li <${from}>`,
+  //       subject: payload.subject,
+  //       template: template,
+  //       context: {
+  //         ...payload.context,
+  //       },
+  //     });
+  //   } catch (error) {
+  //     Logger.error('NotificationService.sendEmail', error);
+  //   }
+  // }
 
-  async sendEmailToken(to: string, code: number): Promise<boolean> {
+  async sendEmailToken(to: string, code: number, defaultLanguage: LANGUAGE): Promise<boolean> {
     try {
       const from = this.configService.get('mailerAuthUser');
 
       await this.mailerService.sendMail({
         to: to,
         from: `Yad.li <${from}>`,
-        subject: 'کد ورود',
-        template: 'login-by-code_fa-formal',
+        subject: defaultLanguage == 'en' ? 'Token Code' : 'کد ورود',
+        template: `login-by-code_${defaultLanguage}`,
         context: {
           code: code,
         },

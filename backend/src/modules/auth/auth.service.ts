@@ -1,14 +1,16 @@
 import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
-import type {
-  IJwtPayload,
-  ILogin,
-  ILoginCodeResponse,
-  IRefreshToken,
-  ITokens,
-  IVerifyToken,
-  IVerifyCode,
+import {
+  type IJwtPayload,
+  type ILogin,
+  type ILoginCodeResponse,
+  type IRefreshToken,
+  type ITokens,
+  type IVerifyToken,
+  type IVerifyCode,
+  DEFAULT_LANGUAGE,
+  LANGUAGE,
 } from '@shared/dist';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
@@ -66,7 +68,8 @@ export class AuthService {
       if (gen?.email) {
         try {
           const mode = process.env.NODE_ENV;
-          if (mode == 'production') await this.notificationService.sendEmailToken(gen.email, gen.code);
+          const language = (user?.defaultLanguage ?? DEFAULT_LANGUAGE) as LANGUAGE;
+          if (mode == 'production') await this.notificationService.sendEmailToken(gen.email, gen.code, language);
         } catch (error) {
           Logger.log(`Error on NotificationService:`, error);
         }
