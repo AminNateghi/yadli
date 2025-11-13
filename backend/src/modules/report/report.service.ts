@@ -1,9 +1,7 @@
 import { PrismaService } from '../_orm/prisma.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { ReportSummaryDto } from '@shared/dist';
-import { ExpenseType, HistoryType } from '@prisma/client';
-
-
+import { ExpenseType, HistoryType } from '../_orm/db/enums';
 
 @Injectable()
 export class ReportService {
