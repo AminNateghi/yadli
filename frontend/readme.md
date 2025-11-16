@@ -1,2 +1,0 @@
-icons:
-https://www.svgrepo.com/collection/solar-bold-duotone-icons/

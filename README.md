@@ -19,3 +19,7 @@ backend:
 ```sh
 nx run @yadli/backend:serve
 ```
+
+
+icons:
+https://www.svgrepo.com/collection/solar-bold-duotone-icons/
