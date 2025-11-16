@@ -14,6 +14,12 @@ export class HistoryService {
   constructor(private readonly prisma: PrismaService, private readonly vehicleService: VehicleService) {}
 
   async list(vehicleId: string, userId: string): Promise<HistoryResponse> {
+    // Fetch user info
+    const user = await this.prisma.user.findFirst({
+      where: { id: userId },
+      select: { createdAt: true },
+    });
+
     // Fetch the vehicle details
     const vehicle = await this.vehicleService.details({ id: vehicleId }, userId);
 
@@ -65,7 +71,25 @@ export class HistoryService {
       });
     }
 
-    return { vehicle, histories: result };
+    //Add user Register time
+    result.push({
+      dateTime: user?.createdAt!,
+      id: '',
+      historyType: 'Notification',
+      distance: 0,
+      odometer: 0,
+      price: 0,
+      place: null,
+      note: 'register',
+      fuel: null,
+      expense: null,
+      service: null,
+    });
+
+    return {
+      vehicle,
+      histories: result.sort((a, b) => a.dateTime.toString().localeCompare(b.dateTime.toString())),
+    };
   }
 
   /**

@@ -37,7 +37,8 @@ export type FuelType = (typeof FuelType)[keyof typeof FuelType]
 export const HistoryType = {
   Fuel: 'Fuel',
   Service: 'Service',
-  Expense: 'Expense'
+  Expense: 'Expense',
+  Notification: 'Notification'
 } as const
 
 export type HistoryType = (typeof HistoryType)[keyof typeof HistoryType]

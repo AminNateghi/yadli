@@ -27,7 +27,8 @@
     "toastError": "به خطا خوردیم!",
     "toastSave": "ذخیره شد.",
     "toastEdit": "ویرایش شد.",
-    "toastDelete": "حذف شد."
+    "toastDelete": "حذف شد.",
+    "userRegister": "ثبت نام در یادلی"
   },
   "fuelType": {
     "other": "سایر",
@@ -40,7 +41,8 @@
   "historyType": {
     "fuel": "سوخت‌گیری",
     "service": "سرویس",
-    "expense": "هزینه"
+    "expense": "هزینه",
+    "notification": "پیغام"
   },
   "expenseType": {
     "other": "سایر",

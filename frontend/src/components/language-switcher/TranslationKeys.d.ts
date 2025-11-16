@@ -200,6 +200,7 @@ interface Message {
   toastSave: string;
   toastEdit: string;
   toastDelete: string;
+  userRegister: string;
 }
 
 interface App {

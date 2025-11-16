@@ -27,7 +27,8 @@
     "toastError": "Error!",
     "toastSave": "Saved.",
     "toastEdit": "Edited.",
-    "toastDelete": "Deleted."
+    "toastDelete": "Deleted.",
+    "userRegister": "You are sign up"
   },
   "fuelType": {
     "other": "Other",
@@ -40,7 +41,8 @@
   "historyType": {
     "fuel": "Fuel",
     "service": "Service",
-    "expense": "Expense"
+    "expense": "Expense",
+    "notification": "Notification"
   },
   "expenseType": {
     "other": "Other",

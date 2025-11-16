@@ -7,10 +7,12 @@ const HistoryTypeEnum: {
   Fuel: 'Fuel';
   Service: 'Service';
   Expense: 'Expense';
+  Notification: 'Notification';
 } = {
   Fuel: 'Fuel',
   Service: 'Service',
   Expense: 'Expense',
+  Notification: 'Notification',
 };
 export type HistoryTypeEnum = (typeof HistoryTypeEnum)[keyof typeof HistoryTypeEnum];
 

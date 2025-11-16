@@ -67,6 +67,10 @@ const TimeLinePage: React.FC = () => {
               )}
             </Space>
 
+            {history.historyType == 'Notification' && history.note == 'register' && (
+              <Typography.Text>{t('message.userRegister')}</Typography.Text>
+            )}
+
             {history.historyType == 'Fuel' && (
               <Typography.Text>
                 {t('timelineTab.fuelCaption')

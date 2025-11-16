@@ -74,9 +74,9 @@ export class AuthService {
 
         // Log the code for local development/testing purposes
         if (newUser) {
-          Logger.log(`New user created. LOGIN CODE for ${gen.email}: ${gen.code}`);
+          Logger.log(`NEW USER TOKEN >> ${gen.email}: ${gen.code}`);
         } else {
-          Logger.log(`Existing user login. LOGIN CODE for ${gen.email}: ${gen.code}`);
+          Logger.log(`EXIST USER TOKEN >> ${gen.email}: ${gen.code}`);
         }
       }
 
@@ -102,6 +102,9 @@ export class AuthService {
       if (!codeIsValid) {
         return HttpStatus.UNAUTHORIZED;
       }
+
+      // user login successfully, confirm email address and
+      this.usersService.updateEmailConfirmed(user.email);
 
       return await this.generateTokens(user.email);
     } catch (error) {
