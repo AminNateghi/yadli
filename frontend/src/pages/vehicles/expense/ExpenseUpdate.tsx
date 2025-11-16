@@ -69,9 +69,11 @@ const ExpenseUpdate: React.FC = () => {
         save(
           { ...values, id: dataSource?.data?.id },
           {
-            onSettled() {
-              showMessage({ content: t('message.toastSave'), status: 'success' });
-              navigate(appRoute.tab.timeline);
+            onSuccess(res) {
+              if (res.success) {
+                showMessage({ content: t('message.toastSave'), status: 'success' });
+                navigate(appRoute.tab.timeline);
+              }
             },
             onError() {
               showMessage({ content: t('message.toastError'), status: 'error' });

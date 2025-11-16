@@ -53,7 +53,7 @@ export class ExpenseService {
     return { success: true };
   }
 
-  async update(payload: VehicleExpenseUpdate): Promise<HttpStatus> {
+  async update(payload: VehicleExpenseUpdate): Promise<BaseResponse<null>> {
     await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {
@@ -66,7 +66,7 @@ export class ExpenseService {
       },
     });
 
-    return HttpStatus.OK;
+    return { success: true };
   }
 
   async delete(payload: ById): Promise<HttpStatus> {

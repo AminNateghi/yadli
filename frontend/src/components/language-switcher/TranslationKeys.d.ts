@@ -34,6 +34,7 @@ export interface TranslationKeys {
   expenseForm: ExpenseForm;
   expenseCreate: ExpenseCreate;
   expenseUpdate: ExpenseUpdate;
+  expenseUpdateBuy: ExpenseBuy;
 }
 
 interface Language {
@@ -295,6 +296,10 @@ interface ExpenseCreate {
 }
 
 interface ExpenseUpdate {
+  title: string;
+}
+
+interface ExpenseBuy {
   title: string;
 }
 

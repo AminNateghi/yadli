@@ -232,6 +232,9 @@
   "expenseUpdate": {
     "title": "ویرایش هزینه"
   },
+  "expenseUpdateBuy": {
+    "title": "ویرایش خرید ماشین"
+  },
   "expenseForm": {
     "expenseType": "نوع هزینه",
     "price": "مبلغ",

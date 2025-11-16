@@ -232,6 +232,9 @@
   "expenseUpdate": {
     "title": "Edit Expense"
   },
+  "expenseUpdateBuy": {
+    "title": "Edit Buy"
+  },
   "expenseForm": {
     "expenseType": "Expense type",
     "expenseTypePlaceholder": "Choose one",

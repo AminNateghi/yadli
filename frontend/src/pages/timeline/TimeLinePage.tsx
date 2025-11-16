@@ -11,7 +11,7 @@ import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { HistoryTypeEnum } from '@shared/dist';
+import { History } from '@shared/dist';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
@@ -33,9 +33,12 @@ const TimeLinePage: React.FC = () => {
     setRightButtons(<BellIcon />);
   }, []);
 
-  const handleEdit = (id: string, historyType: HistoryTypeEnum) => {
-    if (historyType == 'Fuel') navigate(appRoute.page.fuelUpdate.replace(':id', id));
-    if (historyType == 'Expense') navigate(appRoute.page.expenseUpdate.replace(':id', id));
+  const handleEdit = (history: History) => {
+    if (history.historyType == 'Fuel') navigate(appRoute.page.fuelUpdate.replace(':id', history.id));
+    if (history.historyType == 'Expense' && history.expense?.type != 'Buy' && history.expense?.type != 'Sell')
+      navigate(appRoute.page.expenseUpdate.replace(':id', history.id));
+    if (history.historyType == 'Expense' && history.expense?.type == 'Buy')
+      navigate(appRoute.page.expenseBuy.replace(':id', history.id));
   };
 
   useEffect(() => {
@@ -45,7 +48,7 @@ const TimeLinePage: React.FC = () => {
         const child = (
           <Space
             direction='vertical'
-            onClick={() => handleEdit(history.id, history.historyType)}
+            onClick={() => handleEdit(history)}
           >
             <Space>
               <Typography.Text strong>

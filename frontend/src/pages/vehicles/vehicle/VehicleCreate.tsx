@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, ConfigProvider, DatePicker, Divider, Form, Input, InputNumber, Select } from 'antd';
+import { Button, DatePicker, Divider, Form, Input, InputNumber, Select } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleCreate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -11,7 +11,6 @@ import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseCreate } from '@services/expense/expenseQuery';
 import { VehicleExpenseForm, Vehicle } from '@shared/dist';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
-import fa_IR from 'antd/locale/fa_IR';
 import dayjs from 'dayjs';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 
@@ -180,7 +179,6 @@ const VehicleCreate: React.FC = () => {
       <Form
         form={formExpense}
         layout='horizontal'
-        // requiredMark={false}
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
