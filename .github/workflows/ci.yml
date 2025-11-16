@@ -54,7 +54,7 @@ jobs:
 
             echo "Config Application..."
             pnpm nx reset
-            pnpm prisma migrate dev
+            pnpm prisma migrate deploy
             pnpm nx run @yadli/shared:typecheck
             pnpm nx run @yadli/frontend:build
             pnpm nx run @yadli/backend:build
