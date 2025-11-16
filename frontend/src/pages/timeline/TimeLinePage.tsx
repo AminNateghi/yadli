@@ -54,7 +54,7 @@ const TimeLinePage: React.FC = () => {
               <Typography.Text strong>
                 {dayjs(history.dateTime)
                   .locale(language == 'en' ? 'en' : 'fa')
-                  .toNow()}{' '}
+                  .toNow(true)}{' '}
                 {t('timelineTab.ago')}
               </Typography.Text>
               <Divider type='vertical' />
