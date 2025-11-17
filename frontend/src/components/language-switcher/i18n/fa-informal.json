@@ -209,14 +209,15 @@
   },
   "operationTab": {
     "title": "عملیات",
-    "fuelTitle": " سوخت",
+    "fuelTitle": "سوخت‌گیری",
     "fuelPreviousTransaction": "سوخت‌گیری قبلی:",
     "fuelCaption": "{1} پیش شما {2} لیتر {3} زدی و {4} {5} پول دادی.",
     "fuelAddButton": "ثبت سوخت‌گیری",
+    "fuelFirstTime": "اولین سوخت‌گیری خودتو بزن.",
     "expenseTitle": "هزینه",
     "expensePreviousTransaction": "هزینه قبلی:",
     "expenseCaption": "{1} پیش برای {2} {3} {4} خرج کردید.",
-    "expenseAddButton": "ثبت خرج جدید"
+    "expenseAddButton": "ثبت هزینه جدید"
   },
   "timelineTab": {
     "title": "تاریخچه",

@@ -255,6 +255,7 @@ interface OperationTab {
   fuelPreviousTransaction: string;
   fuelCaption: string;
   fuelAddButton: string;
+  fuelFirstTime: string;
   expenseTitle: string;
   expensePreviousTransaction: string;
   expenseCaption: string;
