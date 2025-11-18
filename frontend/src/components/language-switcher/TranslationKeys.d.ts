@@ -260,6 +260,7 @@ interface OperationTab {
   expensePreviousTransaction: string;
   expenseCaption: string;
   expenseAddButton: string;
+  expenseFirstTime: string;
 }
 
 interface TimelineTab {

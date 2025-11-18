@@ -10,6 +10,10 @@ const LastExpense: React.FC = () => {
   // query
   const { data: dataLastExpense, isFetching: isFetchingExpense } = useVehicleLastExpense(true);
 
+  if (!dataLastExpense) {
+    return <>{t('operationTab.expenseFirstTime')}</>;
+  }
+
   return (
     <>
       {isFetchingExpense ? (

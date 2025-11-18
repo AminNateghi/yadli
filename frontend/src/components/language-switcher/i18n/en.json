@@ -217,7 +217,8 @@
     "expenseTitle": "Expense",
     "expensePreviousTransaction": "Previous Expense:",
     "expenseCaption": "You spent {1} on {2} {3}.",
-    "expenseAddButton": "Expense"
+    "expenseAddButton": "Expense",
+    "expenseFirstTime": "Record your first expense."
   },
   "timelineTab": {
     "title": "Timeline",

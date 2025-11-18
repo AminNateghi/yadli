@@ -142,7 +142,12 @@ export class HistoryService {
 
   async lastExpense(defaultVehicleId: string): Promise<BaseResponse<VehicleLastExpenseResponse>> {
     const result = await this.prisma.historyVehicle.findFirst({
-      where: { vehicleId: defaultVehicleId, historyType: 'Expense' },
+      where: {
+        vehicleId: defaultVehicleId,
+        historyType: 'Expense',
+        expense: { NOT: [{ type: 'Buy' }, { type: 'Sell' }] },
+      },
+
       orderBy: { dateTime: 'desc' },
       select: {
         price: true,
