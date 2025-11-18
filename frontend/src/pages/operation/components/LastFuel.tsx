@@ -1,20 +1,12 @@
 import dayjs from 'dayjs';
+import { Spin, Typography } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastFuel } from '@services/history/historyQuery';
-import { appRoute } from '@utils/appRouter';
 import { fieldAsMoney } from '@utils/commonUtils';
-import { useNavigateFunction } from '@utils/navigation';
-import { Button, Spin, Typography } from 'antd';
 
 const LastFuel: React.FC = () => {
   const { t, tString, language } = useTranslation();
   const { data: dataLastFuel, isFetching: isFetchingFuel } = useVehicleLastFuel(true);
-
-  const navigate = useNavigateFunction();
-
-  const handleNewFuel = () => {
-    navigate(appRoute.page.fuelCreate);
-  };
 
   if (!dataLastFuel) {
     return <>{t('operationTab.fuelFirstTime')}</>;
@@ -42,14 +34,6 @@ const LastFuel: React.FC = () => {
           </Typography.Text>
         </>
       )}
-
-      <Button
-        block
-        type='primary'
-        onClick={handleNewFuel}
-      >
-        {t('operationTab.fuelAddButton')}
-      </Button>
     </>
   );
 };

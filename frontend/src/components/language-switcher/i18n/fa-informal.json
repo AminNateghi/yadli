@@ -216,7 +216,7 @@
     "fuelFirstTime": "اولین سوخت‌گیری خودتو بزن.",
     "expenseTitle": "هزینه",
     "expensePreviousTransaction": "هزینه قبلی:",
-    "expenseCaption": "{1} پیش برای {2} {3} {4} خرج کردید.",
+    "expenseCaption": "{1} پیش برای {2} {3} خرج کردید.",
     "expenseAddButton": "ثبت هزینه جدید"
   },
   "timelineTab": {

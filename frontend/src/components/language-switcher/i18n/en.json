@@ -216,7 +216,7 @@
     "fuelFirstTime": "Record your first refueling.",
     "expenseTitle": "Expense",
     "expensePreviousTransaction": "Previous Expense:",
-    "expenseCaption": "You spent {1} on {2} {3} {4}.",
+    "expenseCaption": "You spent {1} on {2} {3}.",
     "expenseAddButton": "Expense"
   },
   "timelineTab": {
