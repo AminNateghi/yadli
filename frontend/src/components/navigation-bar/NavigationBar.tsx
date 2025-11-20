@@ -1,7 +1,7 @@
 import { Button, Flex } from 'antd';
 import { useLocation, useNavigate } from 'react-router';
 import { AddIcon } from '@assets/icons/AddIcon';
-import { BookIcon } from '@assets/icons/BookIcon';
+import { ChartIcon } from '@assets/icons/ChartIcon';
 import { HistoryIcon } from '@assets/icons/HistoryIcon';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
@@ -15,7 +15,7 @@ export const NavigationBar: React.FC = () => {
     {
       key: 'dashboard',
       title: t('navigation.dashboard'),
-      icon: <BookIcon />,
+      icon: <ChartIcon />,
       path: appRoute.tab.dashboard,
     },
     {

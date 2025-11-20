@@ -25,3 +25,4 @@ export const AddIcon: React.FC<IconProps> = ({
     </svg>
   );
 };
+
