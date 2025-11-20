@@ -34,34 +34,63 @@ export class ReportService {
     const totalDays = getDaysDifference(fromDate, toDate);
     const totalMonths = getMonthsDifference(fromDate, toDate);
 
-    // 2. Aggregate Costs (Total, Fuel, Expense)
-    const [totalCostAgg, fuelCostAgg, expenseCostAgg, fuelAgg] = await Promise.all([
-      // Total Cost (All history types)
-      this.prisma.historyVehicle.aggregate({
-        where: vehicleFilter,
-        _sum: { price: true },
-      }),
-      // Fuel Costs (only HistoryType.Fuel)
-      this.prisma.historyVehicle.aggregate({
-        where: { ...vehicleFilter, historyType: HistoryType.Fuel },
-        _sum: { price: true },
-        _count: { id: true },
-      }),
-      // Expense Costs (only HistoryType.Expense)
-      this.prisma.historyVehicle.aggregate({
-        where: { ...vehicleFilter, historyType: HistoryType.Expense },
-        _sum: { price: true },
-        _count: { id: true },
-      }),
-      // Fuel Volume Aggregation
-      this.prisma.historyFuel.aggregate({
-        where: { history: vehicleFilter },
-        _sum: { liters: true },
-        _count: { id: true },
-      }),
-    ]);
+    const baseWhere = {
+      vehicleId: vehicleId,
+      historyType: HistoryType.Expense,
+    };
 
-    const totalCost = totalCostAgg._sum.price || 0;
+    // 2. Aggregate Costs (Total, Fuel, Expense)
+    const [buyStats, sellStats, operationalStats, allExpenses, fuelCostAgg, expenseCostAgg, fuelAgg] =
+      await Promise.all([
+        // 1. Buy Totals
+        this.prisma.historyVehicle.aggregate({
+          where: { ...baseWhere, expense: { type: ExpenseType.Buy } },
+          _sum: { price: true },
+          _count: true,
+        }),
+        // 2. Sell Totals
+        this.prisma.historyVehicle.aggregate({
+          where: { ...baseWhere, expense: { type: ExpenseType.Sell } },
+          _sum: { price: true },
+          _count: true,
+        }),
+        // 3. Total Excluding Buy/Sell
+        this.prisma.historyVehicle.aggregate({
+          where: {
+            ...baseWhere,
+            expense: { type: { notIn: [ExpenseType.Buy, ExpenseType.Sell] } },
+          },
+          _sum: { price: true },
+        }),
+        // 4. Fetch for grouping by type
+        this.prisma.historyVehicle.findMany({
+          where: baseWhere,
+          select: {
+            price: true,
+            expense: { select: { type: true } },
+          },
+        }),
+        // 5. Fuel Costs (only HistoryType.Fuel)
+        this.prisma.historyVehicle.aggregate({
+          where: { ...vehicleFilter, historyType: HistoryType.Fuel },
+          _sum: { price: true },
+          _count: { id: true },
+        }),
+        // 6. Expense Costs (only HistoryType.Expense)
+        this.prisma.historyVehicle.aggregate({
+          where: { ...vehicleFilter, historyType: HistoryType.Expense },
+          _sum: { price: true },
+          _count: { id: true },
+        }),
+        // 7. Fuel Volume Aggregation
+        this.prisma.historyFuel.aggregate({
+          where: { history: vehicleFilter },
+          _sum: { liters: true },
+          _count: { id: true },
+        }),
+      ]);
+
+    const totalCost = operationalStats._sum.price || 0;
     const fuelCost = fuelCostAgg._sum.price || 0;
     const expenseCost = expenseCostAgg._sum.price || 0;
     const totalVolume = fuelAgg._sum.liters || 0;
@@ -105,7 +134,25 @@ export class ReportService {
       this.calculateMonthlyCosts(vehicleId, previousMonthBounds),
     ]);
 
-    // 5. Build DTO
+    // Group expenses by Type in memory
+    const breakdownMap = new Map<ExpenseType, { total: number; count: number }>();
+
+    allExpenses.forEach(record => {
+      const type = record.expense?.type || ExpenseType.Other;
+      const current = breakdownMap.get(type) || { total: 0, count: 0 };
+      breakdownMap.set(type, {
+        total: current.total + record.price,
+        count: current.count + 1,
+      });
+    });
+
+    const breakdownByType = Array.from(breakdownMap.entries()).map(([type, data]) => ({
+      type,
+      total: data.total,
+      count: data.count,
+    }));
+
+    // Final: Build DTO
     return {
       totalRecords: totalRecords,
       fromDate: fromDate.toISOString().split('T')[0],
@@ -131,9 +178,18 @@ export class ReportService {
         fillUpsPerMonth: Number(fillUpsPerMonth.toFixed(1)),
       },
       expense: {
-        totalCost: expenseCost,
+        totalCost: operationalStats._sum.price || 0,
         byDay: Number(expenseByDay.toFixed(0)),
         byKm: Number(expenseByKm.toFixed(2)),
+        buy: {
+          totalAmount: buyStats._sum.price || 0,
+          count: buyStats._count,
+        },
+        sell: {
+          totalAmount: sellStats._sum.price || 0,
+          count: sellStats._count,
+        },
+        withType: breakdownByType,
       },
       lastFuel: {
         price: lastFuelRecord?.history?.price || 0,

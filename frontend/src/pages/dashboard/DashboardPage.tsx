@@ -15,6 +15,8 @@ const DashboardPage: React.FC = () => {
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
+
+  // query
   const { data: dataReport, isFetching } = useReportSummary(true);
 
   useEffect(() => {
@@ -91,6 +93,34 @@ const DashboardPage: React.FC = () => {
     [t, dataReport]
   );
 
+  // const itemsProfitOrLoss: DescriptionsProps['items'] = useMemo(
+  //   () => [
+  //     {
+  //       label: 'buy',
+  //       span: 'filled',
+  //       children: <strong>{fieldAsMoney(dataReport?.expense.buy.totalAmount, t)}</strong>,
+  //     },
+  //     {
+  //       label: 'all expense',
+  //       span: 'filled',
+  //       children: fieldAsLiter(dataReport?.expense.totalCost, t),
+  //     },
+  //     {
+  //       label: 'sell',
+  //       span: 'filled',
+  //       children: dataReport?.expense.sell.totalAmount,
+  //     },
+  //     {
+  //       label: 'profit / loss',
+  //       span: 'filled',
+  //       children: (
+  //         <strong>{fieldAsMoney(dataReport?.expense.totalCost! + dataReport?.expense.buy.totalAmount!, t)}</strong>
+  //       ),
+  //     },
+  //   ],
+  //   [t, dataReport]
+  // );
+
   // --- Render Logic ---
 
   if (emptyParking) {
@@ -98,19 +128,19 @@ const DashboardPage: React.FC = () => {
   }
 
   return (
-    <Space
-      direction='vertical'
-      size='middle'
-      style={{ display: 'flex', padding: '16px 0' }}
-    >
+    <>
       <SelectVehicle />
-      {isFetching ? (
-        <Spin
-          size='large'
-          style={{ display: 'block', margin: '20px auto' }}
-        />
-      ) : (
-        <>
+
+      <Spin
+        size='large'
+        spinning={isFetching}
+        style={{ display: 'block', margin: '20px auto' }}
+      >
+        <Space
+          direction='vertical'
+          size='middle'
+          style={{ display: 'flex', padding: '16px 0' }}
+        >
           {/* Cost Summary Card */}
           <Card
             size='small'
@@ -134,9 +164,17 @@ const DashboardPage: React.FC = () => {
           >
             <Descriptions items={itemsRefueling} />
           </Card>
-        </>
-      )}
-    </Space>
+
+          {/* Profit and loss */}
+          {/* <Card
+            size='small'
+            title={t('dashboardTab.refueling')}
+          >
+            <Descriptions items={itemsProfitOrLoss} />
+          </Card> */}
+        </Space>
+      </Spin>
+    </>
   );
 };
 

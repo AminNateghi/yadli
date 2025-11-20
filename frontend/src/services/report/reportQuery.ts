@@ -3,7 +3,6 @@ import api from '../../utils/httpClient';
 import { useQuery } from '@tanstack/react-query';
 
 const serviceName = 'report';
-
 const endpoint = {
   summery: serviceName + '/summary',
 };

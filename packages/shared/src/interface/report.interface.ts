@@ -1,5 +1,11 @@
 import { ExpenseType } from './vehicle-expense.interface.js';
 
+interface ExpenseWithTypeItem {
+  type: ExpenseType;
+  total: number;
+  count: number;
+}
+
 export interface ReportSummaryDto {
   totalRecords: number; // تعداد کل رکوردها
   fromDate: string;
@@ -25,9 +31,18 @@ export interface ReportSummaryDto {
     fillUpsPerMonth: number;
   };
   expense: {
-    totalCost: number;
+    totalCost: number; // Total of all expenses EXCLUDING Buy and Sell
     byDay: number;
     byKm: number;
+    buy: {
+      totalAmount: number;
+      count: number;
+    };
+    sell: {
+      totalAmount: number;
+      count: number;
+    };
+    withType: ExpenseWithTypeItem[];
   };
   lastFuel: {
     price: number;
