@@ -47,6 +47,7 @@ jobs:
             export MAILER_AUTH_PASSWORD=$MAILER_AUTH_PASSWORD
             source ~/.nvm/nvm.sh
 
+            echo "Pull sourcecode..."
             git config pull.ff only
             git pull git@github.com-yadli:AminNateghi/yadli.git main
 
