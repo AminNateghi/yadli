@@ -47,6 +47,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
           autoFocus
           autoComplete='false'
           dir='ltr'
+          onInput={e => e.currentTarget.value.toLowerCase()}
         />
       </Form.Item>
 
