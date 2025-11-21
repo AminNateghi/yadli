@@ -102,7 +102,7 @@ export class UsersService {
     }
 
     const result = await this.prisma.user.create({
-      data: { email: user.email, defaultLanguage: 'fa-formal' },
+      data: { email: user.email.toLowerCase(), defaultLanguage: 'fa-formal' },
       select: {
         id: true,
         email: true,
