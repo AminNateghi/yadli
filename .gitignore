@@ -51,3 +51,6 @@ vitest.config.*.timestamp*
 .vscode/settings.json
 
 query_engine-windows.dll.*
+
+# package manager lock files
+pnpm-lock.yaml
