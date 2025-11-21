@@ -50,7 +50,7 @@ jobs:
             git pull git@github.com-yadli:AminNateghi/yadli.git main
 
             echo "Installing dependencies and building..."
-            pnpm install
+            pnpm install --no-frozen-lockfile
 
             echo "Config Application..."
             pnpm nx reset
