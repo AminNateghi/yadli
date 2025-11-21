@@ -49,3 +49,5 @@ vitest.config.*.timestamp*
 */.env
 
 .vscode/settings.json
+
+query_engine-windows.dll.*
