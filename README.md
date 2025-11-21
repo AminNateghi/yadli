@@ -17,7 +17,7 @@ pnpm nx run @yadli/frontend:serve
 backend:
 
 ```sh
-pnpm nx run @yadli/backend:serve
+pnpm nx run @yadli/backend:serve --no-tui
 ```
 
 
