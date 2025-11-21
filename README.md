@@ -5,21 +5,30 @@
 shared library:
 
 ```sh
-nx run @yadli/shared:typecheck
+pnpm nx run @yadli/shared:typecheck
 ```
 
 frontend:
 
 ```sh
-nx run @yadli/frontend:serve
+pnpm nx run @yadli/frontend:serve
 ```
 
 backend:
 
 ```sh
-nx run @yadli/backend:serve
+pnpm nx run @yadli/backend:serve
 ```
 
+
+prisma generate:
+```sh
+pnpm prisma generate --schema=./backend/prisma/
+```
+
+```sh
+pnpm prisma migrate dev --schema=./backend/prisma/schema.prisma --config=./backend/prisma/prisma.config.ts
+```
 
 icons:
 https://www.svgrepo.com/collection/solar-bold-duotone-icons/
