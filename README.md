@@ -23,7 +23,7 @@ pnpm nx run @yadli/backend:serve
 
 prisma generate:
 ```sh
-pnpm prisma generate --schema=./backend/prisma/
+pnpm prisma generate --schema=./backend/prisma/schema.prisma
 ```
 
 ```sh
