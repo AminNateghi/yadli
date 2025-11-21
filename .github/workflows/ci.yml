@@ -47,6 +47,7 @@ jobs:
             export MAILER_AUTH_PASSWORD=$MAILER_AUTH_PASSWORD
             source ~/.nvm/nvm.sh
 
+            git config pull.rebase false
             git pull git@github.com-yadli:AminNateghi/yadli.git main
 
             echo "Installing dependencies and building..."
