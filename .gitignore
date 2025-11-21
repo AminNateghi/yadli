@@ -53,5 +53,5 @@ vitest.config.*.timestamp*
 query_engine-*
 libquery_engine-*
 
-# package manager lock files
-pnpm-lock.yaml
+
+
