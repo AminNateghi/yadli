@@ -48,7 +48,7 @@ jobs:
             source ~/.nvm/nvm.sh
 
             echo "Pull sourcecode..."
-            git pull
+            git pull git@github.com-yadli:AminNateghi/yadli.git main
 
             echo "Installing dependencies and building..."
             pnpm install --no-frozen-lockfile
