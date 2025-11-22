@@ -9,7 +9,7 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { logout } from '@utils/authUtils';
 
 export const Menu: React.FC = () => {
-  const { language } = useTranslation();
+  const { t, language } = useTranslation();
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
 
@@ -42,13 +42,18 @@ export const Menu: React.FC = () => {
             type='text'
             onClick={() => handleNavigate(appRoute.page.vehicles)}
           >
-            مدیریت ماشین ها
+            {t('menu.vehicleManagement')}
           </Button>
           <Divider style={{ margin: 0 }} />
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />
           <Divider style={{ margin: 0 }} />
-          <Button onClick={handleExit}>Exit</Button>
+          <Button
+            type='text'
+            onClick={handleExit}
+          >
+            {t('menu.signOut')}
+          </Button>
         </Space>
       </Drawer>
     </>

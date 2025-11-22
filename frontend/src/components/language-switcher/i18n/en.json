@@ -56,6 +56,11 @@
     "buy": "Buy",
     "sell": "Sell"
   },
+  "menu": {
+    "vehicleManagement": "Vehicles",
+    "profile": "Profile",
+    "signOut": "Sign Out"
+  },
   "language": {
     "title": "Change language (زبان)",
     "enFormal": "English",

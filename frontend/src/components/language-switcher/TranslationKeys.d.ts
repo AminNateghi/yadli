@@ -9,6 +9,7 @@ export interface TranslationKeys {
   message: Message;
   theme: Theme;
   language: Language;
+  menu: Menu;
   historyType: HistoryType;
   expenseType: ExpenseType;
   navigation: Navigation;
@@ -327,4 +328,10 @@ interface DashboardTab {
   refuelingDistanceBetweenFillUps: string;
   refuelingFillUpsPerMonth: string;
   refuelingGeneralAverage: string;
+}
+
+interface Menu {
+  vehicleManagement: string;
+  profile: string;
+  signOut: string;
 }

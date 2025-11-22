@@ -56,6 +56,11 @@
     "buy": "خرید ماشین",
     "sell": "فروش ماشین"
   },
+  "menu": {
+    "vehicleManagement": "مدیریت خودروها",
+    "profile": "اطلاعات کاربری",
+    "signOut": "خروج از برنامه"
+  },
   "language": {
     "title": "تغییر زبان (Language)",
     "enFormal": "انگلیسی (English)",

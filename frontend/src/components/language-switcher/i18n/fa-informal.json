@@ -56,6 +56,11 @@
     "buy": "خرید ماشین",
     "sell": "فروش ماشین"
   },
+  "menu": {
+    "vehicleManagement": "ماشین‌های تو پارکینگ",
+    "profile": "پروفایل",
+    "signOut": "خروج"
+  },
   "language": {
     "title": "تغییر زبان (Language)",
     "enFormal": "انگلیسی (English)",
