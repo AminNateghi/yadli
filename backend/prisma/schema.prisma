@@ -5,12 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // url      = env("DATABASE_URL")
-
-  //// localhost
-  url = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
-  //// server
-  // url      = "postgresql://postgres:aMinYadli@127.0.0.1:5432/yadli_db"
+  url      = env("DATABASE_URL")
 }
 
 enum VehicleType {
