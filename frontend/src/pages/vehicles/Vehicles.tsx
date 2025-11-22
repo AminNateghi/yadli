@@ -6,7 +6,7 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
-import { ArrowIcon } from '@assets/icons/ArrowIcon';
+import { EditIcon } from '@assets/icons/EditIcon';
 import EmptyParking from './EmptyParking';
 
 const Vehicles: React.FC = () => {
@@ -58,7 +58,7 @@ const Vehicles: React.FC = () => {
             extra={
               <Space size={2}>
                 <small>{t('vehicles.edit')}</small>
-                <ArrowIcon rotate={-90} />
+                <EditIcon size={18} />
               </Space>
             }
             onClick={() => handleClick(vehicle.id)}
