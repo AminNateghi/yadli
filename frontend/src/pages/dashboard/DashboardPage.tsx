@@ -20,7 +20,7 @@ const DashboardPage: React.FC = () => {
   const { data: dataReport, isFetching } = useReportSummary(true);
 
   useEffect(() => {
-    setTitle('dashboard');
+    setTitle(t('dashboardTab.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<BellIcon />);
   }, [setTitle, setLeftButtons, setRightButtons]);

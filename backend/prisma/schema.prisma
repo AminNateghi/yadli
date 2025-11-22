@@ -1,6 +1,6 @@
 generator client {
-  provider = "prisma-client"
-  output   = "./../src/modules/_orm/db"
+  provider = "prisma-client-js"
+  output   = "./../src/modules/_orm/generated"
 }
 
 datasource db {
@@ -8,9 +8,9 @@ datasource db {
   // url      = env("DATABASE_URL")
 
   //// localhost
-  // url = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
+  url = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
   //// server
-  url      = "postgresql://postgres:aMinYadli@127.0.0.1:5432/yadli_db"
+  // url      = "postgresql://postgres:aMinYadli@127.0.0.1:5432/yadli_db"
 }
 
 enum VehicleType {

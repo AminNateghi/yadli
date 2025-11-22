@@ -29,8 +29,7 @@ const LastFuel: React.FC = () => {
               )
               .replace('{2}', Number(dataLastFuel?.data?.liters).toString())
               .replace('{3}', tString(`fuelType.${dataLastFuel?.data?.fuelType?.toLowerCase()}`))
-              .replace('{4}', fieldAsMoney(dataLastFuel?.data?.price, t))
-              .replace('{5}', t('message.price'))}
+              .replace('{4}', fieldAsMoney(dataLastFuel?.data?.price, t))}
           </Typography.Text>
         </>
       )}

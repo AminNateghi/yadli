@@ -50,8 +50,7 @@ vitest.config.*.timestamp*
 
 .vscode/settings.json
 
-query_engine-*
-libquery_engine-*
+# prisma internal classes
+backend/src/modules/_orm/generated/*
 
-# backend/src/modules/orm/db/internal/*
 

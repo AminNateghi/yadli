@@ -246,6 +246,7 @@
     "pricePlaceholder": "Price"
   },
   "dashboardTab": {
+    "title": "Report",
     "totalRecords": "Total Records",
     "fromDate": "From Date",
     "toDate": "To Date",

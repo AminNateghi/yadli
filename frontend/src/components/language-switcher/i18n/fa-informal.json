@@ -246,6 +246,7 @@
     "pricePlaceholder": "پولی که دادی"
   },
   "dashboardTab": {
+    "title": "آمار",
     "totalRecords": "تعداد تراکنش‌ها",
     "fromDate": "از تاریخ",
     "toDate": "تا تاریخ",

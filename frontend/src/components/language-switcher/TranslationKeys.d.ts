@@ -307,6 +307,7 @@ interface ExpenseBuy {
 }
 
 interface DashboardTab {
+  title: string;
   totalRecords: string;
   fromDate: string;
   toDate: string;
