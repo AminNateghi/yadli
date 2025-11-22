@@ -216,7 +216,7 @@
     "title": "عملیات",
     "fuelTitle": "سوخت‌گیری",
     "fuelPreviousTransaction": "سوخت‌گیری قبلی:",
-    "fuelCaption": "{1} پیش شما {2} لیتر {3} زدی و {4} {5} پول دادی.",
+    "fuelCaption": "{1} پیش شما {2} لیتر {3} زدی و {4} پول دادی.",
     "fuelAddButton": "ثبت سوخت‌گیری",
     "fuelFirstTime": "اولین سوخت‌گیری خودتو بزن.",
     "expenseTitle": "هزینه",
