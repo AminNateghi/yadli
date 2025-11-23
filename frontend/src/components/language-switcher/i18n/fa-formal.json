@@ -249,7 +249,7 @@
     "title": "فعالیت‌ها",
     "description": "",
     "ago": "پیش",
-    "fuelCaption": "{1} لیتر, {2} {3}, مسافت {4}",
+    "fuelCaption": "{1} لیتر, {2}, مسافت {3}",
     "expenseCaption": "{1} liters, {2}",
     "serviceCaption": "{1} liters, {2}",
     "emptyTitle": "هیچ موردی ثبت نشده است!",

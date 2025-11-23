@@ -1,6 +1,6 @@
 import { VehicleExpense } from './vehicle-expense.interface.js';
 import { VehicleFuel } from './vehicle-fuel.interface.js';
-import { VehicleServiceDto } from './vehicle-service.interface.js';
+import { VehicleService } from './vehicle-service.interface.js';
 import { VehicleResponse } from './vehicle.interface.js';
 
 const HistoryTypeEnum: {
@@ -27,7 +27,7 @@ export interface History {
   distance: number;
   fuel: VehicleFuel | null;
   expense: VehicleExpense | null;
-  service: VehicleServiceDto | null;
+  service: VehicleService | null;
 }
 
 export interface HistoryRequest {

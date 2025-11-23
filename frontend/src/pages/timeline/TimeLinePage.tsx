@@ -6,7 +6,6 @@ import { Menu } from '@components/menu/Menu';
 import { Divider, Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
 import { useVehicleHistory } from '@services/history/historyQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
 import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
@@ -15,6 +14,7 @@ import { History } from '@shared/dist';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
+import { fieldAsMoney } from '@utils/commonUtils';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
@@ -59,12 +59,6 @@ const TimeLinePage: React.FC = () => {
               </Typography.Text>
               <Divider type='vertical' />
               <Typography.Text>{tString('historyType.' + history.historyType.toLowerCase())}</Typography.Text>
-              {history.historyType == 'Expense' && (
-                <>
-                  <Divider type='vertical' />
-                  <Typography.Text>{tString('expenseType.' + history.expense?.type.toLowerCase())}</Typography.Text>
-                </>
-              )}
             </Space>
 
             {history.historyType == 'Notification' && history.note == 'register' && (
@@ -75,15 +69,24 @@ const TimeLinePage: React.FC = () => {
               <Typography.Text>
                 {t('timelineTab.fuelCaption')
                   .replace('{1}', Number(history.fuel?.liters).toString())
-                  .replace('{2}', history.price?.toString().replace(REGEX_SEPARATE_NUMBER, ','))
-                  .replace('{3}', t('message.price'))
-                  .replace('{4}', history.distance?.toString())}
+                  .replace('{2}', fieldAsMoney(history.price, t))
+                  .replace('{3}', history.distance?.toString())}
               </Typography.Text>
             )}
 
             {history.historyType == 'Expense' && (
               <Typography.Text>
-                {history.price?.toString().replace(REGEX_SEPARATE_NUMBER, ',')} {t('message.price')}
+                {tString('expenseType.' + history.expense?.type.toLowerCase())}
+                <Divider type='vertical' />
+                {fieldAsMoney(history.price, t)}
+              </Typography.Text>
+            )}
+
+            {history.historyType == 'Service' && (
+              <Typography.Text>
+                {tString('serviceType.' + history.service?.type.toLowerCase())}
+                <Divider type='vertical' />
+                {fieldAsMoney(history.price, t)}
               </Typography.Text>
             )}
           </Space>

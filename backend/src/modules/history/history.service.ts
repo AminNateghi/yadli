@@ -89,7 +89,7 @@ export class HistoryService {
 
     return {
       vehicle,
-      histories: result.sort((a, b) => a.dateTime.toString().localeCompare(b.dateTime.toString())),
+      histories: result,
     };
   }
 
