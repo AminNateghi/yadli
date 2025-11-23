@@ -5,7 +5,7 @@ import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReportSummary } from '@services/report/reportQuery';
-import { Card, Descriptions, Spin, Space } from 'antd';
+import { Card, Descriptions, Spin, Space, Typography } from 'antd';
 import { DescriptionsProps } from 'antd/lib';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { fieldAsDistance, fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
@@ -31,6 +31,16 @@ const DashboardPage: React.FC = () => {
         label: t('dashboardTab.totalCost'),
         span: 'filled',
         children: <strong>{fieldAsMoney(dataReport?.cost.totalCost, t)}</strong>,
+      },
+      {
+        label: t('dashboardTab.totalServiceCost'),
+        span: 'filled',
+        children: fieldAsMoney(dataReport?.service.totalCost, t),
+      },
+      {
+        label: t('dashboardTab.totalExpenseCost'),
+        span: 'filled',
+        children: fieldAsMoney(dataReport?.expense.totalCost, t),
       },
       {
         label: t('dashboardTab.costByDay'),
@@ -92,35 +102,6 @@ const DashboardPage: React.FC = () => {
     ],
     [t, dataReport]
   );
-
-  // const itemsProfitOrLoss: DescriptionsProps['items'] = useMemo(
-  //   () => [
-  //     {
-  //       label: 'buy',
-  //       span: 'filled',
-  //       children: <strong>{fieldAsMoney(dataReport?.expense.buy.totalAmount, t)}</strong>,
-  //     },
-  //     {
-  //       label: 'all expense',
-  //       span: 'filled',
-  //       children: fieldAsLiter(dataReport?.expense.totalCost, t),
-  //     },
-  //     {
-  //       label: 'sell',
-  //       span: 'filled',
-  //       children: dataReport?.expense.sell.totalAmount,
-  //     },
-  //     {
-  //       label: 'profit / loss',
-  //       span: 'filled',
-  //       children: (
-  //         <strong>{fieldAsMoney(dataReport?.expense.totalCost! + dataReport?.expense.buy.totalAmount!, t)}</strong>
-  //       ),
-  //     },
-  //   ],
-  //   [t, dataReport]
-  // );
-
   // --- Render Logic ---
 
   if (emptyParking) {
@@ -141,6 +122,12 @@ const DashboardPage: React.FC = () => {
           size='middle'
           style={{ display: 'flex', padding: '16px 0' }}
         >
+          <Card size='small'>
+            <Typography.Text>
+              {dataReport?.fromDate} / {dataReport?.toDate}
+            </Typography.Text>
+          </Card>
+
           {/* Cost Summary Card */}
           <Card
             size='small'

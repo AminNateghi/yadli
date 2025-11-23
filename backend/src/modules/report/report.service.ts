@@ -9,11 +9,15 @@ export class ReportService {
 
   async Summary(vehicleId: string): Promise<ReportSummaryDto> {
     const now = new Date();
-    const vehicleFilter = { vehicleId: vehicleId };
+    const baseWhere = { vehicleId: vehicleId };
+    const baseWhereExpense = {
+      vehicleId: vehicleId,
+      historyType: HistoryType.Expense,
+    };
 
     // 1. Fetch Boundary Data (Odometer & Date)
     const boundaryData = await this.prisma.historyVehicle.aggregate({
-      where: vehicleFilter,
+      where: baseWhere,
       _min: { odometer: true, dateTime: true },
       _max: { odometer: true, dateTime: true },
       _count: { id: true },
@@ -34,37 +38,32 @@ export class ReportService {
     const totalDays = getDaysDifference(fromDate, toDate);
     const totalMonths = getMonthsDifference(fromDate, toDate);
 
-    const baseWhere = {
-      vehicleId: vehicleId,
-      historyType: HistoryType.Expense,
-    };
-
     // 2. Aggregate Costs (Total, Fuel, Expense)
-    const [buyStats, sellStats, operationalStats, allExpenses, fuelCostAgg, expenseCostAgg, fuelAgg] =
+    const [buyStats, sellStats, expenseStats, allExpenses, fuelCostAgg, expenseCostAgg, fuelAgg, serviceStats] =
       await Promise.all([
         // 1. Buy Totals
         this.prisma.historyVehicle.aggregate({
-          where: { ...baseWhere, expense: { type: ExpenseType.Buy } },
+          where: { ...baseWhereExpense, expense: { type: ExpenseType.Buy } },
           _sum: { price: true },
           _count: true,
         }),
         // 2. Sell Totals
         this.prisma.historyVehicle.aggregate({
-          where: { ...baseWhere, expense: { type: ExpenseType.Sell } },
+          where: { ...baseWhereExpense, expense: { type: ExpenseType.Sell } },
           _sum: { price: true },
           _count: true,
         }),
-        // 3. Total Excluding Buy/Sell
+        // 3. Total Cost Excluding Buy/Sell
         this.prisma.historyVehicle.aggregate({
           where: {
-            ...baseWhere,
+            ...baseWhereExpense,
             expense: { type: { notIn: [ExpenseType.Buy, ExpenseType.Sell] } },
           },
           _sum: { price: true },
         }),
         // 4. Fetch for grouping by type
         this.prisma.historyVehicle.findMany({
-          where: baseWhere,
+          where: baseWhereExpense,
           select: {
             price: true,
             expense: { select: { type: true } },
@@ -72,27 +71,34 @@ export class ReportService {
         }),
         // 5. Fuel Costs (only HistoryType.Fuel)
         this.prisma.historyVehicle.aggregate({
-          where: { ...vehicleFilter, historyType: HistoryType.Fuel },
+          where: { ...baseWhere, historyType: 'Fuel' },
           _sum: { price: true },
           _count: { id: true },
         }),
         // 6. Expense Costs (only HistoryType.Expense)
         this.prisma.historyVehicle.aggregate({
-          where: { ...vehicleFilter, historyType: HistoryType.Expense },
+          where: { ...baseWhere, historyType: 'Expense' },
           _sum: { price: true },
           _count: { id: true },
         }),
         // 7. Fuel Volume Aggregation
         this.prisma.historyFuel.aggregate({
-          where: { history: vehicleFilter },
+          where: { history: baseWhere },
           _sum: { liters: true },
+          _count: { id: true },
+        }),
+        // 8. Total Service Costs
+        this.prisma.historyVehicle.aggregate({
+          where: { ...baseWhere, historyType: 'Service' },
+          _sum: { price: true },
           _count: { id: true },
         }),
       ]);
 
-    const totalCost = operationalStats._sum.price || 0;
+    const totalCost = (serviceStats._sum.price || 0) + (expenseStats._sum.price || 0);
     const fuelCost = fuelCostAgg._sum.price || 0;
     const expenseCost = expenseCostAgg._sum.price || 0;
+    const serviceCost = serviceStats._sum.price || 0;
     const totalVolume = fuelAgg._sum.liters || 0;
     const fillUps = fuelAgg._count.id;
     const expenseCount = expenseCostAgg._count.id;
@@ -107,6 +113,9 @@ export class ReportService {
     const expenseByDay = expenseCost / totalDays;
     const expenseByKm = totalDistanceKm > 0 ? expenseCost / totalDistanceKm : 0;
 
+    const serviceByDay = serviceCost / totalDays;
+    const serviceByKm = totalDistanceKm > 0 ? serviceCost / totalDistanceKm : 0;
+
     const generalAverageLitersPer100Km = totalDistanceKm > 0 ? (totalVolume / totalDistanceKm) * 100 : 0;
     const distanceBetweenFillUps = fillUps > 0 ? totalDistanceKm / fillUps : 0;
     const fillUpsPerMonth = totalMonths > 0 ? fillUps / totalMonths : 0;
@@ -114,12 +123,12 @@ export class ReportService {
     // 3. Last Records
     const [lastFuelRecord, lastExpenseRecord] = await Promise.all([
       this.prisma.historyFuel.findFirst({
-        where: { history: vehicleFilter },
+        where: { history: baseWhere },
         orderBy: { history: { dateTime: 'desc' } },
         include: { history: true },
       }),
       this.prisma.historyExpense.findFirst({
-        where: { history: vehicleFilter },
+        where: { history: baseWhere },
         orderBy: { history: { dateTime: 'desc' } },
         include: { history: true },
       }),
@@ -178,7 +187,7 @@ export class ReportService {
         fillUpsPerMonth: Number(fillUpsPerMonth.toFixed(1)),
       },
       expense: {
-        totalCost: operationalStats._sum.price || 0,
+        totalCost: expenseStats._sum.price || 0,
         byDay: Number(expenseByDay.toFixed(0)),
         byKm: Number(expenseByKm.toFixed(2)),
         buy: {
@@ -190,6 +199,11 @@ export class ReportService {
           count: sellStats._count,
         },
         withType: breakdownByType,
+      },
+      service: {
+        totalCost: serviceStats._sum.price || 0,
+        byDay: Number(serviceByDay.toFixed(0)),
+        byKm: Number(serviceByKm.toFixed(2)),
       },
       lastFuel: {
         price: lastFuelRecord?.history?.price || 0,

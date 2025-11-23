@@ -337,7 +337,10 @@ interface DashboardTab {
   fromDate: string;
   toDate: string;
   cost: string;
+  service: string;
   totalCost: string;
+  totalExpenseCost: string;
+  totalServiceCost: string;
   costByKm: string;
   costByDay: string;
   distance: string;

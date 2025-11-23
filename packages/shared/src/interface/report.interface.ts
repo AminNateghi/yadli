@@ -44,6 +44,11 @@ export interface ReportSummaryDto {
     };
     withType: ExpenseWithTypeItem[];
   };
+  service: {
+    totalCost: number;
+    byDay: number;
+    byKm: number;
+  }
   lastFuel: {
     price: number;
     perPrice: number;
