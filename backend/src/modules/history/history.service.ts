@@ -5,6 +5,7 @@ import type {
   HistoryResponse,
   VehicleLastExpenseResponse,
   VehicleLastFuelResponse,
+  VehicleLastServiceResponse,
 } from '@shared/dist';
 import { VehicleService } from '../vehicle/vehicle.service';
 import { PrismaService } from '../_orm/prisma.service';
@@ -166,6 +167,36 @@ export class HistoryService {
       price: result.price,
       dateTime: result.dateTime.toISOString(),
       expenseType: result.expense?.type!,
+    };
+
+    return { data: transformedResult, success: true };
+  }
+
+  async lastService(defaultVehicleId: string): Promise<BaseResponse<VehicleLastServiceResponse>> {
+    const result = await this.prisma.historyVehicle.findFirst({
+      where: {
+        vehicleId: defaultVehicleId,
+        historyType: 'Service',
+      },
+
+      orderBy: { dateTime: 'desc' },
+      select: {
+        price: true,
+        dateTime: true,
+        service: {
+          select: {
+            type: true,
+          },
+        },
+      },
+    });
+
+    if (!result) throw new HttpException('Last service record not found', HttpStatus.NO_CONTENT);
+
+    const transformedResult: VehicleLastServiceResponse = {
+      price: result.price,
+      dateTime: result.dateTime.toISOString(),
+      serviceType: result.service?.type!,
     };
 
     return { data: transformedResult, success: true };

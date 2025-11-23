@@ -38,4 +38,10 @@ export class HistoryController {
     const currentUser = await this.checkUser(user.email);
     return this.historyService.lastExpense(currentUser.defaultVehicle!);
   }
+
+  @Get('last-service')
+  async lastService(@CurrentUser() user: { email: string }) {
+    const currentUser = await this.checkUser(user.email);
+    return this.historyService.lastService(currentUser.defaultVehicle!);
+  }
 }
