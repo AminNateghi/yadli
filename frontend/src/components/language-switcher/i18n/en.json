@@ -56,6 +56,21 @@
     "buy": "Buy",
     "sell": "Sell"
   },
+  "serviceType": {
+    "other": "Other",
+    "airConditioning": "AirConditioning",
+    "battery": "Battery",
+    "breakSystem": "BreakSystem",
+    "carWash": "CarWash",
+    "lubricants": "Lubricants",
+    "tires": "Tires",
+    "coolant": "Coolant",
+    "suspensionSystem": "SuspensionSystem",
+    "engine": "Engine",
+    "repair": "Repair",
+    "tuning": "Tuning",
+    "body": "Body"
+  },
   "menu": {
     "vehicleManagement": "Vehicles",
     "profile": "Profile",
@@ -223,7 +238,12 @@
     "expensePreviousTransaction": "Previous Expense:",
     "expenseCaption": "You spent {1} on {2} {3}.",
     "expenseAddButton": "Expense",
-    "expenseFirstTime": "Record your first expense."
+    "expenseFirstTime": "Record your first expense.",
+    "serviceTitle": "Service",
+    "servicePreviousTransaction": "Previous Service:",
+    "serviceCaption": "You spent {1} on {2} {3}.",
+    "serviceAddButton": "Service",
+    "serviceFirstTime": "Record your first service."
   },
   "timelineTab": {
     "title": "Timeline",
@@ -247,6 +267,18 @@
   "expenseForm": {
     "expenseType": "Expense type",
     "expenseTypePlaceholder": "Choose one",
+    "price": "Price",
+    "pricePlaceholder": "Price"
+  },
+  "serviceCreate": {
+    "title": "Add Service"
+  },
+  "serviceUpdate": {
+    "title": "Edit Service"
+  },
+  "serviceForm": {
+    "serviceType": "Service type",
+    "serviceTypePlaceholder": "Choose one",
     "price": "Price",
     "pricePlaceholder": "Price"
   },

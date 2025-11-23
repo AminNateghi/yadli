@@ -15,6 +15,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 import LastFuel from './components/LastFuel';
 import LastExpense from './components/LastExpense';
+import LastService from './components/LastService';
 dayjs.extend(relativeTime);
 
 const OperationPage: React.FC = () => {
@@ -36,6 +37,10 @@ const OperationPage: React.FC = () => {
 
   const handleNewExpense = () => {
     navigate(appRoute.page.expenseCreate);
+  };
+
+  const handleNewService = () => {
+    navigate(appRoute.page.serviceCreate);
   };
 
   if (emptyParking) {
@@ -66,25 +71,47 @@ const OperationPage: React.FC = () => {
         </Space>
       </Card>
 
-      <Card
-        title={t('operationTab.expenseTitle')}
-        size='small'
-      >
-        <Space
-          direction='vertical'
-          style={{ width: '100%' }}
+      <Space direction='vertical'>
+        <Card
+          title={t('operationTab.expenseTitle')}
+          size='small'
         >
-          <LastExpense />
-
-          <Button
-            block
-            type='primary'
-            onClick={handleNewExpense}
+          <Space
+            direction='vertical'
+            style={{ width: '100%' }}
           >
-            {t('operationTab.expenseAddButton')}
-          </Button>
-        </Space>
-      </Card>
+            <LastExpense />
+
+            <Button
+              block
+              type='primary'
+              onClick={handleNewExpense}
+            >
+              {t('operationTab.expenseAddButton')}
+            </Button>
+          </Space>
+        </Card>
+
+        <Card
+          title={t('operationTab.serviceTitle')}
+          size='small'
+        >
+          <Space
+            direction='vertical'
+            style={{ width: '100%' }}
+          >
+            <LastService />
+
+            <Button
+              block
+              type='primary'
+              onClick={handleNewService}
+            >
+              {t('operationTab.serviceAddButton')}
+            </Button>
+          </Space>
+        </Card>
+      </Space>
     </>
   );
 };

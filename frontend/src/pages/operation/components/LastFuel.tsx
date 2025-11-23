@@ -6,15 +6,17 @@ import { fieldAsMoney } from '@utils/commonUtils';
 
 const LastFuel: React.FC = () => {
   const { t, tString, language } = useTranslation();
-  const { data: dataLastFuel, isFetching: isFetchingFuel } = useVehicleLastFuel(true);
 
-  if (!dataLastFuel) {
+  // query
+  const { data: dataSource, isPending } = useVehicleLastFuel(true);
+
+  if (!dataSource) {
     return <>{t('operationTab.fuelFirstTime')}</>;
   }
 
   return (
     <>
-      {isFetchingFuel ? (
+      {isPending ? (
         <Spin style={{ width: '100%' }} />
       ) : (
         <>
@@ -23,13 +25,13 @@ const LastFuel: React.FC = () => {
             {t('operationTab.fuelCaption')
               .replace(
                 '{1}',
-                dayjs(dataLastFuel?.data?.dateTime)
+                dayjs(dataSource?.data?.dateTime)
                   .locale(language == 'en' ? 'en' : 'fa')
                   .toNow(true)
               )
-              .replace('{2}', Number(dataLastFuel?.data?.liters).toString())
-              .replace('{3}', tString(`fuelType.${dataLastFuel?.data?.fuelType?.toLowerCase()}`))
-              .replace('{4}', fieldAsMoney(dataLastFuel?.data?.price, t))}
+              .replace('{2}', Number(dataSource?.data?.liters).toString())
+              .replace('{3}', tString(`fuelType.${dataSource?.data?.fuelType?.toLowerCase()}`))
+              .replace('{4}', fieldAsMoney(dataSource?.data?.price, t))}
           </Typography.Text>
         </>
       )}

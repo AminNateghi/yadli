@@ -12,6 +12,7 @@ export interface TranslationKeys {
   menu: Menu;
   historyType: HistoryType;
   expenseType: ExpenseType;
+  serviceType: ServiceType;
   navigation: Navigation;
   login: Login;
   code: Code;
@@ -33,9 +34,12 @@ export interface TranslationKeys {
   timelineTab: TimelineTab;
   dashboardTab: DashboardTab;
   expenseForm: ExpenseForm;
-  expenseCreate: ExpenseCreate;
-  expenseUpdate: ExpenseUpdate;
+  expenseCreate: Title;
+  expenseUpdate: Title;
   expenseUpdateBuy: ExpenseBuy;
+  serviceForm: ServiceForm;
+  serviceCreate: Title;
+  serviceUpdate: Title;
 }
 
 interface Language {
@@ -262,6 +266,11 @@ interface OperationTab {
   expenseCaption: string;
   expenseAddButton: string;
   expenseFirstTime: string;
+  serviceTitle: string;
+  servicePreviousTransaction: string;
+  serviceCaption: string;
+  serviceAddButton: string;
+  serviceFirstTime: string;
 }
 
 interface TimelineTab {
@@ -288,6 +297,22 @@ interface ExpenseType {
   sell: string;
 }
 
+interface ServiceType {
+  other: string;
+  airConditioning: string;
+  battery: string;
+  breakSystem: string;
+  carWash: string;
+  lubricants: string;
+  tires: string;
+  coolant: string;
+  suspensionSystem: string;
+  engine: string;
+  repair: string;
+  tuning: string;
+  body: string;
+}
+
 interface ExpenseForm {
   expenseType: string;
   price: string;
@@ -295,15 +320,14 @@ interface ExpenseForm {
   pricePlaceholder: string;
 }
 
-interface ExpenseCreate {
-  title: string;
+interface ServiceForm {
+  serviceType: string;
+  serviceTypePlaceholder: string;
+  price: string;
+  pricePlaceholder: string;
 }
 
-interface ExpenseUpdate {
-  title: string;
-}
-
-interface ExpenseBuy {
+interface Title {
   title: string;
 }
 

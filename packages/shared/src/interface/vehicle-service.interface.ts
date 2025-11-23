@@ -29,25 +29,13 @@ const ServiceTypeEnum: {
   Tuning: 'Tuning',
   Body: 'Body',
 };
-export type ServiceTypeEnum = (typeof ServiceTypeEnum)[keyof typeof ServiceTypeEnum];
+export type ServiceType = (typeof ServiceTypeEnum)[keyof typeof ServiceTypeEnum];
 
 export interface VehicleService extends ID {
-  type: ServiceTypeEnum;
+  type: ServiceType;
 }
 
-export interface IRequestFormVehicleService {
-  service: VehicleService;
-  vehicleId: string;
-  dateTime: Date;
-  odometer: number;
-  price: number;
-  place?: string;
-  note?: string;
-}
-
-export interface IRequestUpdateVehicleService extends IRequestFormVehicleService, ID {}
-
-export interface IResponseFormVehicleService {
+export interface VehicleServiceDto {
   service: VehicleService;
   vehicleId: string;
   dateTime: string;
@@ -56,3 +44,7 @@ export interface IResponseFormVehicleService {
   place?: string;
   note?: string;
 }
+
+export interface VehicleServiceCreateDto extends VehicleServiceDto {}
+
+export interface VehicleServiceUpdateDto extends VehicleServiceDto, ID {}

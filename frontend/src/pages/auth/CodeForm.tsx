@@ -98,6 +98,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
           maxLength={5}
           dir='ltr'
           style={{ width: '100%' }}
+          type='number'
         />
       </Form.Item>
 

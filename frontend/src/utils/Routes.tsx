@@ -16,6 +16,7 @@ import FuelCreate from '@pages/vehicles/fuel/FuelCreate';
 import ExpenseCreate from '@pages/vehicles/expense/ExpenseCreate';
 import ExpenseUpdate from '@pages/vehicles/expense/ExpenseUpdate';
 import ExpenseBuy from '@pages/vehicles/expense/ExpenseBuy';
+import ServiceCreate from '@pages/vehicles/vehicle-service/ServiceCreate';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -145,6 +146,10 @@ const AppRoutes: React.FC = () => {
           <Route
             path={appRoute.page.expenseUpdate}
             element={suspenseUtils(<ExpenseUpdate />)}
+          />
+          <Route
+            path={appRoute.page.serviceCreate}
+            element={suspenseUtils(<ServiceCreate />)}
           />
         </Route>
       </Routes>

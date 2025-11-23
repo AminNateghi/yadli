@@ -8,15 +8,15 @@ const LastExpense: React.FC = () => {
   const { t, tString, language } = useTranslation();
 
   // query
-  const { data: dataLastExpense, isFetching: isFetchingExpense } = useVehicleLastExpense(true);
+  const { data: dataSource, isPending } = useVehicleLastExpense(true);
 
-  if (!dataLastExpense) {
+  if (!dataSource) {
     return <>{t('operationTab.expenseFirstTime')}</>;
   }
 
   return (
     <>
-      {isFetchingExpense ? (
+      {isPending ? (
         <Spin style={{ width: '100%' }} />
       ) : (
         <>
@@ -25,12 +25,12 @@ const LastExpense: React.FC = () => {
             {t('operationTab.expenseCaption')
               .replace(
                 '{1}',
-                dayjs(dataLastExpense?.data?.dateTime)
+                dayjs(dataSource?.data?.dateTime)
                   .locale(language == 'en' ? 'en' : 'fa')
                   .toNow(true)
               )
-              .replace('{2}', tString(`expenseType.${dataLastExpense?.data?.expenseType?.toLowerCase()}`))
-              .replace('{3}', fieldAsMoney(dataLastExpense?.data?.price, t))}
+              .replace('{2}', tString(`expenseType.${dataSource?.data?.expenseType?.toLowerCase()}`))
+              .replace('{3}', fieldAsMoney(dataSource?.data?.price, t))}
           </Typography.Text>
         </>
       )}

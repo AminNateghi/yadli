@@ -1,4 +1,10 @@
-import { BaseResponse, HistoryResponse, VehicleLastExpenseResponse, VehicleLastFuelResponse } from '@shared/dist';
+import {
+  BaseResponse,
+  HistoryResponse,
+  VehicleLastExpenseResponse,
+  VehicleLastFuelResponse,
+  VehicleLastServiceResponse,
+} from '@shared/dist';
 import api from '../../utils/httpClient';
 import { useQuery } from '@tanstack/react-query';
 
@@ -9,6 +15,7 @@ const endpoint = {
   lastOdometer: serviceName + '/last-odometer',
   lastFuel: serviceName + '/last-fuel',
   lastExpense: serviceName + '/last-expense',
+  lastService: serviceName + '/last-service',
 };
 
 export const useVehicleHistory = (enabled: boolean) =>
@@ -36,5 +43,12 @@ export const useVehicleLastExpense = (enabled: boolean) =>
   useQuery({
     queryKey: ['last-expense'],
     queryFn: () => api.get<BaseResponse<VehicleLastExpenseResponse>>(endpoint.lastExpense).json(),
+    enabled,
+  });
+
+export const useVehicleLastService = (enabled: boolean) =>
+  useQuery({
+    queryKey: ['last-service'],
+    queryFn: () => api.get<BaseResponse<VehicleLastServiceResponse>>(endpoint.lastService).json(),
     enabled,
   });

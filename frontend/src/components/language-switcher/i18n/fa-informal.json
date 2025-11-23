@@ -56,6 +56,21 @@
     "buy": "خرید ماشین",
     "sell": "فروش ماشین"
   },
+  "serviceType": {
+    "other": "سایر",
+    "airConditioning": "کولر یا بخاری",
+    "battery": "باتری و برق",
+    "breakSystem": "لنت، دیسک یا روغن ترمز",
+    "carWash": "کارواش",
+    "lubricants": "روغن موتور یا روغن گیربکس",
+    "tires": "لاستیک، آپارات یا رینگ",
+    "coolant": "رادیاتور یا آب رادیاتور",
+    "suspensionSystem": "کمک فنر و زیربندی",
+    "engine": "تعمیرات موتور یا کلاچ",
+    "repair": "سایر تعمیرات",
+    "tuning": "تیونینگ",
+    "body": "صافکاری، رنگ، سپرسازی"
+  },
   "menu": {
     "vehicleManagement": "ماشین‌های تو پارکینگ",
     "profile": "پروفایل",
@@ -223,7 +238,12 @@
     "expensePreviousTransaction": "هزینه قبلی:",
     "expenseCaption": "{1} پیش برای {2} {3} خرج کردید.",
     "expenseAddButton": "ثبت هزینه جدید",
-    "expenseFirstTime": "اولین هزینه ماشینو بزن."
+    "expenseFirstTime": "اولین هزینه ماشینو بزن.",
+    "serviceTitle": "سرویس",
+    "servicePreviousTransaction": "سرویس قبلی:",
+    "serviceCaption": "{1} پیش برای {2} {3} خرج کردید.",
+    "serviceAddButton": "ثبت سرویس جدید",
+    "serviceFirstTime": "اولین سرویس ماشینو بزن."
   },
   "timelineTab": {
     "title": "تاریخچه",
@@ -248,6 +268,18 @@
     "expenseType": "نوع هزینه",
     "price": "مبلغ",
     "expenseTypePlaceholder": "انتخاب کن",
+    "pricePlaceholder": "پولی که دادی"
+  },
+  "serviceCreate": {
+    "title": "سرویس جدید"
+  },
+  "serviceUpdate": {
+    "title": "ویرایش سرویس"
+  },
+  "serviceForm": {
+    "serviceType": "نوع سرویس",
+    "serviceTypePlaceholder": "انتخاب کن",
+    "price": "مبلغ",
     "pricePlaceholder": "پولی که دادی"
   },
   "dashboardTab": {
