@@ -7,7 +7,7 @@ const endpoint = 'service';
 export const useVehicleServiceById = (enabled: boolean, id: string) =>
   useQuery({
     queryKey: ['Service', id],
-    queryFn: () => api.get<BaseResponse<VehicleServiceDto>>(endpoint, { searchParams: { id } }).json(),
+    queryFn: () => api.get<BaseResponse<VehicleServiceUpdateDto>>(endpoint, { searchParams: { id } }).json(),
     enabled,
   });
 
