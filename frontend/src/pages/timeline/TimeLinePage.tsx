@@ -39,6 +39,7 @@ const TimeLinePage: React.FC = () => {
       navigate(appRoute.page.expenseUpdate.replace(':id', history.id));
     if (history.historyType == 'Expense' && history.expense?.type == 'Buy')
       navigate(appRoute.page.expenseBuy.replace(':id', history.id));
+    if (history.historyType == 'Service') navigate(appRoute.page.serviceUpdate.replace(':id', history.id));
   };
 
   useEffect(() => {
@@ -84,7 +85,7 @@ const TimeLinePage: React.FC = () => {
 
             {history.historyType == 'Service' && (
               <Typography.Text>
-                {tString('serviceType.' + history.service?.type.toLowerCase())}
+                {tString('serviceType.' + history.service?.type)}
                 <Divider type='vertical' />
                 {fieldAsMoney(history.price, t)}
               </Typography.Text>

@@ -9,10 +9,17 @@ import { Card, Descriptions, Spin, Space, Typography } from 'antd';
 import { DescriptionsProps } from 'antd/lib';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { fieldAsDistance, fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
+import { toJalaliAsLongString } from '@components/persian-datepicker/components/jalaliUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import 'dayjs/locale/fa';
+import { DATE_FORMAT } from '@utils/_constant';
+import { CarStatusCard } from './components/CalculateVehicleStatus';
+dayjs.extend(relativeTime);
 
-const DashboardPage: React.FC = () => {
-  const { t } = useTranslation();
+const ReportPage: React.FC = () => {
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
 
@@ -20,7 +27,7 @@ const DashboardPage: React.FC = () => {
   const { data: dataReport, isFetching } = useReportSummary(true);
 
   useEffect(() => {
-    setTitle(t('dashboardTab.title'));
+    setTitle(t('reportTab.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<BellIcon />);
   }, [setTitle, setLeftButtons, setRightButtons]);
@@ -28,27 +35,27 @@ const DashboardPage: React.FC = () => {
   const itemsCost: DescriptionsProps['items'] = useMemo(
     () => [
       {
-        label: t('dashboardTab.totalCost'),
+        label: t('reportTab.totalCost'),
         span: 'filled',
         children: <strong>{fieldAsMoney(dataReport?.cost.totalCost, t)}</strong>,
       },
       {
-        label: t('dashboardTab.totalServiceCost'),
+        label: t('reportTab.totalServiceCost'),
         span: 'filled',
         children: fieldAsMoney(dataReport?.service.totalCost, t),
       },
       {
-        label: t('dashboardTab.totalExpenseCost'),
+        label: t('reportTab.totalExpenseCost'),
         span: 'filled',
         children: fieldAsMoney(dataReport?.expense.totalCost, t),
       },
       {
-        label: t('dashboardTab.costByDay'),
+        label: t('reportTab.costByDay'),
         span: 'filled',
         children: fieldAsMoney(dataReport?.cost.byDay, t),
       },
       {
-        label: t('dashboardTab.costByKm'),
+        label: t('reportTab.costByKm'),
         span: 'filled',
         children: fieldAsMoney(dataReport?.cost.byKm, t),
       },
@@ -59,12 +66,12 @@ const DashboardPage: React.FC = () => {
   const itemsDistance: DescriptionsProps['items'] = useMemo(
     () => [
       {
-        label: t('dashboardTab.totalDistance'),
+        label: t('reportTab.totalDistance'),
         span: 'filled',
         children: <strong>{fieldAsDistance(dataReport?.distance.total, t)}</strong>,
       },
       {
-        label: t('dashboardTab.distanceDailyAverage'),
+        label: t('reportTab.distanceDailyAverage'),
         span: 'filled',
         children: fieldAsDistance(dataReport?.distance.dailyAverageKm, t),
       },
@@ -75,29 +82,64 @@ const DashboardPage: React.FC = () => {
   const itemsRefueling: DescriptionsProps['items'] = useMemo(
     () => [
       {
-        label: t('dashboardTab.totalCost'),
+        label: t('reportTab.totalCost'),
         span: 'filled',
         children: <strong>{fieldAsMoney(dataReport?.refueling.totalCost, t)}</strong>,
       },
       {
-        label: t('dashboardTab.refuelingTotalVolumes'),
+        label: t('reportTab.refuelingTotalVolumes'),
         span: 'filled',
         children: fieldAsLiter(dataReport?.refueling.totalVolume, t),
       },
       {
-        label: t('dashboardTab.refuelingFillUps'),
+        label: t('reportTab.refuelingFillUps'),
         span: 'filled',
         children: dataReport?.refueling.fillUps,
       },
       {
-        label: t('dashboardTab.refuelingGeneralAverage'),
+        label: t('reportTab.refuelingGeneralAverage'),
         span: 'filled',
         children: fieldAsLiter(dataReport?.refueling.generalAverage, t),
       },
       {
-        label: t('dashboardTab.refuelingDistanceBetweenFillUps'),
+        label: t('reportTab.refuelingDistanceBetweenFillUps'),
         span: 'filled',
         children: fieldAsLiter(dataReport?.refueling.distanceBetweenFillUps, t),
+      },
+    ],
+    [t, dataReport]
+  );
+
+  const itemsVehicleInfo: DescriptionsProps['items'] = useMemo(
+    () => [
+      {
+        label: t('reportTab.buyDate'),
+        span: 'filled',
+        children:
+          language == 'en'
+            ? dayjs(dataReport?.expense.buy.date).format(DATE_FORMAT) +
+              ' (' +
+              dayjs(dataReport?.expense.buy.date).fromNow() +
+              ')'
+            : toJalaliAsLongString(dataReport?.expense.buy.date!) +
+              ' (' +
+              dayjs(dataReport?.expense.buy.date).locale('fa').fromNow() +
+              ')',
+      },
+      {
+        label: t('reportTab.buyPrice'),
+        span: 'filled',
+        children: fieldAsMoney(dataReport?.expense?.buy?.totalAmount!, t),
+      },
+      {
+        label: t('reportTab.totalExpenseCost'),
+        span: 'filled',
+        children: fieldAsMoney(dataReport?.cost.totalCost!, t),
+      },
+      {
+        label: t('reportTab.expenseStatus'),
+        span: 'filled',
+        children: <CarStatusCard data={dataReport!} />,
       },
     ],
     [t, dataReport]
@@ -124,14 +166,20 @@ const DashboardPage: React.FC = () => {
         >
           <Card size='small'>
             <Typography.Text>
-              {dataReport?.fromDate} / {dataReport?.toDate}
+              {language == 'en'
+                ? t('reportTab.reportFromTo')
+                    .replace('{0}', dataReport?.fromDate || '')
+                    .replace('{1}', dataReport?.toDate || '')
+                : t('reportTab.reportFromTo')
+                    .replace('{0}', toJalaliAsLongString(dataReport?.fromDate!) || '')
+                    .replace('{1}', toJalaliAsLongString(dataReport?.toDate!) || '')}
             </Typography.Text>
           </Card>
 
           {/* Cost Summary Card */}
           <Card
             size='small'
-            title={t('dashboardTab.cost')}
+            title={t('reportTab.cost')}
           >
             <Descriptions items={itemsCost} />
           </Card>
@@ -139,7 +187,7 @@ const DashboardPage: React.FC = () => {
           {/* Distance Summary Card */}
           <Card
             size='small'
-            title={t('dashboardTab.distance')}
+            title={t('reportTab.distance')}
           >
             <Descriptions items={itemsDistance} />
           </Card>
@@ -147,22 +195,22 @@ const DashboardPage: React.FC = () => {
           {/* Refueling Summary Card */}
           <Card
             size='small'
-            title={t('dashboardTab.refueling')}
+            title={t('reportTab.refueling')}
           >
             <Descriptions items={itemsRefueling} />
           </Card>
 
-          {/* Profit and loss */}
-          {/* <Card
+          {/* Vehicle Info */}
+          <Card
             size='small'
-            title={t('dashboardTab.refueling')}
+            title={t('reportTab.vehicleStatus')}
           >
-            <Descriptions items={itemsProfitOrLoss} />
-          </Card> */}
+            <Descriptions items={itemsVehicleInfo} />
+          </Card>
         </Space>
       </Spin>
     </>
   );
 };
 
-export default DashboardPage;
+export default ReportPage;

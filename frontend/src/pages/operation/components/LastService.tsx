@@ -29,7 +29,7 @@ const LastService: React.FC = () => {
                   .locale(language == 'en' ? 'en' : 'fa')
                   .toNow(true)
               )
-              .replace('{2}', tString(`serviceType.${dataSource?.data?.serviceType?.toLowerCase()}`))
+              .replace('{2}', tString(`serviceType.${dataSource?.data?.serviceType}`))
               .replace('{3}', fieldAsMoney(dataSource?.data?.price, t))}
           </Typography.Text>
         </>

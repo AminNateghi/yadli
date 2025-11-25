@@ -57,19 +57,19 @@
     "sell": "فروش ماشین"
   },
   "serviceType": {
-    "other": "سایر",
-    "airConditioning": "کولر یا بخاری",
-    "battery": "باتری و برق",
-    "breakSystem": "لنت، دیسک یا روغن ترمز",
-    "carWash": "کارواش",
-    "lubricants": "روغن موتور یا روغن گیربکس",
-    "tires": "لاستیک، آپارات یا رینگ",
-    "coolant": "رادیاتور یا آب رادیاتور",
-    "suspensionSystem": "کمک فنر و زیربندی",
-    "engine": "تعمیرات موتور یا کلاچ",
-    "repair": "سایر تعمیرات",
-    "tuning": "تیونینگ",
-    "body": "صافکاری، رنگ، سپرسازی"
+    "Other": "سایر",
+    "AirConditioning": "کولر یا بخاری",
+    "Battery": "باتری، برق، لامپ‌ها و سیستم صوتی",
+    "BreakSystem": "لنت، دیسک یا روغن ترمز",
+    "CarWash": "کارواش، پولیش، سرامیک، کاور بدنه",
+    "Lubricants": "روغن موتور یا روغن گیربکس",
+    "Tires": "لاستیک، آپارات یا رینگ",
+    "Coolant": "رادیاتور یا آب رادیاتور",
+    "SuspensionSystem": "کمک فنر و زیربندی",
+    "Engine": "تعمیرات موتور یا کلاچ",
+    "Repair": "بازسازی",
+    "Tuning": "تیونینگ",
+    "Body": "صافکاری، رنگ، سپرسازی"
   },
   "menu": {
     "vehicleManagement": "ماشین‌های تو پارکینگ",
@@ -282,8 +282,9 @@
     "price": "مبلغ",
     "pricePlaceholder": "پولی که دادی"
   },
-  "dashboardTab": {
+  "reportTab": {
     "title": "آمار",
+    "reportFromTo": "گزارش از {0} تا {1}",
     "totalRecords": "تعداد تراکنش‌ها",
     "fromDate": "از تاریخ",
     "toDate": "تا تاریخ",
@@ -305,6 +306,22 @@
     "refuelingByKm": "میانگین هزینه در هر کیلومتر",
     "refuelingDistanceBetweenFillUps": "مسافت بین هر سوخت‌گیری",
     "refuelingFillUpsPerMonth": "میانگین تعداد سوخت‌گیری در ماه",
-    "refuelingGeneralAverage": "میانگین کل"
+    "refuelingGeneralAverage": "میانگین کل",
+    "vehicleStatus": "وضعیت خودرو",
+    "buyDate": "تاریخ خرید",
+    "buyPrice": "قیمت خرید",
+    "expenseStatus": "وضعیت هزینه"
+  },
+  "vehicleExpenseLevel": {
+    "Economic": "بدون خرج",
+    "LowExpense": "کم خرج",
+    "Average": "معمولی",
+    "HighExpense": "پر خرج",
+    "MoneyPit": "آفتابه خرج لحیم"
+  },
+  "updateApplication": {
+    "title": "به‌روزرسانی برنامه",
+    "message": "نسخه جدیدی از یادلی اومده! برای استفاده از امکانات جدید و بهبود عملکرد برنامه، لطفاً برنامه رو به‌روزرسانی کن.",
+    "updateButton": "به‌روزرسانی کن"
   }
 }

@@ -19,24 +19,24 @@ export class ServiceController {
   @Post()
   async create(@CurrentUser() user: { email: string }, @Body() payload: VehicleServiceDto) {
     const currentUser = await this.checkUser(user.email);
-    return this.serviceService.create(payload, currentUser.email);
+    return this.serviceService.create(payload, currentUser.defaultVehicle!);
   }
 
   @Patch()
   async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleServiceUpdateDto) {
-    const currentUser = await this.checkUser(user.email);
-    return this.serviceService.update(payload, currentUser.email);
+    await this.checkUser(user.email);
+    return this.serviceService.update(payload);
   }
 
   @Get()
   async view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
-    const currentUser = await this.checkUser(user.email);
-    return this.serviceService.findById(payload, currentUser.email);
+    await this.checkUser(user.email);
+    return this.serviceService.findById(payload);
   }
 
   @Delete()
   async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
-    const currentUser = await this.checkUser(user.email);
-    return this.serviceService.delete(payload, currentUser.email);
+    await this.checkUser(user.email);
+    return this.serviceService.delete(payload);
   }
 }

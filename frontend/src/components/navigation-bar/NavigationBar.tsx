@@ -45,13 +45,15 @@ export const NavigationBar: React.FC = () => {
         height: '100%',
         padding: '0 10px',
       }}
+      gap={5}
     >
       {tabs.map(item => (
         <Button
+        block
           key={item.key}
-          type={pathName === item.path ? 'primary' : 'text'}
+          type={pathName === item.path ? 'default' : 'text'}
           onClick={() => handleRouter(item.path)}
-          icon={item.icon}
+          // icon={item.icon}
         >
           {item.title}
         </Button>

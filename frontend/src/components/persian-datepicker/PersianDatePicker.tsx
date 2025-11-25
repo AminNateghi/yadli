@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Input, InputRef } from 'antd';
-import { DateProps, toGregorian, toJalali } from '@components/persian-datepicker/components/jalaliUtils';
+import { DateProps, jalaliFormatDate, toGregorian, toJalali } from '@components/persian-datepicker/components/jalaliUtils';
 import { PersianDateProvider } from './PersianDateContext';
 import PersianCalendar from './PersianCalendar';
 
@@ -21,19 +21,6 @@ interface Props {
   placeholder?: string;
   onChange?: (date: { jalali: DateProps; gregorian: GregorianDateProps; date: Date } | null) => void;
 }
-
-// Type guard for Jalali DateProps
-const isJalaliDateProps = (object: any): object is DateProps => {
-  return typeof object === 'object' && object !== null && 'year' in object && 'month' in object && 'day' in object;
-};
-
-const formatDate = (date: DateProps | null): string => {
-  if (date && isJalaliDateProps(date)) {
-    const { year, month, day } = date;
-    return `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-  }
-  return '';
-};
 
 const PersianDatePicker: React.FC<Props> = ({
   value,
@@ -105,7 +92,7 @@ const PersianDatePicker: React.FC<Props> = ({
         type='text'
         ref={inputRef}
         onClick={handleInputClick}
-        value={formatDate(currentJalaliValue)}
+        value={jalaliFormatDate(currentJalaliValue)}
         placeholder={placeholder}
         readOnly={readonly}
         disabled={disabled}
