@@ -18,19 +18,19 @@ const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
   const { data: dataLastOdometer } = useVehicleLastOdometer(true);
 
   const serviceTypeOptions = [
-    { value: 'Engine', label: t(`serviceType.engine`) },
-    { value: 'Lubricants', label: t(`serviceType.lubricants`) },
-    { value: 'Body', label: t(`serviceType.body`) },
-    { value: 'SuspensionSystem', label: t(`serviceType.suspensionSystem`) },
-    { value: 'Battery', label: t(`serviceType.battery`) },
-    { value: 'CarWash', label: t(`serviceType.carWash`) },
-    { value: 'BreakSystem', label: t(`serviceType.breakSystem`) },
-    { value: 'Tires', label: t(`serviceType.tires`) },
-    { value: 'AirConditioning', label: t(`serviceType.airConditioning`) },
-    { value: 'Coolant', label: t(`serviceType.coolant`) },
-    { value: 'Repair', label: t(`serviceType.repair`) },
-    { value: 'Tuning', label: t(`serviceType.tuning`) },
-    { value: 'Other', label: t(`serviceType.other`) },
+    { value: 'Engine', label: t(`serviceType.Engine`) },
+    { value: 'Lubricants', label: t(`serviceType.Lubricants`) },
+    { value: 'Body', label: t(`serviceType.Body`) },
+    { value: 'SuspensionSystem', label: t(`serviceType.SuspensionSystem`) },
+    { value: 'Battery', label: t(`serviceType.Battery`) },
+    { value: 'CarWash', label: t(`serviceType.CarWash`) },
+    { value: 'BreakSystem', label: t(`serviceType.BreakSystem`) },
+    { value: 'Tires', label: t(`serviceType.Tires`) },
+    { value: 'AirConditioning', label: t(`serviceType.AirConditioning`) },
+    { value: 'Coolant', label: t(`serviceType.Coolant`) },
+    { value: 'Repair', label: t(`serviceType.Repair`) },
+    { value: 'Tuning', label: t(`serviceType.Tuning`) },
+    { value: 'Other', label: t(`serviceType.Other`) },
   ];
 
   return (

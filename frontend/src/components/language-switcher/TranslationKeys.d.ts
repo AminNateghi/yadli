@@ -298,19 +298,19 @@ interface ExpenseType {
 }
 
 interface ServiceType {
-  other: string;
-  airConditioning: string;
-  battery: string;
-  breakSystem: string;
-  carWash: string;
-  lubricants: string;
-  tires: string;
-  coolant: string;
-  suspensionSystem: string;
-  engine: string;
-  repair: string;
-  tuning: string;
-  body: string;
+  Other: string;
+  AirConditioning: string;
+  Battery: string;
+  BreakSystem: string;
+  CarWash: string;
+  Lubricants: string;
+  Tires: string;
+  Coolant: string;
+  SuspensionSystem: string;
+  Engine: string;
+  Repair: string;
+  Tuning: string;
+  Body: string;
 }
 
 interface ExpenseForm {

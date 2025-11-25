@@ -51,27 +51,27 @@ const OperationPage: React.FC = () => {
     <>
       <SelectVehicle />
 
-      <Card
-        title={t('operationTab.fuelTitle')}
-        size='small'
-      >
-        <Space
-          direction='vertical'
-          style={{ width: '100%' }}
+      <Space size={5} direction='vertical'>
+        <Card
+          title={t('operationTab.fuelTitle')}
+          size='small'
         >
-          <LastFuel />
-
-          <Button
-            block
-            type='primary'
-            onClick={handleNewFuel}
+          <Space
+            direction='vertical'
+            style={{ width: '100%' }}
           >
-            {t('operationTab.fuelAddButton')}
-          </Button>
-        </Space>
-      </Card>
+            <LastFuel />
 
-      <Space direction='vertical'>
+            <Button
+              block
+              type='primary'
+              onClick={handleNewFuel}
+            >
+              {t('operationTab.fuelAddButton')}
+            </Button>
+          </Space>
+        </Card>
+
         <Card
           title={t('operationTab.expenseTitle')}
           size='small'
