@@ -57,19 +57,19 @@
     "sell": "Sell"
   },
   "serviceType": {
-    "other": "Other",
-    "airConditioning": "AirConditioning",
-    "battery": "Battery",
-    "breakSystem": "BreakSystem",
-    "carWash": "CarWash",
-    "lubricants": "Lubricants",
-    "tires": "Tires",
-    "coolant": "Coolant",
-    "suspensionSystem": "SuspensionSystem",
-    "engine": "Engine",
-    "repair": "Repair",
-    "tuning": "Tuning",
-    "body": "Body"
+    "Other": "Other",
+    "AirConditioning": "AirConditioning",
+    "Battery": "Battery",
+    "BreakSystem": "BreakSystem",
+    "CarWash": "CarWash",
+    "Lubricants": "Lubricants",
+    "Tires": "Tires",
+    "Coolant": "Coolant",
+    "SuspensionSystem": "SuspensionSystem",
+    "Engine": "Engine",
+    "Repair": "Repair",
+    "Tuning": "Tuning",
+    "Body": "Body"
   },
   "menu": {
     "vehicleManagement": "Vehicles",
