@@ -41,6 +41,7 @@ export interface TranslationKeys {
   serviceCreate: Title;
   serviceUpdate: Title;
   vehicleExpenseLevel: VehicleExpenseLevel;
+  updateApplication: UpdateApplication;
 }
 
 interface Language {
@@ -375,4 +376,10 @@ interface VehicleExpenseLevel {
   Average: string;
   HighExpense: string;
   MoneyPit: string;
+}
+
+interface UpdateApplication {
+  title: string;
+  message: string;
+  updateButton: string;
 }

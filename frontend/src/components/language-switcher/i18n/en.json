@@ -318,5 +318,10 @@
     "Average": "Average",
     "HighExpense": "High Expense",
     "MoneyPit": "Money Pit"
+  },
+  "updateApplication": {
+    "title": "Update Available",
+    "message": "A new version of the application is available. Please update to the latest version.",
+    "updateButton": "Update Now"
   }
 }

@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import { Button, notification, Space } from 'antd';
+import { useTranslation } from '@components/language-switcher/useTranslation';
 
 const UpdateNotification: React.FC = () => {
+  const { t } = useTranslation();
   const [notify, contextHolder] = notification.useNotification();
 
   useEffect(() => {
@@ -22,16 +24,16 @@ const UpdateNotification: React.FC = () => {
       duration: 30,
       closable: false,
       showProgress: true,
-      message: 'Update Available',
+      message: t('updateApplication.title'),
       description: (
         <Space>
-          <span>New app is available, Refresh or click to update.</span>
+          <span>{t('updateApplication.message')}</span>
           <Button
             variant='solid'
             color='green'
             onClick={handleReload}
           >
-            Update
+            {t('updateApplication.updateButton')}
           </Button>
         </Space>
       ),
