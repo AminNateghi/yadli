@@ -31,7 +31,7 @@ enum HistoryType {
   Fuel // هزینه سوخت
   Service // هزینه‌های سرویس‌ها
   Expense // سایر خرج‌ها
-  Notification  // نوتیفیکش‌های برنامه
+  Notification // نوتیفیکش‌های برنامه
 }
 
 enum ServiceType {
@@ -110,6 +110,8 @@ model Vehicle {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String
 
+  reminders Reminder[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -170,18 +172,32 @@ model HistoryExpense {
   @@map("history_expense")
 }
 
-// model Reminder {
-//   id        String   @id @default(uuid())
-//   isOneTime Boolean  @default(true)
-//   isKm      Boolean
-//   isDate    Boolean
-//   km        Int
-//   date      DateTime
-//   timeCount Int
-//   timeType  TimeType
+model Reminder {
+  id        String  @id @default(uuid())
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
+  // What is this reminder for?
+  title String // e.g., "Engine Oil Change", "Insurance Renewal"
 
-//   @@map("reminder")
-// }
+  // The Rules (Configuration)
+  intervalKm   Int? // e.g., 5000 (null if time-only like Insurance)
+  intervalDays Int? // e.g., 180 (null if distance-only)
+
+  // The Anchor (Snapshot of the last time it was done)
+  lastServiceDate     DateTime // The date it was last done (or vehicle purchase date)
+  lastServiceOdometer Int // The odometer reading when it was last done
+
+  // The Target (Calculated: Anchor + Rule)
+  dueDate     DateTime? // lastServiceDate + intervalDays
+  dueOdometer Int? // lastServiceOdometer + intervalKm
+
+  // Meta
+  isEnabled Boolean @default(true) // User can toggle this off
+  note      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("reminder")
+}

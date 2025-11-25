@@ -7,3 +7,4 @@ export * from "./interface/vehicle-expense.interface.js";
 export * from "./interface/vehicle-service.interface.js";
 export * from "./interface/history.interface.js";
 export * from "./interface/report.interface.js";
+export * from "./interface/reminder.interface.js";

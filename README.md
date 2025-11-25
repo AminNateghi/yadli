@@ -30,5 +30,9 @@ pnpm prisma generate --schema=./backend/prisma/schema.prisma
 pnpm prisma migrate dev --schema=./backend/prisma/schema.prisma --config=./backend/prisma/prisma.config.ts
 ```
 
+```sh
+npx prisma migrate dev --schema=./backend/prisma/schema.prisma
+```
+
 icons:
 https://www.svgrepo.com/collection/solar-bold-duotone-icons/

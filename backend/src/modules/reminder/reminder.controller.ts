@@ -1,0 +1,48 @@
+import { Body, Controller, Delete, Get, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
+import type { ById, VehicleExpenseForm, VehicleExpenseUpdateRequest } from '@shared/dist';
+import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
+import { CurrentUser } from '../auth/jwt/user.decorator';
+import { PrismaService } from './../_orm/prisma.service';
+import { ReminderService } from './reminder.service';
+
+@AuthGuard(RolesType.User)
+@Controller('reminder')
+export class ReminderController {
+  constructor(private reminderService: ReminderService, private readonly prisma: PrismaService) {}
+
+  private async checkUser(userEmail: string) {
+    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
+    if (!user) throw new UnauthorizedException('Access denied!');
+    return user;
+  }
+
+  @Post()
+  async create(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseForm) {
+    const currentUser = await this.checkUser(user.email);
+    return this.reminderService.create(payload, currentUser.defaultVehicle!);
+  }
+
+  // @Patch()
+  // async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseUpdateRequest) {
+  //   const currentUser = await this.checkUser(user.email);
+  //   // return this.reminderService.update(payload);
+  // }
+
+  @Get('list')
+  async list(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+    const currentUser = await this.checkUser(user.email);
+    return this.reminderService.list(currentUser.defaultVehicle!);
+  }
+
+  // @Get()
+  // async view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+  //   await this.checkUser(user.email);
+  //   return this.reminderService.findById(payload);
+  // }
+
+  // @Delete()
+  // async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+  //   await this.checkUser(user.email);
+  //   return this.reminderService.delete(payload);
+  // }
+}
