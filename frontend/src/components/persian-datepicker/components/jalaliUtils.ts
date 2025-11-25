@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 export type DateProps = {
   year: number;
   month: number;
@@ -37,6 +39,30 @@ export function jalaliMonthLength(year: number, month: number) {
   return 29;
 }
 
+// Type guard for Jalali DateProps
+const isJalaliDateProps = (object: any): object is DateProps => {
+  return typeof object === 'object' && object !== null && 'year' in object && 'month' in object && 'day' in object;
+};
+
+/*
+Jalali Date Format (YYYY-MM-DD)
+*/
+export const jalaliFormatDate = (date: DateProps | null): string => {
+  if (date && isJalaliDateProps(date)) {
+    const { year, month, day } = date;
+    return `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+  }
+  return '';
+};
+
+export const jalaliLongFormatDate = (date: DateProps | null): string => {
+  if (date && isJalaliDateProps(date)) {
+    const { year, month, day } = date;
+    return `${day} ${persianMonthNames[month - 1]} ${year}`;
+  }
+  return '';
+};
+
 /*
 Get Week day
 */
@@ -53,6 +79,22 @@ export const getMonthFirstWeekday = (date: DateProps) => {
 export function toJalali(gy: number, gm: number, gd: number): DateProps {
   const d = d2j(g2d(gy, gm, gd));
   return { year: d.jy, month: d.jm, day: d.jd };
+}
+
+export function toJalaliAsString(gregorianDate: string): string {
+  if (gregorianDate === '') return '';
+
+  const g = dayjs(gregorianDate);
+  const d = d2j(g2d(g.year(), g.month() + 1, g.date()));
+  return jalaliFormatDate({ year: d.jy, month: d.jm, day: d.jd });
+}
+
+export function toJalaliAsLongString(gregorianDate: string): string {
+  if (gregorianDate === '') return '';
+
+  const g = dayjs(gregorianDate);
+  const d = d2j(g2d(g.year(), g.month() + 1, g.date()));
+  return jalaliLongFormatDate({ year: d.jy, month: d.jm, day: d.jd });
 }
 
 /**

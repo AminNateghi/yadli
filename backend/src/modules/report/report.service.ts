@@ -42,16 +42,14 @@ export class ReportService {
     const [buyStats, sellStats, expenseStats, allExpenses, fuelCostAgg, expenseCostAgg, fuelAgg, serviceStats] =
       await Promise.all([
         // 1. Buy Totals
-        this.prisma.historyVehicle.aggregate({
+        this.prisma.historyVehicle.findFirst({
           where: { ...baseWhereExpense, expense: { type: ExpenseType.Buy } },
-          _sum: { price: true },
-          _count: true,
+          select: { price: true, dateTime: true },
         }),
         // 2. Sell Totals
-        this.prisma.historyVehicle.aggregate({
+        this.prisma.historyVehicle.findFirst({
           where: { ...baseWhereExpense, expense: { type: ExpenseType.Sell } },
-          _sum: { price: true },
-          _count: true,
+          select: { price: true, dateTime: true },
         }),
         // 3. Total Cost Excluding Buy/Sell
         this.prisma.historyVehicle.aggregate({
@@ -170,15 +168,18 @@ export class ReportService {
       cost: {
         totalCost: totalCost,
         byDay: Number(totalCostByDay.toFixed(0)),
+        byMonth: Number((totalCost / totalMonths).toFixed(0)),
         byKm: Number(totalCostByKm.toFixed(2)),
       },
       distance: {
         total: totalDistanceKm,
         dailyAverageKm: Number(dailyAverageKm.toFixed(1)),
+        MonthlyAverageKm: Number((totalDistanceKm / totalMonths).toFixed(1)),
       },
       refueling: {
         totalCost: fuelCost,
         byDay: Number(refuelingByDay.toFixed(0)),
+        byMonth: Number((fuelCost / totalMonths).toFixed(0)),
         byKm: Number(refuelingByKm.toFixed(2)),
         fillUps: fillUps,
         totalVolume: totalVolume,
@@ -191,12 +192,12 @@ export class ReportService {
         byDay: Number(expenseByDay.toFixed(0)),
         byKm: Number(expenseByKm.toFixed(2)),
         buy: {
-          totalAmount: buyStats._sum.price || 0,
-          count: buyStats._count,
+          totalAmount: buyStats?.price || 0,
+          date: buyStats?.dateTime ? buyStats.dateTime.toISOString() : '',
         },
         sell: {
-          totalAmount: sellStats._sum.price || 0,
-          count: sellStats._count,
+          totalAmount: sellStats?.price || 0,
+          date: sellStats?.dateTime ? sellStats.dateTime.toISOString() : '',
         },
         withType: breakdownByType,
       },

@@ -14,15 +14,18 @@ export interface ReportSummaryDto {
   cost: {
     totalCost: number; // هزینه کل
     byDay: number;
+    byMonth: number;
     byKm: number;
   };
   distance: {
     total: number; // مسافت کل (کیلومتر)
     dailyAverageKm: number;
+    MonthlyAverageKm: number;
   };
   refueling: {
     totalCost: number;
     byDay: number;
+    byMonth: number;
     byKm: number;
     fillUps: number; // تعداد زده شده
     totalVolume: number; // کل سوخت مصرفی (لیتر)
@@ -36,11 +39,11 @@ export interface ReportSummaryDto {
     byKm: number;
     buy: {
       totalAmount: number;
-      count: number;
+      date: string;
     };
     sell: {
       totalAmount: number;
-      count: number;
+      date: string;
     };
     withType: ExpenseWithTypeItem[];
   };

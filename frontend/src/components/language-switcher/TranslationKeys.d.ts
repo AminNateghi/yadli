@@ -32,7 +32,7 @@ export interface TranslationKeys {
   vehicleFuelDelete: VehicleFuelDelete;
   operationTab: OperationTab;
   timelineTab: TimelineTab;
-  dashboardTab: DashboardTab;
+  reportTab: ReportTab;
   expenseForm: ExpenseForm;
   expenseCreate: Title;
   expenseUpdate: Title;
@@ -40,6 +40,7 @@ export interface TranslationKeys {
   serviceForm: ServiceForm;
   serviceCreate: Title;
   serviceUpdate: Title;
+  vehicleExpenseLevel: VehicleExpenseLevel;
 }
 
 interface Language {
@@ -331,8 +332,9 @@ interface Title {
   title: string;
 }
 
-interface DashboardTab {
+interface ReportTab {
   title: string;
+  reportFromTo: string;
   totalRecords: string;
   fromDate: string;
   toDate: string;
@@ -355,10 +357,22 @@ interface DashboardTab {
   refuelingDistanceBetweenFillUps: string;
   refuelingFillUpsPerMonth: string;
   refuelingGeneralAverage: string;
+  vehicleStatus: string;
+  buyDate: string;
+  buyPrice: string;
+  expenseStatus: string;
 }
 
 interface Menu {
   vehicleManagement: string;
   profile: string;
   signOut: string;
+}
+
+interface VehicleExpenseLevel {
+  Economic: string;
+  LowExpense: string;
+  Average: string;
+  HighExpense: string;
+  MoneyPit: string;
 }

@@ -5,7 +5,7 @@ import { setNavigateFunction } from './navigation';
 import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
-import DashboardPage from '@pages/dashboard/DashboardPage';
+import ReportPage from '@pages/report/ReportPage';
 import OperationPage from '@pages/operation/OperationPage';
 import TimeLinePage from '@pages/timeline/TimeLinePage';
 import Vehicles from '@pages/vehicles/Vehicles';
@@ -100,7 +100,7 @@ const AppRoutes: React.FC = () => {
           <Route
             index
             path={appRoute.tab.dashboard}
-            element={suspenseUtils(<DashboardPage />)}
+            element={suspenseUtils(<ReportPage />)}
           />
           <Route
             path={appRoute.tab.operation}
