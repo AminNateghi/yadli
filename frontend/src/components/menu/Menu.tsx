@@ -44,6 +44,12 @@ export const Menu: React.FC = () => {
           >
             {t('menu.vehicleManagement')}
           </Button>
+          <Button
+            type='text'
+            onClick={() => handleNavigate(appRoute.page.reminders)}
+          >
+            Reminders
+          </Button>
           <Divider style={{ margin: 0 }} />
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />
