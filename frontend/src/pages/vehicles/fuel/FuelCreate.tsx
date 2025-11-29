@@ -28,12 +28,6 @@ const FuelCreate: React.FC = () => {
 
   // Effect
   useEffect(() => {
-    setNavigationVisible(false);
-
-    return () => setNavigationVisible(true);
-  }, []);
-
-  useEffect(() => {
     setTitle(t('vehicleFuelCreate.title'));
 
     setLeftButtons(
@@ -43,17 +37,12 @@ const FuelCreate: React.FC = () => {
         icon={<ArrowIcon rotate={90} />}
       />
     );
+    setRightButtons(<></>)
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isPending}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isPending]);
+    setNavigationVisible(false);
+
+    return () => setNavigationVisible(true);
+  }, []);
 
   const handleSave = () => {
     form
@@ -91,11 +80,21 @@ const FuelCreate: React.FC = () => {
         requiredMark={false}
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+        onFinish={handleSave}
       >
         <FuelFormItems
           editMode={false}
           form={form}
         />
+
+        <Button
+          htmlType='submit'
+          block
+          type='primary'
+          loading={isPending}
+        >
+          {t('message.save')}
+        </Button>
       </Form>
     </>
   );

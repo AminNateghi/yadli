@@ -28,12 +28,6 @@ const ExpenseCreate: React.FC = () => {
 
   // Effect
   useEffect(() => {
-    setNavigationVisible(false);
-
-    return () => setNavigationVisible(true);
-  }, []);
-
-  useEffect(() => {
     setTitle(t('expenseCreate.title'));
 
     setLeftButtons(
@@ -44,23 +38,16 @@ const ExpenseCreate: React.FC = () => {
       />
     );
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isPending}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isPending]);
+    setRightButtons(<></>);
+    setNavigationVisible(false);
+
+    return () => setNavigationVisible(true);
+  }, []);
 
   const handleSave = () => {
     form
       .validateFields()
       .then(values => {
-        console.log(values);
-
         save(
           { ...values },
           {
@@ -93,11 +80,21 @@ const ExpenseCreate: React.FC = () => {
         requiredMark={false}
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+        onFinish={handleSave}
       >
         <ExpenseFormItems
           form={form}
           editMode={false}
         />
+
+        <Button
+          htmlType='submit'
+          block
+          type='primary'
+          loading={isPending}
+        >
+          {t('message.save')}
+        </Button>
       </Form>
     </>
   );

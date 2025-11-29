@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { BaseResponse, ReminderCreateDto, ReminderDto } from '@shared/dist';
 import api from '../../utils/httpClient';
+import { queryClient } from '@utils/queryClient';
 
 const serviceName = 'reminder';
 const endpoint = {
@@ -18,4 +19,7 @@ export const useReminders = (enabled: boolean) =>
 export const useReminderCreate = () =>
   useMutation({
     mutationFn: (payload: ReminderCreateDto) => api.post<BaseResponse<null>>(endpoint.create, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['reminders'] });
+    },
   });

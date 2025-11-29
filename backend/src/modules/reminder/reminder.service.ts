@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
-import { BaseResponse, ReminderCreateDto, ReminderDto } from '@shared/dist';
+import { BaseResponse, ById, ReminderCreateDto, ReminderDto } from '@shared/dist';
 
 @Injectable()
 export class ReminderService {
@@ -56,7 +56,7 @@ export class ReminderService {
     return { success: true, data: result };
   }
 
-  async create(dto: ReminderCreateDto, defaultVehicleId: string): Promise<BaseResponse<null>> {
+  async create(dto: ReminderCreateDto, defaultVehicleId: string): Promise<BaseResponse<ById>> {
     const { title, intervalKm, intervalDays, type, expenseType, serviceType, byDistance, byTime, justOneTime, note } =
       dto;
 
@@ -92,7 +92,7 @@ export class ReminderService {
     const dueDate = intervalDays ? dayjs(lastDate).add(intervalDays, 'day').toDate() : null;
     const dueOdometer = intervalKm ? currentOdometer + intervalKm : null;
 
-    const result = this.prisma.reminder.create({
+    const result = await this.prisma.reminder.create({
       data: {
         vehicleId: defaultVehicleId,
         title,
@@ -113,11 +113,12 @@ export class ReminderService {
         byTime,
         note,
       },
+      select: { id: true },
     });
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
-    return { success: true, data: null };
+    return { success: true, data: { id: result.id } };
   }
 
   /**

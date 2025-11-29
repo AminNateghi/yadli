@@ -14,11 +14,17 @@ import { useReminderCreate } from '@services/reminder/reminderQuery';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import dayjs, { Dayjs } from 'dayjs';
 
-enum ReminderMode {
-  ByDistance = 0,
-  ByTime = 1,
-  Both = 2,
-}
+const ReminderModeEnum: {
+  ByDistance: 'ByDistance';
+  ByTime: 'ByTime';
+  Both: 'Both';
+} = {
+  ByDistance: 'ByDistance',
+  ByTime: 'ByTime',
+  Both: 'Both',
+};
+export type ReminderMode = (typeof ReminderModeEnum)[keyof typeof ReminderModeEnum];
+
 interface FormValues {
   title: string;
   type: HistoryType;
@@ -39,8 +45,7 @@ const ReminderCreate: React.FC = () => {
   const { setNavigationVisible } = useNavigationBarContext();
   const [selectedType, setSelectedType] = useState<HistoryType>('Notification');
   const [selectedJustOneTime, setSelectedJustOneTime] = useState<boolean>(false); // false: just one time, true: repeat every
-  const [selectedReminderMode, setSelectedReminderMode] = useState<ReminderMode>(ReminderMode.Both);
-
+  const [selectedReminderMode, setSelectedReminderMode] = useState<ReminderMode>('Both');
   const [form] = Form.useForm<FormValues>();
 
   // query
@@ -97,21 +102,12 @@ const ReminderCreate: React.FC = () => {
   ];
 
   const reminderModeTypeOptions = [
-    { value: ReminderMode.ByDistance, label: t(`reminderMode.ByDistance`) },
-    { value: ReminderMode.ByTime, label: t(`reminderMode.ByTime`) },
-    { value: ReminderMode.Both, label: t(`reminderMode.Both`) },
+    { value: 'ByDistance', label: t(`reminderMode.ByDistance`) },
+    { value: 'ByTime', label: t(`reminderMode.ByTime`) },
+    { value: 'Both', label: t(`reminderMode.Both`) },
   ];
 
   // Effect
-  useEffect(() => {
-    setNavigationVisible(false);
-    setSelectedType('Notification');
-    setSelectedJustOneTime(false);
-    setSelectedReminderMode(ReminderMode.Both);
-
-    return () => setNavigationVisible(true);
-  }, []);
-
   useEffect(() => {
     setTitle(t('reminderForm.titleCreate'));
 
@@ -122,17 +118,15 @@ const ReminderCreate: React.FC = () => {
         icon={<ArrowIcon rotate={90} />}
       />
     );
+    setRightButtons(<></>);
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isPending}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isPending]);
+    setNavigationVisible(false);
+    setSelectedType('Notification');
+    setSelectedJustOneTime(false);
+    setSelectedReminderMode('Both');
+
+    return () => setNavigationVisible(true);
+  }, []);
 
   const handleSave = () => {
     form
@@ -149,8 +143,8 @@ const ReminderCreate: React.FC = () => {
           justOneTime: selectedJustOneTime,
           intervalKm: values.intervalKm ?? null,
           intervalDays: selectedJustOneTime ? daysDiff : values.intervalDays,
-          byDistance: selectedReminderMode === ReminderMode.ByDistance || selectedReminderMode === ReminderMode.Both,
-          byTime: selectedReminderMode === ReminderMode.ByTime || selectedReminderMode === ReminderMode.Both,
+          byDistance: selectedReminderMode === 'ByDistance' || selectedReminderMode === 'Both',
+          byTime: selectedReminderMode === 'ByTime' || selectedReminderMode === 'Both',
           note: values.note ?? null,
         };
 
@@ -184,6 +178,7 @@ const ReminderCreate: React.FC = () => {
         requiredMark={false}
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+        onFinish={handleSave}
       >
         <Form.Item
           label={t('reminderForm.titleList')}
@@ -236,7 +231,7 @@ const ReminderCreate: React.FC = () => {
           wrapperCol={{ span: 9 }}
           rules={[
             {
-              required: selectedReminderMode == ReminderMode.ByDistance || selectedReminderMode == ReminderMode.Both,
+              required: selectedReminderMode == 'ByDistance' || selectedReminderMode == 'Both',
               message: t('message.required'),
             },
           ]}
@@ -255,7 +250,7 @@ const ReminderCreate: React.FC = () => {
             wrapperCol={{ span: 9 }}
             rules={[
               {
-                required: selectedReminderMode == ReminderMode.ByTime || selectedReminderMode == ReminderMode.Both,
+                required: selectedReminderMode == 'ByTime' || selectedReminderMode == 'Both',
                 message: t('message.required'),
               },
             ]}
@@ -273,7 +268,7 @@ const ReminderCreate: React.FC = () => {
             wrapperCol={{ span: 9 }}
             rules={[
               {
-                required: selectedReminderMode == ReminderMode.ByTime || selectedReminderMode == ReminderMode.Both,
+                required: selectedReminderMode == 'ByTime' || selectedReminderMode == 'Both',
                 message: t('message.required'),
               },
             ]}
@@ -287,9 +282,9 @@ const ReminderCreate: React.FC = () => {
 
         <Form.Item label={t('reminderForm.reminderMode')}>
           <Select
-            value={selectedReminderMode}
             options={reminderModeTypeOptions}
-            onChange={value => setSelectedReminderMode(value)}
+            defaultValue={selectedReminderMode}
+            onChange={value => setSelectedReminderMode(value as ReminderMode)}
           />
         </Form.Item>
 
@@ -299,6 +294,15 @@ const ReminderCreate: React.FC = () => {
         >
           <Input.TextArea rows={3} />
         </Form.Item>
+
+        <Button
+          htmlType='submit'
+          block
+          type='primary'
+          loading={isPending}
+        >
+          {t('message.save')}
+        </Button>
       </Form>
     </>
   );

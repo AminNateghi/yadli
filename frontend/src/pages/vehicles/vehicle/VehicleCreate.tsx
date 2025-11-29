@@ -30,12 +30,6 @@ const VehicleCreate: React.FC = () => {
 
   // Effect
   useEffect(() => {
-    setNavigationVisible(false);
-
-    return () => setNavigationVisible(true);
-  }, []);
-
-  useEffect(() => {
     setTitle(t('vehicleCreate.title'));
 
     setLeftButtons(
@@ -46,16 +40,12 @@ const VehicleCreate: React.FC = () => {
       />
     );
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isPendingCreate || isPendingExpense}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isPendingCreate, isPendingExpense]);
+    setRightButtons(<></>);
+
+    setNavigationVisible(false);
+
+    return () => setNavigationVisible(true);
+  }, []);
 
   const handleSave = async () => {
     try {
@@ -181,6 +171,7 @@ const VehicleCreate: React.FC = () => {
         layout='horizontal'
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+        onFinish={handleSave}
       >
         {language == 'en' ? (
           <Form.Item
@@ -240,6 +231,15 @@ const VehicleCreate: React.FC = () => {
             style={{ width: '100%' }}
           />
         </Form.Item>
+
+        <Button
+          htmlType='submit'
+          block
+          type='primary'
+          loading={isPendingCreate || isPendingExpense}
+        >
+          {t('message.save')}
+        </Button>
       </Form>
     </>
   );

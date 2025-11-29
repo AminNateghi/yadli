@@ -55,9 +55,9 @@ const ReminderPage: React.FC = () => {
               <Progress
                 percent={reminder.remainingPercent}
                 percentPosition={{ align: 'end' }}
-                size={[150, 5]}
+                size={[130, 5]}
                 strokeColor={conicColors}
-                style={{ direction: 'ltr', width: 150 }}
+                style={{ direction: 'ltr', width: 130, fontSize: 10 }}
               />
             </Flex>
           ),
@@ -78,7 +78,13 @@ const ReminderPage: React.FC = () => {
                 </Space>
               </Col>
               <Col>
-                <Button onClick={handleEditReminder}>Edit</Button>
+                <Button
+                  type='text'
+                  size='small'
+                  onClick={handleEditReminder}
+                >
+                  {t('message.edit')}
+                </Button>
               </Col>
             </Row>
           ),
