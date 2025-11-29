@@ -1,18 +1,21 @@
-import { useEffect } from 'react';
-import { Avatar, Button, Card, List, Space } from 'antd';
+import { useEffect, useState } from 'react';
+import { Button, Col, Collapse, CollapseProps, Divider, Flex, Row, Space, Spin, Typography } from 'antd';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
-import { EditIcon } from '@assets/icons/EditIcon';
+import { fieldAsLiter } from '@utils/commonUtils';
 import EmptyParking from './EmptyParking';
+
+const { Text } = Typography;
 
 const Vehicles: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // queries
   const { data, isFetching } = useVehicles();
@@ -23,19 +26,60 @@ const Vehicles: React.FC = () => {
     setRightButtons(
       <Button
         variant='outlined'
-        onClick={() => handleNewVehicle()}
+        onClick={() => handleCreate()}
       >
         {t('message.add')}
       </Button>
     );
   }, []);
 
+  useEffect(() => {
+    if (data) {
+      let items: CollapseProps['items'] = [];
+      data?.vehicles?.map(vehicle => {
+        items.push({
+          key: vehicle.id,
+          label: (
+            <Flex
+              justify='space-between'
+              align='center'
+            >
+              <span>{vehicle.name}</span>
+              <span>{vehicle.disabled ? t('message.disabled') : ''}</span>
+            </Flex>
+          ),
+          children: (
+            <Row style={{ width: '100%' }}>
+              <Col flex={1}>
+                <Space direction='horizontal'>
+                  <Text>{fieldAsLiter(vehicle.tankCapacity, t)}</Text>
+                  <Divider type='vertical' />
+                  <Text>{tString('fuelType.' + vehicle.fuelType.toLocaleLowerCase())}</Text>
+                </Space>
+              </Col>
+              <Col>
+                <Button
+                  type='text'
+                  size='small'
+                  onClick={() => handleUpdate(vehicle.id)}
+                >
+                  {t('message.edit')}
+                </Button>
+              </Col>
+            </Row>
+          ),
+        });
+      });
+      setDataSource(items);
+    }
+  }, [data]);
+
   // methods
-  const handleNewVehicle = () => {
+  const handleCreate = () => {
     navigate(appRoute.page.vehicleCreate);
   };
 
-  const handleClick = (id: string) => {
+  const handleUpdate = (id: string) => {
     navigate(appRoute.page.vehicleUpdate.replace(':id', id));
   };
 
@@ -44,34 +88,14 @@ const Vehicles: React.FC = () => {
   }
 
   return (
-    <Card
-      title={t('vehicles.listTitle')}
-      size='small'
-    >
-      <List
-        itemLayout='horizontal'
-        dataSource={data?.vehicles}
-        loading={isFetching}
-        renderItem={vehicle => (
-          <List.Item
-            key={vehicle.id}
-            extra={
-              <Space size={2}>
-                <small>{t('vehicles.edit')}</small>
-                <EditIcon size={18} />
-              </Space>
-            }
-            onClick={() => handleClick(vehicle.id)}
-          >
-            <List.Item.Meta
-              avatar={<Avatar shape='square'>{vehicle.name.substring(0, 1)}</Avatar>}
-              title={vehicle.name}
-              description={vehicle.disabled ? t('vehicles.disabled') : vehicle.brandName}
-            />
-          </List.Item>
-        )}
-      />
-    </Card>
+    <>
+      <Spin spinning={isFetching}>
+        <Collapse
+          items={dataSource}
+          expandIconPosition='end'
+        />
+      </Spin>
+    </>
   );
 };
 

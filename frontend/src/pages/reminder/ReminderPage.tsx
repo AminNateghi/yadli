@@ -19,7 +19,7 @@ const ReminderPage: React.FC = () => {
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // query
-  const { data: dataReminders, isLoading, isError } = useReminders(true);
+  const { data, isLoading, isError } = useReminders(true);
 
   useEffect(() => {
     setTitle(t('reminderForm.titleCreate'));
@@ -41,9 +41,9 @@ const ReminderPage: React.FC = () => {
   };
 
   useEffect(() => {
-    if (dataReminders?.success && dataReminders.data) {
+    if (data?.success && data.data) {
       let items: CollapseProps['items'] = [];
-      dataReminders?.data?.map(reminder => {
+      data?.data?.map(reminder => {
         items.push({
           key: reminder.id,
           label: (
@@ -86,7 +86,7 @@ const ReminderPage: React.FC = () => {
       });
       setDataSource(items);
     }
-  }, [dataReminders]);
+  }, [data]);
 
   // methods
   const handleNewReminder = () => {
@@ -97,7 +97,7 @@ const ReminderPage: React.FC = () => {
     navigate(appRoute.page.reminderCreate);
   };
 
-  if (dataReminders?.data?.length === 0 && !isLoading && !isError) {
+  if (data?.data?.length === 0 && !isLoading && !isError) {
     return <EmptyReminder />;
   }
 

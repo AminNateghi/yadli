@@ -24,6 +24,7 @@
     "add": "جدید",
     "edit": "ویرایش",
     "delete": "حذف",
+    "disabled": "غیرفعاله",
     "toastSuccess": "انجام شد.",
     "toastError": "به خطا خوردیم!",
     "toastSave": "ذخیره شد.",
@@ -96,7 +97,8 @@
   "menu": {
     "vehicleManagement": "ماشین‌های تو پارکینگ",
     "profile": "پروفایل",
-    "signOut": "خروج"
+    "signOut": "خروج",
+    "reminders": "یادآوری"
   },
   "language": {
     "title": "تغییر زبان (Language)",

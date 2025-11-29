@@ -48,7 +48,7 @@ export const Menu: React.FC = () => {
             type='text'
             onClick={() => handleNavigate(appRoute.page.reminders)}
           >
-            Reminders
+            {t('menu.reminders')}
           </Button>
           <Divider style={{ margin: 0 }} />
           <ThemeSwitcher />

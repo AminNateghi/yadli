@@ -25,6 +25,8 @@ export class VehicleService {
         name: true,
         brandName: true,
         disabled: true,
+        fuelType: true,
+        tankCapacity: true,
       },
     });
     const defaultV = (await this.default(userId)).data;
@@ -131,7 +133,7 @@ export class VehicleService {
     if (user?.defaultVehicle) {
       const defaultVehicle = await this.prisma.vehicle.findFirst({
         where: { id: user.defaultVehicle },
-        select: { id: true, brandName: true, disabled: true, name: true },
+        select: { id: true, brandName: true, disabled: true, name: true, fuelType: true, tankCapacity: true },
       });
 
       if (defaultVehicle) {

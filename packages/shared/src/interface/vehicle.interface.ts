@@ -43,6 +43,8 @@ export interface VehicleItem {
   name: string;
   brandName: string | null;
   disabled: boolean;
+  fuelType: FuelType | null;
+  tankCapacity: number | null;
 }
 
 export interface VehicleResponse extends Vehicle {

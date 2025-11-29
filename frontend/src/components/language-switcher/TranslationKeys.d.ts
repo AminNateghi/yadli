@@ -207,6 +207,7 @@ interface Message {
   add: string;
   edit: string;
   delete: string;
+  disabled: string;
   toastSuccess: string;
   toastError: string;
   toastSave: string;
@@ -373,6 +374,7 @@ interface Menu {
   vehicleManagement: string;
   profile: string;
   signOut: string;
+  reminders: string;
 }
 
 interface VehicleExpenseLevel {

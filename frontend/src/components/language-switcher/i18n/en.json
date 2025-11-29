@@ -24,6 +24,7 @@
     "add": "Add",
     "edit": "Edit",
     "delete": "Delete",
+    "disabled": "Disabled",
     "toastSuccess": "Done.",
     "toastError": "Error!",
     "toastSave": "Saved.",
@@ -96,7 +97,8 @@
   "menu": {
     "vehicleManagement": "Vehicles",
     "profile": "Profile",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "reminders": "Reminders"
   },
   "language": {
     "title": "Change language (زبان)",

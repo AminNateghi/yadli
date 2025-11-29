@@ -24,6 +24,7 @@
     "add": "جدید",
     "edit": "ویرایش",
     "delete": "حذف",
+    "disabled": "غیرفعال",
     "toastSuccess": "انجام شد.",
     "toastError": "خطا در پردازش!",
     "toastSave": "ذخیره شد.",
@@ -96,7 +97,8 @@
   "menu": {
     "vehicleManagement": "مدیریت خودروها",
     "profile": "اطلاعات کاربری",
-    "signOut": "خروج از برنامه"
+    "signOut": "خروج از برنامه",
+    "reminders": "یادآوری"
   },
   "language": {
     "title": "تغییر زبان (Language)",
