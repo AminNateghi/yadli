@@ -10,6 +10,7 @@
     "km": "کیلومتر",
     "kw": "کیلووات",
     "price": "تومان",
+    "days": "روز",
     "welcome": "خوش آمدید",
     "validationFailed": "موارد خواسته شده را وارد کنید!",
     "yearInvalid": "سال اشتباه است!",
@@ -70,6 +71,27 @@
     "Repair": "بازسازی",
     "Tuning": "تیونینگ",
     "Body": "صافکاری، رنگ، سپرسازی"
+  },
+  "reminderType": {
+    "Fuel": "سوخت‌گیری",
+    "Service": "سرویس‌ها",
+    "Expense": "هزینه‌ها",
+    "Notification": "اعلان‌ها"
+  },
+  "reminderDays": {
+    "ThreeDays": "۳ روز",
+    "OneWeek": "یک هفته",
+    "TwoWeeks": "دو هفته",
+    "OneMonth": "یک ماه",
+    "ThreeMonths": "سه ماه",
+    "SixMonths": "شش ماه",
+    "OneYear": "یک سال",
+    "TwoYears": "دو سال"
+  },
+  "reminderMode": {
+    "ByDistance": "بر اساس مسافت",
+    "ByTime": "بر اساس زمان",
+    "Both": "هر کدام زودتر رسید"
   },
   "menu": {
     "vehicleManagement": "مدیریت خودروها",
@@ -323,5 +345,26 @@
     "title": "به‌روزرسانی برنامه",
     "message": "نسخه جدیدی از برنامه موجود است. برای دریافت آخرین ویژگی‌ها و بهبودها، لطفاً برنامه را به‌روزرسانی کنید.",
     "updateButton": "اکنون به‌روزرسانی کن"
+  },
+  "reminderForm": {
+    "titleCreate": "ایجاد یادآوری",
+    "titleEdit": "ویرایش یادآوری",
+    "titleList": "عنوان",
+    "reminderType": "مربوط به",
+    "dueOdometer": "کیلومتر مورد انتظار",
+    "dueOdometerPlaceholder": "مثال: ۱۵۰۰۰۰",
+    "isEnabled": "فعال باشد؟",
+    "note": "یادداشت",
+    "notePlaceholder": "یادداشت برای این یادآوری",
+    "repeatLabel": "نوع یادآوری",
+    "justOneTime": "فقط یک بار",
+    "repeatEvery": "تکرار شود",
+    "byDistance": "در کیلومتر",
+    "byDistanceJustOne": "تا کیلومتر",
+    "byTime": "تکرار در",
+    "byDate": "تا تاریخ",
+    "reminderMode": "حالت یادآوری",
+    "daysReminding": "روزهای باقی مانده",
+    "distanceReminding": "مسافت باقی مانده"
   }
 }

@@ -54,3 +54,7 @@ export const fieldAsDistance = (value: number | undefined, t: TranslationFunctio
 export const fieldAsLiter = (value: number | undefined, t: TranslationFunction): string => {
   return value ? value.toString().replace(REGEX_SEPARATE_NUMBER, ',') + ' ' + t('message.liter') : '';
 };
+
+export const fieldAsDays = (value: number | undefined, t: TranslationFunction): string => {
+  return value ? value.toString().replace(REGEX_SEPARATE_NUMBER, ',') + ' ' + t('message.days') : '';
+};

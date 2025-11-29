@@ -11,6 +11,7 @@ import { FuelModule } from './modules/fuel/fuel.module';
 import { ExpenseModule } from './modules/expense/expense.module';
 import { ServiceModule } from './modules/service/service.module';
 import { MailerCustomModule } from './modules/notification/mailer.module';
+import { ReminderModule } from './modules/reminder/reminder.module';
 import environment from './../src/environments/environment';
 
 @Module({
@@ -30,6 +31,7 @@ import environment from './../src/environments/environment';
     FuelModule,
     ExpenseModule,
     ServiceModule,
+    ReminderModule,
     MailerCustomModule,
   ],
 })

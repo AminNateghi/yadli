@@ -24,8 +24,8 @@ export class FuelController {
 
   @Patch()
   async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleFuelUpdate) {
-    await this.checkUser(user.email);
-    return this.fuelService.update(payload);
+    const currentUser = await this.checkUser(user.email);
+    return this.fuelService.update(payload, currentUser.defaultVehicle!);
   }
 
   @Get()

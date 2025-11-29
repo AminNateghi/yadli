@@ -1,5 +1,5 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
-import type { ById, VehicleExpenseForm, VehicleExpenseUpdateRequest } from '@shared/dist';
+import { Body, Controller, Get, Post, Query, UnauthorizedException } from '@nestjs/common';
+import type { ById, ReminderCreateDto } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 import { PrismaService } from './../_orm/prisma.service';
@@ -17,7 +17,7 @@ export class ReminderController {
   }
 
   @Post()
-  async create(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseForm) {
+  async create(@CurrentUser() user: { email: string }, @Body() payload: ReminderCreateDto) {
     const currentUser = await this.checkUser(user.email);
     return this.reminderService.create(payload, currentUser.defaultVehicle!);
   }

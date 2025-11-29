@@ -1,10 +1,11 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from '../_orm/prisma.service';
 import type { BaseResponse, ById, VehicleServiceDto, VehicleServiceUpdateDto } from '@shared/dist';
+import { ReminderService } from './../reminder/reminder.service';
 
 @Injectable()
 export class ServiceService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private reminderService: ReminderService) {}
 
   async findById(payload: ById): Promise<BaseResponse<VehicleServiceUpdateDto | null>> {
     const resultHistory = await this.prisma.historyVehicle.findFirst({
@@ -31,7 +32,7 @@ export class ServiceService {
     };
   }
 
-  async create(payload: VehicleServiceDto, defaultVehicle: string): Promise<BaseResponse<ById>> {
+  async create(payload: VehicleServiceDto, defaultVehicleId: string): Promise<BaseResponse<ById>> {
     const result = await this.prisma.historyVehicle.create({
       data: {
         dateTime: payload.dateTime,
@@ -41,16 +42,19 @@ export class ServiceService {
         note: payload.note,
         place: payload.place,
         service: { create: payload.service },
-        vehicle: { connect: { id: defaultVehicle } },
+        vehicle: { connect: { id: defaultVehicleId } },
       },
     });
+
+    // update reminders
+    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
     return { success: true, data: { id: result.id } };
   }
 
-  async update(payload: VehicleServiceUpdateDto): Promise<BaseResponse<ById>> {
+  async update(payload: VehicleServiceUpdateDto, defaultVehicleId: string): Promise<BaseResponse<ById>> {
     const result = await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {
@@ -62,6 +66,9 @@ export class ServiceService {
         service: { update: { ...payload.service } },
       },
     });
+
+    // update reminders
+    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
 
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 

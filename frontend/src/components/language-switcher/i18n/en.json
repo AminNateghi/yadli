@@ -10,6 +10,7 @@
     "km": "km",
     "kw": "kW",
     "price": "$",
+    "days": "Days",
     "welcome": "Welcome back!",
     "validationFailed": "Form validation failed!",
     "yearInvalid": "Year invalid!",
@@ -70,6 +71,27 @@
     "Repair": "Repair",
     "Tuning": "Tuning",
     "Body": "Body"
+  },
+  "reminderType": {
+    "Fuel": "Fuel",
+    "Service": "Service",
+    "Expense": "Expense",
+    "Notification": "Notification"
+  },
+  "reminderDays": {
+    "ThreeDays": "Three Days",
+    "OneWeek": "One Weeks",
+    "TwoWeeks": "Two Weeks",
+    "OneMonth": "One Month",
+    "ThreeMonths": "Three Months",
+    "SixMonths": "Six Months",
+    "OneYear": "One Year",
+    "TwoYears": "Two Years"
+  },
+  "reminderMode": {
+    "ByDistance": "By Distance",
+    "ByTime": "By Time",
+    "Both": "Whichever comes first"
   },
   "menu": {
     "vehicleManagement": "Vehicles",
@@ -323,5 +345,26 @@
     "title": "Update Available",
     "message": "A new version of the application is available. Please update to the latest version.",
     "updateButton": "Update Now"
+  },
+  "reminderForm": {
+    "titleCreate": "Create Reminder",
+    "titleEdit": "Edit Reminder",
+    "titleList": "Reminder",
+    "reminderType": "Reminder Type",
+    "dueOdometer": "Due Odometer",
+    "dueOdometerPlaceholder": "Due Odometer",
+    "isEnabled": "Is Enabled",
+    "note": "Note",
+    "notePlaceholder": "Note",
+    "repeatLabel": "Repeat",
+    "justOneTime": "Just One Time",
+    "repeatEvery": "Repeat Every",
+    "byDistance": "Km",
+    "byDistanceJustOne": "Up to Km",
+    "byTime": "Time",
+    "byDate": "Date",
+    "reminderMode": "Reminder Mode",
+    "daysReminding": "Days Remaining",
+    "distanceReminding": "Distance Remaining"
   }
 }

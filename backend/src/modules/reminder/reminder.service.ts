@@ -1,76 +1,147 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from './../_orm/prisma.service';
-import { ReminderCreateDto } from '@shared/dist';
 import dayjs from 'dayjs';
-import { Reminder } from 'modules/_orm/generated';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { PrismaService } from './../_orm/prisma.service';
+import { BaseResponse, ReminderCreateDto, ReminderDto } from '@shared/dist';
 
 @Injectable()
 export class ReminderService {
-  private readonly logger = new Logger(ReminderService.name);
-
   constructor(private prisma: PrismaService) {}
 
-  async list(vehicleId: string): Promise<Reminder[]> {
-    return this.prisma.reminder.findMany({
-      where: { vehicleId },
+  async list(defaultVehicleId: string): Promise<BaseResponse<ReminderDto[]>> {
+    const reminder = await this.prisma.reminder.findMany({
+      where: { vehicleId: defaultVehicleId },
       orderBy: { createdAt: 'desc' },
     });
+
+    if (!reminder) throw new HttpException('Error on list!', HttpStatus.BAD_REQUEST);
+
+    const resultOdometer = await this.prisma.historyVehicle.aggregate({
+      where: { vehicleId: defaultVehicleId },
+      _max: { odometer: true },
+    });
+    const currentOdometer = resultOdometer._max.odometer ?? 0;
+
+    const result = reminder.map(r => {
+      const distanceRemaining = r.dueOdometer! - currentOdometer;
+      const targetDate = dayjs(r.dueDate);
+      const distanceDays = targetDate.diff(dayjs(), 'day');
+      const percent = (100 - (distanceRemaining / r.intervalKm!) * 100).toFixed(1);
+
+      const item: ReminderDto = {
+        id: r.id,
+        vehicleId: r.vehicleId,
+        title: r.title,
+        type: r.type,
+        serviceType: r.serviceType,
+        expenseType: r.expenseType,
+        intervalKm: r.intervalKm,
+        intervalDays: r.intervalDays,
+        lastServiceDate: r.lastServiceDate,
+        lastServiceOdometer: r.lastServiceOdometer,
+        dueDate: r.dueDate,
+        dueOdometer: r.dueOdometer,
+        disabled: r.disabled,
+        note: r.note,
+        justOneTime: r.justOneTime,
+        byDistance: r.byDistance,
+        byTime: r.byTime,
+
+        remainingPercent: Number(percent),
+        remainingDistance: distanceRemaining,
+        remainingDays: distanceDays,
+      };
+
+      return item;
+    });
+    return { success: true, data: result };
   }
 
-  async create(dto: ReminderCreateDto) {
-    const { vehicleId, title, intervalKm, intervalDays, currentOdometer, currentDate } = dto;
+  async create(dto: ReminderCreateDto, defaultVehicleId: string): Promise<BaseResponse<null>> {
+    const { title, intervalKm, intervalDays, type, expenseType, serviceType, byDistance, byTime, justOneTime, note } =
+      dto;
 
-    const now = currentDate || new Date();
+    const resultOdometer = await this.prisma.historyVehicle.aggregate({
+      where: { vehicleId: defaultVehicleId },
+      _max: { odometer: true },
+    });
+    const currentOdometer = resultOdometer._max.odometer ?? 0;
+
+    let lastDate = new Date();
+    if (dto.type == 'Service' && dto.serviceType) {
+      const resultService = await this.prisma.historyVehicle.findFirst({
+        where: {
+          vehicleId: defaultVehicleId,
+          historyType: dto.type,
+          AND: { service: { type: dto.serviceType! } },
+        },
+      });
+      lastDate = resultService?.dateTime!;
+    }
+    if (dto.type == 'Expense' && dto.expenseType) {
+      const resultExpense = await this.prisma.historyVehicle.findFirst({
+        where: {
+          vehicleId: defaultVehicleId,
+          historyType: dto.type,
+          AND: { expense: { type: dto.expenseType! } },
+        },
+      });
+      lastDate = resultExpense?.dateTime!;
+    }
 
     // Calculate initial targets
-    const dueDate = intervalDays ? dayjs(now).add(intervalDays, 'day').toDate() : null;
+    const dueDate = intervalDays ? dayjs(lastDate).add(intervalDays, 'day').toDate() : null;
     const dueOdometer = intervalKm ? currentOdometer + intervalKm : null;
 
-    return this.prisma.reminder.create({
+    const result = this.prisma.reminder.create({
       data: {
-        vehicleId,
+        vehicleId: defaultVehicleId,
         title,
         intervalKm,
         intervalDays,
-        // Set the anchor to "Now" effectively starting the timer
-        lastServiceDate: now,
+
+        lastServiceDate: lastDate,
         lastServiceOdometer: currentOdometer,
         dueDate,
         dueOdometer,
+        // set types
+        type,
+        expenseType,
+        serviceType,
+
+        justOneTime,
+        byDistance,
+        byTime,
+        note,
       },
     });
+
+    if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
+
+    return { success: true, data: null };
   }
 
   /**
    * 2. The Hook: Update Reminder after a Service is performed
    * Call this method immediately after creating a 'HistoryService' record.
    */
-  async updateRemindersAfterService(vehicleId: string, serviceDate: Date, serviceOdometer: number) {
+  async updateRemindersAfterService(defaultVehicleId: string, serviceDate: string, serviceOdometer: number) {
     // Find all active reminders for this vehicle that match this service type
     const reminders = await this.prisma.reminder.findMany({
       where: {
-        vehicleId,
-        isEnabled: true,
+        vehicleId: defaultVehicleId,
+        disabled: false,
       },
     });
 
     for (const reminder of reminders) {
       // Recalculate targets based on this new service event
-      const newDueDate = reminder.intervalDays ? dayjs(serviceDate).add(reminder.intervalDays, 'day').toDate() : null;
-
-      const newDueOdometer = reminder.intervalKm ? serviceOdometer + reminder.intervalKm : null;
-
       await this.prisma.reminder.update({
         where: { id: reminder.id },
         data: {
           lastServiceDate: serviceDate,
           lastServiceOdometer: serviceOdometer,
-          dueDate: newDueDate,
-          dueOdometer: newDueOdometer,
         },
       });
-
-      this.logger.log(`Reset reminder '${reminder.title}' for vehicle ${vehicleId}`);
     }
   }
 
@@ -87,7 +158,7 @@ export class ReminderService {
     // Case A: Time-based is overdue
     const timeOverdue = await this.prisma.reminder.findMany({
       where: {
-        isEnabled: true,
+        disabled: false,
         dueDate: { lte: now }, // Due date is in the past or today
       },
       include: {
@@ -101,7 +172,7 @@ export class ReminderService {
     // but efficient for standard apps.
     const kmBasedReminders = await this.prisma.reminder.findMany({
       where: {
-        isEnabled: true,
+        disabled: false,
         dueOdometer: { not: null },
       },
       include: {

@@ -42,6 +42,10 @@ export interface TranslationKeys {
   serviceUpdate: Title;
   vehicleExpenseLevel: VehicleExpenseLevel;
   updateApplication: UpdateApplication;
+  reminderType: ReminderType;
+  reminderDays: ReminderDays;
+  reminderMode: ReminderMode;
+  reminderForm: ReminderForm;
 }
 
 interface Language {
@@ -189,6 +193,7 @@ interface Message {
   kw: string;
   km: string;
   price: string;
+  days: string;
   welcome: string;
   validationFailed: string;
   yearInvalid: string;
@@ -382,4 +387,50 @@ interface UpdateApplication {
   title: string;
   message: string;
   updateButton: string;
+}
+
+interface ReminderType {
+  Fuel: string;
+  Service: string;
+  Expense: string;
+  Notification: string;
+}
+
+interface ReminderDays {
+  ThreeDays: string;
+  OneWeek: string;
+  TwoWeeks: string;
+  OneMonth: string;
+  ThreeMonths: string;
+  SixMonths: string;
+  OneYear: string;
+  TwoYears: string;
+}
+
+interface ReminderMode {
+  ByDistance: string;
+  ByTime: string;
+  Both: string;
+}
+
+interface ReminderForm {
+  titleCreate: string;
+  titleEdit: string;
+  titleList: string;
+  reminderType: string;
+  dueOdometer: string;
+  dueOdometerPlaceholder: string;
+  isEnabled: string;
+  note: string;
+  notePlaceholder: string;
+  repeatLabel: string;
+  justOneTime: string;
+  repeatEvery: string;
+  byDistance: string;
+  byDistanceJustOne: string;
+  byTime: string;
+  byDate: string;
+  reminderMode: string;
+  daysReminding: string;
+  distanceReminding: string;
 }

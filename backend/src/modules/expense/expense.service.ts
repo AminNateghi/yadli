@@ -1,10 +1,11 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
 import { BaseResponse, ById, VehicleExpenseCreate, VehicleExpenseResponse, VehicleExpenseUpdate } from '@shared/dist';
+import { ReminderService } from './../reminder/reminder.service';
 
 @Injectable()
 export class ExpenseService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private reminderService: ReminderService) {}
 
   async findById(payload: ById): Promise<BaseResponse<VehicleExpenseResponse>> {
     const result = await this.prisma.historyVehicle.findFirst({
@@ -37,7 +38,7 @@ export class ExpenseService {
   }
 
   async create(payload: VehicleExpenseCreate, defaultVehicleId: string): Promise<BaseResponse<null>> {
-    await this.prisma.historyVehicle.create({
+    const result = await this.prisma.historyVehicle.create({
       data: {
         historyType: 'Expense',
         dateTime: payload.dateTime,
@@ -50,11 +51,16 @@ export class ExpenseService {
       },
     });
 
+    // update reminders
+    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
+
+    if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
+
     return { success: true };
   }
 
-  async update(payload: VehicleExpenseUpdate): Promise<BaseResponse<null>> {
-    await this.prisma.historyVehicle.update({
+  async update(payload: VehicleExpenseUpdate, defaultVehicleId: string): Promise<BaseResponse<null>> {
+    const result = await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {
         dateTime: payload.dateTime,
@@ -65,6 +71,11 @@ export class ExpenseService {
         expense: { update: { ...payload.expense } },
       },
     });
+
+    // update reminders
+    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
+
+    if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 
     return { success: true };
   }

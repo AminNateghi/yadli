@@ -177,8 +177,17 @@ model Reminder {
   vehicleId String
   vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
+  // reminder type
+  type        HistoryType
+  serviceType ServiceType?
+  expenseType ExpenseType?
+
   // What is this reminder for?
   title String // e.g., "Engine Oil Change", "Insurance Renewal"
+
+  justOneTime Boolean @default(false) // true: just one time, false: repeat every
+  byDistance  Boolean @default(false) // true: distance-based
+  byTime      Boolean @default(false) // true: time-based
 
   // The Rules (Configuration)
   intervalKm   Int? // e.g., 5000 (null if time-only like Insurance)
@@ -193,8 +202,8 @@ model Reminder {
   dueOdometer Int? // lastServiceOdometer + intervalKm
 
   // Meta
-  isEnabled Boolean @default(true) // User can toggle this off
-  note      String?
+  disabled Boolean @default(false)
+  note     String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

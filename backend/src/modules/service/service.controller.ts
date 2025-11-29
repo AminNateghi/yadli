@@ -24,8 +24,8 @@ export class ServiceController {
 
   @Patch()
   async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleServiceUpdateDto) {
-    await this.checkUser(user.email);
-    return this.serviceService.update(payload);
+    const currentUser = await this.checkUser(user.email);
+    return this.serviceService.update(payload, currentUser.defaultVehicle!);
   }
 
   @Get()

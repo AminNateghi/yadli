@@ -18,6 +18,8 @@ import ExpenseUpdate from '@pages/vehicles/expense/ExpenseUpdate';
 import ExpenseBuy from '@pages/vehicles/expense/ExpenseBuy';
 import ServiceCreate from '@pages/vehicles/vehicle-service/ServiceCreate';
 import ServiceUpdate from '@pages/vehicles/vehicle-service/ServiceUpdate';
+import ReminderPage from '@pages/reminder/ReminderPage';
+import ReminderCreate from '@pages/reminder/ReminderCreate';
 
 const AppRoutes: React.FC = () => {
   const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -155,6 +157,14 @@ const AppRoutes: React.FC = () => {
           <Route
             path={appRoute.page.serviceUpdate}
             element={suspenseUtils(<ServiceUpdate />)}
+          />
+          <Route
+            path={appRoute.page.reminders}
+            element={suspenseUtils(<ReminderPage />)}
+          />
+          <Route
+            path={appRoute.page.reminderCreate}
+            element={suspenseUtils(<ReminderCreate />)}
           />
         </Route>
       </Routes>

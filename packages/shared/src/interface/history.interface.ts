@@ -14,11 +14,11 @@ const HistoryTypeEnum: {
   Expense: 'Expense',
   Notification: 'Notification',
 };
-export type HistoryTypeEnum = (typeof HistoryTypeEnum)[keyof typeof HistoryTypeEnum];
+export type HistoryType = (typeof HistoryTypeEnum)[keyof typeof HistoryTypeEnum];
 
 export interface History {
   id: string;
-  historyType: HistoryTypeEnum;
+  historyType: HistoryType;
   dateTime: Date;
   odometer: number;
   price: number;

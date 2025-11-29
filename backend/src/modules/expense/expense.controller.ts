@@ -24,8 +24,8 @@ export class ExpenseController {
 
   @Patch()
   async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseUpdateRequest) {
-    await this.checkUser(user.email);
-    return this.expenseService.update(payload);
+    const currentUser = await this.checkUser(user.email);
+    return this.expenseService.update(payload, currentUser.defaultVehicle!);
   }
 
   @Get()
