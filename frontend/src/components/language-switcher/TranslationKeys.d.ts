@@ -433,4 +433,6 @@ interface ReminderForm {
   reminderMode: string;
   daysReminding: string;
   distanceReminding: string;
+  emptyCaption: string;
+  buttonAdd: string;
 }

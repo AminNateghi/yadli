@@ -2,13 +2,13 @@ import { useReminders } from '@services/reminder/reminderQuery';
 import { Button, Col, Collapse, Flex, Progress, Row, Space, Spin, Typography } from 'antd';
 import type { CollapseProps, ProgressProps } from 'antd';
 import { useEffect, useState } from 'react';
-import EmptyReminder from './EmptyReminder';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { fieldAsDays, fieldAsDistance } from '@utils/commonUtils';
+import EmptyReminder from './EmptyReminder';
 
 const { Text } = Typography;
 

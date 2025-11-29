@@ -8,20 +8,20 @@ const EmptyReminder: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigateFunction();
 
-  const handleAddVehicle = () => {
+  const handleAdd = () => {
     navigate(appRoute.page.reminderCreate);
   };
 
   return (
     <Result
       status='404'
-      subTitle={t('withoutVehicle.title')}
+      subTitle={t('reminderForm.emptyCaption')}
       extra={
         <Button
           type='primary'
-          onClick={handleAddVehicle}
+          onClick={handleAdd}
         >
-          {t('withoutVehicle.add')}
+          {t('reminderForm.buttonAdd')}
         </Button>
       }
     />

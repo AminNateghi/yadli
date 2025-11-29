@@ -365,6 +365,8 @@
     "byDate": "تا تاریخ",
     "reminderMode": "حالت یادآوری",
     "daysReminding": "روزهای باقی مانده",
-    "distanceReminding": "مسافت باقی مانده"
+    "distanceReminding": "مسافت باقی مانده",
+    "emptyCaption": "هیچ یادآوری ثبت نشده است. یک مورد اضافه کنید.",
+    "buttonAdd": "ایجاد یادآوری"
   }
 }

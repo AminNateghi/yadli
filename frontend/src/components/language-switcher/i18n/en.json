@@ -365,6 +365,8 @@
     "byDate": "Date",
     "reminderMode": "Reminder Mode",
     "daysReminding": "Days Remaining",
-    "distanceReminding": "Distance Remaining"
+    "distanceReminding": "Distance Remaining",
+    "emptyCaption": "No reminders registered. Add one.",
+    "buttonAdd": "Add Reminder"
   }
 }
