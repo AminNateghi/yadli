@@ -57,7 +57,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
             navigate(appRoute.tab.dashboard);
           } else {
             showMessage({
-              content: t('code.codeIncorrect'),
+              content: t('login.codeIncorrect'),
               status: 'warning',
             });
           }
@@ -86,8 +86,8 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       onFinish={onFinish}
       requiredMark={false}
     >
-      <h2>{t('code.title')}</h2>
-      <h4>{t('code.subTitle')}</h4>
+      <h2>{t('login.codeTitle')}</h2>
+      <h4>{t('login.codeSubTitle')}</h4>
 
       <Form.Item
         name='code'
@@ -109,7 +109,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
           htmlType='submit'
           loading={loading}
         >
-          {t('code.submit')}
+          {t('login.loginButton')}
         </Button>
       </Form.Item>
       {!isTimerActive && (
@@ -119,14 +119,14 @@ const CodeForm: React.FC<Props> = ({ email }) => {
             onClick={handleResend}
             loading={loadingAgain}
           >
-            {t('code.sendAgain')}
+            {t('login.sendAgain')}
           </Button>
         </Form.Item>
       )}
 
       {isTimerActive && timer > 0 && (
         <div style={{ textAlign: 'center', marginTop: 8 }}>
-          {t('code.timerMessage').replace('{0}', timer.toString())}
+          {t('login.timerMessage').replace('{0}', timer.toString())}
         </div>
       )}
     </Form>

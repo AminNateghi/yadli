@@ -33,8 +33,8 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       onFinish={onFinish}
       layout='horizontal'
     >
-      <h2>{t('login.title')}</h2>
-      <h4>{t('login.subTitle')}</h4>
+      <h2>{t('login.loginTitle')}</h2>
+      <h4>{t('login.loginSubTitle')}</h4>
 
       <Form.Item
         name='email'
@@ -58,7 +58,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
           loading={isPending}
           block
         >
-          {t('login.submit')}
+          {t('login.submitButton')}
         </Button>
       </Form.Item>
     </Form>

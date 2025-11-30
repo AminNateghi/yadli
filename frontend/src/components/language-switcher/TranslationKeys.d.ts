@@ -15,7 +15,6 @@ export interface TranslationKeys {
   serviceType: ServiceType;
   navigation: Navigation;
   login: Login;
-  code: Code;
   vehicleSwitcher: VehicleSwitcher;
   vehicles: Vehicles;
   vehicle: Vehicle;
@@ -156,20 +155,17 @@ interface WithoutVehicle {
   add: string;
 }
 
-interface Code {
-  title: string;
-  subTitle: string;
+interface Login {
+  loginTitle: string;
+  loginSubTitle: string;
+  email: string;
+  submitButton: string;
+  codeTitle: string;
+  codeSubTitle: string;
   timerMessage: string;
-  submit: string;
+  loginButton: string;
   sendAgain: string;
   codeIncorrect: string;
-}
-
-interface Login {
-  title: string;
-  subTitle: string;
-  email: string;
-  submit: string;
 }
 
 interface Navigation {

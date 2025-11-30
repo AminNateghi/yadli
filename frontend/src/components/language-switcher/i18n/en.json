@@ -119,16 +119,14 @@
     "operation": "Operation"
   },
   "login": {
-    "title": "Welcome!",
-    "subTitle": "Enter your email address, we send otp code to your email.",
+    "loginTitle": "Welcome!",
+    "loginSubTitle": "Enter your email address, we send otp code to your email.",
     "email": "Email",
-    "submit": "Submit"
-  },
-  "code": {
-    "title": "Token",
-    "subTitle": "Enter Token code",
+    "submitButton": "Submit",
+    "codeTitle": "Token",
+    "codeSubTitle": "Enter Token code",
     "timerMessage": "Resend available in {0} seconds",
-    "submit": "Log in",
+    "loginButton": "Log in",
     "sendAgain": "Send Again",
     "codeIncorrect": "The code entered is incorrect."
   },
