@@ -55,7 +55,7 @@ jobs:
 
             echo "Config Application..."
             pnpm nx reset
-            pnpm prisma generate
+            pnpm prisma generate --schema=./backend/prisma/schema.prisma
             pnpm prisma migrate deploy --schema=./backend/prisma/schema.prisma
             pnpm nx run @yadli/shared:typecheck
             pnpm nx run @yadli/frontend:build
