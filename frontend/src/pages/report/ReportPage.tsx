@@ -24,7 +24,7 @@ const ReportPage: React.FC = () => {
   const { emptyParking } = useVehicleContext();
 
   // query
-  const { data: dataReport, isFetching } = useReportSummary(true);
+  const { data: dataReport, isLoading } = useReportSummary(true);
 
   useEffect(() => {
     setTitle(t('reportTab.title'));
@@ -156,7 +156,7 @@ const ReportPage: React.FC = () => {
 
       <Spin
         size='large'
-        spinning={isFetching}
+        spinning={isLoading}
         style={{ display: 'block', margin: '20px auto' }}
       >
         <Space
