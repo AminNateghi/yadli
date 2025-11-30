@@ -176,8 +176,8 @@ const ReminderCreate: React.FC = () => {
         form={form}
         layout='horizontal'
         requiredMark={false}
-        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
-        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+        labelCol={{ xs: { span: 7 }, sm: { span: 7 } }}
+        wrapperCol={{ xs: { span: 17 }, sm: { span: 17 } }}
         onFinish={handleSave}
       >
         <Form.Item
@@ -228,7 +228,6 @@ const ReminderCreate: React.FC = () => {
         <Form.Item
           label={selectedJustOneTime ? t('reminderForm.byDistanceJustOne') : t('reminderForm.byDistance')}
           name='intervalKm'
-          wrapperCol={{ span: 9 }}
           rules={[
             {
               required: selectedReminderMode == 'ByDistance' || selectedReminderMode == 'Both',
@@ -247,7 +246,6 @@ const ReminderCreate: React.FC = () => {
           <Form.Item
             label={t('reminderForm.byDate')}
             name='intervalDate'
-            wrapperCol={{ span: 9 }}
             rules={[
               {
                 required: selectedReminderMode == 'ByTime' || selectedReminderMode == 'Both',
@@ -265,7 +263,6 @@ const ReminderCreate: React.FC = () => {
           <Form.Item
             label={t('reminderForm.byTime')}
             name='intervalDays'
-            wrapperCol={{ span: 9 }}
             rules={[
               {
                 required: selectedReminderMode == 'ByTime' || selectedReminderMode == 'Both',
