@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Button, Modal, Radio, Space } from 'antd';
+import { Button, Form, InputNumber, Modal, Radio, Space } from 'antd';
 import { THEME_MODE, useThemeContext } from './ThemeProvider';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
 export const ThemeSwitcher: React.FC = () => {
   const { t } = useTranslation();
-  const { mode, setMode } = useThemeContext();
+  const { mode, setMode, fontSize, setFontSize } = useThemeContext();
   const [visible, setVisible] = useState(false);
 
   const handleThemeChange = (value: string) => {
@@ -29,6 +29,7 @@ export const ThemeSwitcher: React.FC = () => {
         title={t('theme.title')}
         open={visible}
         onCancel={handleClose}
+        width={380}
         footer={
           <Button
             key='close'
@@ -52,6 +53,18 @@ export const ThemeSwitcher: React.FC = () => {
             <Radio value='auto'>{t('theme.auto')}</Radio>
           </Space>
         </Radio.Group>
+
+        <Form.Item
+          label={t('theme.fontSize')}
+          style={{ marginTop: 10 }}
+        >
+          <InputNumber
+            min={10}
+            max={28}
+            defaultValue={fontSize}
+            onChange={value => setFontSize(Number(value))}
+          />
+        </Form.Item>
       </Modal>
     </div>
   );

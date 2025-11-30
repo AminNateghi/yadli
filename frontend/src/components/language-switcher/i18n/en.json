@@ -110,7 +110,8 @@
     "title": "Change Theme",
     "dark": "Dark",
     "light": "Light",
-    "auto": "Auto"
+    "auto": "Auto",
+    "fontSize": "Font Size"
   },
   "navigation": {
     "timeline": "Timeline",
