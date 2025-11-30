@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Form, InputNumber, Modal, Radio, Space } from 'antd';
+import { Button, Form, InputNumber, Modal, Radio, Slider, Space } from 'antd';
 import { THEME_MODE, useThemeContext } from './ThemeProvider';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
@@ -58,7 +58,13 @@ export const ThemeSwitcher: React.FC = () => {
           label={t('theme.fontSize')}
           style={{ marginTop: 10 }}
         >
-          <InputNumber
+          {/* <InputNumber
+            min={10}
+            max={28}
+            defaultValue={fontSize}
+            onChange={value => setFontSize(Number(value))}
+          /> */}
+          <Slider
             min={10}
             max={28}
             defaultValue={fontSize}
