@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Form, InputNumber, Modal, Radio, Slider, Space } from 'antd';
+import { Button, Form, Modal, Radio, Slider, Space } from 'antd';
 import { THEME_MODE, useThemeContext } from './ThemeProvider';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
