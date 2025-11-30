@@ -4,3 +4,4 @@
 - Implement update vehicle buy
 - Implement Reminder Service and Pages
 - Implement FontSize in Theme Modal
+- Implement Service Worker
