@@ -38,7 +38,7 @@ const FuelDeleteModal: React.FC<Props> = ({ id }) => {
               onSuccess: () => {
                 showMessage({ content: t('message.toastDelete'), status: 'success' });
                 resolve();
-                navigate(appRoute.page.vehicles);
+                navigate(appRoute.tab.timeline);
               },
               onError: () => {
                 reject();

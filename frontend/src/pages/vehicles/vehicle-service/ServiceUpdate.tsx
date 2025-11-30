@@ -14,7 +14,6 @@ import { useVehicleServiceById, useVehicleServiceUpdate } from '@services/servic
 import EmptyParking from '../EmptyParking';
 import ServiceFormItems from './ServiceFormItems';
 
-
 const ServiceUpdate: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -48,7 +47,7 @@ const ServiceUpdate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.tab.timeline)}
-        icon={<ArrowIcon rotate={90} />}
+        icon={<ArrowIcon />}
       />
     );
 

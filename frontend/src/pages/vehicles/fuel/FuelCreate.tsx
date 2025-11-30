@@ -34,10 +34,10 @@ const FuelCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.tab.timeline)}
-        icon={<ArrowIcon rotate={90} />}
+        icon={<ArrowIcon />}
       />
     );
-    setRightButtons(<></>)
+    setRightButtons(<></>);
 
     setNavigationVisible(false);
 

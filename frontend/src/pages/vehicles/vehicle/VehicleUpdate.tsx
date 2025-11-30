@@ -40,7 +40,7 @@ const VehicleUpdate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.page.vehicles)}
-        icon={<ArrowIcon rotate={90} />}
+        icon={<ArrowIcon />}
       />
     );
 

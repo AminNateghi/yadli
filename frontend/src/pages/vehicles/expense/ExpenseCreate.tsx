@@ -34,7 +34,7 @@ const ExpenseCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.tab.timeline)}
-        icon={<ArrowIcon rotate={90} />}
+        icon={<ArrowIcon />}
       />
     );
 

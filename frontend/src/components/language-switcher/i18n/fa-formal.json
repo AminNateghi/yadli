@@ -306,7 +306,7 @@
     "price": "مبلغ",
     "pricePlaceholder": "مبلغ پرداخت شده"
   },
-  "reportTabe": {
+  "reportTab": {
     "title": "آمار",
     "reportFromTo": "گزارش از {0} تا {1}",
     "totalRecords": "تعداد تراکنش‌ها",

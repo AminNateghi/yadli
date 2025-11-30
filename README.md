@@ -35,4 +35,4 @@ npx prisma migrate dev --schema=./backend/prisma/schema.prisma
 ```
 
 icons:
-https://www.svgrepo.com/collection/solar-bold-duotone-icons/
+https://www.svgrepo.com/collection/solar-line-duotone-icons/

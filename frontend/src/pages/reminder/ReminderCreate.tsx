@@ -115,7 +115,7 @@ const ReminderCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.page.reminders)}
-        icon={<ArrowIcon rotate={90} />}
+        icon={<ArrowIcon />}
       />
     );
     setRightButtons(<></>);
