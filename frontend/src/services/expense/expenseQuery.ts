@@ -1,6 +1,7 @@
 import api from '../../utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { BaseResponse, VehicleExpenseCreate, VehicleExpenseResponse, VehicleExpenseUpdate } from '@shared/dist';
+import { queryClient } from '@utils/queryClient';
 
 const endpoint = 'expense';
 
@@ -14,9 +15,15 @@ export const useVehicleExpenseById = (enabled: boolean, id: string) =>
 export const useVehicleExpenseCreate = () =>
   useMutation({
     mutationFn: (payload: VehicleExpenseCreate) => api.post<BaseResponse<null>>(endpoint, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+    },
   });
 
 export const useVehicleExpenseUpdate = () =>
   useMutation({
     mutationFn: (payload: VehicleExpenseUpdate) => api.patch<BaseResponse<null>>(endpoint, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+    },
   });

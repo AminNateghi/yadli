@@ -19,11 +19,17 @@ export const useVehicleFuelById = (enabled: boolean, id: string) =>
 export const useVehicleFuelCreate = () =>
   useMutation({
     mutationFn: (payload: VehicleFuelCreate) => api.post<BaseResponse<ById>>(endPoint, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+    },
   });
 
 export const useVehicleFuelUpdate = () =>
   useMutation({
     mutationFn: (payload: VehicleFuelUpdate) => api.patch<BaseResponse<ById>>(endPoint, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+    },
   });
 
 export const useVehicleFuelDelete = () =>
