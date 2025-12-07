@@ -4,6 +4,7 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleServiceDto } from '@shared/dist';
+import { serviceTypeOptions } from '@utils/optionsItemsUtils';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 
 interface Props {
@@ -16,22 +17,6 @@ const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
 
   // query
   const { data: dataLastOdometer } = useVehicleLastOdometer(true);
-
-  const serviceTypeOptions = [
-    { value: 'Engine', label: t(`serviceType.Engine`) },
-    { value: 'Lubricants', label: t(`serviceType.Lubricants`) },
-    { value: 'Body', label: t(`serviceType.Body`) },
-    { value: 'SuspensionSystem', label: t(`serviceType.SuspensionSystem`) },
-    { value: 'Battery', label: t(`serviceType.Battery`) },
-    { value: 'CarWash', label: t(`serviceType.CarWash`) },
-    { value: 'BreakSystem', label: t(`serviceType.BreakSystem`) },
-    { value: 'Tires', label: t(`serviceType.Tires`) },
-    { value: 'AirConditioning', label: t(`serviceType.AirConditioning`) },
-    { value: 'Coolant', label: t(`serviceType.Coolant`) },
-    { value: 'Repair', label: t(`serviceType.Repair`) },
-    { value: 'Tuning', label: t(`serviceType.Tuning`) },
-    { value: 'Other', label: t(`serviceType.Other`) },
-  ];
 
   return (
     <>
@@ -84,7 +69,7 @@ const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
       >
         <Select
           placeholder={t('serviceForm.serviceTypePlaceholder')}
-          options={serviceTypeOptions}
+          options={serviceTypeOptions(t)}
         />
       </Form.Item>
 

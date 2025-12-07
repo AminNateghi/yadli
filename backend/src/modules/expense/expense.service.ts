@@ -52,7 +52,7 @@ export class ExpenseService {
     });
 
     // update reminders
-    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
+    this.reminderService.updateRemindersTriggered(defaultVehicleId, payload.dateTime, payload.odometer);
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
@@ -73,7 +73,7 @@ export class ExpenseService {
     });
 
     // update reminders
-    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
+    this.reminderService.updateRemindersTriggered(defaultVehicleId, payload.dateTime, payload.odometer);
 
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 

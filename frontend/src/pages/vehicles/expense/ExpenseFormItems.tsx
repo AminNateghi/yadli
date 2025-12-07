@@ -5,6 +5,7 @@ import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleExpenseForm } from '@shared/dist';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
+import { expenseTypeOptions } from '@utils/optionsItemsUtils';
 
 interface Props {
   editMode: boolean;
@@ -16,17 +17,6 @@ const ExpenseFormItems: React.FC<Props> = ({ form, editMode }) => {
 
   // query
   const { data: dataLastOdometer } = useVehicleLastOdometer(true);
-
-  const expenseTypeOptions = [
-    { value: 'Fine', label: t(`expenseType.fine`) },
-    { value: 'Reimbursement', label: t(`expenseType.reimbursement`) },
-    { value: 'Insurances', label: t(`expenseType.insurances`) },
-    { value: 'Parking', label: t(`expenseType.parking`) },
-    { value: 'Tax', label: t(`expenseType.tax`) },
-    { value: 'Tolls', label: t(`expenseType.tolls`) },
-    { value: 'Registration', label: t(`expenseType.registration`) },
-    { value: 'Other', label: t(`expenseType.other`) },
-  ];
 
   return (
     <>
@@ -79,7 +69,7 @@ const ExpenseFormItems: React.FC<Props> = ({ form, editMode }) => {
       >
         <Select
           placeholder={t('expenseForm.expenseTypePlaceholder')}
-          options={expenseTypeOptions}
+          options={expenseTypeOptions(t)}
         />
       </Form.Item>
 

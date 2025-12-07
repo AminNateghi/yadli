@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { useReminders } from '@services/reminder/reminderQuery';
 import { Button, Col, Collapse, Flex, Progress, Row, Space, Spin, Typography } from 'antd';
 import type { CollapseProps, ProgressProps } from 'antd';
@@ -7,7 +8,8 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
-import { fieldAsDays, fieldAsDistance } from '@utils/commonUtils';
+import { fieldAsDistance } from '@utils/commonUtils';
+import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import EmptyReminder from './EmptyReminder';
 
 const { Text } = Typography;
@@ -53,7 +55,7 @@ const ReminderPage: React.FC = () => {
             >
               {reminder.title}
               <Progress
-                percent={reminder.remainingPercent}
+                percent={reminder.percentagePassed}
                 percentPosition={{ align: 'end' }}
                 size={[130, 5]}
                 strokeColor={conicColors}
@@ -65,14 +67,14 @@ const ReminderPage: React.FC = () => {
             <Row style={{ width: '100%' }}>
               <Col flex={1}>
                 <Space direction='vertical'>
-                  {reminder.byDistance && (
+                  {reminder.reminderType == 'Distance' && (
                     <Text>
-                      {t('reminderForm.distanceReminding')} {fieldAsDistance(reminder.remainingDistance, t)}
+                      {t('reminderForm.distanceReminding')} {fieldAsDistance(reminder.remainingDistance!, t)}
                     </Text>
                   )}
-                  {reminder.byTime && (
+                  {reminder.reminderType == 'Time' && (
                     <Text>
-                      {t('reminderForm.daysReminding')} {fieldAsDays(reminder.remainingDays, t)}
+                      {t('reminderForm.daysReminding')} {dayjs(reminder.remainingDays!).date()}
                     </Text>
                   )}
                 </Space>
@@ -109,6 +111,8 @@ const ReminderPage: React.FC = () => {
 
   return (
     <>
+      <SelectVehicle />
+
       <Spin spinning={isLoading}>
         <Collapse
           items={dataSource}

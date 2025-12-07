@@ -20,19 +20,22 @@ backend:
 pnpm nx run @yadli/backend:serve --no-tui
 ```
 
-
 prisma generate:
+
 ```sh
 pnpm prisma generate --schema=./backend/prisma/schema.prisma
 ```
+
+prisma v7
 
 ```sh
 pnpm prisma migrate dev --schema=./backend/prisma/schema.prisma --config=./backend/prisma/prisma.config.ts
 ```
 
+prisma v6
+
 ```sh
-npx prisma migrate dev --schema=./backend/prisma/schema.prisma
+pnpm prisma migrate dev --schema=./backend/prisma/schema.prisma
 ```
 
-icons:
-https://www.svgrepo.com/collection/solar-line-duotone-icons/
+icons: https://www.svgrepo.com/collection/solar-line-duotone-icons/

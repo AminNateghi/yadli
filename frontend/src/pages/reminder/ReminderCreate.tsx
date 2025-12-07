@@ -1,3 +1,5 @@
+//#region Imports
+import dayjs, { Dayjs } from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { Button, DatePicker, Form, Input, InputNumber, Select } from 'antd';
 import { useNavigate } from 'react-router';
@@ -6,24 +8,22 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
-import { ExpenseType, HistoryType, ReminderCreateDto, ServiceType } from '@shared/dist';
+import {
+  ExpenseType,
+  HistoryType,
+  ReminderCreateDto,
+  ReminderFrequency,
+  ReminderTimeType,
+  ReminderType,
+  ServiceType,
+} from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReminderCreate } from '@services/reminder/reminderQuery';
 import EmptyParking from '@pages/vehicles/EmptyParking';
-import dayjs, { Dayjs } from 'dayjs';
-
-const ReminderModeEnum: {
-  ByDistance: 'ByDistance';
-  ByTime: 'ByTime';
-  Both: 'Both';
-} = {
-  ByDistance: 'ByDistance',
-  ByTime: 'ByTime',
-  Both: 'Both',
-};
-export type ReminderMode = (typeof ReminderModeEnum)[keyof typeof ReminderModeEnum];
+import { expenseTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils';
+//#endregion
 
 interface FormValues {
   title: string;
@@ -37,57 +37,32 @@ interface FormValues {
   note?: string;
 }
 
+//#region Component
 const ReminderCreate: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
-  const [selectedType, setSelectedType] = useState<HistoryType>('Notification');
-  const [selectedJustOneTime, setSelectedJustOneTime] = useState<boolean>(false); // false: just one time, true: repeat every
-  const [selectedReminderMode, setSelectedReminderMode] = useState<ReminderMode>('Both');
+  const [historyType, setHistoryType] = useState<HistoryType>('Notification');
+  const [reminderType, setReminderType] = useState<ReminderType>('Both');
+  const [reminderTimeType, setReminderTimeType] = useState<ReminderTimeType>('FixedDate');
+  const [frequency, setFrequency] = useState<ReminderFrequency>('OneTime');
   const [form] = Form.useForm<FormValues>();
 
   // query
   const { mutate: save, isPending } = useReminderCreate();
 
-  const typeOptions = [
+  const historyTypeOptions = [
     { value: 'Fuel', label: t(`reminderType.Fuel`) },
     { value: 'Service', label: t(`reminderType.Service`) },
     { value: 'Expense', label: t(`reminderType.Expense`) },
     { value: 'Notification', label: t(`reminderType.Notification`) },
   ];
 
-  const justOneTimeOptions = [
-    { value: true, label: t('reminderForm.justOneTime') },
-    { value: false, label: t('reminderForm.repeatEvery') },
-  ];
-
-  const expenseTypeOptions = [
-    { value: 'Fine', label: t(`expenseType.fine`) },
-    { value: 'Reimbursement', label: t(`expenseType.reimbursement`) },
-    { value: 'Insurances', label: t(`expenseType.insurances`) },
-    { value: 'Parking', label: t(`expenseType.parking`) },
-    { value: 'Tax', label: t(`expenseType.tax`) },
-    { value: 'Tolls', label: t(`expenseType.tolls`) },
-    { value: 'Registration', label: t(`expenseType.registration`) },
-    { value: 'Other', label: t(`expenseType.other`) },
-  ];
-
-  const serviceTypeOptions = [
-    { value: 'Engine', label: t(`serviceType.Engine`) },
-    { value: 'Lubricants', label: t(`serviceType.Lubricants`) },
-    { value: 'Body', label: t(`serviceType.Body`) },
-    { value: 'SuspensionSystem', label: t(`serviceType.SuspensionSystem`) },
-    { value: 'Battery', label: t(`serviceType.Battery`) },
-    { value: 'CarWash', label: t(`serviceType.CarWash`) },
-    { value: 'BreakSystem', label: t(`serviceType.BreakSystem`) },
-    { value: 'Tires', label: t(`serviceType.Tires`) },
-    { value: 'AirConditioning', label: t(`serviceType.AirConditioning`) },
-    { value: 'Coolant', label: t(`serviceType.Coolant`) },
-    { value: 'Repair', label: t(`serviceType.Repair`) },
-    { value: 'Tuning', label: t(`serviceType.Tuning`) },
-    { value: 'Other', label: t(`serviceType.Other`) },
+  const frequencyOptions = [
+    { value: 'OneTime', label: t('reminderForm.justOneTime') },
+    { value: 'Recurring', label: t('reminderForm.repeatEvery') },
   ];
 
   const daysTypeOptions = [
@@ -101,9 +76,9 @@ const ReminderCreate: React.FC = () => {
     { value: 730, label: t('reminderDays.TwoYears') },
   ];
 
-  const reminderModeTypeOptions = [
-    { value: 'ByDistance', label: t(`reminderMode.ByDistance`) },
-    { value: 'ByTime', label: t(`reminderMode.ByTime`) },
+  const reminderTypeOptions = [
+    { value: 'Distance', label: t(`reminderMode.ByDistance`) },
+    { value: 'Time', label: t(`reminderMode.ByTime`) },
     { value: 'Both', label: t(`reminderMode.Both`) },
   ];
 
@@ -121,9 +96,10 @@ const ReminderCreate: React.FC = () => {
     setRightButtons(<></>);
 
     setNavigationVisible(false);
-    setSelectedType('Notification');
-    setSelectedJustOneTime(false);
-    setSelectedReminderMode('Both');
+    setHistoryType('Notification');
+    setReminderType('Both');
+    setFrequency('OneTime');
+    setReminderTimeType('FixedDate');
 
     return () => setNavigationVisible(true);
   }, []);
@@ -137,15 +113,16 @@ const ReminderCreate: React.FC = () => {
 
         const payload: ReminderCreateDto = {
           title: values.title,
-          type: selectedType,
+          type: historyType,
           expenseType: values.expenseType ?? null,
           serviceType: values.serviceType ?? null,
-          justOneTime: selectedJustOneTime,
-          intervalKm: values.intervalKm ?? null,
-          intervalDays: selectedJustOneTime ? daysDiff : values.intervalDays,
-          byDistance: selectedReminderMode === 'ByDistance' || selectedReminderMode === 'Both',
-          byTime: selectedReminderMode === 'ByTime' || selectedReminderMode === 'Both',
-          note: values.note ?? null,
+          timeType: reminderTimeType ? 'FixedDate' : 'RelativeDays',
+          distanceKm: values.intervalKm,
+          relativeDays: reminderTimeType == 'RelativeDays' ? daysDiff : values.intervalDays,
+          reminderType: reminderType,
+          frequency: frequency,
+          note: values.note,
+          fixedDate: dayjs(values.intervalDate).toDate(),
         };
 
         save(payload, {
@@ -193,44 +170,44 @@ const ReminderCreate: React.FC = () => {
           rules={[{ required: true, message: t('message.required') }]}
         >
           <Select
-            options={typeOptions}
-            defaultValue={selectedType}
-            onChange={value => setSelectedType(value)}
+            options={historyTypeOptions}
+            defaultValue={historyType}
+            onChange={value => setHistoryType(value)}
           />
         </Form.Item>
 
-        {selectedType === 'Service' && (
+        {historyType === 'Service' && (
           <Form.Item
             label={t('serviceForm.serviceType')}
             name={'serviceType'}
           >
-            <Select options={serviceTypeOptions} />
+            <Select options={serviceTypeOptions(t)} />
           </Form.Item>
         )}
 
-        {selectedType === 'Expense' && (
+        {historyType === 'Expense' && (
           <Form.Item
             label={t('expenseForm.expenseType')}
             name={'expenseType'}
           >
-            <Select options={expenseTypeOptions} />
+            <Select options={expenseTypeOptions(t)} />
           </Form.Item>
         )}
 
         <Form.Item label={t('reminderForm.repeatLabel')}>
           <Select
-            options={justOneTimeOptions}
-            defaultValue={selectedJustOneTime}
-            onChange={value => setSelectedJustOneTime(Boolean(value))}
+            options={frequencyOptions}
+            defaultValue={frequency}
+            onChange={value => setFrequency(value as ReminderFrequency)}
           />
         </Form.Item>
 
         <Form.Item
-          label={selectedJustOneTime ? t('reminderForm.byDistanceJustOne') : t('reminderForm.byDistance')}
+          label={frequency == 'OneTime' ? t('reminderForm.byDistanceJustOne') : t('reminderForm.byDistance')}
           name='intervalKm'
           rules={[
             {
-              required: selectedReminderMode == 'ByDistance' || selectedReminderMode == 'Both',
+              required: reminderType == 'Distance' || reminderType == 'Both',
               message: t('message.required'),
             },
           ]}
@@ -238,25 +215,25 @@ const ReminderCreate: React.FC = () => {
           <InputNumber
             precision={0}
             min={10}
-            style={{ width: '100%' }}
+            style={{ width: '50%' }}
           />
         </Form.Item>
 
-        {selectedJustOneTime ? (
+        {frequency == 'OneTime' ? (
           <Form.Item
             label={t('reminderForm.byDate')}
             name='intervalDate'
             rules={[
               {
-                required: selectedReminderMode == 'ByTime' || selectedReminderMode == 'Both',
+                required: reminderType == 'Time' || reminderType == 'Both',
                 message: t('message.required'),
               },
             ]}
           >
             <DatePicker
-              style={{ width: '100%' }}
               placeholder=''
               minDate={dayjs()}
+              style={{ width: '50%' }}
             />
           </Form.Item>
         ) : (
@@ -265,23 +242,23 @@ const ReminderCreate: React.FC = () => {
             name='intervalDays'
             rules={[
               {
-                required: selectedReminderMode == 'ByTime' || selectedReminderMode == 'Both',
+                required: reminderType == 'Time' || reminderType == 'Both',
                 message: t('message.required'),
               },
             ]}
           >
             <Select
               options={daysTypeOptions}
-              style={{ width: '100%' }}
+              style={{ width: '50%' }}
             />
           </Form.Item>
         )}
 
         <Form.Item label={t('reminderForm.reminderMode')}>
           <Select
-            options={reminderModeTypeOptions}
-            defaultValue={selectedReminderMode}
-            onChange={value => setSelectedReminderMode(value as ReminderMode)}
+            options={reminderTypeOptions}
+            defaultValue={reminderType}
+            onChange={value => setReminderType(value as ReminderType)}
           />
         </Form.Item>
 
@@ -296,6 +273,7 @@ const ReminderCreate: React.FC = () => {
           htmlType='submit'
           block
           type='primary'
+          size='large'
           loading={isPending}
         >
           {t('message.save')}
@@ -306,3 +284,4 @@ const ReminderCreate: React.FC = () => {
 };
 
 export default ReminderCreate;
+//#endregion

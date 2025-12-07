@@ -69,7 +69,7 @@ export class FuelService {
     });
 
     // update reminders
-    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
+    this.reminderService.updateRemindersTriggered(defaultVehicleId, payload.dateTime, payload.odometer);
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
@@ -90,7 +90,7 @@ export class FuelService {
     });
 
     // update reminders
-    this.reminderService.updateRemindersAfterService(defaultVehicleId, payload.dateTime, payload.odometer);
+    this.reminderService.updateRemindersTriggered(defaultVehicleId, payload.dateTime, payload.odometer);
 
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 
@@ -100,7 +100,7 @@ export class FuelService {
   async delete(payload: ById): Promise<BaseResponse<null>> {
     const result = await this.prisma.historyVehicle.delete({ where: { id: payload.id } });
 
-    if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
+    if (!result) throw new HttpException('Error on delete!', HttpStatus.BAD_REQUEST);
 
     return { success: true };
   }

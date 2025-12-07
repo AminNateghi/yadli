@@ -11,6 +11,7 @@ import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import VehicleDeleteModal from './VehicleDeleteModal';
 import VehicleDisabledModal from './VehicleDisabledModal';
+import { fuelTypeOptions } from '@utils/optionsItemsUtils';
 
 const { TextArea } = Input;
 
@@ -97,15 +98,6 @@ const VehicleUpdate: React.FC = () => {
       });
   };
 
-  const fuelTypeOptions = [
-    { value: 'Petrol', label: t(`fuelType.petrol`) },
-    { value: 'Diesel', label: t(`fuelType.diesel`) },
-    { value: 'Electric', label: t(`fuelType.electric`) },
-    { value: 'Gaseous', label: t(`fuelType.gaseous`) },
-    { value: 'Hybrid', label: t(`fuelType.hybrid`) },
-    { value: 'Other', label: t(`fuelType.other`) },
-  ];
-
   return (
     <>
       <Form
@@ -133,7 +125,7 @@ const VehicleUpdate: React.FC = () => {
           <Select
             value={tString(data?.fuelType || 'fuelType.other')}
             placeholder={t('vehicleForm.fuelTypePlaceholder')}
-            options={fuelTypeOptions}
+            options={fuelTypeOptions(t)}
           />
         </Form.Item>
 

@@ -13,6 +13,7 @@ import { VehicleExpenseForm, Vehicle } from '@shared/dist';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import dayjs from 'dayjs';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
+import { fuelTypeOptions } from '@utils/optionsItemsUtils';
 
 const { TextArea } = Input;
 
@@ -36,7 +37,7 @@ const VehicleCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.page.vehicles)}
-        icon={<ArrowIcon  />}
+        icon={<ArrowIcon />}
       />
     );
 
@@ -86,15 +87,6 @@ const VehicleCreate: React.FC = () => {
     }
   };
 
-  const fuelTypeOptions = [
-    { value: 'Petrol', label: t(`fuelType.petrol`) },
-    { value: 'Diesel', label: t(`fuelType.diesel`) },
-    { value: 'Electric', label: t(`fuelType.electric`) },
-    { value: 'Gaseous', label: t(`fuelType.gaseous`) },
-    { value: 'Hybrid', label: t(`fuelType.hybrid`) },
-    { value: 'Other', label: t(`fuelType.other`) },
-  ];
-
   return (
     <>
       <Form
@@ -121,7 +113,7 @@ const VehicleCreate: React.FC = () => {
         >
           <Select
             placeholder={t('vehicleForm.fuelTypePlaceholder')}
-            options={fuelTypeOptions}
+            options={fuelTypeOptions(t)}
           />
         </Form.Item>
 

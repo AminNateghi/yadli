@@ -6,6 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+  // url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
 }
 
 enum VehicleType {
@@ -63,10 +64,20 @@ enum ExpenseType {
   Sell //هزینه‌های فروش ماشین
 }
 
-enum TimeType {
-  Day // روزانه
-  Month // ماهیانه
-  Year // سالیانه
+enum ReminderType {
+  Distance
+  Time
+  Both
+}
+
+enum ReminderTimeType {
+  FixedDate
+  RelativeDays
+}
+
+enum ReminderFrequency {
+  OneTime
+  Recurring
 }
 
 model User {
@@ -173,37 +184,27 @@ model HistoryExpense {
 }
 
 model Reminder {
-  id        String  @id @default(uuid())
-  vehicleId String
-  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  id                  String            @id @default(uuid())
+  title               String
+  note                String?
+  reminderType        ReminderType
+  timeType            ReminderTimeType
+  fixedDate           DateTime?
+  relativeDays        Int?
+  distanceKm          Int?
+  frequency           ReminderFrequency
+  disabled            Boolean           @default(false)
+  lastTriggered       DateTime?
+  nextTriggerDate     DateTime?
+  nextTriggerDistance Int?
 
   // reminder type
   type        HistoryType
   serviceType ServiceType?
   expenseType ExpenseType?
 
-  // What is this reminder for?
-  title String // e.g., "Engine Oil Change", "Insurance Renewal"
-
-  justOneTime Boolean @default(false) // true: just one time, false: repeat every
-  byDistance  Boolean @default(false) // true: distance-based
-  byTime      Boolean @default(false) // true: time-based
-
-  // The Rules (Configuration)
-  intervalKm   Int? // e.g., 5000 (null if time-only like Insurance)
-  intervalDays Int? // e.g., 180 (null if distance-only)
-
-  // The Anchor (Snapshot of the last time it was done)
-  lastServiceDate     DateTime // The date it was last done (or vehicle purchase date)
-  lastServiceOdometer Int // The odometer reading when it was last done
-
-  // The Target (Calculated: Anchor + Rule)
-  dueDate     DateTime? // lastServiceDate + intervalDays
-  dueOdometer Int? // lastServiceOdometer + intervalKm
-
-  // Meta
-  disabled Boolean @default(false)
-  note     String?
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicleId String
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
