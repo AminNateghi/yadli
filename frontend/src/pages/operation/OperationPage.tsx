@@ -51,7 +51,11 @@ const OperationPage: React.FC = () => {
     <>
       <SelectVehicle />
 
-      <Space size={5} direction='vertical'>
+      <Space
+        size={5}
+        direction='vertical'
+        style={{ width: '100%' }}
+      >
         <Card
           title={t('operationTab.fuelTitle')}
           size='small'

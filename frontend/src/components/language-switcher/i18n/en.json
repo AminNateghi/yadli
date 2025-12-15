@@ -351,6 +351,7 @@
     "titleCreate": "Create Reminder",
     "titleEdit": "Edit Reminder",
     "titleList": "Reminder",
+    "title": "Title",
     "reminderType": "Reminder Type",
     "dueOdometer": "Due Odometer",
     "dueOdometerPlaceholder": "Due Odometer",

@@ -1,12 +1,12 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "./../src/modules/_orm/generated"
+  // output   = "./../src/modules/_orm/generated"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
-  // url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
+  // url      = env("DATABASE_URL")
+  url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
 }
 
 enum VehicleType {
@@ -65,19 +65,8 @@ enum ExpenseType {
 }
 
 enum ReminderType {
-  Distance
-  Time
-  Both
-}
-
-enum ReminderTimeType {
-  FixedDate
-  RelativeDays
-}
-
-enum ReminderFrequency {
   OneTime
-  Recurring
+  Repeating
 }
 
 model User {
@@ -104,7 +93,7 @@ model User {
 }
 
 model Vehicle {
-  id           String           @id @default(uuid())
+  id           String       @id @default(uuid())
   name         String
   brandName    String?
   modelName    String?
@@ -115,13 +104,14 @@ model Vehicle {
   vehicleType  VehicleType?
   tankCapacity Int?
   note         String?
-  disabled     Boolean          @default(false)
-  history      HistoryVehicle[]
+  disabled     Boolean      @default(false)
+
+  // relations
+  history   HistoryVehicle[]
+  reminders Reminder[]
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String
-
-  reminders Reminder[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -138,15 +128,15 @@ model HistoryVehicle {
   place       String?
   note        String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
   vehicle   Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
   vehicleId String?
 
   fuel    HistoryFuel?
   service HistoryService?
   expense HistoryExpense?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("history_vehicle")
 }
@@ -184,27 +174,30 @@ model HistoryExpense {
 }
 
 model Reminder {
-  id                  String            @id @default(uuid())
-  title               String
-  note                String?
-  reminderType        ReminderType
-  timeType            ReminderTimeType
-  fixedDate           DateTime?
-  relativeDays        Int?
-  distanceKm          Int?
-  frequency           ReminderFrequency
-  disabled            Boolean           @default(false)
-  lastTriggered       DateTime?
-  nextTriggerDate     DateTime?
-  nextTriggerDistance Int?
+  id       String       @id @default(uuid())
+  title    String
+  disabled Boolean      @default(false)
+  type     ReminderType
+  note     String?
 
-  // reminder type
-  type        HistoryType
+  // For ONE TIME reminders
+  targetDate DateTime?
+  targetKm   Int?
+
+  // For REPEATING reminders (e.g., every 5000km or 180 days)
+  lastServiceDate DateTime?
+  lastServiceKm   Int?
+  intervalDays    Int?
+  intervalKm      Int?
+
+  // reminder history type
+  historyType HistoryType
   serviceType ServiceType?
   expenseType ExpenseType?
 
-  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
-  vehicleId String
+  // vehicle relation
+  vehicleId String?
+  vehicle   Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

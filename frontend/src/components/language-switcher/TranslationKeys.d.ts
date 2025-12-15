@@ -416,6 +416,7 @@ interface ReminderForm {
   titleCreate: string;
   titleEdit: string;
   titleList: string;
+  title: string;
   reminderType: string;
   dueOdometer: string;
   dueOdometerPlaceholder: string;

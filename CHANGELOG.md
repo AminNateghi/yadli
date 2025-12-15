@@ -1,6 +1,11 @@
 # Yad.li Changelog
 
-## 0.1 Beta
+## 0.9.0 - 2025-12-15
+
+- Refactor Reminder Service
+
+## 0.1.0 Beta
+
 - Implement update vehicle buy
 - Implement Reminder Service and Pages
 - Implement FontSize in Theme Modal

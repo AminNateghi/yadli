@@ -11,9 +11,12 @@
     "emitDecoratorMetadata": true,
     "isolatedModules": true,
     "target": "es2021",
-     "baseUrl": "./src",
+    "esModuleInterop": true,
+    "baseUrl": "./src",
     "paths": {
-      "@shared/*": ["../../packages/shared/*"]
+      "@shared/*": [
+        "../../packages/shared/*"
+      ]
     }
   },
   "include": [

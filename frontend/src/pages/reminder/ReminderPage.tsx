@@ -1,4 +1,3 @@
-import dayjs from 'dayjs';
 import { useReminders } from '@services/reminder/reminderQuery';
 import { Button, Col, Collapse, Flex, Progress, Row, Space, Spin, Typography } from 'antd';
 import type { CollapseProps, ProgressProps } from 'antd';
@@ -24,7 +23,7 @@ const ReminderPage: React.FC = () => {
   const { data, isLoading, isError } = useReminders(true);
 
   useEffect(() => {
-    setTitle(t('reminderForm.titleCreate'));
+    setTitle(t('reminderForm.titleList'));
     setLeftButtons(<Menu />);
     setRightButtons(
       <Button
@@ -55,11 +54,12 @@ const ReminderPage: React.FC = () => {
             >
               {reminder.title}
               <Progress
-                percent={reminder.percentagePassed}
+                percent={reminder.status.kmProgress}
                 percentPosition={{ align: 'end' }}
                 size={[130, 5]}
                 strokeColor={conicColors}
                 style={{ direction: 'ltr', width: 130, fontSize: 10 }}
+                showInfo={false}
               />
             </Flex>
           ),
@@ -67,14 +67,14 @@ const ReminderPage: React.FC = () => {
             <Row style={{ width: '100%' }}>
               <Col flex={1}>
                 <Space direction='vertical'>
-                  {reminder.reminderType == 'Distance' && (
+                  {reminder.status.dueKm && reminder.status.kmRemaining > 0 && (
                     <Text>
-                      {t('reminderForm.distanceReminding')} {fieldAsDistance(reminder.remainingDistance!, t)}
+                      {t('reminderForm.distanceReminding')} {fieldAsDistance(reminder.status.kmRemaining, t)}
                     </Text>
                   )}
-                  {reminder.reminderType == 'Time' && (
+                  {reminder.status.dueDate && reminder.status.daysRemaining! > 0 && (
                     <Text>
-                      {t('reminderForm.daysReminding')} {dayjs(reminder.remainingDays!).date()}
+                      {t('reminderForm.daysReminding')} {reminder.status.daysRemaining!}
                     </Text>
                   )}
                 </Space>

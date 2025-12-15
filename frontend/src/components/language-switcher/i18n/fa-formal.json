@@ -350,7 +350,8 @@
   "reminderForm": {
     "titleCreate": "ایجاد یادآوری",
     "titleEdit": "ویرایش یادآوری",
-    "titleList": "عنوان",
+    "titleList": "یادآوری",
+    "title": "عنوان",
     "reminderType": "مربوط به",
     "dueOdometer": "کیلومتر مورد انتظار",
     "dueOdometerPlaceholder": "مثال: ۱۵۰۰۰۰",

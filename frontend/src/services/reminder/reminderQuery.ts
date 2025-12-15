@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { BaseResponse, ReminderCreateDto, ReminderDto } from '@shared/dist';
+import { BaseResponse, ReminderCreateDto, ReminderListDto } from '@shared/dist';
 import api from '../../utils/httpClient';
 import { queryClient } from '@utils/queryClient';
 
@@ -12,7 +12,7 @@ const endpoint = {
 export const useReminders = (enabled: boolean) =>
   useQuery({
     queryKey: ['reminders'],
-    queryFn: () => api.get<BaseResponse<ReminderDto[]>>(endpoint.list).json(),
+    queryFn: () => api.get<BaseResponse<ReminderListDto[]>>(endpoint.list).json(),
     enabled,
   });
 
