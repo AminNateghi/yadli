@@ -435,4 +435,8 @@ interface ReminderForm {
   distanceReminding: string;
   emptyCaption: string;
   buttonAdd: string;
+  actionSection: string;
+  deleteTitle: string;
+  deleteLabel: string;
+  deleteMessage: string;
 }

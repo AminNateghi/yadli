@@ -4,6 +4,7 @@
 
 - Refactor Reminder Service
 - Implement Update Reminder Page
+- Implement Delete Reminder Item
 
 ## 0.1.0 Beta
 

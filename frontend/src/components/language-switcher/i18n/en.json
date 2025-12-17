@@ -369,6 +369,10 @@
     "daysReminding": "Days Remaining",
     "distanceReminding": "Distance Remaining",
     "emptyCaption": "No reminders registered. Add one.",
-    "buttonAdd": "Add Reminder"
+    "buttonAdd": "Add Reminder",
+    "actionSection": "Actions",
+    "deleteTitle": "Delete reminder",
+    "deleteLabel": "If you want to delete reminder",
+    "deleteMessage": "Are you sure you want to delete this reminder?"
   }
 }

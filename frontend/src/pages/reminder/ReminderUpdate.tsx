@@ -1,7 +1,7 @@
 //#region Imports
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
-import { Button, DatePicker, Form, Input, InputNumber, Select } from 'antd';
+import { Button, DatePicker, Divider, Form, Input, InputNumber, Select } from 'antd';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -16,6 +16,7 @@ import { useReminderById, useReminderUpdate } from '@services/reminder/reminderQ
 import { expenseTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
+import ReminderDelete from './ReminderDelete';
 //#endregion
 
 //#region Component
@@ -268,6 +269,10 @@ const ReminderUpdate: React.FC = () => {
           {t('message.save')}
         </Button>
       </Form>
+
+      <Divider type='horizontal'>{t('reminderForm.actionSection')}</Divider>
+
+      <ReminderDelete id={id!} />
     </>
   );
 };

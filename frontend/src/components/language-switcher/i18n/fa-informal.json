@@ -369,6 +369,10 @@
     "daysReminding": "روزای مونده",
     "distanceReminding": "مسافت مونده",
     "emptyCaption": "هیچ یادآوری ندارید. یدونه اضافه کن.",
-    "buttonAdd": "یادآوری جدید"
+    "buttonAdd": "یادآوری جدید",
+    "actionSection": "وضعیت‌ها",
+    "deleteTitle": "حذف یادآوری",
+    "deleteLabel": "اگه می‌خوای این یادآوری حذف کنی",
+    "deleteMessage": "واقعا می‌خوای این یادآوری حذف کنی؟"
   }
 }

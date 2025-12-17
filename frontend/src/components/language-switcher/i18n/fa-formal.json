@@ -369,6 +369,10 @@
     "daysReminding": "روزهای باقی مانده",
     "distanceReminding": "مسافت باقی مانده",
     "emptyCaption": "هیچ یادآوری ثبت نشده است. یک مورد اضافه کنید.",
-    "buttonAdd": "ایجاد یادآوری"
+    "buttonAdd": "ایجاد یادآوری",
+    "actionSection": "عمیات‌ها",
+    "deleteTitle": "حذف یادآوری",
+    "deleteLabel": "اگر این یادآوری را می‌خواید حذف کنید",
+    "deleteMessage": "آیا از حذف این یادآوری مطمئن هستید؟"
   }
 }
