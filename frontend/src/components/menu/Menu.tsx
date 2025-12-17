@@ -37,7 +37,10 @@ export const Menu: React.FC = () => {
         closable
         onClose={() => setVisible(false)}
       >
-        <Space direction='vertical'>
+        <Space
+          direction='vertical'
+          style={{ width: '100%' }}
+        >
           <Button
             type='text'
             onClick={() => handleNavigate(appRoute.page.vehicles)}
@@ -56,6 +59,8 @@ export const Menu: React.FC = () => {
           <Divider style={{ margin: 0 }} />
           <Button
             type='text'
+            variant='link'
+            color='red'
             onClick={handleExit}
           >
             {t('menu.signOut')}
