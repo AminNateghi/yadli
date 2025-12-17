@@ -21,6 +21,7 @@ interface ReminderStatusDto {
 interface ReminderFormDto {
   vehicleId: string;
   title: string;
+  note?: string;
 
   type: ReminderType;
 

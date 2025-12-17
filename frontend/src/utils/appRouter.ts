@@ -29,6 +29,7 @@ interface AppRoute {
     serviceUpdate: string;
     reminders: string;
     reminderCreate: string;
+    reminderUpdate: string;
   };
 
   notFound: string;
@@ -61,6 +62,7 @@ export const appRoute: AppRoute = {
     serviceUpdate: sectionPage + '/vehicle/service/:id',
     reminders: sectionPage + '/reminder',
     reminderCreate: sectionPage + '/reminder/form',
+    reminderUpdate: sectionPage + '/reminder/form/:id',
   },
 
   notFound: sectionOther + '/not-found',

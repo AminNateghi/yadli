@@ -83,7 +83,7 @@ const ReminderPage: React.FC = () => {
                 <Button
                   type='text'
                   size='small'
-                  onClick={handleEditReminder}
+                  onClick={() => handleEditReminder(reminder.id)}
                 >
                   {t('message.edit')}
                 </Button>
@@ -101,8 +101,8 @@ const ReminderPage: React.FC = () => {
     navigate(appRoute.page.reminderCreate);
   };
 
-  const handleEditReminder = () => {
-    navigate(appRoute.page.reminderCreate);
+  const handleEditReminder = (id: string) => {
+    navigate(appRoute.page.reminderUpdate.replace(':id', id));
   };
 
   if (data?.data?.length === 0 && !isLoading && !isError) {

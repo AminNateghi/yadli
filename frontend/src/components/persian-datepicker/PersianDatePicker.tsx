@@ -1,7 +1,12 @@
 import dayjs from 'dayjs';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Input, InputRef } from 'antd';
-import { DateProps, jalaliFormatDate, toGregorian, toJalali } from '@components/persian-datepicker/components/jalaliUtils';
+import {
+  DateProps,
+  jalaliFormatDate,
+  toGregorian,
+  toJalali,
+} from '@components/persian-datepicker/components/jalaliUtils';
 import { PersianDateProvider } from './PersianDateContext';
 import PersianCalendar from './PersianCalendar';
 
@@ -19,6 +24,7 @@ interface Props {
   readonly?: boolean;
   disabled?: boolean;
   placeholder?: string;
+  style?: React.CSSProperties;
   onChange?: (date: { jalali: DateProps; gregorian: GregorianDateProps; date: Date } | null) => void;
 }
 
@@ -29,6 +35,7 @@ const PersianDatePicker: React.FC<Props> = ({
   readonly = false,
   disabled = false,
   placeholder,
+  style,
   onChange,
 }) => {
   const inputRef = useRef<InputRef | null>(null);
@@ -91,6 +98,7 @@ const PersianDatePicker: React.FC<Props> = ({
       <Input
         type='text'
         ref={inputRef}
+        style={style}
         onClick={handleInputClick}
         value={jalaliFormatDate(currentJalaliValue)}
         placeholder={placeholder}

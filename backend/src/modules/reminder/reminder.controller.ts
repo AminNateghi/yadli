@@ -1,5 +1,5 @@
-import { Body, Controller, Get, Post, Query, UnauthorizedException } from '@nestjs/common';
-import type { ById, ReminderCreateDto } from '@shared/dist';
+import { Body, Controller, Get, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
+import type { ById, ReminderCreateDto, ReminderUpdateDto } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 import { PrismaService } from './../_orm/prisma.service';
@@ -22,23 +22,23 @@ export class ReminderController {
     return this.reminderService.create(payload, currentUser.defaultVehicle!);
   }
 
-  // @Patch()
-  // async update(@CurrentUser() user: { email: string }, @Body() payload: VehicleExpenseUpdateRequest) {
-  //   const currentUser = await this.checkUser(user.email);
-  //   // return this.reminderService.update(payload);
-  // }
+  @Patch()
+  async update(@CurrentUser() user: { email: string }, @Body() payload: ReminderUpdateDto) {
+    const currentUser = await this.checkUser(user.email);
+    return this.reminderService.update(payload, currentUser.defaultVehicle!);
+  }
 
   @Get('list')
-  async list(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+  async list(@CurrentUser() user: { email: string }) {
     const currentUser = await this.checkUser(user.email);
     return this.reminderService.list(currentUser.defaultVehicle!);
   }
 
-  // @Get()
-  // async view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
-  //   await this.checkUser(user.email);
-  //   return this.reminderService.findById(payload);
-  // }
+  @Get()
+  async view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+    await this.checkUser(user.email);
+    return this.reminderService.findById(payload);
+  }
 
   // @Delete()
   // async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {

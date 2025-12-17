@@ -21,7 +21,6 @@ export class ReminderService {
     let dueKm = 0;
     let dueDate = null;
     let totalKmSpan = 0;
-    let totalTimeSpan = 0; // ms
 
     if (reminder.type === 'OneTime') {
       dueKm = reminder.targetKm || 0;
@@ -35,7 +34,6 @@ export class ReminderService {
       if (reminder.lastServiceDate && reminder.intervalDays) {
         dueDate = new Date(reminder.lastServiceDate);
         dueDate.setDate(dueDate.getDate() + reminder.intervalDays);
-        totalTimeSpan = reminder.intervalDays * 24 * 60 * 60 * 1000;
       }
       totalKmSpan = reminder.intervalKm || 0;
     }
@@ -118,6 +116,7 @@ export class ReminderService {
           lastServiceKm: r.lastServiceKm!,
           intervalDays: r.intervalDays!,
           intervalKm: r.intervalKm!,
+          note: r.note!,
         },
         lastTransaction.odometer
       )
@@ -127,19 +126,11 @@ export class ReminderService {
   }
 
   async update(payload: ReminderUpdateDto, defaultVehicleId: string): Promise<BaseResponse<ById>> {
-    // 1. Fetch current reminder to get Anchor points (Last Service Date/Odo)
-    const existingReminder = await this.prisma.reminder.findUnique({
-      where: { id: payload.id },
-    });
-
-    if (!existingReminder) {
-      throw new HttpException('Reminder not found', HttpStatus.NOT_FOUND);
-    }
-
     const result = await this.prisma.reminder.update({
       where: { id: payload.id },
       data: payload,
     });
+    if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 
     return { success: true, data: { id: result.id } };
   }
@@ -150,5 +141,33 @@ export class ReminderService {
     });
     if (!result) throw new HttpException('Error on delete!', HttpStatus.BAD_REQUEST);
     return { success: true };
+  }
+
+  async findById(payload: ById): Promise<BaseResponse<ReminderDto>> {
+    const result = await this.prisma.reminder.findFirst({
+      where: { id: payload.id },
+    });
+
+    if (!result) throw new HttpException('Fuel record not found', HttpStatus.NOT_FOUND);
+
+    return {
+      success: true,
+      data: {
+        id: result.id,
+        title: result.title,
+        type: result.type,
+        historyType: result.historyType,
+        expenseType: result.expenseType,
+        serviceType: result.serviceType,
+        vehicleId: result.vehicleId!,
+        targetDate: result.targetDate?.toISOString(),
+        targetKm: result.targetKm!,
+        lastServiceDate: result.lastServiceDate?.toISOString(),
+        lastServiceKm: result.lastServiceKm ?? 0,
+        intervalKm: result.intervalKm ?? 0,
+        intervalDays: result.intervalDays ?? 0,
+        note: result.note!,
+      },
+    };
   }
 }

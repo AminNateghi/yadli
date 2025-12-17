@@ -16,18 +16,6 @@ import { expenseTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils
 import EmptyParking from '@pages/vehicles/EmptyParking';
 //#endregion
 
-// interface FormValues {
-//   title: string;
-//   type: HistoryType;
-//   serviceType?: ServiceType | null;
-//   expenseType?: ExpenseType | null;
-//   intervalKm?: number;
-//   intervalDays?: number;
-//   intervalDate?: Dayjs;
-//   isActive: boolean;
-//   note?: string;
-// }
-
 //#region Component
 const ReminderCreate: React.FC = () => {
   const navigate = useNavigate();
