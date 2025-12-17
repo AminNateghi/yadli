@@ -22,12 +22,12 @@ export default defineConfig(() => ({
       srcDir: 'src',
       filename: 'sw.ts',
       registerType: 'autoUpdate',
-      devOptions: {
-        enabled: true, // Enable SW in development mode for testing
-      },
+      // devOptions: {
+      //   enabled: true, // Enable SW in development mode for testing
+      // },
       manifest: {
         name: 'Yadli',
-        short_name: "Yadli",
+        short_name: 'Yadli',
         start_url: '/',
         display: 'standalone',
         background_color: '#dad7ce',

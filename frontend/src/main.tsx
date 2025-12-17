@@ -24,9 +24,9 @@ root.render(
           <NavigationBarProvider>
             <HeaderBarProvider>
               <LanguageProvider>
+                <UpdateNotification />
                 <VehicleProvider>
                   <AppRoutes />
-                  <UpdateNotification />
                 </VehicleProvider>
               </LanguageProvider>
             </HeaderBarProvider>

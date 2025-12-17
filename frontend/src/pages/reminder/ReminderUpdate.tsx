@@ -161,7 +161,6 @@ const ReminderUpdate: React.FC = () => {
         >
           <Select
             options={historyTypeOptions}
-            defaultValue={historyType}
             onChange={value => setHistoryType(value)}
           />
         </Form.Item>
@@ -190,7 +189,6 @@ const ReminderUpdate: React.FC = () => {
         >
           <Select
             options={reminderTypeOptions}
-            defaultValue={reminderType}
             onChange={value => setReminderType(value as ReminderType)}
           />
         </Form.Item>
