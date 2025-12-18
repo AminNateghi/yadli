@@ -1,6 +1,5 @@
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { Divider, Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
@@ -11,10 +10,11 @@ import { appRoute } from '@utils/appRouter';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { History } from '@shared/dist';
+import { fieldAsMoney } from '@utils/commonUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
-import { fieldAsMoney } from '@utils/commonUtils';
+import NotifyButton from '@components/menu/NotifyButton';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
@@ -30,7 +30,7 @@ const TimeLinePage: React.FC = () => {
   useEffect(() => {
     setTitle(t('timelineTab.title'));
     setLeftButtons(<Menu />);
-    setRightButtons(<BellIcon />);
+    setRightButtons(<NotifyButton />);
   }, []);
 
   const handleEdit = (history: History) => {

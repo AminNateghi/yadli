@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react';
-import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
@@ -16,6 +15,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 import { DATE_FORMAT } from '@utils/_constant';
 import { CarStatusCard } from './components/CalculateVehicleStatus';
+import NotifyButton from '@components/menu/NotifyButton';
 dayjs.extend(relativeTime);
 
 const ReportPage: React.FC = () => {
@@ -29,7 +29,7 @@ const ReportPage: React.FC = () => {
   useEffect(() => {
     setTitle(t('reportTab.title'));
     setLeftButtons(<Menu />);
-    setRightButtons(<BellIcon />);
+    setRightButtons(<NotifyButton />);
   }, [setTitle, setLeftButtons, setRightButtons]);
 
   const itemsCost: DescriptionsProps['items'] = useMemo(

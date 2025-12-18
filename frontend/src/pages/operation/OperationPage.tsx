@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { BellIcon } from '@assets/icons/BellIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
@@ -16,20 +15,15 @@ import 'dayjs/locale/fa';
 import LastFuel from './components/LastFuel';
 import LastExpense from './components/LastExpense';
 import LastService from './components/LastService';
+import NotifyButton from '@components/menu/NotifyButton';
 dayjs.extend(relativeTime);
 
 const OperationPage: React.FC = () => {
+  const navigate = useNavigateFunction();
+
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
-
-  const navigate = useNavigateFunction();
-
-  useEffect(() => {
-    setTitle(t('operationTab.title'));
-    setLeftButtons(<Menu />);
-    setRightButtons(<BellIcon />);
-  }, []);
 
   const handleNewFuel = () => {
     navigate(appRoute.page.fuelCreate);
@@ -42,6 +36,12 @@ const OperationPage: React.FC = () => {
   const handleNewService = () => {
     navigate(appRoute.page.serviceCreate);
   };
+
+  useEffect(() => {
+    setTitle(t('operationTab.title'));
+    setLeftButtons(<Menu />);
+    setRightButtons(<NotifyButton />);
+  }, []);
 
   if (emptyParking) {
     return <EmptyParking />;
