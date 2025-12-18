@@ -5,26 +5,26 @@ import { setNavigateFunction } from './navigation';
 import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
-import ReportPage from '@pages/report/ReportPage';
-import OperationPage from '@pages/operation/OperationPage';
-import TimeLinePage from '@pages/timeline/TimeLinePage';
-import Vehicles from '@pages/vehicles/Vehicles';
-import VehicleUpdate from '@pages/vehicles/vehicle/VehicleUpdate';
-import VehicleCreate from '@pages/vehicles/vehicle/VehicleCreate';
-import FuelUpdate from '@pages/vehicles/fuel/FuelUpdate';
-import FuelCreate from '@pages/vehicles/fuel/FuelCreate';
-import ExpenseCreate from '@pages/vehicles/expense/ExpenseCreate';
-import ExpenseUpdate from '@pages/vehicles/expense/ExpenseUpdate';
-import ExpenseBuy from '@pages/vehicles/expense/ExpenseBuy';
-import ServiceCreate from '@pages/vehicles/vehicle-service/ServiceCreate';
-import ServiceUpdate from '@pages/vehicles/vehicle-service/ServiceUpdate';
-import ReminderPage from '@pages/reminder/ReminderPage';
-import ReminderCreate from '@pages/reminder/ReminderCreate';
-import ReminderUpdate from '@pages/reminder/ReminderUpdate';
+
+const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
+const ReportPage = lazy(() => import('@pages/report/ReportPage'));
+const OperationPage = lazy(() => import('@pages/operation/OperationPage'));
+const TimeLinePage = lazy(() => import('@pages/timeline/TimeLinePage'));
+const Vehicles = lazy(() => import('@pages/vehicles/Vehicles'));
+const VehicleUpdate = lazy(() => import('@pages/vehicles/vehicle/VehicleUpdate'));
+const VehicleCreate = lazy(() => import('@pages/vehicles/vehicle/VehicleCreate'));
+const FuelUpdate = lazy(() => import('@pages/vehicles/fuel/FuelUpdate'));
+const FuelCreate = lazy(() => import('@pages/vehicles/fuel/FuelCreate'));
+const ExpenseCreate = lazy(() => import('@pages/vehicles/expense/ExpenseCreate'));
+const ExpenseUpdate = lazy(() => import('@pages/vehicles/expense/ExpenseUpdate'));
+const ExpenseBuy = lazy(() => import('@pages/vehicles/expense/ExpenseBuy'));
+const ServiceCreate = lazy(() => import('@pages/vehicles/vehicle-service/ServiceCreate'));
+const ServiceUpdate = lazy(() => import('@pages/vehicles/vehicle-service/ServiceUpdate'));
+const ReminderPage = lazy(() => import('@pages/reminder/ReminderPage'));
+const ReminderCreate = lazy(() => import('@pages/reminder/ReminderCreate'));
+const ReminderUpdate = lazy(() => import('@pages/reminder/ReminderUpdate'));
 
 const AppRoutes: React.FC = () => {
-  const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
-
   // use navigate to all app
   const NavigationSetter: React.FC = () => {
     const navigate = useNavigate();
