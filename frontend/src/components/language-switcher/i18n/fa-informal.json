@@ -374,5 +374,9 @@
     "deleteTitle": "حذف یادآوری",
     "deleteLabel": "اگه می‌خوای این یادآوری حذف کنی",
     "deleteMessage": "واقعا می‌خوای این یادآوری حذف کنی؟"
+  },
+  "notifications": {
+    "title": "اعلان‌ها",
+    "emptyMessage": "هیچ اعلانی نداری."
   }
 }

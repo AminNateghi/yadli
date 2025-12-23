@@ -1,5 +1,9 @@
 # Yad.li Changelog
 
+## 0.10.0 - 2025-12-23
+
+- Implement Notification Page
+
 ## 0.9.0 - 2025-12-15
 
 - Refactor Reminder Service

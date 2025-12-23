@@ -1,10 +1,12 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
 import { BaseResponse, ById, ReminderCreateDto, ReminderListDto, ReminderUpdateDto, ReminderDto } from '@shared/dist';
+import { OnEvent } from '@nestjs/event-emitter';
+import { NotificationService } from './../notification/notification.service';
 
 @Injectable()
 export class ReminderService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private notifyService: NotificationService) {}
 
   // --- Helper Methods ---
 
@@ -64,7 +66,30 @@ export class ReminderService {
     };
   }
 
-  // --- Main Methods ---
+  async list(defaultVehicleId: string): Promise<BaseResponse<ReminderListDto[]>> {
+    const reminders = await this.prisma.reminder.findMany({ where: { vehicleId: defaultVehicleId } });
+
+    // Enhance reminders with calculated "Remaining" and "Progress" data
+    const lastTransaction = await this.lastTransaction(defaultVehicleId);
+    const result = reminders.map(r =>
+      this.calculateStatus(
+        {
+          ...r,
+          vehicleId: r.vehicleId || defaultVehicleId,
+          targetDate: r.targetDate?.toISOString(),
+          targetKm: r.targetKm!,
+          lastServiceDate: r.lastServiceDate?.toISOString(),
+          lastServiceKm: r.lastServiceKm!,
+          intervalDays: r.intervalDays!,
+          intervalKm: r.intervalKm!,
+          note: r.note!,
+        },
+        lastTransaction.odometer
+      )
+    );
+
+    return { success: true, data: result };
+  }
 
   async create(payload: ReminderCreateDto, defaultVehicleId: string) {
     // 1. Destructure the DTO to safely omit the vehicleId property.
@@ -98,31 +123,6 @@ export class ReminderService {
     }
 
     return { success: false, data: {} };
-  }
-
-  async list(defaultVehicleId: string): Promise<BaseResponse<ReminderListDto[]>> {
-    const reminders = await this.prisma.reminder.findMany({ where: { vehicleId: defaultVehicleId } });
-
-    // Enhance reminders with calculated "Remaining" and "Progress" data
-    const lastTransaction = await this.lastTransaction(defaultVehicleId);
-    const result = reminders.map(r =>
-      this.calculateStatus(
-        {
-          ...r,
-          vehicleId: r.vehicleId || defaultVehicleId,
-          targetDate: r.targetDate?.toISOString(),
-          targetKm: r.targetKm!,
-          lastServiceDate: r.lastServiceDate?.toISOString(),
-          lastServiceKm: r.lastServiceKm!,
-          intervalDays: r.intervalDays!,
-          intervalKm: r.intervalKm!,
-          note: r.note!,
-        },
-        lastTransaction.odometer
-      )
-    );
-
-    return { success: true, data: result };
   }
 
   async update(payload: ReminderUpdateDto, defaultVehicleId: string): Promise<BaseResponse<ById>> {
@@ -169,5 +169,20 @@ export class ReminderService {
         note: result.note!,
       },
     };
+  }
+
+  @OnEvent('reminder.check')
+  async checkNeedNotify(defaultVehicleId: string): Promise<BaseResponse<ReminderListDto[]>> {
+    const currentUser = await this.prisma.user.findFirst({ where: { defaultVehicle: defaultVehicleId } });
+
+    const reminderList = (await this.list(defaultVehicleId)).data;
+
+    reminderList?.forEach(item => {
+      if (item.status.shouldNotify) {
+        this.notifyService.sendEmailNotification(currentUser?.email!, item.title, currentUser?.defaultLanguage!);
+      }
+    });
+
+    return { success: true, data: reminderList };
   }
 }

@@ -1,12 +1,12 @@
 generator client {
   provider = "prisma-client-js"
-  // output   = "./../src/modules/_orm/generated"
+  output   = "./../src/modules/_orm/generated"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
-  // url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
+  // url      = env("DATABASE_URL")
+  url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
 }
 
 enum VehicleType {
@@ -69,6 +69,11 @@ enum ReminderType {
   Repeating
 }
 
+enum NotificationType {
+  Reminder
+  System
+}
+
 model User {
   id                   String    @id @default(uuid())
   firstName            String?
@@ -86,8 +91,9 @@ model User {
   defaultTheme         String?
   defaultVehicle       String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  notifications Notification[]
 
   @@map("user")
 }
@@ -199,8 +205,27 @@ model Reminder {
   vehicleId String?
   vehicle   Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
+  // track when we last sent an email/notification for this reminder
+  lastNotifiedAt DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@map("reminder")
+}
+
+model Notification {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title   String
+  message String
+  isRead  Boolean          @default(false)
+  type    NotificationType
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("notification")
 }

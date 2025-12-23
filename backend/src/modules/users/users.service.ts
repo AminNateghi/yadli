@@ -37,6 +37,8 @@ export class UsersService {
         name: true,
         brandName: true,
         disabled: true,
+        fuelType: true,
+        tankCapacity: true,
       },
     });
 
@@ -48,6 +50,8 @@ export class UsersService {
           name: true,
           brandName: true,
           disabled: true,
+          tankCapacity: true,
+          fuelType: true,
         },
       });
       if (vehicleInfo) {
@@ -110,22 +114,6 @@ export class UsersService {
       },
     });
 
-    // // Construct activation link
-    // const host = this.configService.get('host');
-    // const from = this.configService.get('mailerAuthUser');
-    // const activationLink = `${host}/activate-email?token=${result.emailActivationToken}`;
-
-    // this.notificationService.sendEmail({
-    //   to: user.email,
-    //   from: from,
-    //   subject: 'فعالسازی ایمیل',
-    //   template: 'activation-email',
-    //   language: 'fa-formal',
-    //   context: {
-    //     firstName: result.firstName,
-    //     activationLink,
-    //   },
-    // });
     return result;
   }
 

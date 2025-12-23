@@ -23,6 +23,7 @@ const ServiceUpdate = lazy(() => import('@pages/vehicles/vehicle-service/Service
 const ReminderPage = lazy(() => import('@pages/reminder/ReminderPage'));
 const ReminderCreate = lazy(() => import('@pages/reminder/ReminderCreate'));
 const ReminderUpdate = lazy(() => import('@pages/reminder/ReminderUpdate'));
+const NotificationPage = lazy(() => import('@pages/notification/NotificationPage'));
 
 const AppRoutes: React.FC = () => {
   // use navigate to all app
@@ -170,6 +171,11 @@ const AppRoutes: React.FC = () => {
           <Route
             path={appRoute.page.reminderUpdate}
             element={suspenseUtils(<ReminderUpdate />)}
+          />
+
+          <Route
+            path={appRoute.page.notifications}
+            element={suspenseUtils(<NotificationPage />)}
           />
         </Route>
       </Routes>

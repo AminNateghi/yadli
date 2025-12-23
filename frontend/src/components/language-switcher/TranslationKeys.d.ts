@@ -45,6 +45,7 @@ export interface TranslationKeys {
   reminderDays: ReminderDays;
   reminderMode: ReminderMode;
   reminderForm: ReminderForm;
+  notifications: Notifications;
 }
 
 interface Language {
@@ -439,4 +440,9 @@ interface ReminderForm {
   deleteTitle: string;
   deleteLabel: string;
   deleteMessage: string;
+}
+
+interface Notifications {
+  title: string;
+  emptyMessage: string;
 }

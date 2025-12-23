@@ -30,6 +30,7 @@ interface AppRoute {
     reminders: string;
     reminderCreate: string;
     reminderUpdate: string;
+    notifications: string;
   };
 
   notFound: string;
@@ -63,6 +64,7 @@ export const appRoute: AppRoute = {
     reminders: sectionPage + '/reminder',
     reminderCreate: sectionPage + '/reminder/form',
     reminderUpdate: sectionPage + '/reminder/form/:id',
+    notifications: sectionPage + '/notifications',
   },
 
   notFound: sectionOther + '/not-found',

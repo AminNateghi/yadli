@@ -1,41 +1,45 @@
 import { MailerService } from '@nestjs-modules/mailer';
-import { Injectable, Logger } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { BaseResponse, NotificationDto } from '@shared/dist';
 import { Environment } from '../../environments/environment.interface';
-
-// export type EmailTemplate = 'activation-email' | 'welcome-email' | 'login-code-email';
-
-// export interface INotificationEmail {
-//   to: string;
-//   from?: string;
-//   subject: string;
-//   template: EmailTemplate;
-//   language: LANGUAGE;
-//   context: any;
-// }
+import { PrismaService } from './../_orm/prisma.service';
 
 @Injectable()
 export class NotificationService {
-  constructor(private readonly mailerService: MailerService, private configService: ConfigService<Environment>) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mailerService: MailerService,
+    private configService: ConfigService<Environment>
+  ) {}
 
-  // async sendEmail(payload: INotificationEmail) {
-  //   try {
-  //     const template = `${payload.template}_${payload.language}`;
-  //     const from = payload.from ?? this.configService.get('mailerAuthUser');
+  async list(userId: string): Promise<BaseResponse<NotificationDto[]>> {
+    const result = await this.prisma.notification.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+      take: 20,
+    });
 
-  //     await this.mailerService.sendMail({
-  //       to: payload.to,
-  //       from: `Yad.li <${from}>`,
-  //       subject: payload.subject,
-  //       template: template,
-  //       context: {
-  //         ...payload.context,
-  //       },
-  //     });
-  //   } catch (error) {
-  //     Logger.error('NotificationService.sendEmail', error);
-  //   }
-  // }
+    if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
+
+    return {
+      success: true,
+      data: result.map(item => ({
+        id: item.id,
+        isRead: item.isRead,
+        message: item.message,
+        title: item.title,
+        type: item.type!,
+      })),
+    };
+  }
+
+  async markAsRead(notificationId: string) {
+    return this.prisma.notification.update({
+      where: { id: notificationId },
+      data: { isRead: true },
+    });
+  }
 
   async sendEmailToken(to: string, code: number, defaultLanguage: string): Promise<boolean> {
     try {
@@ -53,6 +57,26 @@ export class NotificationService {
       return true;
     } catch (error) {
       Logger.error('NotificationService.sendEmailToken', error);
+      return false;
+    }
+  }
+
+  async sendEmailNotification(to: string, title: string, defaultLanguage: string): Promise<boolean> {
+    try {
+      const from = this.configService.get('mailerAuthUser');
+
+      await this.mailerService.sendMail({
+        to: to,
+        from: `Yad.li <${from}>`,
+        subject: defaultLanguage == 'en' ? 'Notification' : 'یادآوری',
+        template: `notification_${defaultLanguage}`,
+        context: {
+          title: title,
+        },
+      });
+
+      return true;
+    } catch (error) {
       return false;
     }
   }
