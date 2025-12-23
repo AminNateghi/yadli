@@ -272,7 +272,7 @@
     "title": "تاریخچه",
     "description": "",
     "ago": "پیش",
-    "fuelCaption": "{1} لیتر, {2}, مسافت {3}",
+    "fuelCaption": "{1} لیتر, {2}",
     "expenseCaption": "{1} liters, {2}",
     "serviceCaption": "{1} liters, {2}",
     "emptyTitle": "هیچی نداریم!",

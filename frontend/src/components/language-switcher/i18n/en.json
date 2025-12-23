@@ -272,7 +272,7 @@
     "title": "Timeline",
     "description": "",
     "ago": "",
-    "fuelCaption": "{1} liters, {2}, distance {3}",
+    "fuelCaption": "{1} liters, {2}",
     "expenseCaption": "{1}",
     "serviceCaption": "{1} liters, {2}",
     "emptyTitle": "No Data!",

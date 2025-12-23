@@ -10,7 +10,7 @@ import { appRoute } from '@utils/appRouter';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { History } from '@shared/dist';
-import { fieldAsMoney } from '@utils/commonUtils';
+import { fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
@@ -68,10 +68,9 @@ const TimeLinePage: React.FC = () => {
 
             {history.historyType == 'Fuel' && (
               <Typography.Text>
-                {t('timelineTab.fuelCaption')
-                  .replace('{1}', Number(history.fuel?.liters).toString())
-                  .replace('{2}', fieldAsMoney(history.price, t))
-                  .replace('{3}', history.distance?.toString())}
+                {fieldAsLiter(history.fuel?.liters, t)}
+                <Divider type='vertical' />
+                {fieldAsMoney(history.price, t)}
               </Typography.Text>
             )}
 
