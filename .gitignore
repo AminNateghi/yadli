@@ -54,3 +54,4 @@ vitest.config.*.timestamp*
 backend/src/modules/_orm/generated/*
 
 
+.npmrc
