@@ -175,10 +175,13 @@ export class ReminderService {
   async checkNeedNotify(defaultVehicleId: string): Promise<BaseResponse<ReminderListDto[]>> {
     const currentUser = await this.prisma.user.findFirst({ where: { defaultVehicle: defaultVehicleId } });
 
+    if (!currentUser) return { success: false, data: [] };
+
     const reminderList = (await this.list(defaultVehicleId)).data;
 
-    reminderList?.forEach(item => {
+    reminderList?.forEach(async item => {
       if (item.status.shouldNotify) {
+        this.notifyService.notifyUser(currentUser?.id!, item.title, item.note || 'Reminder is due!');
         this.notifyService.sendEmailNotification(currentUser?.email!, item.title, currentUser?.defaultLanguage!);
       }
     });

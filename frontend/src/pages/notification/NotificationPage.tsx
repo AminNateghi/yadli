@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { Menu } from '@components/menu/Menu';
-import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useNotifications } from '@services/notification/notificationQuery';
 import EmptyNotification from './EmptyNotification';
 
@@ -48,8 +47,6 @@ const NotificationPage: React.FC = () => {
 
   return (
     <>
-      <SelectVehicle />
-
       <Spin spinning={isLoading}>
         <Collapse
           items={dataSource}

@@ -91,6 +91,9 @@ export class FuelService {
 
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 
+    // emit event
+    this.eventEmitter.emit('reminder.check');
+
     return { success: true, data: { id: result.id } };
   }
 

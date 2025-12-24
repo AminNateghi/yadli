@@ -1,10 +1,11 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../_orm/prisma.service';
 import type { BaseResponse, ById, VehicleServiceDto, VehicleServiceUpdateDto } from '@shared/dist';
 
 @Injectable()
 export class ServiceService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private eventEmitter: EventEmitter2) {}
 
   async findById(payload: ById): Promise<BaseResponse<VehicleServiceUpdateDto | null>> {
     const resultHistory = await this.prisma.historyVehicle.findFirst({
@@ -47,6 +48,9 @@ export class ServiceService {
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
+    // emit event
+    this.eventEmitter.emit('reminder.check');
+
     return { success: true, data: { id: result.id } };
   }
 
@@ -64,6 +68,9 @@ export class ServiceService {
     });
 
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
+
+    // emit event
+    this.eventEmitter.emit('reminder.check');
 
     return { success: true, data: { id: result.id } };
   }

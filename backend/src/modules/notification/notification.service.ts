@@ -13,6 +13,18 @@ export class NotificationService {
     private configService: ConfigService<Environment>
   ) {}
 
+  async notifyUser(userId: string, title: string, message: string) {
+    // Create In-App Notification
+    await this.prisma.notification.create({
+      data: {
+        userId: userId,
+        title,
+        message,
+        type: 'Reminder',
+      },
+    });
+  }
+
   async list(userId: string): Promise<BaseResponse<NotificationDto[]>> {
     const result = await this.prisma.notification.findMany({
       where: { userId },

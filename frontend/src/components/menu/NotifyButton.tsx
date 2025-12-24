@@ -7,7 +7,7 @@ const NotifyButton: React.FC = () => {
   const navigate = useNavigateFunction();
 
   const handleReminder = () => {
-    navigate(appRoute.page.notifications);
+    navigate(appRoute.page.reminders);
   };
 
   return (
