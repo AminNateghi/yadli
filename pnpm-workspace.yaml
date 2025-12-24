@@ -12,6 +12,7 @@ onlyBuiltDependencies:
   - '@swc/core'
   - argon2
   - esbuild
+  - less
   - nx
   - prisma
   - unrs-resolver
