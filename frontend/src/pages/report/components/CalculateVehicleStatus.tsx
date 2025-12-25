@@ -32,10 +32,10 @@ export const calculateCarStatus = (
   const ratio = (annualExpense / purchasePrice) * 100;
 
   // شرط‌ها بر اساس درصد
-  if (ratio < 2) return CarExpenseLevel.Economic;
-  if (ratio < 5) return CarExpenseLevel.LowExpense;
-  if (ratio < 10) return CarExpenseLevel.Average;
-  if (ratio < 20) return CarExpenseLevel.HighExpense;
+  if (ratio < 10) return CarExpenseLevel.Economic;
+  if (ratio < 15) return CarExpenseLevel.LowExpense;
+  if (ratio < 20) return CarExpenseLevel.Average;
+  if (ratio < 50) return CarExpenseLevel.HighExpense;
 
   return CarExpenseLevel.MoneyPit;
 };
