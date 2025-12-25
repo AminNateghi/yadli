@@ -1,49 +1,45 @@
 import React, { useEffect } from 'react';
-import { Button, notification, Space } from 'antd';
+import { notification, Button } from 'antd';
+import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
 const UpdateNotification: React.FC = () => {
   const { t } = useTranslation();
-  const [notify, contextHolder] = notification.useNotification();
+
+  const {
+    needRefresh: [needRefresh, setNeedRefresh],
+    updateServiceWorker,
+  } = useRegisterSW();
 
   useEffect(() => {
-    import('./../../utils/versionCheck').then(({ initVersionCheck }) => {
-      initVersionCheck(openNotification);
-    });
+    if (needRefresh) {
+      const key = `open${Date.now()}`;
 
-    return () => {};
-  }, []);
-
-  const handleReload = () => {
-    window.location.reload();
-  };
-
-  const openNotification = () => {
-    notify.open({
-      type: 'success',
-      duration: 30,
-      closable: false,
-      showProgress: true,
-      message: t('updateApplication.title'),
-      description: (
-        <Space>
-          <span>{t('updateApplication.message')}</span>
+      notification.open({
+        key,
+        type: 'success',
+        duration: 30,
+        closable: false,
+        showProgress: true,
+        message: t('updateApplication.title'),
+        description: t('updateApplication.message'),
+        onClose: () => setNeedRefresh(false),
+        btn: (
           <Button
-            variant='solid'
-            color='green'
-            onClick={handleReload}
+            type='primary'
+            onClick={() => {
+              updateServiceWorker(true);
+              notification.destroy(key);
+            }}
           >
             {t('updateApplication.updateButton')}
           </Button>
-        </Space>
-      ),
-      onClose: () => {
-        handleReload();
-      },
-    });
-  };
+        ),
+      });
+    }
+  }, [needRefresh, updateServiceWorker, setNeedRefresh]);
 
-  return <div>{contextHolder}</div>;
+  return null; // This component doesn't render HTML, it just manages the logic
 };
 
 export default UpdateNotification;

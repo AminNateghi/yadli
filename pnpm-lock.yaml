@@ -62,15 +62,6 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
-      workbox-core:
-        specifier: ^7.4.0
-        version: 7.4.0
-      workbox-precaching:
-        specifier: ^7.4.0
-        version: 7.4.0
-      workbox-window:
-        specifier: ^7.4.0
-        version: 7.4.0
     devDependencies:
       '@ant-design/v5-patch-for-react-19':
         specifier: ^1.0.3
@@ -162,6 +153,15 @@ importers:
       webpack-cli:
         specifier: ^5.1.4
         version: 5.1.4(webpack@5.104.1)
+      workbox-core:
+        specifier: ^7.4.0
+        version: 7.4.0
+      workbox-precaching:
+        specifier: ^7.4.0
+        version: 7.4.0
+      workbox-window:
+        specifier: ^7.4.0
+        version: 7.4.0
 
   backend: {}
 

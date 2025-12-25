@@ -20,11 +20,20 @@ export default defineConfig(() => ({
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src',
+
+      // service worker section
       filename: 'sw.ts',
-      registerType: 'autoUpdate',
-      // devOptions: {
-      //   enabled: true, // Enable SW in development mode for testing
-      // },
+      registerType: 'prompt', // this key for showing a notification when new SW is available
+      injectRegister: 'auto',
+      workbox: {
+        cleanupOutdatedCaches: true,
+        globPatterns: ['**/*.{js,css,html,png,svg,jpg,jpeg,woff2,ttf}'],
+      },
+      devOptions: {
+        enabled: true, // Enable SW in development mode for testing
+        type: 'module',
+      },
+
       manifest: {
         name: 'Yadli',
         short_name: 'Yadli',
