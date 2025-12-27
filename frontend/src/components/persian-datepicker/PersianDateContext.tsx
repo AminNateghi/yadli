@@ -55,7 +55,6 @@ export const PersianDateProvider: React.FC<{
         setSelectedDate(defaultDate);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultDate]);
 
   const nextMonth = () => {
