@@ -84,7 +84,7 @@ const FuelFormItems: React.FC<Props> = ({ form, editMode }) => {
         <InputNumber
           placeholder={t('vehicle.odometerPlaceholder')}
           suffix={t('message.km')}
-          min={editMode ? undefined : Number(dataLastOdometer) + 1}
+          // min={editMode ? undefined : Number(dataLastOdometer) + 1}
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           precision={0}
