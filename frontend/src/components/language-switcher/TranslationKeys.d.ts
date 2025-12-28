@@ -46,6 +46,7 @@ export interface TranslationKeys {
   reminderMode: ReminderMode;
   reminderForm: ReminderForm;
   notifications: Notifications;
+  profile: Profile;
 }
 
 interface Language {
@@ -445,4 +446,14 @@ interface ReminderForm {
 interface Notifications {
   title: string;
   emptyMessage: string;
+}
+
+interface Profile {
+  title: string;
+  emptyCaption: string;
+  firstName: string;
+  lastName: string;
+  displayName: string;
+  email: string;
+  mobile: string;
 }

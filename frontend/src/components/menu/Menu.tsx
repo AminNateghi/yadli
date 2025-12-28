@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Divider, Drawer, Space } from 'antd';
+import { Button, Divider, Drawer, Flex, Skeleton, Space } from 'antd';
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme-switcher/ThemeSwitcher';
 import { useNavigate } from 'react-router';
@@ -7,11 +7,16 @@ import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher
 import { appRoute } from '@utils/appRouter';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { logout } from '@utils/authUtils';
+import { useUserProfile } from '@services/user/userQuery';
+import { EditIcon } from '@assets/icons/EditIcon';
 
 export const Menu: React.FC = () => {
   const { t, language } = useTranslation();
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
+
+  // query
+  const { data: dataProfile, isLoading } = useUserProfile(true);
 
   const handleNavigate = (path: string) => {
     setVisible(false);
@@ -21,6 +26,24 @@ export const Menu: React.FC = () => {
   const handleExit = () => {
     logout();
   };
+
+  const DrawerHeader = () =>
+    isLoading ? (
+      <Skeleton.Input active />
+    ) : (
+      <Flex
+        align='center'
+        justify='space-between'
+      >
+        {dataProfile?.displayName ?? t('profile.emptyCaption')}
+        <Button
+          variant='text'
+          type='text'
+          icon={<EditIcon size={18} />}
+          onClick={() => handleNavigate(appRoute.page.userProfile)}
+        />
+      </Flex>
+    );
 
   return (
     <>
@@ -33,6 +56,7 @@ export const Menu: React.FC = () => {
 
       <Drawer
         open={visible}
+        title={DrawerHeader()}
         placement={language == 'en' ? 'left' : 'right'}
         closable
         onClose={() => setVisible(false)}

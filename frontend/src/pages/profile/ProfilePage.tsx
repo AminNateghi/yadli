@@ -1,0 +1,123 @@
+import dayjs from 'dayjs';
+import { useEffect } from 'react';
+import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
+import { Menu } from '@components/menu/Menu';
+import { useTranslation } from '@components/language-switcher/useTranslation';
+import { useNavigateFunction } from '@utils/navigation';
+import { useUserProfile, useUserProfileUpdate } from '@services/user/userQuery';
+import { Button, Form, Input, Spin } from 'antd';
+import { showMessage } from '@utils/commonUtils';
+import { appRoute } from '@utils/appRouter';
+import { IUser } from '@shared/dist';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import NotifyButton from '@components/menu/NotifyButton';
+import 'dayjs/locale/fa';
+dayjs.extend(relativeTime);
+
+const ProfilePage: React.FC = () => {
+  const navigate = useNavigateFunction();
+  const { t } = useTranslation();
+  const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+
+  const [form] = Form.useForm<IUser>();
+
+  // query
+  const { data: dataSource, isFetching } = useUserProfile(true);
+  const { mutate: save, isPending } = useUserProfileUpdate();
+
+  useEffect(() => {
+    setTitle(t('profile.title'));
+    setLeftButtons(<Menu />);
+    setRightButtons(<NotifyButton />);
+  }, []);
+
+  useEffect(() => {
+    if (dataSource) {
+      form.setFieldsValue({ ...dataSource });
+    }
+  }, [dataSource]);
+
+  const handleSave = () => {
+    form
+      .validateFields()
+      .then(values => {
+        save(
+          { ...values },
+          {
+            onSettled() {
+              showMessage({ content: t('message.toastSave'), status: 'success' });
+              navigate(appRoute.tab.dashboard);
+            },
+            onError() {
+              showMessage({ content: t('message.toastError'), status: 'error' });
+            },
+          }
+        );
+      })
+      .catch(() => {
+        showMessage({ content: t('message.validationFailed'), status: 'warning' });
+      });
+  };
+
+  return (
+    <Spin spinning={isFetching}>
+      <Form
+        form={form}
+        layout='horizontal'
+        requiredMark={false}
+        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
+        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+        onFinish={handleSave}
+        disabled={isPending}
+      >
+        <Form.Item
+          label={t('profile.firstName')}
+          name={'firstName'}
+          rules={[{ required: true, message: t('message.required') }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          label={t('profile.lastName')}
+          name={'lastName'}
+          rules={[{ required: true, message: t('message.required') }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          label={t('profile.displayName')}
+          name={'displayName'}
+          rules={[{ required: true, message: t('message.required') }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          label={t('profile.email')}
+          name={'email'}
+        >
+          <Input
+            disabled
+            style={{ direction: 'ltr' }}
+          />
+        </Form.Item>
+        <Form.Item
+          label={t('profile.mobile')}
+          name={'mobile'}
+        >
+          <Input style={{ direction: 'ltr' }} />
+        </Form.Item>
+
+        <Button
+          block
+          htmlType='submit'
+          type='primary'
+          loading={isPending}
+        >
+          {t('message.save')}
+        </Button>
+      </Form>
+    </Spin>
+  );
+};
+
+export default ProfilePage;

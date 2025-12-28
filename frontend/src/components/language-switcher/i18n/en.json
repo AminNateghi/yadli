@@ -378,5 +378,14 @@
   "notifications": {
     "title": "Notifications",
     "emptyMessage": "No notifications available."
+  },
+  "profile": {
+    "title": "Profile",
+    "emptyCaption": "No Name!",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "displayName": "DisplayName",
+    "email": "Email",
+    "mobile": "mobile"
   }
 }

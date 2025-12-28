@@ -1,14 +1,5 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
-import type {
-  ILogin,
-  ILoginCheck,
-  ILoginResponse,
-  IRequestUserDefault,
-  IResponseUser,
-  UserVehiclesResponse,
-  IUser,
-  IUserWithCode,
-} from '@shared/dist';
+import type { ILogin, ILoginCheck, ILoginResponse, IRequestUserDefault, IUser, IUserWithCode } from '@shared/dist';
 import { PrismaService } from '../_orm/prisma.service';
 
 @Injectable()
@@ -16,66 +7,59 @@ export class UsersService {
   constructor(private prisma: PrismaService) {}
 
   private async checkUser(userEmail: string) {
-    const user = await this.prisma.user.findFirst({
-      where: { email: userEmail },
-    });
-
-    if (!user) {
-      throw new UnauthorizedException('access denied!');
-    }
-
+    const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
+    if (!user) throw new UnauthorizedException('Access denied!');
     return user;
   }
 
-  private async userDefaultVehicle(userId: string, defaultVehicleId: string): Promise<UserVehiclesResponse> {
-    let result: UserVehiclesResponse;
+  // private async userDefaultVehicle(userId: string, defaultVehicleId: string): Promise<UserVehiclesResponse> {
+  //   let result: UserVehiclesResponse;
 
-    const userVehicles = await this.prisma.vehicle.findMany({
-      where: { userId: userId },
-      select: {
-        id: true,
-        name: true,
-        brandName: true,
-        disabled: true,
-        fuelType: true,
-        tankCapacity: true,
-      },
-    });
+  //   const userVehicles = await this.prisma.vehicle.findMany({
+  //     where: { userId: userId },
+  //     select: {
+  //       id: true,
+  //       name: true,
+  //       brandName: true,
+  //       disabled: true,
+  //       fuelType: true,
+  //       tankCapacity: true,
+  //     },
+  //   });
 
-    if (defaultVehicleId) {
-      const vehicleInfo = await this.prisma.vehicle.findFirst({
-        where: { id: defaultVehicleId },
-        select: {
-          id: true,
-          name: true,
-          brandName: true,
-          disabled: true,
-          tankCapacity: true,
-          fuelType: true,
-        },
-      });
-      if (vehicleInfo) {
-        result = {
-          defaultVehicle: vehicleInfo,
-          vehicles: userVehicles,
-        };
-      } else if (userVehicles && userVehicles?.length > 0) {
-        const firstVehicle = userVehicles[0];
-        if (firstVehicle) {
-          result = {
-            defaultVehicle: firstVehicle,
-            vehicles: userVehicles,
-          };
-        }
-      }
-    }
+  //   if (defaultVehicleId) {
+  //     const vehicleInfo = await this.prisma.vehicle.findFirst({
+  //       where: { id: defaultVehicleId },
+  //       select: {
+  //         id: true,
+  //         name: true,
+  //         brandName: true,
+  //         disabled: true,
+  //         tankCapacity: true,
+  //         fuelType: true,
+  //       },
+  //     });
+  //     if (vehicleInfo) {
+  //       result = {
+  //         defaultVehicle: vehicleInfo,
+  //         vehicles: userVehicles,
+  //       };
+  //     } else if (userVehicles && userVehicles?.length > 0) {
+  //       const firstVehicle = userVehicles[0];
+  //       if (firstVehicle) {
+  //         result = {
+  //           defaultVehicle: firstVehicle,
+  //           vehicles: userVehicles,
+  //         };
+  //       }
+  //     }
+  //   }
 
-    return result!;
-  }
+  //   return result!;
+  // }
 
-  async view(userEmail: string): Promise<IResponseUser> {
+  async view(userEmail: string): Promise<IUser> {
     const user = await this.checkUser(userEmail);
-    const vehicle = await this.userDefaultVehicle(user.id, user.defaultVehicle!);
 
     return {
       displayName: user.displayName!,
@@ -83,10 +67,6 @@ export class UsersService {
       lastName: user.lastName!,
       email: user.email,
       mobile: user.mobile!,
-      createdAt: user.createdAt,
-      defaultLanguage: user.defaultLanguage!,
-      defaultTheme: user.defaultTheme!,
-      defaultVehicle: vehicle,
     };
   }
 

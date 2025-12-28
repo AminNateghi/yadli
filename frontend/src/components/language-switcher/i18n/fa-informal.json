@@ -378,5 +378,14 @@
   "notifications": {
     "title": "اعلان‌ها",
     "emptyMessage": "هیچ اعلانی نداری."
+  },
+  "profile": {
+    "title": "پروفایل",
+    "emptyCaption": "اسم نذاشتی!",
+    "firstName": "اسم",
+    "lastName": "فامیلی",
+    "displayName": "اسم برای نمایش",
+    "email": "ایمیل",
+    "mobile": "موبایل"
   }
 }

@@ -378,5 +378,14 @@
   "notifications": {
     "title": "اعلان‌ها",
     "emptyMessage": "هیچ اعلانی در دسترس نیست."
+  },
+  "profile": {
+    "title": "مشخصات کاربر",
+    "emptyCaption": "بدون اسم!",
+    "firstName": "نام",
+    "lastName": "نام خانوادگی",
+    "displayName": "نام برای نمایش",
+    "email": "ایمیل",
+    "mobile": "موبایل"
   }
 }

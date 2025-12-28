@@ -1,8 +1,9 @@
 # Yad.li Changelog
 
-## 0.10.0 - 2025-12-23
+## 0.10.0 - 2025-12-28
 
 - Implement Notification Page
+- Implement Profile Page
 
 ## 0.9.0 - 2025-12-15
 

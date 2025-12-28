@@ -98,3 +98,10 @@ export interface IRequestUserDefault {
   theme?: string;
   vehicle?: string;
 }
+
+export interface UserPayloadDto {
+  displayName: string;
+  firstName: string;
+  lastName: string;
+  mobile: string;
+}

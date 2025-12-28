@@ -16,6 +16,7 @@ interface AppRoute {
   };
 
   page: {
+    userProfile: string;
     emptyParking: string;
     vehicles: string;
     vehicleCreate: string;
@@ -50,6 +51,7 @@ export const appRoute: AppRoute = {
   },
 
   page: {
+    userProfile: sectionPage + '/profile',
     emptyParking: sectionPage + '/empty',
     vehicles: sectionPage + '/vehicles',
     vehicleCreate: sectionPage + '/vehicle/form',
