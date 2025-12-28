@@ -53,7 +53,12 @@ img {
   height: auto;
 }
 
-.no-select {
+.ant-form-item .ant-form-item-label {
+  text-align: end;
+  padding-bottom: unset;
+}
+
+:not(input):not(textarea) {
   cursor: default;
   -webkit-touch-callout: none; /* iOS Safari */
   -webkit-user-select: none; /* Safari */
@@ -61,9 +66,4 @@ img {
   -moz-user-select: none; /* Old versions of Firefox */
   -ms-user-select: none; /* Internet Explorer/Edge */
   user-select: none; /* Non-prefixed version */
-}
-
-.ant-form-item .ant-form-item-label {
-  text-align: end;
-  padding-bottom: unset;
 }
