@@ -27,6 +27,8 @@ export default defineConfig(() => ({
       injectRegister: 'auto',
       workbox: {
         cleanupOutdatedCaches: true,
+      },
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,png,svg,jpg,jpeg,woff2,ttf}'],
       },
       devOptions: {

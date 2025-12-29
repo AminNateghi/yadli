@@ -7,12 +7,21 @@ const UpdateNotification: React.FC = () => {
   const { t } = useTranslation();
 
   const {
-    needRefresh: [needRefresh, setNeedRefresh],
+    needRefresh: [needUpdate, setNeedUpdate],
     updateServiceWorker,
-  } = useRegisterSW();
+  } = useRegisterSW({
+    onRegistered(r) {
+      console.log('SW Registered: ', r);
+    },
+    onRegisterError(error) {
+      console.log('SW registration error', error);
+    },
+  });
+
+  if (!needUpdate) return null;
 
   useEffect(() => {
-    if (needRefresh) {
+    if (needUpdate) {
       const key = `open${Date.now()}`;
 
       notification.open({
@@ -23,7 +32,7 @@ const UpdateNotification: React.FC = () => {
         showProgress: true,
         message: t('updateApplication.title'),
         description: t('updateApplication.message'),
-        onClose: () => setNeedRefresh(false),
+        onClose: () => setNeedUpdate(false),
         btn: (
           <Button
             type='primary'
@@ -37,7 +46,7 @@ const UpdateNotification: React.FC = () => {
         ),
       });
     }
-  }, [needRefresh, updateServiceWorker, setNeedRefresh]);
+  }, [needUpdate]);
 
   return null; // This component doesn't render HTML, it just manages the logic
 };
