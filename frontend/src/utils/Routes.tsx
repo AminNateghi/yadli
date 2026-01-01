@@ -6,6 +6,7 @@ import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
 import ProfilePage from '@pages/profile/ProfilePage';
+import ReminderComplete from '@pages/reminder/ReminderComplete';
 
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 const ReportPage = lazy(() => import('@pages/report/ReportPage'));
@@ -176,6 +177,10 @@ const AppRoutes: React.FC = () => {
           <Route
             path={appRoute.page.reminderUpdate}
             element={suspenseUtils(<ReminderUpdate />)}
+          />
+          <Route
+            path={appRoute.page.reminderComplete}
+            element={suspenseUtils(<ReminderComplete />)}
           />
 
           <Route

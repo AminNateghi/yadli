@@ -30,7 +30,8 @@
     "toastSave": "Saved.",
     "toastEdit": "Edited.",
     "toastDelete": "Deleted.",
-    "userRegister": "You are sign up"
+    "userRegister": "You are sign up",
+    "noData": "No Data!"
   },
   "fuelType": {
     "other": "Other",

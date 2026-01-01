@@ -67,9 +67,9 @@ export const Menu: React.FC = () => {
         >
           <Button
             type='text'
-            onClick={() => handleNavigate(appRoute.page.vehicles)}
+            onClick={() => handleNavigate(appRoute.page.notifications)}
           >
-            {t('menu.vehicleManagement')}
+            Notification
           </Button>
           <Button
             type='text'
@@ -77,6 +77,13 @@ export const Menu: React.FC = () => {
           >
             {t('menu.reminders')}
           </Button>
+          <Button
+            type='text'
+            onClick={() => handleNavigate(appRoute.page.vehicles)}
+          >
+            {t('menu.vehicleManagement')}
+          </Button>
+
           <Divider style={{ margin: 0 }} />
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />

@@ -30,7 +30,8 @@
     "toastSave": "ذخیره شد.",
     "toastEdit": "ویرایش شد.",
     "toastDelete": "حذف شد.",
-    "userRegister": "تو یادلی ثبت نام کردی"
+    "userRegister": "تو یادلی ثبت نام کردی",
+    "noData": "هیچی نیست!"
   },
   "fuelType": {
     "other": "سایر",

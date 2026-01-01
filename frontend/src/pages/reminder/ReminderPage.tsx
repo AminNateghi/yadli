@@ -77,6 +77,9 @@ const ReminderPage: React.FC = () => {
                       {t('reminderForm.daysReminding')} {reminder.status.daysRemaining!}
                     </Text>
                   )}
+                  {reminder.status.shouldNotify && (
+                    <Button onClick={() => handleCompleteReminder(reminder.id)}>Is Done?</Button>
+                  )}
                 </Space>
               </Col>
               <Col>
@@ -103,6 +106,10 @@ const ReminderPage: React.FC = () => {
 
   const handleEditReminder = (id: string) => {
     navigate(appRoute.page.reminderUpdate.replace(':id', id));
+  };
+
+  const handleCompleteReminder = (id: string) => {
+    navigate(appRoute.page.reminderComplete.replace(':id', id));
   };
 
   if (data?.data?.length === 0 && !isLoading && !isError) {

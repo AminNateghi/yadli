@@ -1,5 +1,5 @@
-import { Collapse, Flex, Spin } from 'antd';
-import type { CollapseProps } from 'antd';
+import { Collapse, Spin } from 'antd';
+import { CollapseProps, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -9,7 +9,7 @@ import EmptyNotification from './EmptyNotification';
 
 const NotificationPage: React.FC = () => {
   const { t } = useTranslation();
-  const { setTitle, setLeftButtons } = useHeaderBarContext();
+  const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // query
@@ -18,6 +18,7 @@ const NotificationPage: React.FC = () => {
   useEffect(() => {
     setTitle(t('notifications.title'));
     setLeftButtons(<Menu />);
+    setRightButtons(<></>);
   }, []);
 
   useEffect(() => {
@@ -26,15 +27,8 @@ const NotificationPage: React.FC = () => {
       data?.data?.map(notify => {
         items.push({
           key: notify.id,
-          label: (
-            <Flex
-              justify='space-between'
-              align='center'
-            >
-              {notify.title}
-            </Flex>
-          ),
-          children: <></>,
+          label: notify.title,
+          children: notify.message ? <Typography.Text>{notify.message}</Typography.Text> : t('message.noDate'),
         });
       });
       setDataSource(items);

@@ -1,5 +1,13 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { BaseResponse, ById, ReminderCreateDto, ReminderDto, ReminderListDto, ReminderUpdateDto } from '@shared/dist';
+import {
+  BaseResponse,
+  ById,
+  ReminderCompleteDto,
+  ReminderCreateDto,
+  ReminderDto,
+  ReminderListDto,
+  ReminderUpdateDto,
+} from '@shared/dist';
 import api from '../../utils/httpClient';
 import { queryClient } from '@utils/queryClient';
 
@@ -7,6 +15,7 @@ const serviceName = 'reminder';
 const endpoint = {
   url: serviceName,
   list: serviceName + '/list',
+  complete: serviceName + '/complete',
 };
 
 export const useReminders = (enabled: boolean) =>
@@ -44,6 +53,15 @@ export const useReminderDelete = () =>
   useMutation({
     mutationFn: (payload: ById) =>
       api.delete<BaseResponse<null>>(endpoint.url, { searchParams: { ...payload } }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['reminders'] });
+    },
+  });
+
+export const useReminderComplete = () =>
+  useMutation({
+    mutationFn: (payload: ReminderCompleteDto) =>
+      api.post<BaseResponse<ById>>(endpoint.complete, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['reminders'] });
     },

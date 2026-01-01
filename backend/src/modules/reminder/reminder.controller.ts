@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
-import type { ById, ReminderCreateDto, ReminderUpdateDto } from '@shared/dist';
+import type { ById, ReminderCompleteDto, ReminderCreateDto, ReminderUpdateDto } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 import { PrismaService } from './../_orm/prisma.service';
@@ -44,5 +44,11 @@ export class ReminderController {
   async delete(@CurrentUser() user: { email: string }, @Query() payload: ById) {
     await this.checkUser(user.email);
     return this.reminderService.delete(payload);
+  }
+
+  @Post('complete')
+  async complete(@CurrentUser() user: { email: string }, @Body() payload: ReminderCompleteDto) {
+    const currentUser = await this.checkUser(user.email);
+    return this.reminderService.complete(currentUser.email, payload, currentUser.defaultVehicle!);
   }
 }

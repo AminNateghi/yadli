@@ -205,8 +205,8 @@ model Reminder {
   vehicleId String?
   vehicle   Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
-  // track when we last sent an email/notification for this reminder
-  lastNotifiedAt DateTime?
+  // Track the specific history record that last reset this reminder
+  lastHistoryId String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

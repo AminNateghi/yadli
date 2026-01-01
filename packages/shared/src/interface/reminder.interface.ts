@@ -52,3 +52,11 @@ export interface ReminderDto extends ReminderFormDto, ById {}
 export interface ReminderListDto extends ReminderDto {
   status: ReminderStatusDto;
 }
+
+export interface ReminderCompleteDto {
+  reminderId: string;
+  date: string;
+  odometer: number;
+  price: number;
+  note?: string;
+}

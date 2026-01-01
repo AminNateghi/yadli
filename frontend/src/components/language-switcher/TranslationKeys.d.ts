@@ -213,6 +213,7 @@ interface Message {
   toastEdit: string;
   toastDelete: string;
   userRegister: string;
+  noDate: string;
 }
 
 interface App {
