@@ -24,7 +24,6 @@ root.render(
           <NavigationBarProvider>
             <HeaderBarProvider>
               <LanguageProvider>
-                <UpdateNotification />
                 <VehicleProvider>
                   <AppRoutes />
                 </VehicleProvider>
@@ -43,9 +42,7 @@ if ('serviceWorker' in navigator) {
 
   wb.addEventListener('installed', (event: any) => {
     if (event.isUpdate) {
-      if (confirm('New content is available! Click OK to refresh.')) {
-        window.location.reload();
-      }
+      <UpdateNotification />;
     }
   });
 

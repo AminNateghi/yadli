@@ -31,10 +31,6 @@ export default defineConfig(() => ({
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,png,svg,jpg,jpeg,woff2,ttf}'],
       },
-      devOptions: {
-        enabled: true, // Enable SW in development mode for testing
-        type: 'module',
-      },
 
       manifest: {
         name: 'Yadli',
