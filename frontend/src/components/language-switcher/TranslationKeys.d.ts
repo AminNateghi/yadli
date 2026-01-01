@@ -418,6 +418,7 @@ interface ReminderMode {
 interface ReminderForm {
   titleCreate: string;
   titleEdit: string;
+  titleComplete: string;
   titleList: string;
   title: string;
   reminderType: string;
@@ -442,6 +443,11 @@ interface ReminderForm {
   deleteTitle: string;
   deleteLabel: string;
   deleteMessage: string;
+  completeAlertDescription: string;
+  dateLabel: string;
+  validationDate: string;
+  priceLabel: string;
+  isDone: string;
 }
 
 interface Notifications {

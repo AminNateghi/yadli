@@ -78,7 +78,7 @@ const ReminderPage: React.FC = () => {
                     </Text>
                   )}
                   {reminder.status.shouldNotify && (
-                    <Button onClick={() => handleCompleteReminder(reminder.id)}>Is Done?</Button>
+                    <Button onClick={() => handleCompleteReminder(reminder.id)}>{t('reminderForm.isDone')}</Button>
                   )}
                 </Space>
               </Col>

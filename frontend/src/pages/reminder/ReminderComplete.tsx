@@ -12,13 +12,15 @@ import { ReminderCompleteDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReminderComplete } from '@services/reminder/reminderQuery';
+import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
+import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 //#endregion
 
 //#region Component
 const ReminderComplete: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
@@ -30,7 +32,7 @@ const ReminderComplete: React.FC = () => {
 
   // Effect
   useEffect(() => {
-    setTitle(t('reminderForm.titleCreate'));
+    setTitle(t('reminderForm.titleComplete'));
 
     setLeftButtons(
       <Button
@@ -85,8 +87,7 @@ const ReminderComplete: React.FC = () => {
   return (
     <>
       <Alert
-        message='ثبت سابقه'
-        description='با تکمیل این وظیفه، یک رکورد سابقه برای خودروی شما ایجاد شده و یادآور به صورت خودکار برای دوره بعدی تنظیم مجدد می‌شود.'
+        description={t('reminderForm.completeAlertDescription')}
         type='info'
         showIcon
         style={{ marginBottom: 16 }}
@@ -100,49 +101,60 @@ const ReminderComplete: React.FC = () => {
         wrapperCol={{ xs: { span: 17 }, sm: { span: 17 } }}
         onFinish={handleSave}
       >
-        <Form.Item
-          label='تاریخ انجام'
-          name='date'
-          rules={[{ required: true, message: 'لطفا تاریخ را وارد کنید' }]}
-        >
-          <DatePicker style={{ width: '100%' }} />
-        </Form.Item>
+        {language == 'en' ? (
+          <Form.Item
+            label={t('vehicle.date')}
+            name='dateTime'
+            rules={[{ required: true, message: t('message.required') }]}
+          >
+            <DatePicker
+              style={{ width: '100%' }}
+              placeholder={t('vehicle.datePlaceholder')}
+            />
+          </Form.Item>
+        ) : (
+          <Form.Item
+            label={t('vehicle.date')}
+            name='dateTime'
+            rules={[{ required: true, message: t('message.required') }]}
+          >
+            <PersianDatePicker onChange={value => form.setFieldValue('date', value?.date.toISOString())} />
+          </Form.Item>
+        )}
 
         <Form.Item
-          label='کیلومتر (km)'
+          label={t('message.km')}
           name='odometer'
-          rules={[
-            { required: true, message: 'لطفا کیلومتر را وارد کنید' },
-            { type: 'number', min: 0, message: 'کیلومتر نامعتبر است' },
-          ]}
+          rules={[{ required: true, message: t('message.required') }]}
         >
           <InputNumber
+            suffix={t('message.km')}
             style={{ width: '100%' }}
-            formatter={value => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-            parser={value => value!.replace(/\$\s?|(,*)/g, '')}
+            formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+            parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           />
         </Form.Item>
 
         <Form.Item
-          label='هزینه (تومان/ریال)'
+          label={t('reminderForm.priceLabel')}
           name='price'
-          rules={[{ required: true, message: 'لطفا هزینه را وارد کنید' }]}
+          rules={[{ required: true, message: t('message.required') }]}
         >
           <InputNumber
+            suffix={t('message.price')}
             style={{ width: '100%' }}
-            // formatter={value => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-            // parser={value => value!.replace(/\$\s?|(,*)/g, '')}
-            min={0}
+            formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+            parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           />
         </Form.Item>
 
         <Form.Item
-          label='یادداشت (اختیاری)'
+          label={t('reminderForm.note')}
           name='note'
         >
           <Input.TextArea
             rows={2}
-            placeholder='نام تعمیرگاه، برند قطعه و...'
+            placeholder={t('reminderForm.notePlaceholder')}
           />
         </Form.Item>
 
@@ -152,7 +164,7 @@ const ReminderComplete: React.FC = () => {
           htmlType='submit'
           loading={isPending}
         >
-          تایید و ثبت
+          {t('message.save')}
         </Button>
       </Form>
     </>

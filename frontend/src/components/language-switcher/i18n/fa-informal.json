@@ -351,6 +351,7 @@
   "reminderForm": {
     "titleCreate": "ایجاد یادآوری",
     "titleEdit": "ویرایش یادآوری",
+    "titleComplete": "تکمیل یادآوری",
     "titleList": "یادآوری",
     "title": "عنوان",
     "reminderType": "مربوط به",
@@ -374,7 +375,11 @@
     "actionSection": "وضعیت‌ها",
     "deleteTitle": "حذف یادآوری",
     "deleteLabel": "اگه می‌خوای این یادآوری حذف کنی",
-    "deleteMessage": "واقعا می‌خوای این یادآوری حذف کنی؟"
+    "deleteMessage": "واقعا می‌خوای این یادآوری حذف کنی؟",
+    "completeAlertDescription": "با پر کردن این فرم، یادآور به صورت اتومات برای دوره بعدی تنظیم می‌شه.",
+    "dateLabel": "تاریخ انجام",
+    "priceLabel": "هزینه",
+    "isDone": "انجام دادم"
   },
   "notifications": {
     "title": "اعلان‌ها",
