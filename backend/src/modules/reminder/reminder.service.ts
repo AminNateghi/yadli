@@ -192,7 +192,11 @@ export class ReminderService {
 
     reminderList?.forEach(async item => {
       if (item.status.shouldNotify) {
-        this.notifyService.notifyUser(currentUser?.id!, item.title, item.note || 'Reminder is due!');
+        this.notifyService.notifyUser(
+          currentUser?.id!,
+          item.title,
+          item.note || currentUser?.defaultLanguage == 'en' ? 'Reminder is due!' : 'سررسید یادآوری رسید'
+        );
         this.notifyService.sendEmailNotification(currentUser?.email!, item.title, currentUser?.defaultLanguage!);
       }
     });
