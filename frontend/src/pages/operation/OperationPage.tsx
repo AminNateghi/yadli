@@ -2,20 +2,22 @@ import { useEffect } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
-import { Button, Card, Space } from 'antd';
+import { Card, Col, Flex, Row, Space } from 'antd';
 import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
+import { FuelIcon } from '@assets/icons/FuelIcon';
+import { MoneyIcon } from '@assets/icons/MoneyIcon';
+import { ServiceIcon } from '@assets/icons/ServiceIcon';
 import EmptyParking from '@pages/vehicles/EmptyParking';
-
-import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import 'dayjs/locale/fa';
 import LastFuel from './components/LastFuel';
 import LastExpense from './components/LastExpense';
 import LastService from './components/LastService';
 import NotifyButton from '@components/menu/NotifyButton';
+import dayjs from 'dayjs';
+import 'dayjs/locale/fa';
 dayjs.extend(relativeTime);
 
 const OperationPage: React.FC = () => {
@@ -51,71 +53,76 @@ const OperationPage: React.FC = () => {
     <>
       <SelectVehicle />
 
-      <Space
-        size={5}
-        direction='vertical'
+      <Row
         style={{ width: '100%' }}
+        gutter={[10, 10]}
       >
-        <Card
-          title={t('operationTab.fuelTitle')}
-          size='small'
-        >
-          <Space
-            direction='vertical'
-            style={{ width: '100%' }}
+        <Col span={12}>
+          <Card
+            // title={t('operationTab.fuelTitle')}
+            size='small'
+            onClick={handleNewFuel}
+            actions={[t('operationTab.fuelAddButton')]}
           >
-            <LastFuel />
-
-            <Button
-              block
-              type='primary'
-              onClick={handleNewFuel}
+            <Flex
+              justify='center'
+              style={{ marginBottom: 10 }}
             >
-              {t('operationTab.fuelAddButton')}
-            </Button>
-          </Space>
-        </Card>
+              <FuelIcon size={32} />
+            </Flex>
+            <Space
+              direction='vertical'
+              style={{ width: '100%', height: 100 }}
+            >
+              <LastFuel />
+            </Space>
+          </Card>
+        </Col>
 
-        <Card
-          title={t('operationTab.expenseTitle')}
-          size='small'
-        >
-          <Space
-            direction='vertical'
-            style={{ width: '100%' }}
+        <Col span={12}>
+          <Card
+            // title={t('operationTab.expenseTitle')}
+            size='small'
+            onClick={handleNewExpense}
+            actions={[t('operationTab.expenseAddButton')]}
           >
-            <LastExpense />
-
-            <Button
-              block
-              type='primary'
-              onClick={handleNewExpense}
+            <Flex
+              justify='center'
+              style={{ marginBottom: 10 }}
             >
-              {t('operationTab.expenseAddButton')}
-            </Button>
-          </Space>
-        </Card>
+              <MoneyIcon size={32} />
+            </Flex>
+            <Space
+              direction='vertical'
+              style={{ width: '100%', height: 100 }}
+            >
+              <LastExpense />
+            </Space>
+          </Card>
+        </Col>
 
-        <Card
-          title={t('operationTab.serviceTitle')}
-          size='small'
-        >
-          <Space
-            direction='vertical'
-            style={{ width: '100%' }}
+        <Col span={12}>
+          <Card
+            // title={t('operationTab.serviceTitle')}
+            size='small'
+            onClick={handleNewService}
+            actions={[t('operationTab.serviceAddButton')]}
           >
-            <LastService />
-
-            <Button
-              block
-              type='primary'
-              onClick={handleNewService}
+            <Flex
+              justify='center'
+              style={{ marginBottom: 10 }}
             >
-              {t('operationTab.serviceAddButton')}
-            </Button>
-          </Space>
-        </Card>
-      </Space>
+              <ServiceIcon size={32} />
+            </Flex>
+            <Space
+              direction='vertical'
+              style={{ width: '100%', height: 100 }}
+            >
+              <LastService />
+            </Space>
+          </Card>
+        </Col>
+      </Row>
     </>
   );
 };

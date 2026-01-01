@@ -16,6 +16,7 @@ interface AppRoute {
   };
 
   page: {
+    ui: string;
     userProfile: string;
     emptyParking: string;
     vehicles: string;
@@ -52,6 +53,7 @@ export const appRoute: AppRoute = {
   },
 
   page: {
+    ui: sectionPage + '/ui',
     userProfile: sectionPage + '/profile',
     emptyParking: sectionPage + '/empty',
     vehicles: sectionPage + '/vehicles',

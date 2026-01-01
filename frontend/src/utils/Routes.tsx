@@ -5,9 +5,8 @@ import { setNavigateFunction } from './navigation';
 import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
-import ProfilePage from '@pages/profile/ProfilePage';
-import ReminderComplete from '@pages/reminder/ReminderComplete';
 
+const UiPage = lazy(() => import('@pages/ui/UiPage'));
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 const ReportPage = lazy(() => import('@pages/report/ReportPage'));
 const OperationPage = lazy(() => import('@pages/operation/OperationPage'));
@@ -26,6 +25,8 @@ const ReminderPage = lazy(() => import('@pages/reminder/ReminderPage'));
 const ReminderCreate = lazy(() => import('@pages/reminder/ReminderCreate'));
 const ReminderUpdate = lazy(() => import('@pages/reminder/ReminderUpdate'));
 const NotificationPage = lazy(() => import('@pages/notification/NotificationPage'));
+const ProfilePage = lazy(() => import('@pages/profile/ProfilePage'));
+const ReminderComplete = lazy(() => import('@pages/reminder/ReminderComplete'));
 
 const AppRoutes: React.FC = () => {
   // use navigate to all app
@@ -122,6 +123,11 @@ const AppRoutes: React.FC = () => {
           path={appRoute.sectionPage}
           element={<MainLayout />}
         >
+          <Route
+            path={appRoute.page.ui}
+            element={suspenseUtils(<UiPage />)}
+          />
+
           <Route
             path={appRoute.page.userProfile}
             element={suspenseUtils(<ProfilePage />)}
