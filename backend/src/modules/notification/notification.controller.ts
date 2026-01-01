@@ -16,15 +16,15 @@ export class NotificationController {
     return user;
   }
 
-  @Patch()
-  async markAsRead(@CurrentUser() user: { email: string }, @Body() payload: ById) {
-    await this.checkUser(user.email);
-    return this.notifyService.markAsRead(payload.id);
-  }
-
   @Get()
   async list(@CurrentUser() user: { email: string }) {
     const currentUser = await this.checkUser(user.email);
     return this.notifyService.list(currentUser.id);
+  }
+
+  @Patch('mark-as-read')
+  async markAsRead(@CurrentUser() user: { email: string }, @Body() payload: ById) {
+    await this.checkUser(user.email);
+    return this.notifyService.markAsRead(payload.id);
   }
 }

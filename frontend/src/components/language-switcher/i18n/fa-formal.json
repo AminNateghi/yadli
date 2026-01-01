@@ -383,7 +383,8 @@
   },
   "notifications": {
     "title": "اعلان‌ها",
-    "emptyMessage": "هیچ اعلانی در دسترس نیست."
+    "emptyMessage": "هیچ اعلانی در دسترس نیست.",
+    "isRead": "خواندم"
   },
   "profile": {
     "title": "مشخصات کاربر",

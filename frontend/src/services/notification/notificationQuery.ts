@@ -1,10 +1,12 @@
-import { useQuery } from '@tanstack/react-query';
-import { BaseResponse, NotificationDto } from '@shared/dist';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { BaseResponse, ById, NotificationDto } from '@shared/dist';
 import api from '../../utils/httpClient';
+import { queryClient } from '@utils/queryClient';
 
 const serviceName = 'notification';
 const endpoint = {
   url: serviceName,
+  markAsRead: serviceName + '/mark-as-read',
 };
 
 export const useNotifications = (enabled: boolean) =>
@@ -12,4 +14,12 @@ export const useNotifications = (enabled: boolean) =>
     queryKey: ['notification'],
     queryFn: () => api.get<BaseResponse<NotificationDto[]>>(endpoint.url).json(),
     enabled,
+  });
+
+export const useNotificationMarkAsRead = () =>
+  useMutation({
+    mutationFn: (payload: ById) => api.patch<BaseResponse<null>>(endpoint.markAsRead, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
+    },
   });

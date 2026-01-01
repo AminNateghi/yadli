@@ -46,11 +46,16 @@ export class NotificationService {
     };
   }
 
-  async markAsRead(notificationId: string) {
-    return this.prisma.notification.update({
+  async markAsRead(notificationId: string): Promise<BaseResponse<null>> {
+    const result = await this.prisma.notification.update({
       where: { id: notificationId },
       data: { isRead: true },
+      select: { id: true, isRead: true, title: true },
     });
+
+    if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
+
+    return { success: true };
   }
 
   async sendEmailToken(to: string, code: number, defaultLanguage: string): Promise<boolean> {

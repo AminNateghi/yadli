@@ -453,6 +453,7 @@ interface ReminderForm {
 interface Notifications {
   title: string;
   emptyMessage: string;
+  isRead: string;
 }
 
 interface Profile {

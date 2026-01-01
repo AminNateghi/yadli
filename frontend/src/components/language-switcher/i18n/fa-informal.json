@@ -383,7 +383,8 @@
   },
   "notifications": {
     "title": "اعلان‌ها",
-    "emptyMessage": "هیچ اعلانی نداری."
+    "emptyMessage": "هیچ اعلانی نداری.",
+    "isRead": "خوندم"
   },
   "profile": {
     "title": "پروفایل",

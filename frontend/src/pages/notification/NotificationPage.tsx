@@ -1,10 +1,10 @@
-import { Collapse, Spin } from 'antd';
+import { Button, Collapse, Flex, Spin } from 'antd';
 import { CollapseProps, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { Menu } from '@components/menu/Menu';
-import { useNotifications } from '@services/notification/notificationQuery';
+import { useNotificationMarkAsRead, useNotifications } from '@services/notification/notificationQuery';
 import EmptyNotification from './EmptyNotification';
 
 const NotificationPage: React.FC = () => {
@@ -14,12 +14,17 @@ const NotificationPage: React.FC = () => {
 
   // query
   const { data, isLoading, isError } = useNotifications(true);
+  const { mutate: markAsRead, isPending } = useNotificationMarkAsRead();
 
   useEffect(() => {
     setTitle(t('notifications.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<></>);
   }, []);
+
+  const handleMarkAsRead = (notifyId: string) => {
+    markAsRead({ id: notifyId });
+  };
 
   useEffect(() => {
     if (data?.success && data.data) {
@@ -28,7 +33,24 @@ const NotificationPage: React.FC = () => {
         items.push({
           key: notify.id,
           label: notify.title,
-          children: notify.message ? <Typography.Text>{notify.message}</Typography.Text> : t('message.noDate'),
+          children: notify.message ? (
+            <Flex
+              align='center'
+              justify='space-between'
+            >
+              <Typography.Text>{notify.message}</Typography.Text>
+              {!notify.isRead && (
+                <Button
+                  loading={isPending}
+                  onClick={() => handleMarkAsRead(notify.id)}
+                >
+                  {t('notifications.isRead')}
+                </Button>
+              )}
+            </Flex>
+          ) : (
+            t('message.noDate')
+          ),
         });
       });
       setDataSource(items);

@@ -379,11 +379,12 @@
     "completeAlertDescription": "Completing this task will create a history record and automatically reset the reminder for the next cycle.",
     "dateLabel": "Performed Date",
     "priceLabel": "Cost",
-    "isDone": "Is Done"
+    "isDone": "Mark as done"
   },
   "notifications": {
     "title": "Notifications",
-    "emptyMessage": "No notifications available."
+    "emptyMessage": "No notifications available.",
+    "isRead": "Mark as read"
   },
   "profile": {
     "title": "Profile",
