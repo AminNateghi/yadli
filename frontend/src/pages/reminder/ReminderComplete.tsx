@@ -104,7 +104,7 @@ const ReminderComplete: React.FC = () => {
         {language == 'en' ? (
           <Form.Item
             label={t('vehicle.date')}
-            name='dateTime'
+            name='date'
             rules={[{ required: true, message: t('message.required') }]}
           >
             <DatePicker
@@ -115,7 +115,7 @@ const ReminderComplete: React.FC = () => {
         ) : (
           <Form.Item
             label={t('vehicle.date')}
-            name='dateTime'
+            name='date'
             rules={[{ required: true, message: t('message.required') }]}
           >
             <PersianDatePicker onChange={value => form.setFieldValue('date', value?.date.toISOString())} />
