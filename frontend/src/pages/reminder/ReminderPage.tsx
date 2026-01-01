@@ -67,18 +67,21 @@ const ReminderPage: React.FC = () => {
             <Row style={{ width: '100%' }}>
               <Col flex={1}>
                 <Space direction='vertical'>
-                  {reminder.status.dueKm && reminder.status.kmRemaining > 0 && (
-                    <Text>
-                      {t('reminderForm.distanceReminding')} {fieldAsDistance(reminder.status.kmRemaining, t)}
-                    </Text>
-                  )}
-                  {reminder.status.dueDate && reminder.status.daysRemaining! > 0 && (
-                    <Text>
-                      {t('reminderForm.daysReminding')} {reminder.status.daysRemaining!}
-                    </Text>
-                  )}
-                  {reminder.status.shouldNotify && (
+                  {reminder.status.shouldNotify ? (
                     <Button onClick={() => handleCompleteReminder(reminder.id)}>{t('reminderForm.isDone')}</Button>
+                  ) : (
+                    <>
+                      {reminder.status.dueKm && reminder.status.kmRemaining > 0 && (
+                        <Text>
+                          {t('reminderForm.distanceReminding')} {fieldAsDistance(reminder.status.kmRemaining, t)}
+                        </Text>
+                      )}
+                      {reminder.status.dueDate && reminder.status.daysRemaining! > 0 && (
+                        <Text>
+                          {t('reminderForm.daysReminding')} {reminder.status.daysRemaining!}
+                        </Text>
+                      )}
+                    </>
                   )}
                 </Space>
               </Col>

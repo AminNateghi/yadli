@@ -195,7 +195,7 @@ export class ReminderService {
         this.notifyService.notifyUser(
           currentUser?.id!,
           item.title,
-          item.note || currentUser?.defaultLanguage == 'en' ? 'Reminder is due!' : 'سررسید یادآوری رسید'
+          item.note || currentUser?.defaultLanguage == 'en' ? 'Reminder is due!' : 'سررسید یادآوری'
         );
         this.notifyService.sendEmailNotification(currentUser?.email!, item.title, currentUser?.defaultLanguage!);
       }
@@ -296,37 +296,28 @@ export class ReminderService {
     else return;
 
     const reminders = await this.prisma.reminder.findMany({ where });
-    const actualDate = dayjs(eventDate);
 
     for (const reminder of reminders) {
       const updateData: any = {};
-      updateData.lastServiceDate = actualDate.toDate();
-      updateData.lastServiceKm = eventOdometer;
 
       if (reminder.type === 'Repeating') {
-        // keep enabled, just update last service markers
-      } else {
-        updateData.disabled = true;
+        updateData.lastServiceDate = dayjs(eventDate);
+        updateData.lastServiceKm = eventOdometer;
       }
 
       await this.prisma.reminder.update({ where: { id: reminder.id }, data: updateData });
     }
   }
 
-  private async manualResetReminder(id: string, date: string, odo: number) {
+  private async manualResetReminder(id: string, date: string, odometer: number) {
     const reminder = await this.prisma.reminder.findUnique({ where: { id } });
     if (!reminder) return;
 
-    const actualDate = dayjs(date);
-    const updateData: any = {
-      lastServiceDate: actualDate.toDate(),
-      lastServiceKm: odo,
-    };
+    const updateData: any = {};
 
     if (reminder.type === 'Repeating') {
-      // just update last service markers
-    } else {
-      updateData.disabled = true;
+      updateData.lastServiceDate = dayjs(date);
+      updateData.lastServiceKm = odometer;
     }
 
     await this.prisma.reminder.update({ where: { id }, data: updateData });
