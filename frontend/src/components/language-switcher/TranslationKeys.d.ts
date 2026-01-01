@@ -326,6 +326,9 @@ interface ExpenseForm {
   price: string;
   expenseTypePlaceholder: string;
   pricePlaceholder: string;
+  deleteConfirmMessage: string;
+  deleteLabel: string;
+  deleteTitle: string;
 }
 
 interface ServiceForm {

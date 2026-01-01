@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Button, Form } from 'antd';
+import { Button, Divider, Form, Space } from 'antd';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -13,6 +13,7 @@ import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expense/expenseQuery';
 import EmptyParking from '../EmptyParking';
 import ExpenseFormItems from './ExpenseFormItems';
+import ExpenseDeleteModal from './ExpenseDeleteModal';
 
 const ExpenseUpdate: React.FC = () => {
   const navigate = useNavigate();
@@ -107,6 +108,15 @@ const ExpenseUpdate: React.FC = () => {
           editMode={true}
         />
       </Form>
+
+      <Divider type='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>
+
+      <Space
+        direction='vertical'
+        style={{ width: '100%' }}
+      >
+        <ExpenseDeleteModal id={id!} />
+      </Space>
     </>
   );
 };

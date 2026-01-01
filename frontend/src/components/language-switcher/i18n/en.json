@@ -292,7 +292,10 @@
     "expenseType": "Expense type",
     "expenseTypePlaceholder": "Choose one",
     "price": "Price",
-    "pricePlaceholder": "Price"
+    "pricePlaceholder": "Price",
+    "deleteConfirmMessage": "Are you sure you want to delete this expense?",
+    "deleteLabel": "If you want to delete expense",
+    "deleteTitle": "Delete expense"
   },
   "serviceCreate": {
     "title": "Add Service"

@@ -292,7 +292,10 @@
     "expenseType": "نوع هزینه",
     "price": "مبلغ",
     "expenseTypePlaceholder": "انتخاب کنید",
-    "pricePlaceholder": "مبلغ هزینه شده"
+    "pricePlaceholder": "مبلغ هزینه شده",
+    "deleteConfirmMessage": "آیا از حذف این هزینه مطمئن هستید؟",
+    "deleteLabel": "اگر می‌خواید این هزینه را حذف کنید",
+    "deleteTitle": "حذف هزینه"
   },
   "serviceCreate": {
     "title": "سرویس جدید"
