@@ -3,7 +3,7 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from './../_orm/prisma.service';
 import {
   BaseResponse,
-  ById,
+  type ById,
   ReminderCreateDto,
   ReminderListDto,
   ReminderUpdateDto,

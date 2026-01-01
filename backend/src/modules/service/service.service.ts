@@ -49,7 +49,7 @@ export class ServiceService {
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
 
     // emit event
-    this.eventEmitter.emit('reminder.check');
+    this.eventEmitter.emit('reminder.check', defaultVehicleId);
 
     return { success: true, data: { id: result.id } };
   }
@@ -70,7 +70,7 @@ export class ServiceService {
     if (!result) throw new HttpException('Error on update!', HttpStatus.BAD_REQUEST);
 
     // emit event
-    this.eventEmitter.emit('reminder.check');
+    this.eventEmitter.emit('reminder.check', defaultVehicleId);
 
     return { success: true, data: { id: result.id } };
   }
