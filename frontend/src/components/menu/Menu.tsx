@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Divider, Drawer, Flex, Skeleton, Space } from 'antd';
+import { Badge, Button, Divider, Drawer, Flex, Skeleton, Space } from 'antd';
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { ThemeSwitcher } from '@components/theme-switcher/ThemeSwitcher';
 import { useNavigate } from 'react-router';
@@ -9,8 +9,10 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { logout } from '@utils/authUtils';
 import { useUserProfile } from '@services/user/userQuery';
 import { EditIcon } from '@assets/icons/EditIcon';
+import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 
 export const Menu: React.FC = () => {
+  const { shouldNotify } = useHeaderBarContext();
   const { t, language } = useTranslation();
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
@@ -65,12 +67,14 @@ export const Menu: React.FC = () => {
           direction='vertical'
           style={{ width: '100%' }}
         >
-          <Button
-            type='text'
-            onClick={() => handleNavigate(appRoute.page.notifications)}
-          >
-            Notification
-          </Button>
+          <Badge dot={shouldNotify}>
+            <Button
+              type='text'
+              onClick={() => handleNavigate(appRoute.page.notifications)}
+            >
+              {t('menu.notification')}
+            </Button>
+          </Badge>
           <Button
             type='text'
             onClick={() => handleNavigate(appRoute.page.reminders)}

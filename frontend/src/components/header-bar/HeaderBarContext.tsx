@@ -9,6 +9,8 @@ type HeaderBarContextType = {
   setRightButtons: (buttons: React.JSX.Element) => void;
   backUrl?: string;
   setBackUrl: (url: string) => void;
+  shouldNotify: boolean;
+  setShouldNotify: (status: boolean) => void;
 };
 
 const HeaderBarContext = createContext<HeaderBarContextType | undefined>(undefined);
@@ -26,6 +28,7 @@ export const HeaderBarProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [leftButtons, setLeftButtons] = useState<React.JSX.Element | null>(null);
   const [rightButtons, setRightButtons] = useState<React.JSX.Element | null>(null);
   const [backUrl, setBackUrl] = useState<string | undefined>('');
+  const [shouldNotify, setShouldNotify] = useState<boolean>(false);
 
   return (
     <HeaderBarContext.Provider
@@ -38,6 +41,8 @@ export const HeaderBarProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setRightButtons,
         backUrl,
         setBackUrl,
+        shouldNotify,
+        setShouldNotify,
       }}
     >
       {children}

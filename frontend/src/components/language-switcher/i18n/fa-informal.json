@@ -98,8 +98,9 @@
   "menu": {
     "vehicleManagement": "ماشین‌های تو پارکینگ",
     "profile": "پروفایل",
-    "signOut": "خروج",
-    "reminders": "یادآوری"
+    "signOut": "خروج از برنامه",
+    "reminders": "یادآوری",
+    "notification": "نوتیف‌ها"
   },
   "language": {
     "title": "تغییر زبان (Language)",

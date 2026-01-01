@@ -13,11 +13,11 @@ import EmptyNotification from './EmptyNotification';
 
 const NotificationPage: React.FC = () => {
   const { t } = useTranslation();
-  const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setTitle, setLeftButtons, setRightButtons, setShouldNotify } = useHeaderBarContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // query
-  const { data, isLoading, isError } = useNotifications(true);
+  const { data: dataNotification, isLoading } = useNotifications(true);
   const { mutate: serviceMarkAsRead, isPending } = useNotificationMarkAsRead();
   const { mutate: serviceDelete, isPending: isPendingDelete } = useNotificationDelete();
 
@@ -25,7 +25,11 @@ const NotificationPage: React.FC = () => {
     setTitle(t('notifications.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<></>);
-  }, []);
+
+    dataNotification?.data?.forEach(notify => {
+      if (!notify.isRead) setShouldNotify(true);
+    });
+  }, [dataNotification]);
 
   const handleMarkAsRead = (notifyId: string) => {
     serviceMarkAsRead({ id: notifyId });
@@ -36,9 +40,9 @@ const NotificationPage: React.FC = () => {
   };
 
   useEffect(() => {
-    if (data?.success && data.data) {
+    if (dataNotification?.success && dataNotification.data) {
       let items: CollapseProps['items'] = [];
-      data?.data?.map(notify => {
+      dataNotification?.data?.map(notify => {
         items.push({
           key: notify.id,
           label: notify.title,
@@ -76,9 +80,9 @@ const NotificationPage: React.FC = () => {
       });
       setDataSource(items);
     }
-  }, [data]);
+  }, [dataNotification]);
 
-  if (data?.data?.length === 0 && !isLoading && !isError) {
+  if (dataNotification?.data?.length! <= 0) {
     return <EmptyNotification />;
   }
 

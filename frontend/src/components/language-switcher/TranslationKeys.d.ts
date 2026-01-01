@@ -381,6 +381,7 @@ interface Menu {
   profile: string;
   signOut: string;
   reminders: string;
+  notification: string;
 }
 
 interface VehicleExpenseLevel {

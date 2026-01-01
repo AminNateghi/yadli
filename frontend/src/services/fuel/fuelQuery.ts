@@ -21,6 +21,7 @@ export const useVehicleFuelCreate = () =>
     mutationFn: (payload: VehicleFuelCreate) => api.post<BaseResponse<ById>>(endPoint, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
     },
   });
 
@@ -29,6 +30,7 @@ export const useVehicleFuelUpdate = () =>
     mutationFn: (payload: VehicleFuelUpdate) => api.patch<BaseResponse<ById>>(endPoint, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
     },
   });
 

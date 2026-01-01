@@ -99,7 +99,8 @@
     "vehicleManagement": "Vehicles",
     "profile": "Profile",
     "signOut": "Sign Out",
-    "reminders": "Reminders"
+    "reminders": "Reminders",
+    "notification": "Notification"
   },
   "language": {
     "title": "Change language (زبان)",

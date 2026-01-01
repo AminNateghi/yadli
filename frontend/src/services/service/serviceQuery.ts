@@ -17,6 +17,7 @@ export const useVehicleServiceCreate = () =>
     mutationFn: (payload: VehicleServiceDto) => api.post<BaseResponse<null>>(endpoint, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
     },
   });
 
@@ -25,6 +26,7 @@ export const useVehicleServiceUpdate = () =>
     mutationFn: (payload: VehicleServiceUpdateDto) => api.patch<BaseResponse<null>>(endpoint, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
     },
   });
 
