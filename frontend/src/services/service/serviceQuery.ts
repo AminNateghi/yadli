@@ -1,6 +1,6 @@
 import api from '../../utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { BaseResponse, VehicleServiceDto, VehicleServiceUpdateDto } from '@shared/dist';
+import { BaseResponse, ById, VehicleServiceDto, VehicleServiceUpdateDto } from '@shared/dist';
 import { queryClient } from '@utils/queryClient';
 
 const endpoint = 'service';
@@ -23,6 +23,14 @@ export const useVehicleServiceCreate = () =>
 export const useVehicleServiceUpdate = () =>
   useMutation({
     mutationFn: (payload: VehicleServiceUpdateDto) => api.patch<BaseResponse<null>>(endpoint, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
+    },
+  });
+
+export const useServiceDelete = () =>
+  useMutation({
+    mutationFn: (payload: ById) => api.delete(endpoint, { searchParams: { ...payload } }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
     },

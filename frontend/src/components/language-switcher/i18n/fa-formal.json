@@ -307,7 +307,10 @@
     "serviceType": "نوع سرویس",
     "serviceTypePlaceholder": "انتخاب کنید",
     "price": "مبلغ",
-    "pricePlaceholder": "مبلغ پرداخت شده"
+    "pricePlaceholder": "مبلغ پرداخت شده",
+    "deleteConfirmMessage": "آیا از حذف این سرویس مطمئن هستید؟",
+    "deleteLabel": "اگر می‌خواید این سرویس را حذف کنید",
+    "deleteTitle": "حذف سرویس"
   },
   "reportTab": {
     "title": "آمار",

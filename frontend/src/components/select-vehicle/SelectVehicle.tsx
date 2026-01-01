@@ -47,7 +47,8 @@ export const SelectVehicle: React.FC = () => {
       <Button
         loading={isLoading || isPending}
         block
-        type='dashed'
+        color='default'
+        variant='outlined'
         onClick={() => setVisible(true)}
         style={{ marginBottom: '1rem' }}
       >

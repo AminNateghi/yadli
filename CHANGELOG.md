@@ -7,6 +7,7 @@
 - Implement delete notification
 - Implement Mark as read notification
 - Implement Delete Expense
+- Implement Delete Service
 
 ## 0.9.0 - 2025-12-15
 

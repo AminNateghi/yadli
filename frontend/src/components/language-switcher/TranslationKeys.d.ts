@@ -336,6 +336,9 @@ interface ServiceForm {
   serviceTypePlaceholder: string;
   price: string;
   pricePlaceholder: string;
+  deleteConfirmMessage: string;
+  deleteLabel: string;
+  deleteTitle: string;
 }
 
 interface Title {

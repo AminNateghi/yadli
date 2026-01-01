@@ -307,7 +307,10 @@
     "serviceType": "Service type",
     "serviceTypePlaceholder": "Choose one",
     "price": "Price",
-    "pricePlaceholder": "Price"
+    "pricePlaceholder": "Price",
+    "deleteConfirmMessage": "Are you sure you want to delete this service?",
+    "deleteLabel": "If you want to delete service",
+    "deleteTitle": "Delete service"
   },
   "reportTab": {
     "title": "Report",
