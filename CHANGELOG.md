@@ -4,6 +4,8 @@
 
 - Implement Notification Page
 - Implement Profile Page
+- Implement delete notification
+- Implement Mark as read notification
 
 ## 0.9.0 - 2025-12-15
 

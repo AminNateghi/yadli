@@ -4,7 +4,11 @@ import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { Menu } from '@components/menu/Menu';
-import { useNotificationMarkAsRead, useNotifications } from '@services/notification/notificationQuery';
+import {
+  useNotificationDelete,
+  useNotificationMarkAsRead,
+  useNotifications,
+} from '@services/notification/notificationQuery';
 import EmptyNotification from './EmptyNotification';
 
 const NotificationPage: React.FC = () => {
@@ -14,7 +18,8 @@ const NotificationPage: React.FC = () => {
 
   // query
   const { data, isLoading, isError } = useNotifications(true);
-  const { mutate: markAsRead, isPending } = useNotificationMarkAsRead();
+  const { mutate: serviceMarkAsRead, isPending } = useNotificationMarkAsRead();
+  const { mutate: serviceDelete, isPending: isPendingDelete } = useNotificationDelete();
 
   useEffect(() => {
     setTitle(t('notifications.title'));
@@ -23,7 +28,11 @@ const NotificationPage: React.FC = () => {
   }, []);
 
   const handleMarkAsRead = (notifyId: string) => {
-    markAsRead({ id: notifyId });
+    serviceMarkAsRead({ id: notifyId });
+  };
+
+  const handleDelete = (id: string) => {
+    serviceDelete({ id: id });
   };
 
   useEffect(() => {
@@ -39,12 +48,24 @@ const NotificationPage: React.FC = () => {
               justify='space-between'
             >
               <Typography.Text>{notify.message}</Typography.Text>
-              {!notify.isRead && (
+              {!notify.isRead ? (
                 <Button
+                  size='small'
                   loading={isPending}
                   onClick={() => handleMarkAsRead(notify.id)}
                 >
                   {t('notifications.isRead')}
+                </Button>
+              ) : (
+                <Button
+                  color='red'
+                  type='primary'
+                  variant='outlined'
+                  size='small'
+                  loading={isPendingDelete}
+                  onClick={() => handleDelete(notify.id)}
+                >
+                  {t('message.delete')}
                 </Button>
               )}
             </Flex>

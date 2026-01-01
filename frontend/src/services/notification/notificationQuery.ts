@@ -23,3 +23,11 @@ export const useNotificationMarkAsRead = () =>
       queryClient.invalidateQueries({ queryKey: ['notification'] });
     },
   });
+
+export const useNotificationDelete = () =>
+  useMutation({
+    mutationFn: (payload: ById) => api.delete<BaseResponse<null>>(endpoint.url, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
+    },
+  });

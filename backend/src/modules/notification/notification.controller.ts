@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, UnauthorizedException } from '@nestjs/common';
 import type { ById } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
@@ -26,5 +26,11 @@ export class NotificationController {
   async markAsRead(@CurrentUser() user: { email: string }, @Body() payload: ById) {
     await this.checkUser(user.email);
     return this.notifyService.markAsRead(payload.id);
+  }
+
+  @Delete()
+  async delete(@CurrentUser() user: { email: string }, @Body() payload: ById) {
+    await this.checkUser(user.email);
+    return this.notifyService.delete(payload);
   }
 }

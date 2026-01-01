@@ -1,7 +1,7 @@
 import { MailerService } from '@nestjs-modules/mailer';
 import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { BaseResponse, NotificationDto } from '@shared/dist';
+import { BaseResponse, ById, NotificationDto } from '@shared/dist';
 import { Environment } from '../../environments/environment.interface';
 import { PrismaService } from './../_orm/prisma.service';
 
@@ -54,6 +54,14 @@ export class NotificationService {
     });
 
     if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
+
+    return { success: true };
+  }
+
+  async delete(payload: ById): Promise<BaseResponse<null>> {
+    const result = await this.prisma.notification.delete({ where: { id: payload.id } });
+
+    if (!result) throw new HttpException('Error on delete!', HttpStatus.BAD_REQUEST);
 
     return { success: true };
   }
