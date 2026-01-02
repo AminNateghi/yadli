@@ -1,10 +1,10 @@
 import { Button, Flex } from 'antd';
 import { useLocation, useNavigate } from 'react-router';
-import { AddIcon } from '@assets/icons/AddIcon';
 import { ChartIcon } from '@assets/icons/ChartIcon';
 import { HistoryIcon } from '@assets/icons/HistoryIcon';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
+import { CalculatorIcon } from '@assets/icons/CalculatorIcon';
 
 export const NavigationBar: React.FC = () => {
   const { t } = useTranslation();
@@ -21,7 +21,7 @@ export const NavigationBar: React.FC = () => {
     {
       key: 'operation',
       title: t('navigation.operation'),
-      icon: <AddIcon />,
+      icon: <CalculatorIcon />,
       path: appRoute.tab.operation,
     },
     {
@@ -49,11 +49,14 @@ export const NavigationBar: React.FC = () => {
     >
       {tabs.map(item => (
         <Button
-        block
+          block
           key={item.key}
-          type={pathName === item.path ? 'default' : 'text'}
+          type={pathName === item.path ? 'primary' : 'text'}
+          variant='solid'
           onClick={() => handleRouter(item.path)}
-          // icon={item.icon}
+          icon={item.icon}
+          iconPosition='start'
+          style={{ height: 35, alignItems: 'center', justifyContent: 'center' }}
         >
           {item.title}
         </Button>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button, Form, Modal, Radio, Slider, Space } from 'antd';
 import { THEME_MODE, useThemeContext } from './ThemeProvider';
 import { useTranslation } from '@components/language-switcher/useTranslation';
+import { ThemeIcon } from '@assets/icons/ThemeIcon';
 
 export const ThemeSwitcher: React.FC = () => {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ export const ThemeSwitcher: React.FC = () => {
     <div>
       <Button
         type='text'
+        icon={<ThemeIcon />}
         onClick={() => setVisible(true)}
       >
         {t('theme.title')}

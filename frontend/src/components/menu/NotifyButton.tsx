@@ -1,8 +1,8 @@
 import { Badge, Button } from 'antd';
-import { BellIcon } from '@assets/icons/BellIcon';
 import { appRoute } from '@utils/appRouter';
 import { useNavigateFunction } from '@utils/navigation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
+import { ChatIcon } from '@assets/icons/ChatIcon';
 
 const NotifyButton: React.FC = () => {
   const navigate = useNavigateFunction();
@@ -15,7 +15,7 @@ const NotifyButton: React.FC = () => {
   return (
     <Badge dot={shouldNotify}>
       <Button
-        icon={<BellIcon />}
+        icon={<ChatIcon />}
         variant='link'
         type='link'
         onClick={handleReminder}

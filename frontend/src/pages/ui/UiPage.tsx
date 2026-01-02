@@ -4,7 +4,6 @@ import { Flex } from 'antd';
 import { AddIcon } from '@assets/icons/AddIcon';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { BellIcon } from '@assets/icons/BellIcon';
-import { BookIcon } from '@assets/icons/BookIcon';
 import { ChartIcon } from '@assets/icons/ChartIcon';
 import { DotsIcon } from '@assets/icons/DotsIcon';
 import { EarthIcon } from '@assets/icons/EarthIcon';
@@ -14,12 +13,19 @@ import { TickIcon } from '@assets/icons/TickIcon';
 import { FuelIcon } from '@assets/icons/FuelIcon';
 import { ServiceIcon } from '@assets/icons/ServiceIcon';
 import { MoneyIcon } from '@assets/icons/MoneyIcon';
+import { CalculatorIcon } from '@assets/icons/CalculatorIcon';
+import { ChatIcon } from '@assets/icons/ChatIcon';
+import { CarIcon } from '@assets/icons/CarIcon';
+import { ThemeIcon } from '@assets/icons/ThemeIcon';
+import { LogOutIcon } from '@assets/icons/LogOutIcon';
+import { Menu } from '@components/menu/Menu';
 
 const UiPage: React.FC = () => {
-  const { setTitle } = useHeaderBarContext();
+  const { setTitle, setLeftButtons } = useHeaderBarContext();
 
   useEffect(() => {
     setTitle('UI Component');
+    setLeftButtons(<Menu />);
   }, []);
 
   return (
@@ -30,7 +36,6 @@ const UiPage: React.FC = () => {
       <AddIcon />
       <ArrowIcon />
       <BellIcon />
-      <BookIcon />
       <ChartIcon />
       <DotsIcon />
       <EarthIcon />
@@ -40,6 +45,11 @@ const UiPage: React.FC = () => {
       <ServiceIcon />
       <MoneyIcon />
       <FuelIcon />
+      <CalculatorIcon />
+      <ChatIcon />
+      <CarIcon />
+      <ThemeIcon />
+      <LogOutIcon />
     </Flex>
   );
 };

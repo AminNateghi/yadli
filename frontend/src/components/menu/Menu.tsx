@@ -10,6 +10,10 @@ import { logout } from '@utils/authUtils';
 import { useUserProfile } from '@services/user/userQuery';
 import { EditIcon } from '@assets/icons/EditIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
+import { BellIcon } from '@assets/icons/BellIcon';
+import { ChatIcon } from '@assets/icons/ChatIcon';
+import { CarIcon } from '@assets/icons/CarIcon';
+import { LogOutIcon } from '@assets/icons/LogOutIcon';
 
 export const Menu: React.FC = () => {
   const { shouldNotify } = useHeaderBarContext();
@@ -70,6 +74,7 @@ export const Menu: React.FC = () => {
           <Badge dot={shouldNotify}>
             <Button
               type='text'
+              icon={<ChatIcon />}
               onClick={() => handleNavigate(appRoute.page.notifications)}
             >
               {t('menu.notification')}
@@ -77,12 +82,14 @@ export const Menu: React.FC = () => {
           </Badge>
           <Button
             type='text'
+            icon={<BellIcon />}
             onClick={() => handleNavigate(appRoute.page.reminders)}
           >
             {t('menu.reminders')}
           </Button>
           <Button
             type='text'
+            icon={<CarIcon />}
             onClick={() => handleNavigate(appRoute.page.vehicles)}
           >
             {t('menu.vehicleManagement')}
@@ -96,6 +103,7 @@ export const Menu: React.FC = () => {
             type='text'
             variant='link'
             color='red'
+            icon={<LogOutIcon color='red' />}
             onClick={handleExit}
           >
             {t('menu.signOut')}

@@ -1,6 +1,6 @@
 # Yad.li Changelog
 
-## 0.10.0 - 2025-12-28
+## 0.10.0 - 2026-01-02
 
 - Implement Notification Page
 - Implement Profile Page
@@ -8,6 +8,7 @@
 - Implement Mark as read notification
 - Implement Delete Expense
 - Implement Delete Service
+- Refactor All Icons
 
 ## 0.9.0 - 2025-12-15
 

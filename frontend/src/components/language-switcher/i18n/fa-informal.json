@@ -389,8 +389,8 @@
     "isDone": "انجام دادم"
   },
   "notifications": {
-    "title": "اعلان‌ها",
-    "emptyMessage": "هیچ اعلانی نداری.",
+    "title": "نوتیف‌ها",
+    "emptyMessage": "هیچ نوتیفی نداری.",
     "isRead": "خوندم"
   },
   "profile": {

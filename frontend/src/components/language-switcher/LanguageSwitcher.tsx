@@ -23,6 +23,7 @@ export const LanguageSwitcher: React.FC<Props> = ({ type }) => {
     <>
       <Button
         type='text'
+        icon={type == 'text' ? <EarthIcon /> : null}
         onClick={() => setVisible(true)}
       >
         {type == 'icon' ? <EarthIcon /> : t('language.title')}
