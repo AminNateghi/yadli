@@ -1,63 +1,44 @@
 import React, { useEffect } from 'react';
-import { notification, Button } from 'antd';
-import { useRegisterSW } from 'virtual:pwa-register/react';
+import { Button, notification } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
 const UpdateNotification: React.FC = () => {
   const { t } = useTranslation();
-
-  const {
-    needRefresh: [needUpdate, setNeedUpdate],
-    updateServiceWorker,
-  } = useRegisterSW({
-    onRegistered() {
-      console.log('SW Registered: ');
-    },
-    onRegisterError(error) {
-      console.log('SW registration error', error);
-    },
-    onNeedRefresh() {
-      console.log('SW Need Update');
-    },
-    onOfflineReady() {
-      console.log('SW Offline ready');
-    },
-    onRegisteredSW() {
-      console.log('SW RegisteredSW!');
-    },
-  });
-
-  if (!needUpdate) return null;
+  const [notify, contextHolder] = notification.useNotification();
 
   useEffect(() => {
-    if (needUpdate) {
-      const key = `open${Date.now()}`;
+    import('./../../utils/versionCheck').then(({ initVersionCheck }) => {
+      initVersionCheck(openNotification);
+    });
 
-      notification.open({
-        key,
-        type: 'success',
-        duration: 30,
-        closable: false,
-        showProgress: true,
-        message: t('updateApplication.title'),
-        description: t('updateApplication.message'),
-        onClose: () => setNeedUpdate(false),
-        btn: (
-          <Button
-            type='primary'
-            onClick={() => {
-              updateServiceWorker(true);
-              notification.destroy(key);
-            }}
-          >
-            {t('updateApplication.updateButton')}
-          </Button>
-        ),
-      });
-    }
-  }, [needUpdate]);
+    return () => {};
+  }, []);
 
-  return null; // This component doesn't render HTML, it just manages the logic
+  const handleReload = () => {
+    window.location.reload();
+  };
+
+  const openNotification = () => {
+    notify.open({
+      type: 'success',
+      duration: 20,
+      closable: false,
+      showProgress: true,
+      message: t('updateApplication.title'),
+      description: t('updateApplication.message'),
+      onClose: () => handleReload(),
+      btn: (
+        <Button
+          type='primary'
+          onClick={() => handleReload()}
+        >
+          {t('updateApplication.updateButton')}
+        </Button>
+      ),
+    });
+  };
+
+  return <div>{contextHolder}</div>;
 };
 
 export default UpdateNotification;

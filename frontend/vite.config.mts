@@ -21,17 +21,6 @@ export default defineConfig(() => ({
       strategies: 'injectManifest',
       srcDir: 'src',
 
-      // service worker section
-      // filename: 'prompt-sw.ts',
-      registerType: 'prompt', // this key for showing a notification when new SW is available
-      injectRegister: 'auto',
-      workbox: {
-        cleanupOutdatedCaches: true,
-      },
-      injectManifest: {
-        globPatterns: ['**/*.{js,css,html,png,svg,jpg,jpeg,woff2,ttf}'],
-      },
-
       manifest: {
         name: 'Yadli',
         short_name: 'Yadli',
