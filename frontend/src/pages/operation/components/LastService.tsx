@@ -20,7 +20,7 @@ const LastService: React.FC = () => {
       loading={isPending}
       paragraph={{ rows: 1 }}
     >
-      <Space direction='vertical'>
+      <Space orientation='vertical'>
         <Typography.Text type='secondary'>{t('operationTab.servicePreviousTransaction')} </Typography.Text>
         <Typography.Text>
           {t('operationTab.serviceCaption')

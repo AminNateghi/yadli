@@ -96,7 +96,7 @@ const VehicleCreate: React.FC = () => {
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
-        <Divider type='horizontal'>{t('vehicleForm.info')}</Divider>
+        <Divider orientation='horizontal'>{t('vehicleForm.info')}</Divider>
 
         <Form.Item
           name='name'
@@ -131,7 +131,7 @@ const VehicleCreate: React.FC = () => {
           />
         </Form.Item>
 
-        <Divider type='horizontal'>{t('vehicleForm.optional')}</Divider>
+        <Divider orientation='horizontal'>{t('vehicleForm.optional')}</Divider>
 
         <Form.Item
           name='licenseNo'
@@ -156,7 +156,7 @@ const VehicleCreate: React.FC = () => {
         </Form.Item>
       </Form>
 
-      <Divider type='horizontal'>{t('vehicleCreate.titleBuy')}</Divider>
+      <Divider orientation='horizontal'>{t('vehicleCreate.titleBuy')}</Divider>
 
       <Form
         form={formExpense}

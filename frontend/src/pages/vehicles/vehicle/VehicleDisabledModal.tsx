@@ -20,7 +20,7 @@ const VehicleDisabledModal: React.FC<Props> = ({ id, status }) => {
   const showConfirm = () => {
     modal.confirm({
       content: (
-        <Space direction='vertical'>
+        <Space orientation='vertical'>
           <Typography.Text>{status ? t('vehicleEnable.message') : t('vehicleDisable.message')}</Typography.Text>
           {!status && <Typography.Text type='secondary'>{t('vehicleDisable.subMessage')}</Typography.Text>}
         </Space>

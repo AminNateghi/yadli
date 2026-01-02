@@ -55,7 +55,7 @@ export const NavigationBar: React.FC = () => {
           variant='solid'
           onClick={() => handleRouter(item.path)}
           icon={item.icon}
-          iconPosition='start'
+          iconPlacement='start'
           style={{ height: 35, alignItems: 'center', justifyContent: 'center' }}
         >
           {item.title}

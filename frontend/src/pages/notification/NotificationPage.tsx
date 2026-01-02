@@ -91,7 +91,7 @@ const NotificationPage: React.FC = () => {
       <Spin spinning={isLoading}>
         <Collapse
           items={dataSource}
-          expandIconPosition='end'
+          expandIconPlacement='end'
         />
       </Spin>
     </>

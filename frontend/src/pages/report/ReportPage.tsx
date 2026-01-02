@@ -160,7 +160,7 @@ const ReportPage: React.FC = () => {
         style={{ display: 'block', margin: '20px auto' }}
       >
         <Space
-          direction='vertical'
+          orientation='vertical'
           size='middle'
           style={{ display: 'flex', padding: '16px 0' }}
         >

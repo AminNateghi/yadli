@@ -47,7 +47,7 @@ export const ThemeSwitcher: React.FC = () => {
           value={mode}
         >
           <Space
-            direction='vertical'
+            orientation='vertical'
             style={{ width: '100%' }}
           >
             <Radio value='light'>{t('theme.light')}</Radio>
@@ -60,12 +60,6 @@ export const ThemeSwitcher: React.FC = () => {
           label={t('theme.fontSize')}
           style={{ marginTop: 10 }}
         >
-          {/* <InputNumber
-            min={10}
-            max={28}
-            defaultValue={fontSize}
-            onChange={value => setFontSize(Number(value))}
-          /> */}
           <Slider
             min={10}
             max={28}

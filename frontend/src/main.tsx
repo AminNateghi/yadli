@@ -10,7 +10,6 @@ import { NavigationBarProvider } from '@components/navigation-bar/NavigationCont
 import { VehicleProvider } from '@components/select-vehicle/VehicleContext';
 import UpdateNotification from '@components/update-notification/UpdateNotification';
 import AppRoutes from './utils/Routes';
-import '@ant-design/v5-patch-for-react-19';
 import '@assets/styles/styles.scss';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);

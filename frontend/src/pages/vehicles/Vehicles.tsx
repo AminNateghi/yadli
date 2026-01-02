@@ -51,10 +51,10 @@ const Vehicles: React.FC = () => {
           children: (
             <Row style={{ width: '100%' }}>
               <Col flex={1}>
-                <Space direction='horizontal'>
-                  <Text>{fieldAsLiter(vehicle.tankCapacity, t)}</Text>
-                  <Divider type='vertical' />
-                  <Text>{tString('fuelType.' + vehicle.fuelType.toLocaleLowerCase())}</Text>
+                <Space orientation='horizontal'>
+                  <Text>{fieldAsLiter(vehicle.tankCapacity!, t)}</Text>
+                  <Divider orientation='vertical' />
+                  <Text>{tString('fuelType.' + vehicle.fuelType?.toLocaleLowerCase())}</Text>
                 </Space>
               </Col>
               <Col>
@@ -92,7 +92,7 @@ const Vehicles: React.FC = () => {
       <Spin spinning={isFetching}>
         <Collapse
           items={dataSource}
-          expandIconPosition='end'
+          expandIconPlacement='end'
         />
       </Spin>
     </>

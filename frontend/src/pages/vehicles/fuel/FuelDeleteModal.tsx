@@ -21,7 +21,7 @@ const FuelDeleteModal: React.FC<Props> = ({ id }) => {
   const showConfirm = () => {
     modal.confirm({
       content: (
-        <Space direction='vertical'>
+        <Space orientation='vertical'>
           <Typography.Text>{t('vehicleFuelDelete.message')}</Typography.Text>
         </Space>
       ),

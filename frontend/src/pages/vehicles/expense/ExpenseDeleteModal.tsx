@@ -21,7 +21,7 @@ const ExpenseDeleteModal: React.FC<Props> = ({ id }) => {
   const showConfirm = () => {
     modal.confirm({
       content: (
-        <Space direction='vertical'>
+        <Space orientation='vertical'>
           <Typography.Text>{t('expenseForm.deleteConfirmMessage')}</Typography.Text>
         </Space>
       ),

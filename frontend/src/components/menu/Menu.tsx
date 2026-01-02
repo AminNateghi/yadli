@@ -68,7 +68,7 @@ export const Menu: React.FC = () => {
         onClose={() => setVisible(false)}
       >
         <Space
-          direction='vertical'
+          orientation='vertical'
           style={{ width: '100%' }}
         >
           <Badge dot={shouldNotify}>

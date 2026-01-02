@@ -21,7 +21,7 @@ const VehicleDeleteModal: React.FC<Props> = ({ id }) => {
   const showConfirm = () => {
     modal.confirm({
       content: (
-        <Space direction='vertical'>
+        <Space orientation='vertical'>
           <Typography.Text>{t('vehicleDelete.message')}</Typography.Text>
           <Typography.Text type='secondary'>{t('vehicleDelete.subMessage')}</Typography.Text>
         </Space>

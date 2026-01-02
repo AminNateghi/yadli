@@ -66,7 +66,7 @@ const ReminderPage: React.FC = () => {
           children: (
             <Row style={{ width: '100%' }}>
               <Col flex={1}>
-                <Space direction='vertical'>
+                <Space orientation='vertical'>
                   {reminder.status.shouldNotify ? (
                     <Button onClick={() => handleCompleteReminder(reminder.id)}>{t('reminderForm.isDone')}</Button>
                   ) : (
@@ -126,7 +126,7 @@ const ReminderPage: React.FC = () => {
       <Spin spinning={isLoading}>
         <Collapse
           items={dataSource}
-          expandIconPosition='end'
+          expandIconPlacement='end'
         />
       </Spin>
     </>

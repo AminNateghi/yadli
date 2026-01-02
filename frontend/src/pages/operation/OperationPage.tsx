@@ -71,7 +71,7 @@ const OperationPage: React.FC = () => {
               <FuelIcon size={32} />
             </Flex>
             <Space
-              direction='vertical'
+              orientation='vertical'
               style={{ width: '100%', height: 100 }}
             >
               <LastFuel />
@@ -93,7 +93,7 @@ const OperationPage: React.FC = () => {
               <MoneyIcon size={32} />
             </Flex>
             <Space
-              direction='vertical'
+              orientation='vertical'
               style={{ width: '100%', height: 100 }}
             >
               <LastExpense />
@@ -115,7 +115,7 @@ const OperationPage: React.FC = () => {
               <ServiceIcon size={32} />
             </Flex>
             <Space
-              direction='vertical'
+              orientation='vertical'
               style={{ width: '100%', height: 100 }}
             >
               <LastService />

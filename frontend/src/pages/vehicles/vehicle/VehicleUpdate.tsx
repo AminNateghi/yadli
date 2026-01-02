@@ -107,7 +107,7 @@ const VehicleUpdate: React.FC = () => {
         labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
         wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
       >
-        <Divider type='horizontal'>{t('vehicleForm.info')}</Divider>
+        <Divider orientation='horizontal'>{t('vehicleForm.info')}</Divider>
 
         <Form.Item
           name='name'
@@ -142,7 +142,7 @@ const VehicleUpdate: React.FC = () => {
           />
         </Form.Item>
 
-        <Divider type='horizontal'>{t('vehicleForm.optional')}</Divider>
+        <Divider orientation='horizontal'>{t('vehicleForm.optional')}</Divider>
 
         <Form.Item
           name='licenseNo'
@@ -167,10 +167,10 @@ const VehicleUpdate: React.FC = () => {
         </Form.Item>
       </Form>
 
-      <Divider type='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>
+      <Divider orientation='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>
 
       <Space
-        direction='vertical'
+        orientation='vertical'
         style={{ width: '100%' }}
       >
         <VehicleDeleteModal id={id!} />

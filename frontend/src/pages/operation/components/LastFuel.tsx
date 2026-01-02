@@ -20,7 +20,7 @@ const LastFuel: React.FC = () => {
       loading={isPending}
       paragraph={{ rows: 1 }}
     >
-      <Space direction='vertical'>
+      <Space orientation='vertical'>
         <Typography.Text type='secondary'>{t('operationTab.fuelPreviousTransaction')} </Typography.Text>
         <Typography.Text>
           {t('operationTab.fuelCaption')

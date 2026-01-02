@@ -39,7 +39,7 @@ export const LanguageSwitcher: React.FC<Props> = ({ type }) => {
           defaultValue={language}
           onChange={ev => setLanguage(ev.target.value as LANGUAGE)}
         >
-          <Space direction='vertical'>
+          <Space orientation='vertical'>
             <Radio value='fa-formal'>{t('language.faFormal')}</Radio>
             <Radio value='fa-informal'>{t('language.faInformal')}</Radio>
             <Radio value='en'>{t('language.enFormal')}</Radio>

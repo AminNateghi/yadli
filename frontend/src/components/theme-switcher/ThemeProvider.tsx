@@ -65,7 +65,6 @@ export const ThemeProvider: React.FC<Props> = ({ children }) => {
       <ConfigProvider
         theme={{
           algorithm: antTheme,
-          cssVar: true,
           token: {
             fontFamily: 'vazir',
             fontSize: fontSize,

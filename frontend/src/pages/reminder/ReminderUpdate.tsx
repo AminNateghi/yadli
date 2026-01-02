@@ -270,7 +270,7 @@ const ReminderUpdate: React.FC = () => {
         </Button>
       </Form>
 
-      <Divider type='horizontal'>{t('reminderForm.actionSection')}</Divider>
+      <Divider orientation='horizontal'>{t('reminderForm.actionSection')}</Divider>
 
       <ReminderDelete id={id!} />
     </>

@@ -109,10 +109,10 @@ const ExpenseUpdate: React.FC = () => {
         />
       </Form>
 
-      <Divider type='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>
+      <Divider orientation='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>
 
       <Space
-        direction='vertical'
+        orientation='vertical'
         style={{ width: '100%' }}
       >
         <ExpenseDeleteModal id={id!} />

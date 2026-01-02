@@ -48,7 +48,7 @@ const TimeLinePage: React.FC = () => {
       dataSource.histories?.forEach(history => {
         const child = (
           <Space
-            direction='vertical'
+            orientation='vertical'
             onClick={() => handleEdit(history)}
           >
             <Space>
@@ -58,7 +58,7 @@ const TimeLinePage: React.FC = () => {
                   .toNow(true)}{' '}
                 {t('timelineTab.ago')}
               </Typography.Text>
-              <Divider type='vertical' />
+              <Divider orientation='vertical' />
               <Typography.Text>{tString('historyType.' + history.historyType.toLowerCase())}</Typography.Text>
             </Space>
 
@@ -69,7 +69,7 @@ const TimeLinePage: React.FC = () => {
             {history.historyType == 'Fuel' && (
               <Typography.Text>
                 {fieldAsLiter(history.fuel?.liters, t)}
-                <Divider type='vertical' />
+                <Divider orientation='vertical' />
                 {fieldAsMoney(history.price, t)}
               </Typography.Text>
             )}
@@ -77,7 +77,7 @@ const TimeLinePage: React.FC = () => {
             {history.historyType == 'Expense' && (
               <Typography.Text>
                 {tString('expenseType.' + history.expense?.type.toLowerCase())}
-                <Divider type='vertical' />
+                <Divider orientation='vertical' />
                 {fieldAsMoney(history.price, t)}
               </Typography.Text>
             )}
@@ -85,7 +85,7 @@ const TimeLinePage: React.FC = () => {
             {history.historyType == 'Service' && (
               <Typography.Text>
                 {tString('serviceType.' + history.service?.type)}
-                <Divider type='vertical' />
+                <Divider orientation='vertical' />
                 {fieldAsMoney(history.price, t)}
               </Typography.Text>
             )}
