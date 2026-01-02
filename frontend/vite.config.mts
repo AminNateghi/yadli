@@ -22,7 +22,7 @@ export default defineConfig(() => ({
       srcDir: 'src',
 
       // service worker section
-      filename: 'sw.ts',
+      // filename: 'prompt-sw.ts',
       registerType: 'prompt', // this key for showing a notification when new SW is available
       injectRegister: 'auto',
       workbox: {

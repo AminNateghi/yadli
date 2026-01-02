@@ -8,7 +8,6 @@ import { ThemeProvider } from '@components/theme-switcher/ThemeProvider';
 import { HeaderBarProvider } from '@components/header-bar/HeaderBarContext';
 import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
 import { VehicleProvider } from '@components/select-vehicle/VehicleContext';
-import { Workbox } from 'workbox-window';
 import UpdateNotification from '@components/update-notification/UpdateNotification';
 import AppRoutes from './utils/Routes';
 import '@ant-design/v5-patch-for-react-19';
@@ -26,6 +25,7 @@ root.render(
               <LanguageProvider>
                 <VehicleProvider>
                   <AppRoutes />
+                  <UpdateNotification />
                 </VehicleProvider>
               </LanguageProvider>
             </HeaderBarProvider>
@@ -35,16 +35,3 @@ root.render(
     </AppAnt>
   </StrictMode>
 );
-
-// Register Service Worker
-if ('serviceWorker' in navigator) {
-  const wb = new Workbox('/sw.js'); // Note: Vite build this to /sw.js in dist
-
-  wb.addEventListener('installed', (event: any) => {
-    if (event.isUpdate) {
-      <UpdateNotification />;
-    }
-  });
-
-  wb.register();
-}

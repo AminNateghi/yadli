@@ -10,11 +10,20 @@ const UpdateNotification: React.FC = () => {
     needRefresh: [needUpdate, setNeedUpdate],
     updateServiceWorker,
   } = useRegisterSW({
-    onRegistered(r) {
-      console.log('SW Registered: ', r);
+    onRegistered() {
+      console.log('SW Registered: ');
     },
     onRegisterError(error) {
       console.log('SW registration error', error);
+    },
+    onNeedRefresh() {
+      console.log('SW Need Update');
+    },
+    onOfflineReady() {
+      console.log('SW Offline ready');
+    },
+    onRegisteredSW() {
+      console.log('SW RegisteredSW!');
     },
   });
 
