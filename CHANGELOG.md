@@ -1,6 +1,6 @@
 # Yad.li Changelog
 
-## 0.10.0 - 2026-01-02
+## 0.11.0 - 2026-01-02
 
 - Implement Notification Page
 - Implement Profile Page
@@ -9,6 +9,7 @@
 - Implement Delete Expense
 - Implement Delete Service
 - Refactor All Icons
+- Implement LastOdometer Component
 
 ## 0.9.0 - 2025-12-15
 

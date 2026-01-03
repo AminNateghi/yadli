@@ -1,11 +1,11 @@
 import React from 'react';
 import { Checkbox, DatePicker, Form, FormInstance, Input, InputNumber } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useVehicleLastOdometer } from '@services/history/historyQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleFuelForm } from '@shared/dist';
 import { safeDivision } from '@utils/commonUtils';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
+import LastOdometer from '@components/last-odometer/lastOdometer';
 
 interface Props {
   editMode: boolean;
@@ -14,9 +14,6 @@ interface Props {
 
 const FuelFormItems: React.FC<Props> = ({ form, editMode }) => {
   const { t, language } = useTranslation();
-
-  // query
-  const { data: dataLastOdometer } = useVehicleLastOdometer(true);
 
   const handleLitersChange = (liters: number | null) => {
     const pricePerLiter = form.getFieldValue(['fuel', 'price']);
@@ -74,17 +71,12 @@ const FuelFormItems: React.FC<Props> = ({ form, editMode }) => {
       <Form.Item
         label={t('vehicle.odometer')}
         name='odometer'
-        extra={
-          editMode
-            ? ''
-            : `${t('vehicle.lastOdometer')} ${dataLastOdometer?.toString().replace(REGEX_SEPARATE_NUMBER, ',')}`
-        }
+        extra={<LastOdometer />}
         rules={[{ required: true, message: t('message.required') }]}
       >
         <InputNumber
           placeholder={t('vehicle.odometerPlaceholder')}
           suffix={t('message.km')}
-          // min={editMode ? undefined : Number(dataLastOdometer) + 1}
           formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
           parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
           precision={0}
