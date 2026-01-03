@@ -52,16 +52,8 @@ const ServiceUpdate: React.FC = () => {
       />
     );
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isPending || isFetching}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isFetching, isPending]);
+    setRightButtons(<></>);
+  }, []);
 
   const handleSave = () => {
     form
@@ -107,6 +99,15 @@ const ServiceUpdate: React.FC = () => {
           form={form}
           editMode={true}
         />
+
+        <Button
+          block
+          type='primary'
+          loading={isPending || isFetching}
+          onClick={handleSave}
+        >
+          {t('message.save')}
+        </Button>
       </Form>
 
       <Divider orientation='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>

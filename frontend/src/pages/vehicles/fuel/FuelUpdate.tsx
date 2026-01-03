@@ -49,16 +49,8 @@ const FuelUpdate: React.FC = () => {
       />
     );
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isFetching || isPendingUpdate}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isFetching, isPendingUpdate]);
+    setRightButtons(<></>);
+  }, []);
 
   const handleSave = () => {
     form
@@ -97,6 +89,15 @@ const FuelUpdate: React.FC = () => {
           editMode
           form={form}
         />
+
+        <Button
+          block
+          type='primary'
+          loading={isFetching || isPendingUpdate}
+          onClick={handleSave}
+        >
+          {t('message.save')}
+        </Button>
       </Form>
 
       <Divider orientation='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>

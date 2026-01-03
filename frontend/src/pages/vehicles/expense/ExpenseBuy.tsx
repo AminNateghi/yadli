@@ -44,16 +44,8 @@ const ExpenseBuy: React.FC = () => {
       />
     );
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isPending}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isPending]);
+    setRightButtons(<></>);
+  }, []);
 
   useEffect(() => {
     if (dataSource?.success) {
@@ -165,6 +157,15 @@ const ExpenseBuy: React.FC = () => {
           >
             <TextArea rows={3} />
           </Form.Item>
+
+          <Button
+            block
+            type='primary'
+            loading={isPending}
+            onClick={handleSave}
+          >
+            {t('message.save')}
+          </Button>
         </Form>
       </Spin>
     </>

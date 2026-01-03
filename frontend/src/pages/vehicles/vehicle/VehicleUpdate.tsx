@@ -45,16 +45,8 @@ const VehicleUpdate: React.FC = () => {
       />
     );
 
-    setRightButtons(
-      <Button
-        type='primary'
-        loading={isFetching || isPendingUpdate}
-        onClick={handleSave}
-      >
-        {t('message.save')}
-      </Button>
-    );
-  }, [isFetching, isPendingUpdate]);
+    setRightButtons(<></>);
+  }, []);
 
   useEffect(() => {
     if (data) {
@@ -165,6 +157,15 @@ const VehicleUpdate: React.FC = () => {
         >
           <TextArea rows={3} />
         </Form.Item>
+
+        <Button
+          block
+          type='primary'
+          loading={isFetching || isPendingUpdate}
+          onClick={handleSave}
+        >
+          {t('message.save')}
+        </Button>
       </Form>
 
       <Divider orientation='horizontal'>{t('vehicleUpdate.actionSection')}</Divider>
