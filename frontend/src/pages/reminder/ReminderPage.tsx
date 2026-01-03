@@ -38,7 +38,7 @@ const ReminderPage: React.FC = () => {
   const conicColors: ProgressProps['strokeColor'] = {
     '0%': '#87d068',
     '75%': '#ffe58f',
-    '100%': '#ff7669ff',
+    '100%': '#e04031ff',
   };
 
   useEffect(() => {
