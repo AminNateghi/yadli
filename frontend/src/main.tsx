@@ -1,4 +1,3 @@
-import { StrictMode } from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { App as AppAnt } from 'antd';
 import { queryClient } from '@utils/queryClient';
@@ -15,7 +14,6 @@ import '@assets/styles/styles.scss';
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 
 root.render(
-  // <StrictMode>
   <AppAnt>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
@@ -32,5 +30,4 @@ root.render(
       </ThemeProvider>
     </QueryClientProvider>
   </AppAnt>
-  // </StrictMode>
 );
