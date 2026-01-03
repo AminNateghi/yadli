@@ -15,22 +15,22 @@ import '@assets/styles/styles.scss';
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 
 root.render(
-  <StrictMode>
-    <AppAnt>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <NavigationBarProvider>
-            <HeaderBarProvider>
-              <LanguageProvider>
-                <VehicleProvider>
-                  <AppRoutes />
-                  <UpdateNotification />
-                </VehicleProvider>
-              </LanguageProvider>
-            </HeaderBarProvider>
-          </NavigationBarProvider>
-        </ThemeProvider>
-      </QueryClientProvider>
-    </AppAnt>
-  </StrictMode>
+  // <StrictMode>
+  <AppAnt>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <NavigationBarProvider>
+          <HeaderBarProvider>
+            <LanguageProvider>
+              <VehicleProvider>
+                <AppRoutes />
+                <UpdateNotification />
+              </VehicleProvider>
+            </LanguageProvider>
+          </HeaderBarProvider>
+        </NavigationBarProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  </AppAnt>
+  // </StrictMode>
 );

@@ -1,6 +1,6 @@
 import { compareVersions } from 'compare-versions';
 
-const versionInterval = import.meta.env.MODE == 'localhost' ? 3000_000 : 60_000; // 1 minute
+const versionInterval = 60_000; // 1 minute
 let currentVersion: string | null = null;
 
 export const initVersionCheck = (onUpdateAvailable: () => void) => {
@@ -14,6 +14,7 @@ export const initVersionCheck = (onUpdateAvailable: () => void) => {
         currentVersion = latestVersion;
       } else if (compareVersions(latestVersion, currentVersion) > 0) {
         console.info('ℹ️ New version available:', latestVersion);
+        currentVersion = latestVersion;
         onUpdateAvailable();
       }
     } catch (error) {
@@ -22,5 +23,7 @@ export const initVersionCheck = (onUpdateAvailable: () => void) => {
   };
 
   fetchVersion(); // Initial check
-  setInterval(fetchVersion, versionInterval);
+  const intervalId = setInterval(fetchVersion, versionInterval);
+
+  return () => clearInterval(intervalId);
 };
