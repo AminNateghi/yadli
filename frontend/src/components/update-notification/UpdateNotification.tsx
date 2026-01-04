@@ -1,17 +1,33 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Button, notification } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
 const UpdateNotification: React.FC = () => {
   const { t } = useTranslation();
   const [notify, contextHolder] = notification.useNotification();
+  const cleanupRef = useRef<(() => void) | void>(undefined);
 
   useEffect(() => {
-    import('./../../utils/versionCheck').then(({ initVersionCheck }) => {
-      initVersionCheck(openNotification);
-    });
+    let isMounted = true;
 
-    return () => {};
+    const loadVersionCheck = async () => {
+      const { initVersionCheck } = await import('./../../utils/versionCheck');
+
+      // Only start the check if the component is still mounted
+      if (isMounted) {
+        cleanupRef.current = initVersionCheck(openNotification);
+      }
+    };
+
+    loadVersionCheck();
+
+    // Cleanup function when component unmounts
+    return () => {
+      isMounted = false;
+      if (cleanupRef.current) {
+        cleanupRef.current();
+      }
+    };
   }, []);
 
   const handleReload = () => {
