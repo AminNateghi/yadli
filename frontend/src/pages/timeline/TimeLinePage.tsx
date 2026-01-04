@@ -1,8 +1,8 @@
 import dayjs from 'dayjs';
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
-import { Divider, Space, Spin, Timeline, TimelineItemProps, Typography } from 'antd';
+import { Divider, Space, Spin, theme, Timeline, TimelineItemProps, Typography } from 'antd';
 import { useVehicleHistory } from '@services/history/historyQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useNavigateFunction } from '@utils/navigation';
@@ -11,10 +11,14 @@ import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { History } from '@shared/dist';
 import { fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
+import { FuelIcon } from '@assets/icons/FuelIcon';
+import { MoneyIcon } from '@assets/icons/MoneyIcon';
+import { ServiceIcon } from '@assets/icons/ServiceIcon';
+import { ChatIcon } from '@assets/icons/ChatIcon';
+import NotifyButton from '@components/menu/NotifyButton';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
-import NotifyButton from '@components/menu/NotifyButton';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
@@ -23,6 +27,8 @@ const TimeLinePage: React.FC = () => {
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
   const [timeLine, setTimeLine] = useState<TimelineItemProps[]>([]);
+
+  const { token } = theme.useToken();
 
   // query
   const { data: dataSource, isPending } = useVehicleHistory(true);
@@ -91,7 +97,49 @@ const TimeLinePage: React.FC = () => {
             )}
           </Space>
         );
-        list.push({ children: child });
+
+        function icon(): ReactNode {
+          let result = <></>;
+          if (history.historyType == 'Notification')
+            result = (
+              <div>
+                <ChatIcon
+                  size={20}
+                  color={token.colorPrimary}
+                />
+              </div>
+            );
+          if (history.historyType == 'Fuel')
+            result = (
+              <div>
+                <FuelIcon
+                  size={20}
+                  color={token.colorPrimary}
+                />
+              </div>
+            );
+          if (history.historyType == 'Expense')
+            result = (
+              <div>
+                <MoneyIcon
+                  size={20}
+                  color={token.colorPrimary}
+                />
+              </div>
+            );
+          if (history.historyType == 'Service')
+            result = (
+              <div>
+                <ServiceIcon
+                  size={20}
+                  color={token.colorPrimary}
+                />
+              </div>
+            );
+          return result;
+        }
+
+        list.push({ children: child, icon: icon() });
       });
       setTimeLine(list);
     }
@@ -107,7 +155,7 @@ const TimeLinePage: React.FC = () => {
 
       <Spin spinning={isPending}>
         <Timeline
-          style={{ marginTop: '1rem' }}
+          style={{ margin: '1rem' }}
           items={timeLine}
         />
       </Spin>
