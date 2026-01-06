@@ -15,6 +15,7 @@ import { useReminderComplete } from '@services/reminder/reminderQuery';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import EmptyParking from '@pages/vehicles/EmptyParking';
+import LastOdometer from '@components/last-odometer/lastOdometer';
 //#endregion
 
 //#region Component
@@ -125,6 +126,7 @@ const ReminderComplete: React.FC = () => {
         <Form.Item
           label={t('message.km')}
           name='odometer'
+          extra={<LastOdometer />}
           rules={[{ required: true, message: t('message.required') }]}
         >
           <InputNumber

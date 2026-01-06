@@ -37,12 +37,10 @@ export class ReminderService {
     if (reminder.type === 'OneTime') {
       dueKm = reminder.targetKm || 0;
       dueDate = reminder.targetDate ? new Date(reminder.targetDate) : null;
-      // Note: Progress for one-time is harder to calculate without a "start date",
-      // usually calculated from createdAt.
       totalKmSpan = dueKm;
     } else {
       // REPEATING
-      dueKm = (reminder.lastServiceKm || 0) + (reminder.intervalKm || 0);
+      dueKm = (reminder.lastServiceKm ?? 0) + (reminder.intervalKm ?? 0);
       if (reminder.lastServiceDate && reminder.intervalDays) {
         dueDate = new Date(reminder.lastServiceDate);
         dueDate.setDate(dueDate.getDate() + reminder.intervalDays);
@@ -54,14 +52,20 @@ export class ReminderService {
     const daysRemaining = dueDate ? Math.ceil((dueDate.getTime() - now.getTime()) / (1000 * 3600 * 24)) : null;
 
     // Calculate Percentages for Progress Bars
-    // 100% means fully consumed (maintenance due), 0% means fresh.
     let kmProgress = 0;
     if (totalKmSpan > 0 && kmRemaining < totalKmSpan) {
       kmProgress = Math.min(100, Math.max(0, ((totalKmSpan - kmRemaining) / totalKmSpan) * 100));
     }
 
-    // Check if notification is triggered
-    const shouldNotify = kmRemaining <= 0 || (daysRemaining !== null && daysRemaining <= 0);
+    // --- FIX START ---
+    // check if we are actually tracking KM (totalKmSpan > 0)
+    // check if we are actually tracking Date (dueDate !== null)
+
+    const isKmOverdue = totalKmSpan > 0 && kmRemaining < 0;
+    const isDateOverdue = daysRemaining !== null && daysRemaining < 0;
+
+    const shouldNotify = isKmOverdue || isDateOverdue;
+    // --- FIX END ---
 
     return {
       ...reminder,
