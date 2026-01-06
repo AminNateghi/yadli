@@ -1,34 +1,49 @@
 import { ID } from './base.interface.js';
 
-const ServiceTypeEnum: {
-  Other: 'Other';
-  AirConditioning: 'AirConditioning';
-  Battery: 'Battery';
-  BreakSystem: 'BreakSystem';
-  CarWash: 'CarWash';
-  Lubricants: 'Lubricants';
-  Tires: 'Tires';
-  Coolant: 'Coolant';
-  SuspensionSystem: 'SuspensionSystem';
-  Engine: 'Engine';
-  Repair: 'Repair';
-  Tuning: 'Tuning';
-  Body: 'Body';
-} = {
+const ServiceTypeEnum = {
   Other: 'Other',
-  AirConditioning: 'AirConditioning',
-  Battery: 'Battery',
-  BreakSystem: 'BreakSystem',
+  EngineRepair: 'EngineRepair',
+  EngineOil: 'EngineOil',
+  TimingBelt: 'TimingBelt',
+  CylinderHeadGasket: 'CylinderHeadGasket',
+  SparkPlug: 'SparkPlug',
+  GearboxRepair: 'GearboxRepair',
+  GearboxOil: 'GearboxOil',
+  ClutchPlate: 'ClutchPlate',
+  DifferentialOil: 'DifferentialOil',
+  BodySmoothing: 'BodySmoothing',
+  BodyPainting: 'BodyPainting',
+  BumperMaking: 'BumperMaking',
+  Glass: 'Glass',
+  Wiper: 'Wiper',
   CarWash: 'CarWash',
-  Lubricants: 'Lubricants',
-  Tires: 'Tires',
-  Coolant: 'Coolant',
+  BodyCover: 'BodyCover',
+  SeatRepair: 'SeatRepair',
+  Silencing: 'Silencing',
+  FrontSystem: 'FrontSystem',
+  AxlesSystem: 'AxlesSystem',
   SuspensionSystem: 'SuspensionSystem',
-  Engine: 'Engine',
-  Repair: 'Repair',
+  ExhaustSystem: 'ExhaustSystem',
+  Catalyst: 'Catalyst',
+  FrontBrakePads: 'FrontBrakePads',
+  BackBrakePads: 'BackBrakePads',
+  BrakeOil: 'BrakeOil',
+  Tires: 'Tires',
+  Ring: 'Ring',
+  SteeringRepair: 'SteeringRepair',
+  HydraulicOil: 'HydraulicOil',
+  RadiatorRepair: 'RadiatorRepair',
+  AirConditioning: 'AirConditioning',
+  Coolant: 'Coolant',
+  Thermostat: 'Thermostat',
+  GasCharging: 'GasCharging',
+  ElectricalRepair: 'ElectricalRepair',
+  Battery: 'Battery',
+  Alternator: 'Alternator',
+  Lamp: 'Lamp',
+  VideoSound: 'VideoSound',
   Tuning: 'Tuning',
-  Body: 'Body',
-};
+} as const;
 export type ServiceType = (typeof ServiceTypeEnum)[keyof typeof ServiceTypeEnum];
 
 export interface VehicleService extends ID {

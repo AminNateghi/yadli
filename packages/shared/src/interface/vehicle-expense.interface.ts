@@ -1,28 +1,20 @@
 import { ID } from './base.interface.js';
 
-const ExpenseTypeEnum: {
-  Other: 'Other';
-  Fine: 'Fine';
-  Reimbursement: 'Reimbursement';
-  Insurances: 'Insurances';
-  Parking: 'Parking';
-  Tax: 'Tax';
-  Tolls: 'Tolls';
-  Registration: 'Registration';
-  Buy: 'Buy';
-  Sell: 'Sell';
-} = {
+const ExpenseTypeEnum = {
   Other: 'Other',
-  Fine: 'Fine',
-  Reimbursement: 'Reimbursement',
-  Insurances: 'Insurances',
-  Parking: 'Parking',
-  Tax: 'Tax',
-  Tolls: 'Tolls',
-  Registration: 'Registration',
   Buy: 'Buy',
   Sell: 'Sell',
-};
+  Reimbursement: 'Reimbursement',
+  Fine: 'Fine',
+  Tolls: 'Tolls',
+  Tax: 'Tax',
+  Parking: 'Parking',
+  Registration: 'Registration',
+  CertificateRenewal: 'CertificateRenewal',
+  InsuranceSecondPerson: 'InsuranceSecondPerson',
+  InsuranceBody: 'InsuranceBody',
+  TechnicalInspection: 'TechnicalInspection',
+} as const;
 export type ExpenseType = (typeof ExpenseTypeEnum)[keyof typeof ExpenseTypeEnum];
 
 export interface VehicleExpense extends ID {
