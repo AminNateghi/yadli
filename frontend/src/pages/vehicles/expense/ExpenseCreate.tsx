@@ -53,7 +53,7 @@ const ExpenseCreate: React.FC = () => {
           {
             onSettled() {
               showMessage({ content: t('message.toastSave'), status: 'success' });
-              navigate(appRoute.tab.timeline);
+              navigate(appRoute.tab.operation);
             },
             onError() {
               showMessage({ content: t('message.toastError'), status: 'error' });
