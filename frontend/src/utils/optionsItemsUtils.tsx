@@ -1,5 +1,20 @@
 import { NestedKeyOf, TranslationKeys } from '@components/language-switcher/TranslationKeys';
 
+export function reminderRepeatTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => string) {
+  return [
+    { value: 3, label: t('reminderDays.ThreeDays') },
+    { value: 7, label: t('reminderDays.OneWeek') },
+    { value: 14, label: t('reminderDays.TwoWeeks') },
+    { value: 30, label: t('reminderDays.OneMonth') },
+    { value: 90, label: t('reminderDays.ThreeMonths') },
+    { value: 270, label: t('reminderDays.SixMonths') },
+    { value: 365, label: t('reminderDays.OneYear') },
+    { value: 540, label: t('reminderDays.YearAndHalf') },
+    { value: 730, label: t('reminderDays.TwoYears') },
+    { value: 1825, label: t('reminderDays.FiveYears') },
+  ];
+}
+
 export function expenseTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => string) {
   return [
     // { value: 'Buy', label: t('expenseType.Buy') },

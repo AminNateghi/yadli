@@ -453,7 +453,9 @@ interface ReminderDays {
   ThreeMonths: string;
   SixMonths: string;
   OneYear: string;
+  YearAndHalf: string;
   TwoYears: string;
+  FiveYears: string;
 }
 
 interface ReminderMode {

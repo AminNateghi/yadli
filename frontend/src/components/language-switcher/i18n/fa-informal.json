@@ -128,7 +128,9 @@
     "ThreeMonths": "سه ماه",
     "SixMonths": "شش ماه",
     "OneYear": "یک سال",
-    "TwoYears": "دو سال"
+    "YearAndHalf": "هجده ماه",
+    "TwoYears": "دو سال",
+    "FiveYears": "پنج سال"
   },
   "reminderMode": {
     "ByDistance": "بر اساس مسافت",

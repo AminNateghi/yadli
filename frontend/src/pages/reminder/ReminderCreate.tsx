@@ -12,7 +12,7 @@ import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReminderCreate } from '@services/reminder/reminderQuery';
-import { expenseTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils';
+import { expenseTypeOptions, reminderRepeatTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 //#endregion
 
@@ -40,17 +40,6 @@ const ReminderCreate: React.FC = () => {
   const reminderTypeOptions = [
     { value: 'OneTime', label: t('reminderForm.justOneTime') },
     { value: 'Repeating', label: t('reminderForm.repeatEvery') },
-  ];
-
-  const daysTypeOptions = [
-    { value: 3, label: t('reminderDays.ThreeDays') },
-    { value: 7, label: t('reminderDays.OneWeek') },
-    { value: 14, label: t('reminderDays.TwoWeeks') },
-    { value: 30, label: t('reminderDays.OneMonth') },
-    { value: 90, label: t('reminderDays.ThreeMonths') },
-    { value: 270, label: t('reminderDays.SixMonths') },
-    { value: 365, label: t('reminderDays.OneYear') },
-    { value: 730, label: t('reminderDays.TwoYears') },
   ];
 
   // Effect
@@ -205,7 +194,7 @@ const ReminderCreate: React.FC = () => {
               name='intervalDays'
             >
               <Select
-                options={daysTypeOptions}
+                options={reminderRepeatTypeOptions(t)}
                 style={{ width: '50%' }}
               />
             </Form.Item>

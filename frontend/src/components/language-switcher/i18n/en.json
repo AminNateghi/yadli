@@ -128,7 +128,9 @@
     "ThreeMonths": "Three Months",
     "SixMonths": "Six Months",
     "OneYear": "One Year",
-    "TwoYears": "Two Years"
+    "YearAndHalf": "A Year and a Half",
+    "TwoYears": "Two Years",
+    "FiveYears": "Five Years"
   },
   "reminderMode": {
     "ByDistance": "By Distance",
