@@ -30,7 +30,7 @@ const LastExpense: React.FC = () => {
                 .locale(language == 'en' ? 'en' : 'fa')
                 .toNow(true)
             )
-            .replace('{2}', tString(`expenseType.${dataSource?.data?.expenseType?.toLowerCase()}`))
+            .replace('{2}', tString(`expenseType.${dataSource?.data?.expenseType}`))
             .replace('{3}', fieldAsMoney(dataSource?.data?.price, t))}
         </Typography.Text>
       </Space>
