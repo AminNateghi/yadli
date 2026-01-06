@@ -71,7 +71,7 @@ const options: Option[] = [
       },
       {
         value: 'Glass',
-        label: 'شیشه',
+        label: 'شیشه‌ها',
       },
       {
         value: 'Wiper',
@@ -137,14 +137,6 @@ const options: Option[] = [
         value: 'BrakeOil',
         label: 'روغن ترمز',
       },
-      {
-        value: 'Tires',
-        label: 'لاستیک',
-      },
-      {
-        value: 'Ring',
-        label: 'رینگ',
-      },
     ],
   },
   {
@@ -158,6 +150,14 @@ const options: Option[] = [
       {
         value: 'HydraulicOil',
         label: 'روغن هیدرولیک فرمان',
+      },
+      {
+        value: 'Tires',
+        label: 'لاستیک',
+      },
+      {
+        value: 'Ring',
+        label: 'رینگ',
       },
     ],
   },

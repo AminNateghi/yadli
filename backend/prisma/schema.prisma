@@ -37,31 +37,73 @@ enum HistoryType {
 
 enum ServiceType {
   Other // سایر موارد
-  AirConditioning // کولر - بخاری
-  Battery // برق - باتری - شمع - لامپ
-  BreakSystem // لنت ترمز - روغن ترمز - دیسک ترمز
-  CarWash // کارواش - دیتبلینگ
-  Lubricants // روغن موتور - گیربکس
-  Tires // لاستیک - آپارات - رینگ
-  Coolant // آب رادیاتور - رادیاتور
+
+  EngineRepair // تعمیرات موتور
+  EngineOil // روغن موتور
+  TimingBelt // تسمه تایم و دینام
+  CylinderHeadGasket // واشر سرسیلندر
+  SparkPlug // شمع و وایر
+
+  GearboxRepair // تعمیرات گیربکس
+  GearboxOil // روغن گیربکس
+  ClutchPlate // صفحه کلاچ
+  DifferentialOil // روغن دیفرانسیل
+
+  BodySmoothing //صافکاری
+  BodyPainting // رنگ کاری
+  BumperMaking // سپرسازی
+  Glass // شیشه‌ها
+  Wiper // برف پاک کن
+  CarWash //  کارواش
+  BodyCover // سرامیک، کاور بدنه
+  SeatRepair // تودوزی و صندلی
+  Silencing // صداگیری
+
+  FrontSystem // سیستم جلوبندی
+  AxlesSystem // سیستم اکسل‌ها
   SuspensionSystem // کمک فنر
-  Engine // واشر سرسیلندر - تعمیرات - کلاچ - انژکتور - تسمه تایم
-  Repair // انواع تعمیرات
+  ExhaustSystem // سیستم اگزوز
+  Catalyst // کاتالیزور
+
+  FrontBrakePads // لنت ترمز جلو
+  BackBrakePads // لنت ترمز عقب
+  BrakeOil // روغن ترمز
+  Tires // لاستیک
+  Ring // رینگ
+
+  SteeringRepair // تعمیرات فرمان
+  HydraulicOil // روغن هیدرولیک فرمان
+
+  RadiatorRepair // تعمیرات رادیاتور
+  AirConditioning // تعمیرات کولر و بخاری
+  Coolant // ضد یخ
+  Thermostat // ترموستات
+  GasCharging // شارژ گاز کولر
+
+  ElectricalRepair // تعمیرات برقی
+  Battery // باتری
+  Alternator // دینام
+  Lamp // لامپ و هدلایت
+  VideoSound // صوتی تصویری
+
   Tuning // تیونینگ
-  Body // صافکاری - پی‌دی‌آر - سپرسازی - رنگ
 }
 
 enum ExpenseType {
-  Other // سایر موارد
-  Fine // جریمه
-  Reimbursement // پرداخت قسط
-  Insurances // بیمه
-  Parking // پارکینگ
-  Tax // مالیات
-  Tolls // عوارض
-  Registration // هزینه های ثبت
-  Buy //هزینه‌های خرید ماشین
-  Sell //هزینه‌های فروش ماشین
+  Other
+
+  Buy
+  Sell
+  Reimbursement
+  Fine
+  Tolls
+  Tax
+  Parking
+  Registration
+  CertificateRenewal
+  InsuranceSecondPerson
+  InsuranceBody
+  TechnicalInspection
 }
 
 enum ReminderType {

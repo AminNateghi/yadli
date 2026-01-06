@@ -82,7 +82,7 @@ const TimeLinePage: React.FC = () => {
 
             {history.historyType == 'Expense' && (
               <Typography.Text>
-                {tString('expenseType.' + history.expense?.type.toLowerCase())}
+                {tString('expenseType.' + history.expense?.type)}
                 <Divider orientation='vertical' />
                 {fieldAsMoney(history.price, t)}
               </Typography.Text>

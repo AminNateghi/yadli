@@ -293,32 +293,72 @@ interface TimelineTab {
 }
 
 interface ExpenseType {
-  other: string;
-  fine: string;
-  reimbursement: string;
-  insurances: string;
-  parking: string;
-  tax: string;
-  tolls: string;
-  registration: string;
-  buy: string;
-  sell: string;
+  Other: string;
+  Buy: string;
+  Sell: string;
+  Reimbursement: string;
+  Fine: string;
+  Tolls: string;
+  Tax: string;
+  Parking: string;
+  Registration: string;
+  CertificateRenewal: string;
+  InsuranceSecondPerson: string;
+  InsuranceBody: string;
+  TechnicalInspection: string;
 }
 
 interface ServiceType {
+  GroupEngine: string;
+  GroupGearbox: string;
+  GroupBody: string;
+  GroupUndercarriage: string;
+  GroupSuspension: string;
+  GroupSteeringSystem: string;
+  GroupRadiatorSystem: string;
+  GroupElectrical: string;
   Other: string;
-  AirConditioning: string;
-  Battery: string;
-  BreakSystem: string;
+  EngineRepair: string;
+  EngineOil: string;
+  TimingBelt: string;
+  CylinderHeadGasket: string;
+  SparkPlug: string;
+  GearboxRepair: string;
+  GearboxOil: string;
+  ClutchPlate: string;
+  DifferentialOil: string;
+  BodySmoothing: string;
+  BodyPainting: string;
+  BumperMaking: string;
+  Glass: string;
+  Wiper: string;
   CarWash: string;
-  Lubricants: string;
-  Tires: string;
-  Coolant: string;
+  BodyCover: string;
+  SeatRepair: string;
+  Silencing: string;
+  FrontSystem: string;
+  AxlesSystem: string;
   SuspensionSystem: string;
-  Engine: string;
-  Repair: string;
+  ExhaustSystem: string;
+  Catalyst: string;
+  FrontBrakePads: string;
+  BackBrakePads: string;
+  BrakeOil: string;
+  Tires: string;
+  Ring: string;
+  SteeringRepair: string;
+  HydraulicOil: string;
+  RadiatorRepair: string;
+  AirConditioning: string;
+  Coolant: string;
+  Thermostat: string;
+  GasCharging: string;
+  ElectricalRepair: string;
+  Battery: string;
+  Alternator: string;
+  Lamp: string;
+  VideoSound: string;
   Tuning: string;
-  Body: string;
 }
 
 interface ExpenseForm {
