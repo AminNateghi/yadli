@@ -16,6 +16,11 @@ const HistoryTypeEnum: {
 };
 export type HistoryType = (typeof HistoryTypeEnum)[keyof typeof HistoryTypeEnum];
 
+export interface VehicleFuelExtra extends VehicleFuel {
+  distance?: number;
+  avgConsumption?: number;
+}
+
 export interface History {
   id: string;
   historyType: HistoryType;
@@ -25,7 +30,7 @@ export interface History {
   place: string | null;
   note: string | null;
   distance: number;
-  fuel: VehicleFuel | null;
+  fuel: VehicleFuelExtra | null;
   expense: VehicleExpense | null;
   service: VehicleService | null;
 }

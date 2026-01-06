@@ -191,6 +191,7 @@ interface Message {
   liter: string;
   kw: string;
   km: string;
+  consumption: string;
   price: string;
   days: string;
   welcome: string;

@@ -10,7 +10,7 @@ import { appRoute } from '@utils/appRouter';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { History } from '@shared/dist';
-import { fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
+import { fieldAsDistance, fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
 import { FuelIcon } from '@assets/icons/FuelIcon';
 import { MoneyIcon } from '@assets/icons/MoneyIcon';
 import { ServiceIcon } from '@assets/icons/ServiceIcon';
@@ -73,11 +73,20 @@ const TimeLinePage: React.FC = () => {
             )}
 
             {history.historyType == 'Fuel' && (
-              <Typography.Text>
-                {fieldAsLiter(history.fuel?.liters, t)}
-                <Divider orientation='vertical' />
-                {fieldAsMoney(history.price, t)}
-              </Typography.Text>
+              <>
+                {history.fuel?.distance! > 0 && (
+                  <Typography.Text>
+                    {fieldAsDistance(history.fuel?.distance, t)}
+                    <Divider orientation='vertical' />({t('message.consumption')}{' '}
+                    {fieldAsLiter(history.fuel?.avgConsumption, t)})
+                  </Typography.Text>
+                )}
+                <Typography.Text>
+                  {fieldAsLiter(history.fuel?.liters, t)}
+                  <Divider orientation='vertical' />
+                  {fieldAsMoney(history.price, t)}
+                </Typography.Text>
+              </>
             )}
 
             {history.historyType == 'Expense' && (

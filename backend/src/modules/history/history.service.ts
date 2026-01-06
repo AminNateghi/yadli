@@ -3,6 +3,7 @@ import type {
   BaseResponse,
   History,
   HistoryResponse,
+  VehicleFuelExtra,
   VehicleLastExpenseResponse,
   VehicleLastFuelResponse,
   VehicleLastServiceResponse,
@@ -58,21 +59,56 @@ export class HistoryService {
       orderBy: { dateTime: 'desc' },
     });
 
-    let result: History[] = [];
+    const result: History[] = [];
+
     for (let i = 0; i < histories.length; i++) {
-      let distance = 0;
-      if (i > 0) {
-        const prevOdometer = histories[i - 1].odometer;
-        const currentOdometer = histories[i].odometer;
-        distance = currentOdometer - prevOdometer;
+      const current = histories[i];
+      let distance = 0; // General distance (from immediate previous record)
+
+      // Calculate general distance from the immediately preceding record (chronologically older)
+      if (i < histories.length - 1) {
+        const prevRecord = histories[i + 1];
+        distance = current.odometer - prevRecord.odometer;
       }
+
+      // Prepare Fuel Specific Data
+      let fuelData: VehicleFuelExtra | null = current.fuel ? { ...current.fuel } : null;
+
+      if (current.historyType === 'Fuel' && current.fuel) {
+        // Find the previous FUEL record specifically to calculate efficiency
+        // We slice from i + 1 to search only older records
+        const prevFuelRecord = histories.slice(i + 1).find(h => h.historyType === 'Fuel');
+
+        if (prevFuelRecord) {
+          const fuelDistance = current.odometer - prevFuelRecord.odometer;
+
+          // Avoid division by zero
+          const avgConsumption = fuelDistance > 0 ? (current.fuel.liters / fuelDistance) * 100 : 0;
+
+          // Add calculated fields to the fuel object
+          fuelData = {
+            ...current.fuel,
+            distance: fuelDistance,
+            avgConsumption: parseFloat(avgConsumption.toFixed(1)),
+          };
+        } else {
+          // First fuel record or previous not found in fetched limit
+          fuelData = {
+            ...current.fuel,
+            distance: 0,
+            avgConsumption: 0,
+          };
+        }
+      }
+
       result.push({
-        ...histories[i],
-        distance,
+        ...current,
+        distance, // Distance since last EVENT (Fuel, Service, or Expense)
+        fuel: fuelData as any, // Cast to any or extend your Type definition to support the new fields
       });
     }
 
-    //Add user Register time
+    // Add user Register time (Genesis Block)
     result.push({
       dateTime: user?.createdAt!,
       id: '',
