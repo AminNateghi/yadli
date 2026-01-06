@@ -59,7 +59,6 @@ const Vehicles: React.FC = () => {
               </Col>
               <Col>
                 <Button
-                  type='text'
                   size='small'
                   onClick={() => handleUpdate(vehicle.id)}
                 >
