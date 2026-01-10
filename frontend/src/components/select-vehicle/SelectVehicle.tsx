@@ -4,12 +4,15 @@ import type { VehicleItem } from '@shared/dist';
 import { useVehicleDefaultUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleContext } from './VehicleContext';
+import { useNavigate } from 'react-router';
+import { appRoute } from '@utils/appRouter';
 
 const DEFAULT_VEHICLE_KEY = 'default-vehicle';
 
 export const SelectVehicle: React.FC = () => {
   const { vehicles, defaultVehicle, isLoading } = useVehicleContext();
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState<VehicleItem | undefined>(undefined);
 
@@ -42,6 +45,10 @@ export const SelectVehicle: React.FC = () => {
     }
   };
 
+  const handleCreate = () => {
+    navigate(appRoute.page.vehicleCreate);
+  };
+
   return (
     <>
       <Button
@@ -62,18 +69,27 @@ export const SelectVehicle: React.FC = () => {
       </Button>
 
       <Modal
-        title={t('vehicleSwitcher.chooseOne')}
+        title={
+          <Flex
+            align='center'
+            justify='space-between'
+          >
+            {t('vehicleSwitcher.chooseOne')}
+            <Button onClick={handleCreate}>{t('withoutVehicle.add')}</Button>
+          </Flex>
+        }
         open={visible}
         onCancel={() => {
           setVisible(false);
         }}
+        closeIcon={null}
         footer={null}
         destroyOnHidden
       >
         <Radio.Group
           onChange={ev => handleChange(ev.target.value)}
           value={selected?.id}
-          style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}
+          style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 16, marginTop: 10 }}
           options={vehicles?.filter(m => m.disabled == false).map(m => ({ value: m.id, label: m.name }))}
         />
       </Modal>
