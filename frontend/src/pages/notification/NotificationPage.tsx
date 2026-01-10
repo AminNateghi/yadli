@@ -10,9 +10,13 @@ import {
   useNotifications,
 } from '@services/notification/notificationQuery';
 import EmptyNotification from './EmptyNotification';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import 'dayjs/locale/fa';
+dayjs.extend(relativeTime);
 
 const NotificationPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons, setShouldNotify } = useHeaderBarContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
@@ -45,13 +49,27 @@ const NotificationPage: React.FC = () => {
       dataNotification?.data?.map(notify => {
         items.push({
           key: notify.id,
-          label: notify.title,
+          label: (
+            <Flex
+              align='center'
+              justify='space-between'
+            >
+              {notify.title}
+              <Typography.Text>
+                {dayjs(notify.dateTime)
+                  .locale(language == 'en' ? 'en' : 'fa')
+                  .toNow(true)}{' '}
+                {t('timelineTab.ago')}
+              </Typography.Text>
+            </Flex>
+          ),
           children: notify.message ? (
             <Flex
               align='center'
               justify='space-between'
             >
               <Typography.Text>{notify.message}</Typography.Text>
+
               {!notify.isRead ? (
                 <Button
                   size='small'

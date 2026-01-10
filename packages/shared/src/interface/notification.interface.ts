@@ -10,4 +10,5 @@ export interface NotificationDto {
   message: string;
   isRead: boolean;
   type: NotificationType;
+  dateTime: string;
 }

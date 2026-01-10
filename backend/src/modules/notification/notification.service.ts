@@ -42,6 +42,7 @@ export class NotificationService {
         message: item.message,
         title: item.title,
         type: item.type!,
+        dateTime: item.updatedAt.toISOString(),
       })),
     };
   }
