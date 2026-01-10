@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UnauthorizedException } from '@nestjs/common';
 import type { ById, ReminderCompleteDto, ReminderCreateDto, ReminderUpdateDto } from '@shared/dist';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
 import { CurrentUser } from '../auth/jwt/user.decorator';
@@ -28,14 +28,14 @@ export class ReminderController {
     return this.reminderService.update(payload, currentUser.defaultVehicle!);
   }
 
-  @Get('list')
+  @Get()
   async list(@CurrentUser() user: { email: string }) {
     const currentUser = await this.checkUser(user.email);
     return this.reminderService.list(currentUser.defaultVehicle!);
   }
 
-  @Get()
-  async view(@CurrentUser() user: { email: string }, @Query() payload: ById) {
+  @Get(':id')
+  async view(@CurrentUser() user: { email: string }, @Param() payload: ById) {
     await this.checkUser(user.email);
     return this.reminderService.findById(payload);
   }

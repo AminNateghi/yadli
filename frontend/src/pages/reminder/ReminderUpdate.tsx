@@ -10,7 +10,6 @@ import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
 import { HistoryType, ReminderType, ReminderUpdateDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
-import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReminderById, useReminderUpdate } from '@services/reminder/reminderQuery';
 import { expenseTypeOptions, reminderRepeatTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils';
@@ -126,8 +125,6 @@ const ReminderUpdate: React.FC = () => {
   //#region JSX
   return (
     <>
-      <SelectVehicle />
-
       <Form
         form={form}
         layout='horizontal'

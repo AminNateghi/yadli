@@ -14,21 +14,21 @@ import { queryClient } from '@utils/queryClient';
 const serviceName = 'reminder';
 const endpoint = {
   url: serviceName,
-  list: serviceName + '/list',
+  details: serviceName + '/{id}',
   complete: serviceName + '/complete',
 };
 
 export const useReminders = (enabled: boolean) =>
   useQuery({
     queryKey: ['reminders'],
-    queryFn: () => api.get<BaseResponse<ReminderListDto[]>>(endpoint.list).json(),
+    queryFn: () => api.get<BaseResponse<ReminderListDto[]>>(endpoint.url).json(),
     enabled,
   });
 
 export const useReminderById = (enabled: boolean, id: string) =>
   useQuery({
     queryKey: ['reminder', id],
-    queryFn: () => api.get<BaseResponse<ReminderDto>>(endpoint.url, { searchParams: { id } }).json(),
+    queryFn: () => api.get<BaseResponse<ReminderDto>>(endpoint.details.replace('{id}', id.toString())).json(),
     enabled,
   });
 
