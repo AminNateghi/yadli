@@ -215,6 +215,9 @@ interface Message {
   toastDelete: string;
   userRegister: string;
   noDate: string;
+  noConnectionTitle: string;
+  noConnectionDescription: string;
+  noConnectionRefreshButton: string;
 }
 
 interface App {

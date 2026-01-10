@@ -32,7 +32,10 @@
     "toastEdit": "Edited.",
     "toastDelete": "Deleted.",
     "userRegister": "You are sign up",
-    "noData": "No Data!"
+    "noData": "No Data!",
+    "noConnectionTitle": "No Internet Connection!",
+    "noConnectionDescription": "Please check your internet connection.",
+    "noConnectionRefreshButton": "Refresh Page"
   },
   "fuelType": {
     "other": "Other",

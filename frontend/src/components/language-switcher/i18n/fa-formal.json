@@ -32,7 +32,10 @@
     "toastEdit": "ویرایش شد.",
     "toastDelete": "حذف شد.",
     "userRegister": "ثبت نام در یادلی",
-    "noData": "اطلاعاتی نیست!"
+    "noData": "اطلاعاتی نیست!",
+    "noConnectionTitle": "اینترنت در دسترس نیست!",
+    "noConnectionDescription": "لطفا تنظیمات اینترنت خود را بررسی کنید.",
+    "noConnectionRefreshButton": "دوباره امتحان کنید"
   },
   "fuelType": {
     "other": "سایر",

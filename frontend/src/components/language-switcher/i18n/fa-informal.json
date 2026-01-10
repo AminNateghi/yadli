@@ -32,7 +32,10 @@
     "toastEdit": "ویرایش شد.",
     "toastDelete": "حذف شد.",
     "userRegister": "تو یادلی ثبت نام کردی",
-    "noData": "هیچی نیست!"
+    "noData": "هیچی نیست!",
+    "noConnectionTitle": "اینترنت نیست که!",
+    "noConnectionDescription": "اینترنت چک کنن ببین وصله؟",
+    "noConnectionRefreshButton": "یبار دیگه"
   },
   "fuelType": {
     "other": "سایر",

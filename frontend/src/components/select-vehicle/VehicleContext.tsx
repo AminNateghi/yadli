@@ -1,5 +1,7 @@
-import {  useVehicles } from '@services/vehicle/vehicleQuery';
+import { useTranslation } from '@components/language-switcher/useTranslation';
+import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { VehicleItem } from '@shared/dist';
+import { Button, Result, Spin } from 'antd';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
 type VehicleContextType = {
@@ -22,12 +24,13 @@ export const useVehicleContext = () => {
 };
 
 export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { t } = useTranslation();
   const [defaultVehicle, setDefaultVehicle] = useState<VehicleItem | null>(null);
   const [emptyParking, setEmptyParking] = useState<boolean>(true);
   const [vehicles, setVehicles] = useState<VehicleItem[]>([]);
 
   // queries
-  const { data, isFetching } = useVehicles();
+  const { data, isFetching, error } = useVehicles();
 
   useEffect(() => {
     if (data?.vehicles?.length! > 0) {
@@ -46,6 +49,18 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, [data]);
 
+  if (error)
+    return (
+      <>
+        <Result
+          status={'error'}
+          title={t('message.noConnectionTitle')}
+          subTitle={t('message.noConnectionDescription')}
+          extra={<Button onClick={() => window.location.reload()}>{t('message.noConnectionRefreshButton')}</Button>}
+        />
+      </>
+    );
+
   return (
     <VehicleContext.Provider
       value={{
@@ -54,10 +69,10 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
         emptyParking,
         setEmptyParking,
         vehicles,
-        isLoading: isFetching
+        isLoading: isFetching,
       }}
     >
-      {children}
+      <Spin spinning={isFetching}>{children}</Spin>
     </VehicleContext.Provider>
   );
 };
