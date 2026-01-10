@@ -56,6 +56,7 @@ export class ReminderService {
     if (totalKmSpan > 0 && kmRemaining < totalKmSpan) {
       kmProgress = Math.min(100, Math.max(0, ((totalKmSpan - kmRemaining) / totalKmSpan) * 100));
     }
+    if (kmRemaining < 0) kmProgress = 100;
 
     // --- FIX START ---
     // check if we are actually tracking KM (totalKmSpan > 0)
@@ -187,21 +188,24 @@ export class ReminderService {
   }
 
   @OnEvent('reminder.check')
-  async checkNeedNotify(defaultVehicleId: string): Promise<BaseResponse<ReminderListDto[]>> {
+  async checkNeedNotify(defaultVehicleId: string) {
     const currentUser = await this.prisma.user.findFirst({ where: { defaultVehicle: defaultVehicleId } });
 
     if (!currentUser) return { success: false, data: [] };
 
-    const reminderList = (await this.list(defaultVehicleId)).data;
-
-    reminderList?.forEach(async item => {
-      if (item.status.shouldNotify) {
-        this.notifyService.notifyUser(currentUser?.id!, item.title, item.note!);
-        this.notifyService.sendEmailNotification(currentUser?.email!, item.title, currentUser?.defaultLanguage!);
+    const reminders = await this.prisma.reminder.findMany({ where: { vehicleId: defaultVehicleId } });
+    reminders?.forEach(async reminder => {
+      if (!reminder.notificationSent) {
+        await this.prisma.reminder.update({
+          where: { id: reminder.id },
+          data: { notificationSent: true },
+        });
+        this.notifyService.notifyUser(currentUser?.id!, reminder.title, reminder.note ?? reminder.title);
+        this.notifyService.sendEmailNotification(currentUser?.email!, reminder.title, currentUser?.defaultLanguage!);
       }
     });
 
-    return { success: true, data: reminderList };
+    return { success: true };
   }
 
   async complete(

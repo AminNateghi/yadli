@@ -248,7 +248,7 @@ model Reminder {
   vehicle   Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
   // Track the specific history record that last reset this reminder
-  lastHistoryId String?
+  notificationSent Boolean @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

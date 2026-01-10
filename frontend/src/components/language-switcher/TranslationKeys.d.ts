@@ -447,6 +447,7 @@ interface ReminderType {
 }
 
 interface ReminderDays {
+  ZeroDays: string;
   ThreeDays: string;
   OneWeek: string;
   TwoWeeks: string;
@@ -487,6 +488,7 @@ interface ReminderForm {
   reminderMode: string;
   daysReminding: string;
   distanceReminding: string;
+  distancePassed: string;
   emptyCaption: string;
   buttonAdd: string;
   actionSection: string;

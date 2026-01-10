@@ -122,6 +122,7 @@
     "Notification": "Notification"
   },
   "reminderDays": {
+    "ZeroDays": "Nothing",
     "ThreeDays": "Three Days",
     "OneWeek": "One Weeks",
     "TwoWeeks": "Two Weeks",
@@ -420,6 +421,7 @@
     "reminderMode": "Reminder Mode",
     "daysReminding": "Days Remaining",
     "distanceReminding": "Distance Remaining",
+    "distancePassed": "Distance have passed",
     "emptyCaption": "No reminders registered. Add one.",
     "buttonAdd": "Add Reminder",
     "actionSection": "Actions",

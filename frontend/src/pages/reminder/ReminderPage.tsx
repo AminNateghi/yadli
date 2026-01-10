@@ -68,28 +68,37 @@ const ReminderPage: React.FC = () => {
               <Col flex={1}>
                 <Space orientation='vertical'>
                   <>
-                    {reminder.status.dueKm && reminder.status.kmRemaining > 0 && (
-                      <Text>
-                        {t('reminderForm.distanceReminding')} {fieldAsDistance(reminder.status.kmRemaining, t)}
-                      </Text>
-                    )}
+                    {/* {reminder.status.kmRemaining !== 0 && ( */}
+                    <Text>
+                      {reminder.status.kmRemaining >= 0
+                        ? t('reminderForm.distanceReminding')
+                        : t('reminderForm.distancePassed')}{' '}
+                      {fieldAsDistance(reminder.status.kmRemaining, t)}
+                    </Text>
+                    {/* )} */}
                     {reminder.status.dueDate && reminder.status.daysRemaining! > 0 && (
                       <Text>
                         {t('reminderForm.daysReminding')} {reminder.status.daysRemaining!}
                       </Text>
                     )}
                   </>
-
-                  <Button onClick={() => handleCompleteReminder(reminder.id)}>{t('reminderForm.isDone')}</Button>
                 </Space>
               </Col>
               <Col>
-                <Button
-                  size='small'
-                  onClick={() => handleEditReminder(reminder.id)}
-                >
-                  {t('message.edit')}
-                </Button>
+                <Space>
+                  <Button
+                    size='small'
+                    onClick={() => handleCompleteReminder(reminder.id)}
+                  >
+                    {t('reminderForm.isDone')}
+                  </Button>
+                  <Button
+                    size='small'
+                    onClick={() => handleEditReminder(reminder.id)}
+                  >
+                    {t('message.edit')}
+                  </Button>
+                </Space>
               </Col>
             </Row>
           ),

@@ -122,6 +122,7 @@
     "Notification": "اعلان‌ها"
   },
   "reminderDays": {
+    "ZeroDays": "هیچکدام",
     "ThreeDays": "۳ روز",
     "OneWeek": "یک هفته",
     "TwoWeeks": "دو هفته",
@@ -420,6 +421,7 @@
     "reminderMode": "حالت یادآوری",
     "daysReminding": "روزهای باقی مانده",
     "distanceReminding": "مسافت باقی مانده",
+    "distancePassed": "مسافت گذشته",
     "emptyCaption": "هیچ یادآوری ثبت نشده است. یک مورد اضافه کنید.",
     "buttonAdd": "ایجاد یادآوری",
     "actionSection": "عمیات‌ها",

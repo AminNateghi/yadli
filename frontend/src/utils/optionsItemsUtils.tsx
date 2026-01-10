@@ -2,6 +2,7 @@ import { NestedKeyOf, TranslationKeys } from '@components/language-switcher/Tran
 
 export function reminderRepeatTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => string) {
   return [
+    { value: 0, label: t('reminderDays.ZeroDays') },
     { value: 3, label: t('reminderDays.ThreeDays') },
     { value: 7, label: t('reminderDays.OneWeek') },
     { value: 14, label: t('reminderDays.TwoWeeks') },
