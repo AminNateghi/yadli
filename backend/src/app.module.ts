@@ -14,6 +14,7 @@ import { ServiceModule } from './modules/service/service.module';
 import { ReminderModule } from './modules/reminder/reminder.module';
 import { MailerCustomModule } from './modules/notification/mailer.module';
 import { NotificationModule } from './modules/notification/notification.module';
+import { PanelAuthModule } from './modules-panel/auth/panel-auth.module';
 import environment from './../src/environments/environment';
 
 @Module({
@@ -37,6 +38,9 @@ import environment from './../src/environments/environment';
     ReminderModule,
     VehicleModule,
     NotificationModule,
+
+    // admin panel modules:
+    PanelAuthModule,
   ],
 })
 export class AppModule {}

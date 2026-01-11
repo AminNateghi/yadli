@@ -6,7 +6,7 @@ import { appRoute } from './appRouter';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
 
-const LoginPage = lazy(() => import('../pages/LoginPage'));
+const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 
 const AppRoutes: React.FC = () => {
   // use navigate to all app

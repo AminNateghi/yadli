@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
-import type { ILogin, ILoginCheck, ILoginResponse, IRequestUserDefault, IUser, IUserWithCode } from '@shared/dist';
+import type { LoginDto, ILoginCheck, ILoginResponse, IRequestUserDefault, IUser, IUserWithCode } from '@shared/dist';
 import { PrismaService } from '../_orm/prisma.service';
 
 @Injectable()
@@ -78,7 +78,7 @@ export class UsersService {
     });
   }
 
-  async create(user: ILogin): Promise<ILoginResponse> {
+  async create(user: LoginDto): Promise<ILoginResponse> {
     const userEmailExist = await this.findByEmail(user.email);
 
     if (userEmailExist) {

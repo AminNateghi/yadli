@@ -17,4 +17,8 @@ export interface Environment {
   mailerIsSecure: boolean;
   mailerAuthUser: string;
   mailerAuthPassword: string;
+
+  panelUserName: string;
+  panelPassword: string;
+  panelEmail: string;
 }

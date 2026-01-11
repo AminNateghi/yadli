@@ -1,6 +1,6 @@
 import { Button, Form, Input } from 'antd';
 import { useLogin } from '@services/auth/authQuery';
-import type { ILogin } from '@shared/dist';
+import type { LoginDto } from '@shared/dist';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 
 interface Props {
@@ -15,7 +15,7 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
   const { mutate: send, isPending } = useLogin();
 
   // events
-  const onFinish = (values: ILogin) => {
+  const onFinish = (values: LoginDto) => {
     send(
       { email: values.email },
       {

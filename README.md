@@ -12,6 +12,7 @@ frontend:
 
 ```sh
 pnpm nx run @yadli/frontend:serve
+pnpm nx run @yadli/panel:serve
 ```
 
 backend:

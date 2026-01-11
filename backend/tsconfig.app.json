@@ -14,6 +14,12 @@
     "esModuleInterop": true,
     "baseUrl": "./src",
     "paths": {
+      "@modules/*": [
+        "modules/*"
+      ],
+      "@modules-panel/*": [
+        "modules-panel/*"
+      ],
       "@shared/*": [
         "../../packages/shared/*"
       ]

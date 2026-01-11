@@ -1,5 +1,5 @@
 import api from '../../utils/httpClient';
-import type { ILogin, IRefreshToken, ITokens, IVerifyCode } from '@shared/dist';
+import type { LoginDto, IRefreshToken, ITokens, IVerifyCode } from '@shared/dist';
 import { useMutation } from '@tanstack/react-query';
 
 const serviceName = 'auth';
@@ -13,7 +13,7 @@ const endPoint = {
 
 export const useLogin = () =>
   useMutation({
-    mutationFn: (payload: ILogin) => api.post(endPoint.login, { json: payload }).json(),
+    mutationFn: (payload: LoginDto) => api.post(endPoint.login, { json: payload }).json(),
   });
 
 export const useVerifyCode = () =>

@@ -1,8 +1,7 @@
 import { UserVehiclesResponse } from './vehicle.interface.js';
 
-export interface ILogin {
+export interface LoginDto {
   email: string;
-  // defaultLanguage: string;
 }
 
 export interface IVerifyCode {
@@ -19,7 +18,7 @@ export interface ILoginCodeResponse {
   code: number;
 }
 
-export interface ILoginCheck extends ILogin {
+export interface ILoginCheck extends LoginDto {
   email: string;
   emailConfirmed: boolean;
   mobileConfirmed: boolean;
@@ -104,4 +103,14 @@ export interface UserPayloadDto {
   firstName: string;
   lastName: string;
   mobile: string;
+}
+
+export interface PanelLoginDto {
+  userName: string;
+  password: string;
+}
+
+export interface PanelVerifyCodeDto {
+  userName: string;
+  code: number;
 }

@@ -17,4 +17,9 @@ module.exports = {
       generatePackageJson: true,
     }),
   ],
+  resolve: {
+    alias: {
+      '@modules': join(__dirname, 'src/modules'),
+    },
+  },
 };

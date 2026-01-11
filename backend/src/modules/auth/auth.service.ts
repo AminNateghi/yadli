@@ -3,7 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import {
   type IJwtPayload,
-  type ILogin,
+  type LoginDto,
   type ILoginCodeResponse,
   type IRefreshToken,
   type ITokens,
@@ -33,7 +33,7 @@ export class AuthService {
     return code;
   }
 
-  private async generateEmailCode(user: ILogin): Promise<ILoginCodeResponse | null> {
+  private async generateEmailCode(user: LoginDto): Promise<ILoginCodeResponse | null> {
     const code = this.generateCode();
     const codeHashed = await this.hashingService.hash(code.toString());
     const update = await this.usersService.updateEmailCode({
@@ -44,7 +44,7 @@ export class AuthService {
     return { email: update.email, code };
   }
 
-  async login(userDto: ILogin): Promise<HttpStatus> {
+  async login(userDto: LoginDto): Promise<HttpStatus> {
     try {
       // First, try to find an existing user
       let user = await this.usersService.viewByEmail(userDto.email);

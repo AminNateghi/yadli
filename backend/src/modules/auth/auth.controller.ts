@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import type { ILogin, IVerifyCode, IRefreshToken, IVerifyToken } from '@shared/dist';
+import type { LoginDto, IVerifyCode, IRefreshToken, IVerifyToken } from '@shared/dist';
 import { AuthGuard, RolesType } from './jwt/roles.decorator';
 
 @AuthGuard(RolesType.Public)
@@ -9,7 +9,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('login')
-  public async login(@Body() payload: ILogin) {
+  public async login(@Body() payload: LoginDto) {
     return await this.authService.login(payload);
   }
 
