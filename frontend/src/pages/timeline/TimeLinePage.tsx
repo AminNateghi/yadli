@@ -72,6 +72,10 @@ const TimeLinePage: React.FC = () => {
               <Typography.Text>{t('message.userRegister')}</Typography.Text>
             )}
 
+            {history.historyType == 'Notification' && history.note != 'register' && (
+              <Typography.Text>{history.note}</Typography.Text>
+            )}
+
             {history.historyType == 'Fuel' && (
               <>
                 {history.fuel?.distance! > 0 && (
