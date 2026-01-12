@@ -1,5 +1,12 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
-import type { LoginDto, ILoginCheck, ILoginResponse, IRequestUserDefault, IUser, IUserWithCode } from '@shared/dist';
+import type {
+  LoginDto,
+  LoginCheckDto,
+  LoginResponseDto,
+  IRequestUserDefault,
+  ResponseUserDto,
+  IUserWithCode,
+} from '@shared/dist';
 import { PrismaService } from '../_orm/prisma.service';
 
 @Injectable()
@@ -58,11 +65,11 @@ export class UsersService {
   //   return result!;
   // }
 
-  async view(userEmail: string): Promise<IUser> {
+  async view(userEmail: string): Promise<ResponseUserDto> {
     const user = await this.checkUser(userEmail);
 
     return {
-      displayName: user.displayName!,
+      UserDto: user.displayName!,
       firstName: user.firstName!,
       lastName: user.lastName!,
       email: user.email,
@@ -70,7 +77,7 @@ export class UsersService {
     };
   }
 
-  async updateEmailCode(user: IUserWithCode): Promise<ILoginResponse> {
+  async updateEmailCode(user: IUserWithCode): Promise<LoginResponseDto> {
     return await this.prisma.user.update({
       where: { email: user.email },
       data: { emailActivationToken: user.codeHashed },
@@ -78,7 +85,7 @@ export class UsersService {
     });
   }
 
-  async create(user: LoginDto): Promise<ILoginResponse> {
+  async create(user: LoginDto): Promise<LoginResponseDto> {
     const userEmailExist = await this.findByEmail(user.email);
 
     if (userEmailExist) {
@@ -97,7 +104,7 @@ export class UsersService {
     return result;
   }
 
-  async update(payload: IUser, userEmail: string): Promise<HttpStatus> {
+  async update(payload: ResponseUserDto, userEmail: string): Promise<HttpStatus> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
@@ -141,7 +148,7 @@ export class UsersService {
     }
   }
 
-  async viewByEmail(userEmail: string): Promise<ILoginCheck | null> {
+  async viewByEmail(userEmail: string): Promise<LoginCheckDto | null> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
       select: {

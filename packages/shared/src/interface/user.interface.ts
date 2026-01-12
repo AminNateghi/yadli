@@ -4,21 +4,21 @@ export interface LoginDto {
   email: string;
 }
 
-export interface IVerifyCode {
+export interface VerifyCodeDto {
   email: string;
   code: number;
 }
 
-export interface ILoginResponse {
+export interface LoginResponseDto {
   email: string;
 }
 
-export interface ILoginCodeResponse {
+export interface LoginCodeResponseDto {
   email: string;
   code: number;
 }
 
-export interface ILoginCheck extends LoginDto {
+export interface LoginCheckDto extends LoginDto {
   email: string;
   emailConfirmed: boolean;
   mobileConfirmed: boolean;
@@ -27,20 +27,20 @@ export interface ILoginCheck extends LoginDto {
   defaultLanguage: string | null;
 }
 
-export interface ILoginVerify {
+export interface LoginVerifyDto {
   email: string;
   emailActivationToken: string;
 }
 
-export interface IResendActivationEmail {
+export interface ResendActivationEmailDto {
   email: string;
 }
 
-export interface IActivateEmail {
+export interface ActivateEmailDto {
   token: string;
 }
 
-export interface IUser {
+export interface UserDto {
   displayName: string | null;
   firstName: string | null;
   lastName: string | null;
@@ -48,7 +48,7 @@ export interface IUser {
   mobile: string | null;
 }
 
-export interface IUserEmailActivation {
+export interface UserEmailActivationDto {
   displayName: string;
   firstName: string;
   lastName: string;
@@ -58,41 +58,41 @@ export interface IUserEmailActivation {
   mobile: string;
 }
 
-export interface IResponseUser extends IUser {
+export interface UserResponseDto extends UserDto {
   createdAt: Date;
   defaultLanguage: string;
   defaultTheme: string;
   defaultVehicle: UserVehiclesResponse;
 }
 
-export interface IUserCreate extends IUser {
+export interface UserCreateDto extends UserDto {
   password: string;
 }
 
-export interface IUserWithCode {
+export interface UserWithCodeDto {
   email: string;
   code: number;
   codeHashed: string;
 }
 
-export interface IVerifyToken {
+export interface VerifyTokenDto {
   token: string;
 }
 
-export interface IJwtPayload {
+export interface JwtPayloadDto {
   email: string;
 }
 
-export interface IRefreshToken {
+export interface RefreshTokenDto {
   refreshToken: string;
 }
 
-export interface ITokens {
+export interface TokensDto {
   accessToken: string;
   refreshToken: string;
 }
 
-export interface IRequestUserDefault {
+export interface UserDefaultRequestDto {
   language?: string;
   theme?: string;
   vehicle?: string;

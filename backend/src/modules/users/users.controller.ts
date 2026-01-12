@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Patch } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard, RolesType } from '../auth/jwt/roles.decorator';
-import type { IUser } from '@shared/dist';
+import type { ResponseUserDto } from '@shared/dist';
 import { CurrentUser } from '../auth/jwt/user.decorator';
 
 @AuthGuard(RolesType.User)
@@ -15,7 +15,7 @@ export class UsersController {
   }
 
   @Patch()
-  update(@CurrentUser() user: { email: string }, @Body() payload: IUser) {
+  update(@CurrentUser() user: { email: string }, @Body() payload: ResponseUserDto) {
     return this.userService.update(payload, user.email);
   }
 }

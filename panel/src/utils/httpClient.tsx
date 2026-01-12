@@ -95,9 +95,9 @@ async function renewToken(): Promise<ITokens | null> {
       })
       .json();
 
-    if (newToken?.accessToken && newToken?.refreshToken) {
+    if (newToken?.accessToken && newToken?.TokensDto) {
       setToken(newToken.accessToken, true);
-      setRefreshToken(newToken.refreshToken, true);
+      setRefreshToken(newToken.TokensDto, true);
       console.info('Token successfully refreshed.');
       return newToken;
     } else {

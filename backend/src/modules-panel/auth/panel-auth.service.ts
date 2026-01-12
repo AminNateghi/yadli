@@ -4,12 +4,12 @@ import { ConfigService } from '@nestjs/config';
 import {
   type IJwtPayload,
   type LoginDto,
-  type ILoginCodeResponse,
+  type LoginCodeResponseDto,
   type IRefreshToken,
   type ITokens,
   type IVerifyToken,
-  type IVerifyCode,
-  ILoginCheck,
+  type VerifyCodeDto,
+  LoginCheckDto,
   PanelLoginDto,
 } from '@shared/dist';
 import { Environment } from '../../environments/environment.interface';
@@ -35,7 +35,7 @@ export class PanelAuthService {
     return code;
   }
 
-  private async generateEmailCode(user: LoginDto): Promise<ILoginCodeResponse | null> {
+  private async generateEmailCode(user: LoginDto): Promise<LoginCodeResponseDto | null> {
     const code = this.generateCode();
     const codeHashed = await this.hashingService.hash(code.toString());
     const update = await this.usersService.updateEmailCode({
@@ -48,7 +48,7 @@ export class PanelAuthService {
 
   async login(payload: PanelLoginDto): Promise<HttpStatus> {
     try {
-      let user: ILoginCheck | null = null;
+      let user: LoginCheckDto | null = null;
       const email = this.configService.get('panelEmail');
       const userName = this.configService.get('panelUserName');
       const pass = this.configService.get('panelPassword');
@@ -93,7 +93,7 @@ export class PanelAuthService {
     }
   }
 
-  async verifyCode(userDto: IVerifyCode) {
+  async verifyCode(userDto: VerifyCodeDto) {
     try {
       const email = this.configService.get('panelEmail');
 
@@ -149,7 +149,7 @@ export class PanelAuthService {
     ]);
     const response: ITokens = {
       accessToken,
-      refreshToken,
+      TokensDto: refreshToken,
     };
     return response;
   }

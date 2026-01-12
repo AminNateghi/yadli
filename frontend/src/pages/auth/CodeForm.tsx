@@ -6,7 +6,7 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useLogin, useVerifyCode } from '@services/auth/authQuery';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
-import { IVerifyCode } from '@shared/dist';
+import { VerifyCodeDto } from '@shared/dist';
 import { queryClient } from '@utils/queryClient';
 
 interface Props {
@@ -44,14 +44,14 @@ const CodeForm: React.FC<Props> = ({ email }) => {
   }, [timer, isTimerActive]);
 
   // events
-  const onFinish = (values: IVerifyCode) => {
+  const onFinish = (values: VerifyCodeDto) => {
     send(
       { email: email, code: Number(values.code) },
       {
         onSuccess: res => {
           if (res?.accessToken) {
             setToken(res.accessToken, true);
-            setRefreshToken(res.refreshToken, true);
+            setRefreshToken(res.TokensDto, true);
             showMessage({ content: t('message.welcome'), status: 'info' });
             queryClient.invalidateQueries({ queryKey: ['vehicles'] });
             navigate(appRoute.tab.dashboard);

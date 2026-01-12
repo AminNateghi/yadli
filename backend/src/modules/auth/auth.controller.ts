@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import type { LoginDto, IVerifyCode, IRefreshToken, IVerifyToken } from '@shared/dist';
+import type { LoginDto, VerifyCodeDto, IRefreshToken, IVerifyToken } from '@shared/dist';
 import { AuthGuard, RolesType } from './jwt/roles.decorator';
 
 @AuthGuard(RolesType.Public)
@@ -14,7 +14,7 @@ export class AuthController {
   }
 
   @Post('verify-code')
-  public async verifyCode(@Body() payload: IVerifyCode) {
+  public async verifyCode(@Body() payload: VerifyCodeDto) {
     return await this.authService.verifyCode(payload);
   }
 

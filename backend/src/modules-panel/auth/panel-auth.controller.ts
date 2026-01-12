@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { PanelAuthService } from './panel-auth.service';
-import type { IVerifyCode, IRefreshToken, IVerifyToken, PanelLoginDto } from '@shared/dist';
+import type { VerifyCodeDto, IRefreshToken, IVerifyToken, PanelLoginDto } from '@shared/dist';
 import { AuthGuard, RolesType } from '@modules/auth/jwt/roles.decorator';
 
 @AuthGuard(RolesType.Public)
@@ -14,7 +14,7 @@ export class PanelAuthController {
   }
 
   @Post('verify-code')
-  public async verifyCode(@Body() payload: IVerifyCode) {
+  public async verifyCode(@Body() payload: VerifyCodeDto) {
     return await this.authService.verifyCode(payload);
   }
 

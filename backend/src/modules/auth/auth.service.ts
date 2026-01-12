@@ -4,11 +4,11 @@ import { ConfigService } from '@nestjs/config';
 import {
   type IJwtPayload,
   type LoginDto,
-  type ILoginCodeResponse,
+  type LoginCodeResponseDto,
   type IRefreshToken,
   type ITokens,
   type IVerifyToken,
-  type IVerifyCode,
+  type VerifyCodeDto,
 } from '@shared/dist';
 import { UsersService } from '../users/users.service';
 import { HashingService } from './jwt/hashing.service';
@@ -33,7 +33,7 @@ export class AuthService {
     return code;
   }
 
-  private async generateEmailCode(user: LoginDto): Promise<ILoginCodeResponse | null> {
+  private async generateEmailCode(user: LoginDto): Promise<LoginCodeResponseDto | null> {
     const code = this.generateCode();
     const codeHashed = await this.hashingService.hash(code.toString());
     const update = await this.usersService.updateEmailCode({
@@ -91,7 +91,7 @@ export class AuthService {
     }
   }
 
-  async verifyCode(userDto: IVerifyCode) {
+  async verifyCode(userDto: VerifyCodeDto) {
     try {
       const user = await this.usersService.viewByEmail(userDto.email);
       if (!user) {
@@ -145,7 +145,7 @@ export class AuthService {
     ]);
     const response: ITokens = {
       accessToken,
-      refreshToken,
+      TokensDto: refreshToken,
     };
     return response;
   }

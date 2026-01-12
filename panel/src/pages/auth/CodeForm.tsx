@@ -25,7 +25,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
         onSuccess: res => {
           if (res?.accessToken) {
             setToken(res.accessToken, true);
-            setRefreshToken(res.refreshToken, true);
+            setRefreshToken(res.TokensDto, true);
             showMessage({ content: 'Welcome', status: 'success' });
             navigate(appRoute.page.dashboard);
           } else {
