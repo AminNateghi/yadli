@@ -1,5 +1,5 @@
 import api from '../../utils/httpClient';
-import type { ResponseUserDto, UserPayloadDto } from '@shared/dist';
+import type { UserResponseDto, UserPayloadDto } from '@shared/dist';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { queryClient } from '@utils/queryClient';
 
@@ -12,7 +12,7 @@ const endpoint = {
 export const useUserProfile = (enabled: boolean) =>
   useQuery({
     queryKey: ['user-profile'],
-    queryFn: () => api.get<ResponseUserDto>(endpoint.url).json(),
+    queryFn: () => api.get<UserResponseDto>(endpoint.url).json(),
     enabled,
   });
 

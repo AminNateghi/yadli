@@ -8,7 +8,7 @@ import { useUserProfile, useUserProfileUpdate } from '@services/user/userQuery';
 import { Button, Form, Input, Spin } from 'antd';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
-import { ResponseUserDto } from '@shared/dist';
+import { UserResponseDto } from '@shared/dist';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import NotifyButton from '@components/menu/NotifyButton';
 import 'dayjs/locale/fa';
@@ -19,7 +19,7 @@ const ProfilePage: React.FC = () => {
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
 
-  const [form] = Form.useForm<ResponseUserDto>();
+  const [form] = Form.useForm<UserResponseDto>();
 
   // query
   const { data: dataSource, isFetching } = useUserProfile(true);
@@ -43,8 +43,8 @@ const ProfilePage: React.FC = () => {
       .then(values => {
         save(
           {
-            displayName: values.UserDto!,
-            firstName: values.UserDto!,
+            displayName: values.displayName!,
+            firstName: values.firstName!,
             lastName: values.lastName!,
             mobile: values.mobile!,
           },

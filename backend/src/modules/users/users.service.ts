@@ -6,6 +6,7 @@ import type {
   UserDefaultRequestDto,
   UserResponseDto,
   UserWithCodeDto,
+  UserPayloadDto,
 } from '@shared/dist';
 import { PrismaService } from '../_orm/prisma.service';
 
@@ -108,14 +109,14 @@ export class UsersService {
     return result;
   }
 
-  async update(payload: UserResponseDto, userEmail: string): Promise<HttpStatus> {
+  async update(payload: UserPayloadDto, userEmail: string): Promise<HttpStatus> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
     if (user) {
       await this.prisma.user.update({
         where: {
-          email: payload.email,
+          email: userEmail,
         },
         data: {
           ...payload,

@@ -41,7 +41,7 @@ export const Menu: React.FC = () => {
         align='center'
         justify='space-between'
       >
-        {dataProfile?.UserDto ?? t('profile.emptyCaption')}
+        {dataProfile?.displayName ?? t('profile.emptyCaption')}
         <Button
           variant='text'
           type='text'
