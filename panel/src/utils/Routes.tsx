@@ -6,7 +6,8 @@ import { appRoute } from './appRouter';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
 
-const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
+const LoginPage = lazy(() => import('@pages/auth/LoginPage'));
+const DashboardPage = lazy(() => import('@pages/DashboardPage'));
 
 const AppRoutes: React.FC = () => {
   // use navigate to all app
@@ -73,15 +74,15 @@ const AppRoutes: React.FC = () => {
           path={appRoute.sectionPage}
           element={<MainLayout />}
         >
-          {/* <Route
-            index
-            path={appRoute.tab.dashboard}
-            element={suspenseUtils(<ReportPage />)}
-          />
           <Route
+            index
+            path={appRoute.page.dashboard}
+            element={suspenseUtils(<DashboardPage />)}
+          />
+          {/* <Route
             path={appRoute.tab.operation}
             element={suspenseUtils(<OperationPage />)}
-          /> */}
+          />  */}
         </Route>
       </Routes>
     </BrowserRouter>

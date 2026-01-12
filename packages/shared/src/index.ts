@@ -9,3 +9,6 @@ export * from './interface/history.interface.js';
 export * from './interface/report.interface.js';
 export * from './interface/reminder.interface.js';
 export * from './interface/notification.interface.js';
+
+export * from './interface/panel-user.interface.js';
+export * from './interface/panel-vehicle.interface.js';

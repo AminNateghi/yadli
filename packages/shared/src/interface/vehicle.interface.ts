@@ -1,18 +1,22 @@
-const FuelTypeEnum: {
-  Other: 'Other';
-  Petrol: 'Petrol';
-  Electric: 'Electric';
-  Diesel: 'Diesel';
-  Gaseous: 'Gaseous';
-  Hybrid: 'Hybrid';
-} = {
+const VehicleTypeEnum = {
+  Car: 'Car',
+  Motorcycle: 'Motorcycle',
+  Pickup: 'Pickup',
+  Bus: 'Bus',
+  Agricultural: 'Agricultural',
+  Cargo: 'Cargo',
+  Mining: 'Mining',
+} as const;
+export type VehicleType = (typeof VehicleTypeEnum)[keyof typeof VehicleTypeEnum];
+
+const FuelTypeEnum = {
   Other: 'Other',
   Petrol: 'Petrol',
   Electric: 'Electric',
   Diesel: 'Diesel',
   Gaseous: 'Gaseous',
   Hybrid: 'Hybrid',
-};
+} as const;
 export type FuelType = (typeof FuelTypeEnum)[keyof typeof FuelTypeEnum];
 
 export interface Vehicle {

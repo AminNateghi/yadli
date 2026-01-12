@@ -41,11 +41,11 @@ export interface IActivateEmail {
 }
 
 export interface IUser {
-  displayName: string;
-  firstName: string;
-  lastName: string;
+  displayName: string | null;
+  firstName: string | null;
+  lastName: string | null;
   email: string;
-  mobile: string;
+  mobile: string | null;
 }
 
 export interface IUserEmailActivation {
@@ -103,14 +103,4 @@ export interface UserPayloadDto {
   firstName: string;
   lastName: string;
   mobile: string;
-}
-
-export interface PanelLoginDto {
-  userName: string;
-  password: string;
-}
-
-export interface PanelVerifyCodeDto {
-  userName: string;
-  code: number;
 }

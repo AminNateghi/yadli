@@ -158,7 +158,7 @@ export class PanelAuthService {
     return await this.jwtService.signAsync(
       {
         email: email,
-        role: RolesType.User,
+        role: RolesType.Admin,
         ...payload,
       },
       {

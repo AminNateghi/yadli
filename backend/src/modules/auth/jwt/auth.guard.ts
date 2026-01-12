@@ -49,6 +49,8 @@ export class AuthenticationGuard implements CanActivate {
       switch (type) {
         case RolesType.User:
           return { canActivate: (ctx: ExecutionContext) => this.validateAccessToken(ctx) };
+        case RolesType.Admin:
+          return { canActivate: (ctx: ExecutionContext) => this.validateAccessToken(ctx) };
         case RolesType.Public:
           return { canActivate: () => true };
         default:
