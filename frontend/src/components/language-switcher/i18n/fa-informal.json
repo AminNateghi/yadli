@@ -160,7 +160,8 @@
     "dark": "تاریک",
     "light": "روشن",
     "auto": "اتومات",
-    "fontSize": "اندازه فونت"
+    "fontSize": "اندازه فونت",
+    "font": "فونت"
   },
   "navigation": {
     "timeline": "تاریخچه",

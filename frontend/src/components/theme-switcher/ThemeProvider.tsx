@@ -3,13 +3,17 @@ import React, { createContext, useState, useEffect, ReactNode, useContext, useLa
 
 export const DARK_MODE_KEY = 'theme';
 export const FONT_SIZE_KEY = 'font-size';
+export const FONT_NAME_KEY = 'font-name';
 export type THEME_MODE = 'dark' | 'light' | 'auto';
+export type FONT_NAME = 'Segoe UI' | 'yekan' | 'bakh' | 'vazir' | 'samin' | 'iransans' | 'shabnam' | 'kahroba';
 
 interface ContextProps {
   mode: THEME_MODE;
   setMode: (mode: THEME_MODE) => void;
   fontSize: number;
   setFontSize: (size: number) => void;
+  font: FONT_NAME;
+  setFont: (fontName: FONT_NAME) => void;
 }
 
 interface Props {
@@ -29,8 +33,10 @@ export const useThemeContext = () => {
 export const ThemeProvider: React.FC<Props> = ({ children }) => {
   const storageMode = localStorage.getItem(DARK_MODE_KEY);
   const storageFontSize = localStorage.getItem(FONT_SIZE_KEY);
+  const storageFontName = localStorage.getItem(FONT_NAME_KEY);
   const [mode, setMode] = useState<THEME_MODE>(storageMode as THEME_MODE);
   const [fontSize, setFontSize] = useState<number>(Number(storageFontSize) || 14);
+  const [font, setFont] = useState<FONT_NAME>(storageFontName as FONT_NAME);
   const [osDark, setOsDark] = useState(false);
   const [antTheme, setAntTheme] = useState<MappingAlgorithm[]>([theme.defaultAlgorithm]);
 
@@ -60,13 +66,17 @@ export const ThemeProvider: React.FC<Props> = ({ children }) => {
     localStorage.setItem(FONT_SIZE_KEY, fontSize.toString());
   }, [fontSize]);
 
+  useEffect(() => {
+    localStorage.setItem(FONT_NAME_KEY, String(font));
+  }, [font]);
+
   return (
-    <ThemeContext.Provider value={{ mode, setMode, fontSize, setFontSize }}>
+    <ThemeContext.Provider value={{ mode, setMode, fontSize, setFontSize, font, setFont }}>
       <ConfigProvider
         theme={{
           algorithm: antTheme,
           token: {
-            fontFamily: 'vazir',
+            fontFamily: font,
             fontSize: fontSize,
           },
         }}

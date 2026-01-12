@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Button, Form, Modal, Radio, Slider, Space } from 'antd';
-import { THEME_MODE, useThemeContext } from './ThemeProvider';
+import { Button, Form, Modal, Radio, Select, Slider, Space, Typography } from 'antd';
+import { FONT_NAME, THEME_MODE, useThemeContext } from './ThemeProvider';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { ThemeIcon } from '@assets/icons/ThemeIcon';
 
 export const ThemeSwitcher: React.FC = () => {
-  const { t } = useTranslation();
-  const { mode, setMode, fontSize, setFontSize } = useThemeContext();
+  const { t, language } = useTranslation();
+  const { mode, setMode, fontSize, setFontSize, font, setFont } = useThemeContext();
   const [visible, setVisible] = useState(false);
 
   const handleThemeChange = (value: string) => {
@@ -15,6 +15,10 @@ export const ThemeSwitcher: React.FC = () => {
 
   const handleClose = () => {
     setVisible(false);
+  };
+
+  const handleChangeFont = (value: string) => {
+    setFont(value as FONT_NAME);
   };
 
   return (
@@ -67,6 +71,36 @@ export const ThemeSwitcher: React.FC = () => {
             onChange={value => setFontSize(Number(value))}
           />
         </Form.Item>
+
+        {language != 'en' && (
+          <>
+            <Form.Item label={t('theme.font')}>
+              <Select
+                defaultValue={font}
+                options={[
+                  { value: 'Segoe UI', label: 'پیش‌فرض دستگاه' },
+                  { value: 'yekan', label: 'یکان' },
+                  { value: 'bakh', label: 'باخ' },
+                  { value: 'vazir', label: 'وزیر' },
+                  { value: 'samin', label: 'سمین' },
+                  { value: 'iransans', label: 'ایران سنس' },
+                  { value: 'shabnam', label: 'شبنم' },
+                  { value: 'kahroba', label: 'کهربا' },
+                ]}
+                onChange={value => handleChangeFont(value)}
+              />
+            </Form.Item>
+            <Space
+              align='center'
+              orientation='vertical'
+              style={{ justifyContent: 'center', width: '100%', padding: 10, borderRadius: 8 }}
+            >
+              <Typography.Text>عیبی نداره اگه حالت خوب نیست! (چ‌گ‌پ‌ژ)</Typography.Text>
+              <Typography.Text>اعداد به انگلیسی: 1234567890</Typography.Text>
+              <Typography.Text>اعداد به فارسی: ۱۲۳۴۵۶۷۸۹۰</Typography.Text>
+            </Space>
+          </>
+        )}
       </Modal>
     </div>
   );

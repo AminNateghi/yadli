@@ -4,6 +4,7 @@ import { useLanguageContext } from './LanguageProvider';
 import { Button, Modal, Radio, Space } from 'antd';
 import { LANGUAGE } from '@shared/dist';
 import { EarthIcon } from '@assets/icons/EarthIcon';
+import { useThemeContext } from '@components/theme-switcher/ThemeProvider';
 
 interface Props {
   type: 'text' | 'icon';
@@ -12,11 +13,18 @@ interface Props {
 export const LanguageSwitcher: React.FC<Props> = ({ type }) => {
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguageContext();
+  const { setFont } = useThemeContext();
   const [visible, setVisible] = useState(false);
 
   const handleClose = () => {
     setVisible(false);
     window.location.reload();
+  };
+
+  const handleChangeLanguage = (value: string) => {
+    if (value == 'en') setFont('Segoe UI');
+    else setFont('vazir');
+    setLanguage(value as LANGUAGE);
   };
 
   return (
@@ -37,7 +45,7 @@ export const LanguageSwitcher: React.FC<Props> = ({ type }) => {
       >
         <Radio.Group
           defaultValue={language}
-          onChange={ev => setLanguage(ev.target.value as LANGUAGE)}
+          onChange={ev => handleChangeLanguage(ev.target.value)}
         >
           <Space orientation='vertical'>
             <Radio value='fa-formal'>{t('language.faFormal')}</Radio>

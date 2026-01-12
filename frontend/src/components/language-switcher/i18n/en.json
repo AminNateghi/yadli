@@ -160,7 +160,8 @@
     "dark": "Dark",
     "light": "Light",
     "auto": "Auto",
-    "fontSize": "Font Size"
+    "fontSize": "Font Size",
+    "font": "Font"
   },
   "navigation": {
     "timeline": "Timeline",

@@ -182,6 +182,7 @@ interface Theme {
   light: string;
   auto: string;
   fontSize: string;
+  font: string;
 }
 
 interface Message {

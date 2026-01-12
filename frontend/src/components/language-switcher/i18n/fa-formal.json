@@ -160,7 +160,8 @@
     "dark": "تیره",
     "light": "روشن",
     "auto": "خودکار",
-    "fontSize": "اندازه قلم"
+    "fontSize": "اندازه قلم",
+    "font": "قلم"
   },
   "navigation": {
     "timeline": "فعالیت‌ها",
