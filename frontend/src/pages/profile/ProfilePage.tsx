@@ -42,7 +42,12 @@ const ProfilePage: React.FC = () => {
       .validateFields()
       .then(values => {
         save(
-          { ...values },
+          {
+            displayName: values.displayName!,
+            firstName: values.displayName!,
+            lastName: values.lastName!,
+            mobile: values.mobile!,
+          },
           {
             onSettled() {
               showMessage({ content: t('message.toastSave'), status: 'success' });
