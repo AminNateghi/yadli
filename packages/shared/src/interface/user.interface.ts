@@ -1,5 +1,3 @@
-import { UserVehiclesResponse } from './vehicle.interface.js';
-
 export interface LoginDto {
   email: string;
 }
@@ -62,7 +60,7 @@ export interface UserResponseDto extends UserDto {
   createdAt: Date;
   defaultLanguage: string;
   defaultTheme: string;
-  defaultVehicle: UserVehiclesResponse;
+  defaultVehicle: string;
 }
 
 export interface UserCreateDto extends UserDto {

@@ -2,12 +2,12 @@ import ky from 'ky';
 import { getRefreshToken, getToken, removeTokens, setRefreshToken, setToken } from './authUtils';
 import { useNavigateFunction } from './navigationUtils';
 import { appRoute } from './appRouter';
-import { ITokens } from '@shared/dist';
+import { TokensDto } from '@shared/dist';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const urlRefreshToken = '/auth/refresh-token';
 let isRefreshing = false;
-let refreshPromise: Promise<ITokens | null> | null = null;
+let refreshPromise: Promise<TokensDto | null> | null = null;
 
 console.log(BASE_URL);
 
@@ -75,7 +75,7 @@ const api = ky.create({
   },
 });
 
-async function renewToken(): Promise<ITokens | null> {
+async function renewToken(): Promise<TokensDto | null> {
   const currentRefreshToken = getRefreshToken();
 
   if (!currentRefreshToken) {
@@ -86,7 +86,7 @@ async function renewToken(): Promise<ITokens | null> {
 
   try {
     const newToken = await ky
-      .post<ITokens>(`${BASE_URL}${urlRefreshToken}`, {
+      .post<TokensDto>(`${BASE_URL}${urlRefreshToken}`, {
         json: { refreshToken: currentRefreshToken },
         headers: {
           'Content-Type': 'application/json',

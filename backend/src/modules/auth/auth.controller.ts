@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import type { LoginDto, VerifyCodeDto, IRefreshToken, IVerifyToken } from '@shared/dist';
+import type { LoginDto, VerifyCodeDto, RefreshTokenDto, VerifyTokenDto } from '@shared/dist';
 import { AuthGuard, RolesType } from './jwt/roles.decorator';
 
 @AuthGuard(RolesType.Public)
@@ -19,12 +19,12 @@ export class AuthController {
   }
 
   @Post('refresh-token')
-  public async refreshTokens(@Body() payload: IRefreshToken) {
+  public async refreshTokens(@Body() payload: RefreshTokenDto) {
     return await this.authService.refreshTokens(payload);
   }
 
   @Post('verify-token')
-  public async verifyToken(@Body() token: IVerifyToken) {
+  public async verifyToken(@Body() token: VerifyTokenDto) {
     return await this.authService.tokenVerify(token);
   }
 }

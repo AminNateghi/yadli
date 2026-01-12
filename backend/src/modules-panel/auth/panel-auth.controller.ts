@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { PanelAuthService } from './panel-auth.service';
-import type { VerifyCodeDto, IRefreshToken, IVerifyToken, PanelLoginDto } from '@shared/dist';
+import type { VerifyCodeDto, RefreshTokenDto, VerifyTokenDto, PanelLoginDto } from '@shared/dist';
 import { AuthGuard, RolesType } from '@modules/auth/jwt/roles.decorator';
 
 @AuthGuard(RolesType.Public)
@@ -19,12 +19,12 @@ export class PanelAuthController {
   }
 
   @Post('refresh-token')
-  public async refreshTokens(@Body() payload: IRefreshToken) {
+  public async refreshTokens(@Body() payload: RefreshTokenDto) {
     return await this.authService.refreshTokens(payload);
   }
 
   @Post('verify-token')
-  public async verifyToken(@Body() token: IVerifyToken) {
+  public async verifyToken(@Body() token: VerifyTokenDto) {
     return await this.authService.tokenVerify(token);
   }
 }

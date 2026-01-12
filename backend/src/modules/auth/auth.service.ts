@@ -2,12 +2,12 @@ import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import {
-  type IJwtPayload,
+  type JwtPayloadDto,
   type LoginDto,
   type LoginCodeResponseDto,
-  type IRefreshToken,
-  type ITokens,
-  type IVerifyToken,
+  type RefreshTokenDto,
+  type TokensDto,
+  type VerifyTokenDto,
   type VerifyCodeDto,
 } from '@shared/dist';
 import { UsersService } from '../users/users.service';
@@ -113,9 +113,9 @@ export class AuthService {
     }
   }
 
-  async refreshTokens(payload: IRefreshToken) {
+  async refreshTokens(payload: RefreshTokenDto) {
     try {
-      const { email } = await this.jwtService.verifyAsync<Pick<IJwtPayload, 'email'>>(payload.refreshToken, {
+      const { email } = await this.jwtService.verifyAsync<Pick<JwtPayloadDto, 'email'>>(payload.refreshToken, {
         secret: this.configService.get('jwtSecretKey'),
         audience: this.configService.get('jwtTokenAudience'),
         issuer: this.configService.get('jwtTokenIssuer'),
@@ -127,7 +127,7 @@ export class AuthService {
     }
   }
 
-  async tokenVerify(model: IVerifyToken) {
+  async tokenVerify(model: VerifyTokenDto) {
     return await this.jwtService.verifyAsync(model.token, { secret: this.configService.get('jwtSecretKey') }).then(
       () => {
         return HttpStatus.OK;
@@ -140,12 +140,12 @@ export class AuthService {
 
   private async generateTokens(email: string) {
     const [accessToken, refreshToken] = await Promise.all([
-      this.signToken<Partial<IJwtPayload>>(email, this.configService.get('jwtAccessTokenTtl')!),
+      this.signToken<Partial<JwtPayloadDto>>(email, this.configService.get('jwtAccessTokenTtl')!),
       this.signToken(email, this.configService.get('jwtRefreshTokenTtl')!),
     ]);
-    const response: ITokens = {
+    const response: TokensDto = {
       accessToken,
-      TokensDto: refreshToken,
+      refreshToken: refreshToken,
     };
     return response;
   }

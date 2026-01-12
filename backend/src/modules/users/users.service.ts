@@ -3,9 +3,9 @@ import type {
   LoginDto,
   LoginCheckDto,
   LoginResponseDto,
-  IRequestUserDefault,
-  ResponseUserDto,
-  IUserWithCode,
+  UserDefaultRequestDto,
+  UserResponseDto,
+  UserWithCodeDto,
 } from '@shared/dist';
 import { PrismaService } from '../_orm/prisma.service';
 
@@ -65,19 +65,23 @@ export class UsersService {
   //   return result!;
   // }
 
-  async view(userEmail: string): Promise<ResponseUserDto> {
+  async view(userEmail: string): Promise<UserResponseDto> {
     const user = await this.checkUser(userEmail);
 
     return {
-      UserDto: user.displayName!,
+      displayName: user.displayName!,
       firstName: user.firstName!,
       lastName: user.lastName!,
       email: user.email,
       mobile: user.mobile!,
+      createdAt: user.createdAt,
+      defaultLanguage: user.defaultLanguage!,
+      defaultTheme: user.defaultTheme!,
+      defaultVehicle: user.defaultVehicle!,
     };
   }
 
-  async updateEmailCode(user: IUserWithCode): Promise<LoginResponseDto> {
+  async updateEmailCode(user: UserWithCodeDto): Promise<LoginResponseDto> {
     return await this.prisma.user.update({
       where: { email: user.email },
       data: { emailActivationToken: user.codeHashed },
@@ -104,7 +108,7 @@ export class UsersService {
     return result;
   }
 
-  async update(payload: ResponseUserDto, userEmail: string): Promise<HttpStatus> {
+  async update(payload: UserResponseDto, userEmail: string): Promise<HttpStatus> {
     const user = await this.prisma.user.findFirst({
       where: { email: userEmail },
     });
@@ -169,7 +173,7 @@ export class UsersService {
     });
   }
 
-  async updateDefaults(payload: IRequestUserDefault, userEmail: string): Promise<HttpStatus> {
+  async updateDefaults(payload: UserDefaultRequestDto, userEmail: string): Promise<HttpStatus> {
     const user = await this.checkUser(userEmail);
 
     if (user) {

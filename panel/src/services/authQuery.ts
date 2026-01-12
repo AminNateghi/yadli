@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import api from '@utils/httpClient';
-import type { IRefreshToken, ITokens, PanelLoginDto, PanelVerifyCodeDto } from '@shared/dist';
+import type { RefreshTokenDto, TokensDto, PanelLoginDto, PanelVerifyCodeDto } from '@shared/dist';
 
 const serviceName = 'auth';
 
@@ -18,10 +18,11 @@ export const useLogin = () =>
 
 export const useVerifyCode = () =>
   useMutation({
-    mutationFn: (payload: PanelVerifyCodeDto) => api.post<ITokens | null>(endPoint.code, { json: payload }).json(),
+    mutationFn: (payload: PanelVerifyCodeDto) => api.post<TokensDto | null>(endPoint.code, { json: payload }).json(),
   });
 
 export const useRefreshToken = () =>
   useMutation({
-    mutationFn: (payload: IRefreshToken) => api.post<ITokens | null>(endPoint.refreshToken, { json: payload }).json(),
+    mutationFn: (payload: RefreshTokenDto) =>
+      api.post<TokensDto | null>(endPoint.refreshToken, { json: payload }).json(),
   });
