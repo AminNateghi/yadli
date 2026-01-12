@@ -152,7 +152,7 @@ const TimeLinePage: React.FC = () => {
           return result;
         }
 
-        list.push({ children: child, icon: icon() });
+        list.push({ content: child, icon: icon() });
       });
       setTimeLine(list);
     }
