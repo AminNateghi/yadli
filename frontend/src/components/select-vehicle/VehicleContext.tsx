@@ -4,6 +4,8 @@ import { VehicleItem } from '@shared/dist';
 import { Button, Result, Spin } from 'antd';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
+export const DEFAULT_VEHICLE_KEY = 'default-vehicle';
+
 type VehicleContextType = {
   defaultVehicle: VehicleItem | null;
   setDefaultVehicle: (vehicle: VehicleItem) => void;
@@ -25,7 +27,8 @@ export const useVehicleContext = () => {
 
 export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t } = useTranslation();
-  const [defaultVehicle, setDefaultVehicle] = useState<VehicleItem | null>(null);
+  const storageVehicle = localStorage.getItem(DEFAULT_VEHICLE_KEY);
+  const [defaultVehicle, setDefaultVehicle] = useState<VehicleItem | null>(JSON.parse(storageVehicle!));
   const [emptyParking, setEmptyParking] = useState<boolean>(true);
   const [vehicles, setVehicles] = useState<VehicleItem[]>([]);
 
@@ -39,7 +42,7 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
     } else {
       setEmptyParking(true);
       setVehicles([]);
-      localStorage.removeItem('DEFAULT_VEHICLE_KEY');
+      localStorage.removeItem(DEFAULT_VEHICLE_KEY);
     }
 
     if (data?.defaultVehicle) {
@@ -48,6 +51,11 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setDefaultVehicle(null);
     }
   }, [data]);
+
+  useEffect(() => {
+    const vehicle = vehicles.find(i => i.id == defaultVehicle?.id);
+    if (vehicle) localStorage.setItem(DEFAULT_VEHICLE_KEY, JSON.stringify(vehicle));
+  }, [defaultVehicle, vehicles]);
 
   if (error)
     return (
