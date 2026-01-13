@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DatePicker, Form, FormInstance, Input, InputNumber, Select } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
-import { VehicleServiceDto } from '@shared/dist';
+import { ServiceType, VehicleServiceDto } from '@shared/dist';
 import { serviceTypeOptions } from '@utils/optionsItemsUtils';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import LastOdometer from '@components/last-odometer/lastOdometer';
+import ServiceReminder from './ServiceReminder';
 
 interface Props {
   editMode: boolean;
@@ -14,6 +15,7 @@ interface Props {
 
 const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
   const { t, language } = useTranslation();
+  const [serviceType, setServiceType] = useState<ServiceType>();
 
   return (
     <>
@@ -63,6 +65,7 @@ const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
         <Select
           placeholder={t('serviceForm.serviceTypePlaceholder')}
           options={serviceTypeOptions(t)}
+          onChange={value => setServiceType(value)}
         />
       </Form.Item>
 
@@ -97,6 +100,8 @@ const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
           rows={3}
         />
       </Form.Item>
+
+      <ServiceReminder serviceType={serviceType!} />
     </>
   );
 };

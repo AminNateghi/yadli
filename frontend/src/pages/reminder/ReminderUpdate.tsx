@@ -12,7 +12,13 @@ import { HistoryType, ReminderType, ReminderUpdateDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReminderById, useReminderUpdate } from '@services/reminder/reminderQuery';
-import { expenseTypeOptions, reminderRepeatTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils';
+import {
+  expenseTypeOptions,
+  historyTypeOptions,
+  reminderRepeatTypeOptions,
+  reminderTypeOptions,
+  serviceTypeOptions,
+} from '@utils/optionsItemsUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import ReminderDelete from './ReminderDelete';
@@ -33,18 +39,6 @@ const ReminderUpdate: React.FC = () => {
   // query
   const { mutate: update, isPending } = useReminderUpdate();
   const { data: dataReminder, isFetching } = useReminderById(true, id!);
-
-  const historyTypeOptions = [
-    { value: 'Fuel', label: t(`reminderType.Fuel`) },
-    { value: 'Service', label: t(`reminderType.Service`) },
-    { value: 'Expense', label: t(`reminderType.Expense`) },
-    { value: 'Notification', label: t(`reminderType.Notification`) },
-  ];
-
-  const reminderTypeOptions = [
-    { value: 'OneTime', label: t('reminderForm.justOneTime') },
-    { value: 'Repeating', label: t('reminderForm.repeatEvery') },
-  ];
 
   // Effect
   useEffect(() => {
@@ -147,7 +141,7 @@ const ReminderUpdate: React.FC = () => {
           rules={[{ required: true, message: t('message.required') }]}
         >
           <Select
-            options={historyTypeOptions}
+            options={historyTypeOptions(t)}
             onChange={value => setHistoryType(value)}
           />
         </Form.Item>
@@ -175,7 +169,7 @@ const ReminderUpdate: React.FC = () => {
           name='type'
         >
           <Select
-            options={reminderTypeOptions}
+            options={reminderTypeOptions(t)}
             onChange={value => setReminderType(value as ReminderType)}
           />
         </Form.Item>

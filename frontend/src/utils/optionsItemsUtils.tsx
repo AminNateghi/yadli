@@ -1,5 +1,24 @@
 import { NestedKeyOf, TranslationKeys } from '@components/language-switcher/TranslationKeys';
 
+export const serviceNeedToCheck: string[] = [
+  'EngineOil',
+  'TimingBelt',
+  'SparkPlug',
+  'GearboxOil',
+  'ClutchPlate',
+  'DifferentialOil',
+  'Wiper',
+  'FrontBrakePads',
+  'BackBrakePads',
+  'BrakeOil',
+  'Tires',
+  'HydraulicOil',
+  'Coolant',
+  'Thermostat',
+  'GasCharging',
+  'Battery',
+];
+
 export function reminderRepeatTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => string) {
   return [
     { value: 0, label: t('reminderDays.ZeroDays') },
@@ -13,6 +32,22 @@ export function reminderRepeatTypeOptions(t: (key: NestedKeyOf<TranslationKeys>)
     { value: 540, label: t('reminderDays.YearAndHalf') },
     { value: 730, label: t('reminderDays.TwoYears') },
     { value: 1825, label: t('reminderDays.FiveYears') },
+  ];
+}
+
+export function reminderTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => string) {
+  return [
+    { value: 'OneTime', label: t('reminderForm.justOneTime') },
+    { value: 'Repeating', label: t('reminderForm.repeatEvery') },
+  ];
+}
+
+export function historyTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => string) {
+  return [
+    { value: 'Fuel', label: t(`reminderType.Fuel`) },
+    { value: 'Service', label: t(`reminderType.Service`) },
+    { value: 'Expense', label: t(`reminderType.Expense`) },
+    { value: 'Notification', label: t(`reminderType.Notification`) },
   ];
 }
 

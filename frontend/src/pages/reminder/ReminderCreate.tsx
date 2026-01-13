@@ -1,20 +1,32 @@
 //#region Imports
 import React, { useEffect, useState } from 'react';
 import { Button, DatePicker, Form, Input, InputNumber, Select } from 'antd';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
-import { HistoryType, ReminderCreateDto, ReminderType } from '@shared/dist';
+import { HistoryType, ReminderCreateDto, ReminderType, ServiceType } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReminderCreate } from '@services/reminder/reminderQuery';
-import { expenseTypeOptions, reminderRepeatTypeOptions, serviceTypeOptions } from '@utils/optionsItemsUtils';
+import {
+  expenseTypeOptions,
+  historyTypeOptions,
+  reminderRepeatTypeOptions,
+  reminderTypeOptions,
+  serviceTypeOptions,
+} from '@utils/optionsItemsUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
+import ReminderServiceSuggestion from './ReminderServiceSuggestion';
 //#endregion
+
+export interface ReminderState {
+  historyType: HistoryType;
+  serviceType: ServiceType;
+}
 
 //#region Component
 const ReminderCreate: React.FC = () => {
@@ -24,23 +36,13 @@ const ReminderCreate: React.FC = () => {
   const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
   const [historyType, setHistoryType] = useState<HistoryType>('Notification');
+  const [serviceType, setServiceType] = useState<ServiceType>();
   const [reminderType, setReminderType] = useState<ReminderType>('OneTime');
   const [form] = Form.useForm<ReminderCreateDto>();
+  const location = useLocation();
 
   // query
   const { mutate: save, isPending } = useReminderCreate();
-
-  const historyTypeOptions = [
-    { value: 'Fuel', label: t(`reminderType.Fuel`) },
-    { value: 'Service', label: t(`reminderType.Service`) },
-    { value: 'Expense', label: t(`reminderType.Expense`) },
-    { value: 'Notification', label: t(`reminderType.Notification`) },
-  ];
-
-  const reminderTypeOptions = [
-    { value: 'OneTime', label: t('reminderForm.justOneTime') },
-    { value: 'Repeating', label: t('reminderForm.repeatEvery') },
-  ];
 
   // Effect
   useEffect(() => {
@@ -56,11 +58,27 @@ const ReminderCreate: React.FC = () => {
     setRightButtons(<></>);
 
     setNavigationVisible(false);
+
     setHistoryType('Notification');
+    form.setFieldValue('historyType', 'Notification');
     setReminderType('OneTime');
+    form.setFieldValue('type', 'OneTime');
+
+    if (location) {
+      const selectedState = location.state;
+      const state: ReminderState | undefined =
+        typeof selectedState === 'string' ? JSON.parse(selectedState) : (selectedState as ReminderState);
+
+      if (state) {
+        form.setFieldValue('historyType', state.historyType);
+        setHistoryType(state.historyType);
+        form.setFieldValue('serviceType', state.serviceType);
+        setServiceType(state.serviceType);
+      }
+    }
 
     return () => setNavigationVisible(true);
-  }, []);
+  }, [location]);
 
   const handleSave = () => {
     form
@@ -69,8 +87,7 @@ const ReminderCreate: React.FC = () => {
         const payload: ReminderCreateDto = {
           ...values,
           type: reminderType as ReminderType,
-          historyType: historyType,
-
+          historyType: values.historyType,
           targetDate: values.targetDate!,
         };
 
@@ -101,6 +118,7 @@ const ReminderCreate: React.FC = () => {
   return (
     <>
       <SelectVehicle />
+      <ReminderServiceSuggestion serviceType={serviceType!} />
 
       <Form
         form={form}
@@ -120,11 +138,11 @@ const ReminderCreate: React.FC = () => {
 
         <Form.Item
           label={t('reminderForm.reminderType')}
+          name='historyType'
           rules={[{ required: true, message: t('message.required') }]}
         >
           <Select
-            options={historyTypeOptions}
-            defaultValue={historyType}
+            options={historyTypeOptions(t)}
             onChange={value => setHistoryType(value)}
           />
         </Form.Item>
@@ -134,7 +152,10 @@ const ReminderCreate: React.FC = () => {
             label={t('serviceForm.serviceType')}
             name={'serviceType'}
           >
-            <Select options={serviceTypeOptions(t)} />
+            <Select
+              options={serviceTypeOptions(t)}
+              onChange={value => setServiceType(value)}
+            />
           </Form.Item>
         )}
 
@@ -152,8 +173,7 @@ const ReminderCreate: React.FC = () => {
           name='type'
         >
           <Select
-            options={reminderTypeOptions}
-            defaultValue={reminderType}
+            options={reminderTypeOptions(t)}
             onChange={value => setReminderType(value as ReminderType)}
           />
         </Form.Item>

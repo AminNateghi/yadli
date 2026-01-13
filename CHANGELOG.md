@@ -1,6 +1,14 @@
 # Yad.li Changelog
 
-## 0.11.0 - 2026-01-02
+## 1.1.0 - 2026-01-13
+
+- Implement Service Type Suggestion
+
+## 1.0.0 - 2026-01-02
+
+- First Release Version
+
+## 0.11.0 - 2025-12-18
 
 - Implement Notification Page
 - Implement Profile Page

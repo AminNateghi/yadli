@@ -47,6 +47,7 @@ export interface TranslationKeys {
   reminderForm: ReminderForm;
   notifications: Notifications;
   profile: Profile;
+  serviceSuggestion: ServiceSuggestion;
 }
 
 interface Language {
@@ -504,6 +505,9 @@ interface ReminderForm {
   validationDate: string;
   priceLabel: string;
   isDone: string;
+  reminder: string;
+  needReminder: string;
+  reminderDescription: string;
 }
 
 interface Notifications {
@@ -520,4 +524,23 @@ interface Profile {
   displayName: string;
   email: string;
   mobile: string;
+}
+
+interface ServiceSuggestion {
+  EngineOil: string;
+  TimingBelt: string;
+  SparkPlug: string;
+  GearboxOil: string;
+  ClutchPlate: string;
+  DifferentialOil: string;
+  Wiper: string;
+  FrontBrakePads: string;
+  BackBrakePads: string;
+  BrakeOil: string;
+  Tires: string;
+  HydraulicOil: string;
+  Coolant: string;
+  Thermostat: string;
+  GasCharging: string;
+  Battery: string;
 }

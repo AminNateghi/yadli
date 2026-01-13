@@ -10,6 +10,7 @@ import { VehicleProvider } from '@components/select-vehicle/VehicleContext';
 import UpdateNotification from '@components/update-notification/UpdateNotification';
 import AppRoutes from './utils/Routes';
 import '@assets/styles/styles.scss';
+import { ReminderProvider } from '@pages/reminder/ReminderContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 
@@ -21,8 +22,10 @@ root.render(
           <HeaderBarProvider>
             <LanguageProvider>
               <VehicleProvider>
-                <AppRoutes />
-                <UpdateNotification />
+                <ReminderProvider>
+                  <AppRoutes />
+                  <UpdateNotification />
+                </ReminderProvider>
               </VehicleProvider>
             </LanguageProvider>
           </HeaderBarProvider>

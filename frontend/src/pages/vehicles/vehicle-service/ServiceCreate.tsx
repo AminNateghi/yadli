@@ -11,13 +11,16 @@ import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useVehicleServiceCreate } from '@services/service/serviceQuery';
+import { useReminderContext } from '@pages/reminder/ReminderContext';
 import EmptyParking from '../EmptyParking';
 import ServiceFormItems from './ServiceFormItems';
+import { ReminderState } from '@pages/reminder/ReminderCreate';
 
 const ServiceCreate: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { needReminder } = useReminderContext();
   const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
 
@@ -54,7 +57,13 @@ const ServiceCreate: React.FC = () => {
           {
             onSettled() {
               showMessage({ content: t('message.toastSave'), status: 'success' });
-              navigate(appRoute.tab.operation);
+              console.log(needReminder);
+
+              if (needReminder)
+                navigate(appRoute.page.reminderCreate, {
+                  state: { historyType: 'Service', serviceType: values.service.type } as ReminderState,
+                });
+              else navigate(appRoute.tab.operation);
             },
             onError() {
               showMessage({ content: t('message.toastError'), status: 'error' });
