@@ -9,10 +9,9 @@ const urlRefreshToken = '/auth/refresh-token';
 let isRefreshing = false;
 let refreshPromise: Promise<TokensDto | null> | null = null;
 
-console.log(BASE_URL);
-
 const api = ky.create({
   prefixUrl: BASE_URL,
+  retry: 2,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -95,9 +94,9 @@ async function renewToken(): Promise<TokensDto | null> {
       })
       .json();
 
-    if (newToken?.accessToken && newToken?.TokensDto) {
+    if (newToken?.accessToken && newToken?.refreshToken) {
       setToken(newToken.accessToken, true);
-      setRefreshToken(newToken.TokensDto, true);
+      setRefreshToken(newToken.refreshToken, true);
       console.info('Token successfully refreshed.');
       return newToken;
     } else {

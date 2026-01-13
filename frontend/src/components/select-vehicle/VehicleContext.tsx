@@ -1,7 +1,5 @@
-import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicles } from '@services/vehicle/vehicleQuery';
 import { VehicleItem } from '@shared/dist';
-import { Button, Result, Spin } from 'antd';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
 export const DEFAULT_VEHICLE_KEY = 'default-vehicle';
@@ -26,14 +24,13 @@ export const useVehicleContext = () => {
 };
 
 export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { t } = useTranslation();
   const storageVehicle = localStorage.getItem(DEFAULT_VEHICLE_KEY);
   const [defaultVehicle, setDefaultVehicle] = useState<VehicleItem | null>(JSON.parse(storageVehicle!));
   const [emptyParking, setEmptyParking] = useState<boolean>(true);
   const [vehicles, setVehicles] = useState<VehicleItem[]>([]);
 
   // queries
-  const { data, isFetching, error } = useVehicles();
+  const { data, isFetching } = useVehicles();
 
   useEffect(() => {
     if (data?.vehicles?.length! > 0) {
@@ -57,18 +54,6 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
     if (vehicle) localStorage.setItem(DEFAULT_VEHICLE_KEY, JSON.stringify(vehicle));
   }, [defaultVehicle, vehicles]);
 
-  if (error)
-    return (
-      <>
-        <Result
-          status={'error'}
-          title={t('message.noConnectionTitle')}
-          subTitle={t('message.noConnectionDescription')}
-          extra={<Button onClick={() => window.location.reload()}>{t('message.noConnectionRefreshButton')}</Button>}
-        />
-      </>
-    );
-
   return (
     <VehicleContext.Provider
       value={{
@@ -80,7 +65,7 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
         isLoading: isFetching,
       }}
     >
-      <Spin spinning={isFetching}>{children}</Spin>
+      {children}
     </VehicleContext.Provider>
   );
 };
