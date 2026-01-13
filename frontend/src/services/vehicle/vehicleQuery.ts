@@ -16,13 +16,7 @@ const endPoint = {
 export const useVehicles = () =>
   useQuery({
     queryKey: ['vehicles'],
-    queryFn: () =>
-      api
-        .get<UserVehiclesResponse>(endPoint.url)
-        .json()
-        .catch(error => {
-          console.error(error);
-        }),
+    queryFn: () => api.get<UserVehiclesResponse>(endPoint.url).json(),
   });
 
 export const useVehicleCreate = () =>
