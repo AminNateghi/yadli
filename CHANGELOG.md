@@ -1,5 +1,9 @@
 # Yad.li Changelog
 
+## 1.2.0
+
+- Implement Calculate Tires Expire Time
+
 ## 1.1.0 - 2026-01-13
 
 - Implement Service Type Suggestion

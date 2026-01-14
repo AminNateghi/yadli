@@ -196,6 +196,7 @@ interface Message {
   consumption: string;
   price: string;
   days: string;
+  daysLeft: string;
   welcome: string;
   validationFailed: string;
   yearInvalid: string;
@@ -385,6 +386,8 @@ interface ServiceForm {
   deleteConfirmMessage: string;
   deleteLabel: string;
   deleteTitle: string;
+  tireExpire: string;
+  tireExpirePlaceholder: string;
 }
 
 interface Title {

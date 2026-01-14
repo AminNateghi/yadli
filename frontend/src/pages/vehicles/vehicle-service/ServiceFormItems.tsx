@@ -6,7 +6,8 @@ import { ServiceType, VehicleServiceDto } from '@shared/dist';
 import { serviceTypeOptions } from '@utils/optionsItemsUtils';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import LastOdometer from '@components/last-odometer/lastOdometer';
-import ServiceReminder from './ServiceReminder';
+import ServiceReminderCheckbox from './ServiceReminderCheckbox';
+import ServiceTypeTires from '@components/service-type-tires/ServiceTypeTires';
 
 interface Props {
   editMode: boolean;
@@ -84,6 +85,8 @@ const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
         />
       </Form.Item>
 
+      <ServiceTypeTires serviceType={serviceType!} />
+
       <Form.Item
         label={t('vehicle.place')}
         name={'place'}
@@ -101,7 +104,7 @@ const ServiceFormItems: React.FC<Props> = ({ form, editMode }) => {
         />
       </Form.Item>
 
-      <ServiceReminder serviceType={serviceType!} />
+      <ServiceReminderCheckbox serviceType={serviceType!} />
     </>
   );
 };

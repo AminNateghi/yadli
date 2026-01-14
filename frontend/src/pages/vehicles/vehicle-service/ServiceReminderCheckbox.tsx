@@ -10,7 +10,7 @@ interface Props {
   serviceType: ServiceType;
 }
 
-const ServiceReminder: React.FC<Props> = ({ serviceType }) => {
+const ServiceReminderCheckbox: React.FC<Props> = ({ serviceType }) => {
   const { t } = useTranslation();
   const { setNeedReminder } = useReminderContext();
   const [showReminder, setShowReminder] = useState<boolean>(false);
@@ -41,8 +41,7 @@ const ServiceReminder: React.FC<Props> = ({ serviceType }) => {
             </Checkbox>
             <Alert
               description={t('reminderForm.reminderDescription')}
-              showIcon
-              type='info'
+              type='warning'
             ></Alert>
           </Space>
         </Form.Item>
@@ -51,4 +50,4 @@ const ServiceReminder: React.FC<Props> = ({ serviceType }) => {
   );
 };
 
-export default ServiceReminder;
+export default ServiceReminderCheckbox;

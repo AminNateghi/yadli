@@ -21,6 +21,7 @@ import {
 } from '@utils/optionsItemsUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import ReminderServiceSuggestion from './ReminderServiceSuggestion';
+import ServiceTypeTires from '@components/service-type-tires/ServiceTypeTires';
 //#endregion
 
 export interface ReminderState {
@@ -148,15 +149,19 @@ const ReminderCreate: React.FC = () => {
         </Form.Item>
 
         {historyType === 'Service' && (
-          <Form.Item
-            label={t('serviceForm.serviceType')}
-            name={'serviceType'}
-          >
-            <Select
-              options={serviceTypeOptions(t)}
-              onChange={value => setServiceType(value)}
-            />
-          </Form.Item>
+          <>
+            <Form.Item
+              label={t('serviceForm.serviceType')}
+              name={'serviceType'}
+            >
+              <Select
+                options={serviceTypeOptions(t)}
+                onChange={value => setServiceType(value)}
+              />
+            </Form.Item>
+
+            <ServiceTypeTires serviceType={serviceType!} />
+          </>
         )}
 
         {historyType === 'Expense' && (
