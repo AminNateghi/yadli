@@ -40,10 +40,10 @@ const UpdateNotification: React.FC = () => {
       duration: 20,
       closable: false,
       showProgress: true,
-      message: t('updateApplication.title'),
+      title: t('updateApplication.title'),
       description: t('updateApplication.message'),
       onClose: () => handleReload(),
-      btn: (
+      actions: (
         <Button
           type='primary'
           onClick={() => handleReload()}
