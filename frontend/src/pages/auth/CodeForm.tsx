@@ -54,7 +54,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
             setRefreshToken(res.TokensDto, true);
             showMessage({ content: t('message.welcome'), status: 'info' });
             queryClient.invalidateQueries({ queryKey: ['vehicles'] });
-            navigate(appRoute.tab.dashboard);
+            navigate(appRoute.tab.report);
           } else {
             showMessage({
               content: t('login.codeIncorrect'),

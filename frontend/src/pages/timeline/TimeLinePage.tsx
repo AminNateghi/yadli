@@ -19,12 +19,14 @@ import NotifyButton from '@components/menu/NotifyButton';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {
   const navigate = useNavigateFunction();
   const { t, tString, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setNavigationVisible } = useNavigationBarContext();
   const { emptyParking } = useVehicleContext();
   const [timeLine, setTimeLine] = useState<TimelineItemProps[]>([]);
 
@@ -37,6 +39,7 @@ const TimeLinePage: React.FC = () => {
     setTitle(t('timelineTab.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<NotifyButton />);
+    setNavigationVisible(true);
   }, []);
 
   const handleEdit = (history: History) => {

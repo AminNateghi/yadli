@@ -14,9 +14,9 @@ export const NavigationBar: React.FC = () => {
   const tabs = [
     {
       key: 'dashboard',
-      title: t('navigation.dashboard'),
+      title: t('navigation.report'),
       icon: <ChartIcon />,
-      path: appRoute.tab.dashboard,
+      path: appRoute.tab.report,
     },
     {
       key: 'operation',

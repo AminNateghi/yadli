@@ -1,6 +1,8 @@
 {
   "app": {
-    "name": "Yadli"
+    "name": "Yadli",
+    "version": "Version",
+    "about": "The program was created bases on personal need to recall periodic services, maintenance and avoid the high cost of car repairs. Later, many features and changes were added for public use."
   },
   "message": {
     "lang": "Language (زبان)",
@@ -148,7 +150,8 @@
     "profile": "Profile",
     "signOut": "Sign Out",
     "reminders": "Reminders",
-    "notification": "Notification"
+    "notification": "Notification",
+    "about": "About Yadli"
   },
   "language": {
     "title": "Change language (زبان)",
@@ -166,7 +169,7 @@
   },
   "navigation": {
     "timeline": "Timeline",
-    "dashboard": "Dashboard",
+    "report": "Report",
     "operation": "Operation"
   },
   "login": {

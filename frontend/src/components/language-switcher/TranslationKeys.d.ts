@@ -173,7 +173,7 @@ interface Login {
 
 interface Navigation {
   timeline: string;
-  dashboard: string;
+  report: string;
   operation: string;
 }
 
@@ -225,6 +225,8 @@ interface Message {
 
 interface App {
   name: string;
+  version: string;
+  about: string;
 }
 
 interface FuelType {
@@ -431,6 +433,7 @@ interface Menu {
   signOut: string;
   reminders: string;
   notification: string;
+  about: string;
 }
 
 interface VehicleExpenseLevel {

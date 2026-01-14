@@ -51,7 +51,7 @@ const ProfilePage: React.FC = () => {
           {
             onSettled() {
               showMessage({ content: t('message.toastSave'), status: 'success' });
-              navigate(appRoute.tab.dashboard);
+              navigate(appRoute.tab.report);
             },
             onError() {
               showMessage({ content: t('message.toastError'), status: 'error' });

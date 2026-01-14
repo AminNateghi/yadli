@@ -5,6 +5,7 @@ import { setNavigateFunction } from './navigation';
 import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
+import AboutPage from '@pages/about/AboutPage';
 
 const UiPage = lazy(() => import('@pages/ui/UiPage'));
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -74,7 +75,7 @@ const AppRoutes: React.FC = () => {
           <Route
             index
             path='*'
-            element={<Navigate to={appRoute.tab.dashboard} />}
+            element={<Navigate to={appRoute.tab.report} />}
           />
         </Route>
 
@@ -106,7 +107,7 @@ const AppRoutes: React.FC = () => {
         >
           <Route
             index
-            path={appRoute.tab.dashboard}
+            path={appRoute.tab.report}
             element={suspenseUtils(<ReportPage />)}
           />
           <Route
@@ -126,6 +127,10 @@ const AppRoutes: React.FC = () => {
           <Route
             path={appRoute.page.ui}
             element={suspenseUtils(<UiPage />)}
+          />
+          <Route
+            path={appRoute.page.about}
+            element={suspenseUtils(<AboutPage />)}
           />
 
           <Route

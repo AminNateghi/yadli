@@ -14,6 +14,9 @@ import { BellIcon } from '@assets/icons/BellIcon';
 import { ChatIcon } from '@assets/icons/ChatIcon';
 import { CarIcon } from '@assets/icons/CarIcon';
 import { LogOutIcon } from '@assets/icons/LogOutIcon';
+import { ChartIcon } from '@assets/icons/ChartIcon';
+import { CalculatorIcon } from '@assets/icons/CalculatorIcon';
+import { HistoryIcon } from '@assets/icons/HistoryIcon';
 
 export const Menu: React.FC = () => {
   const { shouldNotify } = useHeaderBarContext();
@@ -96,8 +99,44 @@ export const Menu: React.FC = () => {
           </Button>
 
           <Divider style={{ margin: 0 }} />
+          <Button
+            type='text'
+            icon={<ChartIcon />}
+            onClick={() => handleNavigate(appRoute.tab.report)}
+          >
+            {t('navigation.report')}
+          </Button>
+          <Button
+            type='text'
+            icon={<CalculatorIcon />}
+            onClick={() => handleNavigate(appRoute.tab.operation)}
+          >
+            {t('navigation.operation')}
+          </Button>
+          <Button
+            type='text'
+            icon={<HistoryIcon />}
+            onClick={() => handleNavigate(appRoute.tab.timeline)}
+          >
+            {t('navigation.timeline')}
+          </Button>
+
+          <Divider style={{ margin: 0 }} />
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />
+          <Divider style={{ margin: 0 }} />
+          <Button
+            type='text'
+            icon={
+              <img
+                src='/yadli-logo.png'
+                width='24px'
+              />
+            }
+            onClick={() => handleNavigate(appRoute.page.about)}
+          >
+            {t('menu.about')}
+          </Button>
           <Divider style={{ margin: 0 }} />
           <Button
             type='text'

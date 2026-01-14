@@ -10,13 +10,14 @@ interface AppRoute {
   sectionPage: string;
 
   tab: {
-    dashboard: string;
+    report: string;
     operation: string;
     timeline: string;
   };
 
   page: {
     ui: string;
+    about: string;
     userProfile: string;
     emptyParking: string;
     vehicles: string;
@@ -47,13 +48,14 @@ export const appRoute: AppRoute = {
   sectionPage: sectionPage,
 
   tab: {
-    dashboard: sectionTab + '/dashboard',
+    report: sectionTab + '/report',
     operation: sectionTab + '/operation',
     timeline: sectionTab + '/timeline',
   },
 
   page: {
     ui: sectionPage + '/ui',
+    about: sectionPage + '/about',
     userProfile: sectionPage + '/profile',
     emptyParking: sectionPage + '/empty',
     vehicles: sectionPage + '/vehicles',

@@ -15,12 +15,14 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 import { DATE_FORMAT } from '@utils/_constant';
 import { CarStatusCard } from './components/CalculateVehicleStatus';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import NotifyButton from '@components/menu/NotifyButton';
 dayjs.extend(relativeTime);
 
 const ReportPage: React.FC = () => {
   const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setNavigationVisible } = useNavigationBarContext();
   const { emptyParking } = useVehicleContext();
 
   // query
@@ -30,6 +32,7 @@ const ReportPage: React.FC = () => {
     setTitle(t('reportTab.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<NotifyButton />);
+    setNavigationVisible(true);
   }, [setTitle, setLeftButtons, setRightButtons]);
 
   const itemsCost: DescriptionsProps['items'] = useMemo(

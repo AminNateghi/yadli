@@ -18,6 +18,7 @@ import LastService from './components/LastService';
 import NotifyButton from '@components/menu/NotifyButton';
 import dayjs from 'dayjs';
 import 'dayjs/locale/fa';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 dayjs.extend(relativeTime);
 
 const OperationPage: React.FC = () => {
@@ -25,6 +26,7 @@ const OperationPage: React.FC = () => {
 
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setNavigationVisible } = useNavigationBarContext();
   const { emptyParking } = useVehicleContext();
 
   const handleNewFuel = () => {
@@ -43,6 +45,7 @@ const OperationPage: React.FC = () => {
     setTitle(t('operationTab.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<NotifyButton />);
+    setNavigationVisible(true);
   }, []);
 
   if (emptyParking) {
