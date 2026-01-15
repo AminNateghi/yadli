@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Button, Divider, Form, Space } from 'antd';
+import { Button, Divider, Form, Space, Spin } from 'antd';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -77,7 +77,7 @@ const FuelUpdate: React.FC = () => {
   };
 
   return (
-    <>
+    <Spin spinning={isFetching}>
       <Form
         form={form}
         layout='horizontal'
@@ -93,7 +93,7 @@ const FuelUpdate: React.FC = () => {
         <Button
           block
           type='primary'
-          loading={isFetching || isPendingUpdate}
+          loading={isPendingUpdate}
           onClick={handleSave}
         >
           {t('message.save')}
@@ -108,7 +108,7 @@ const FuelUpdate: React.FC = () => {
       >
         <FuelDeleteModal id={id!} />
       </Space>
-    </>
+    </Spin>
   );
 };
 

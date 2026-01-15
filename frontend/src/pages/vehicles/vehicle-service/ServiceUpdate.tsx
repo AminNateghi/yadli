@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Button, Divider, Form, Space } from 'antd';
+import { Button, Divider, Form, Space, Spin } from 'antd';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -8,7 +8,6 @@ import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
 import { VehicleServiceDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
-import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useVehicleServiceById, useVehicleServiceUpdate } from '@services/service/serviceQuery';
 import EmptyParking from '../EmptyParking';
@@ -84,9 +83,7 @@ const ServiceUpdate: React.FC = () => {
   }
 
   return (
-    <>
-      <SelectVehicle />
-
+    <Spin spinning={isFetching}>
       <Form
         form={form}
         layout='horizontal'
@@ -103,7 +100,7 @@ const ServiceUpdate: React.FC = () => {
         <Button
           block
           type='primary'
-          loading={isPending || isFetching}
+          loading={isPending}
           onClick={handleSave}
         >
           {t('message.save')}
@@ -118,7 +115,7 @@ const ServiceUpdate: React.FC = () => {
       >
         <ServiceDeleteModal id={id!} />
       </Space>
-    </>
+    </Spin>
   );
 };
 

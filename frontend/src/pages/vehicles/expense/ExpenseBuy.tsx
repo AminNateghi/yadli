@@ -83,92 +83,90 @@ const ExpenseBuy: React.FC = () => {
 
   //#region JSX
   return (
-    <>
-      <Spin spinning={isFetching}>
-        <Form
-          form={form}
-          layout='horizontal'
-          labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
-          wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+    <Spin spinning={isFetching}>
+      <Form
+        form={form}
+        layout='horizontal'
+        labelCol={{ xs: { span: 6 }, sm: { span: 6 } }}
+        wrapperCol={{ xs: { span: 18 }, sm: { span: 18 } }}
+      >
+        {language == 'en' ? (
+          <Form.Item
+            label={t('vehicleCreate.date')}
+            name='dateTime'
+            rules={[{ required: true, message: t('message.required') }]}
+          >
+            <DatePicker
+              style={{ width: '100%' }}
+              placeholder={t('vehicleCreate.datePlaceholder')}
+            />
+          </Form.Item>
+        ) : (
+          <Form.Item
+            label={t('vehicleCreate.date')}
+            name='dateTime'
+            rules={[{ required: true, message: t('message.required') }]}
+          >
+            <PersianDatePicker
+              placeholder={t('vehicleCreate.datePlaceholder')}
+              onChange={value => form.setFieldValue('dateTime', value?.date?.toISOString())}
+            />
+          </Form.Item>
+        )}
+
+        <Form.Item
+          label={t('vehicleCreate.price')}
+          name='price'
+          rules={[{ required: true, message: t('message.required') }]}
         >
-          {language == 'en' ? (
-            <Form.Item
-              label={t('vehicleCreate.date')}
-              name='dateTime'
-              rules={[{ required: true, message: t('message.required') }]}
-            >
-              <DatePicker
-                style={{ width: '100%' }}
-                placeholder={t('vehicleCreate.datePlaceholder')}
-              />
-            </Form.Item>
-          ) : (
-            <Form.Item
-              label={t('vehicleCreate.date')}
-              name='dateTime'
-              rules={[{ required: true, message: t('message.required') }]}
-            >
-              <PersianDatePicker
-                placeholder={t('vehicleCreate.datePlaceholder')}
-                onChange={value => form.setFieldValue('dateTime', value?.date?.toISOString())}
-              />
-            </Form.Item>
-          )}
+          <InputNumber
+            placeholder={t('vehicleCreate.pricePlaceholder')}
+            suffix={t('message.price')}
+            style={{ width: '100%' }}
+            formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+            parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
+          />
+        </Form.Item>
+        <Form.Item
+          label={t('vehicleCreate.odometer')}
+          name='odometer'
+          rules={[{ required: true, message: t('message.required') }]}
+        >
+          <InputNumber
+            placeholder={t('vehicleCreate.odometerPlaceholder')}
+            style={{ width: '100%' }}
+            formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+            parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
+          />
+        </Form.Item>
+        <Form.Item
+          label={t('vehicleCreate.place')}
+          name='place'
+        >
+          <Input
+            placeholder={t('vehicleCreate.placePlaceholder')}
+            style={{ width: '100%' }}
+          />
+        </Form.Item>
 
-          <Form.Item
-            label={t('vehicleCreate.price')}
-            name='price'
-            rules={[{ required: true, message: t('message.required') }]}
-          >
-            <InputNumber
-              placeholder={t('vehicleCreate.pricePlaceholder')}
-              suffix={t('message.price')}
-              style={{ width: '100%' }}
-              formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
-              parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
-            />
-          </Form.Item>
-          <Form.Item
-            label={t('vehicleCreate.odometer')}
-            name='odometer'
-            rules={[{ required: true, message: t('message.required') }]}
-          >
-            <InputNumber
-              placeholder={t('vehicleCreate.odometerPlaceholder')}
-              style={{ width: '100%' }}
-              formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
-              parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
-            />
-          </Form.Item>
-          <Form.Item
-            label={t('vehicleCreate.place')}
-            name='place'
-          >
-            <Input
-              placeholder={t('vehicleCreate.placePlaceholder')}
-              style={{ width: '100%' }}
-            />
-          </Form.Item>
+        <Form.Item
+          name='note'
+          label={t('vehicleForm.note')}
+          initialValue={''}
+        >
+          <TextArea rows={3} />
+        </Form.Item>
 
-          <Form.Item
-            name='note'
-            label={t('vehicleForm.note')}
-            initialValue={''}
-          >
-            <TextArea rows={3} />
-          </Form.Item>
-
-          <Button
-            block
-            type='primary'
-            loading={isPending}
-            onClick={handleSave}
-          >
-            {t('message.save')}
-          </Button>
-        </Form>
-      </Spin>
-    </>
+        <Button
+          block
+          type='primary'
+          loading={isPending}
+          onClick={handleSave}
+        >
+          {t('message.save')}
+        </Button>
+      </Form>
+    </Spin>
   );
 };
 //#endregion

@@ -33,7 +33,7 @@ const TimeLinePage: React.FC = () => {
   const { token } = theme.useToken();
 
   // query
-  const { data: dataSource, isPending } = useVehicleHistory(true);
+  const { data: dataSource, isLoading } = useVehicleHistory(true);
 
   useEffect(() => {
     setTitle(t('timelineTab.title'));
@@ -169,7 +169,7 @@ const TimeLinePage: React.FC = () => {
     <>
       <SelectVehicle />
 
-      <Spin spinning={isPending}>
+      <Spin spinning={isLoading}>
         <Timeline
           style={{ margin: '1rem' }}
           items={timeLine}

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Button, Divider, Form, Input, InputNumber, Select, Space } from 'antd';
+import { Button, Divider, Form, Input, InputNumber, Select, Space, Spin } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -91,7 +91,7 @@ const VehicleUpdate: React.FC = () => {
   };
 
   return (
-    <>
+    <Spin spinning={isFetching}>
       <Form
         form={form}
         layout='horizontal'
@@ -161,7 +161,7 @@ const VehicleUpdate: React.FC = () => {
         <Button
           block
           type='primary'
-          loading={isFetching || isPendingUpdate}
+          loading={isPendingUpdate}
           onClick={handleSave}
         >
           {t('message.save')}
@@ -180,7 +180,7 @@ const VehicleUpdate: React.FC = () => {
           status={Boolean(data?.disabled)}
         />
       </Space>
-    </>
+    </Spin>
   );
 };
 

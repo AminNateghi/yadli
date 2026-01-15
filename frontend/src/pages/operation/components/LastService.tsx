@@ -8,16 +8,16 @@ const LastService: React.FC = () => {
   const { t, tString, language } = useTranslation();
 
   // query
-  const { data: dataSource, isPending } = useVehicleLastService(true);
+  const { data: dataSource, isLoading } = useVehicleLastService(true);
 
-  if (!dataSource && !isPending) {
+  if (!dataSource && !isLoading) {
     return <>{t('operationTab.serviceFirstTime')}</>;
   }
 
   return (
     <Skeleton
       active
-      loading={isPending}
+      loading={isLoading}
       paragraph={{ rows: 1 }}
     >
       <Space orientation='vertical'>

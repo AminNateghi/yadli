@@ -18,7 +18,7 @@ const Vehicles: React.FC = () => {
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // queries
-  const { data, isFetching } = useVehicles();
+  const { data, isLoading } = useVehicles();
 
   useEffect(() => {
     setTitle(t('vehicles.title'));
@@ -88,7 +88,7 @@ const Vehicles: React.FC = () => {
 
   return (
     <>
-      <Spin spinning={isFetching}>
+      <Spin spinning={isLoading}>
         <Collapse
           items={dataSource}
           expandIconPlacement='end'

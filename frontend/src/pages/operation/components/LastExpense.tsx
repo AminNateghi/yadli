@@ -8,16 +8,16 @@ const LastExpense: React.FC = () => {
   const { t, tString, language } = useTranslation();
 
   // query
-  const { data: dataSource, isPending } = useVehicleLastExpense(true);
+  const { data: dataSource, isLoading } = useVehicleLastExpense(true);
 
-  if (!dataSource && !isPending) {
+  if (!dataSource && !isLoading) {
     return <>{t('operationTab.expenseFirstTime')}</>;
   }
 
   return (
     <Skeleton
       active
-      loading={isPending}
+      loading={isLoading}
       paragraph={{ rows: 1 }}
     >
       <Space orientation='vertical'>

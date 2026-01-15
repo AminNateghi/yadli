@@ -8,16 +8,16 @@ const LastFuel: React.FC = () => {
   const { t, tString, language } = useTranslation();
 
   // query
-  const { data: dataSource, isPending } = useVehicleLastFuel(true);
+  const { data: dataSource, isLoading } = useVehicleLastFuel(true);
 
-  if (!dataSource && !isPending) {
+  if (!dataSource && !isLoading) {
     return <>{t('operationTab.fuelFirstTime')}</>;
   }
 
   return (
     <Skeleton
       active
-      loading={isPending}
+      loading={isLoading}
       paragraph={{ rows: 1 }}
     >
       <Space orientation='vertical'>

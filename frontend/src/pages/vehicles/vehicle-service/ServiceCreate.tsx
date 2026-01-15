@@ -36,7 +36,7 @@ const ServiceCreate: React.FC = () => {
     setLeftButtons(
       <Button
         type='link'
-        onClick={() => navigate(appRoute.tab.timeline)}
+        onClick={() => navigate(appRoute.tab.operation)}
         icon={<ArrowIcon />}
       />
     );
