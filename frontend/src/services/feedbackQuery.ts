@@ -1,0 +1,33 @@
+import api from '../utils/httpClient';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { BaseResponse, ById, FeedbackCreateDto, FeedbackDto } from '@shared/dist';
+import { queryClient } from '@utils/queryClient';
+
+const serviceName = 'feedback';
+const endpoint = {
+  url: serviceName,
+  markAsRead: serviceName + '/mark-as-read',
+};
+
+export const useFeedbacks = (enabled: boolean) =>
+  useQuery({
+    queryKey: ['feedbacks'],
+    queryFn: () => api.get<BaseResponse<FeedbackDto[]>>(endpoint.url).json(),
+    enabled,
+  });
+
+export const useFeedbackCreate = () =>
+  useMutation({
+    mutationFn: (payload: FeedbackCreateDto) => api.post<BaseResponse<null>>(endpoint.url, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['feedbacks'] });
+    },
+  });
+
+export const useFeedbackMarkAsRead = () =>
+  useMutation({
+    mutationFn: (payload: ById) => api.patch<BaseResponse<null>>(endpoint.markAsRead, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['feedbacks'] });
+    },
+  });

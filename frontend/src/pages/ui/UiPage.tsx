@@ -19,6 +19,7 @@ import { CarIcon } from '@assets/icons/CarIcon';
 import { ThemeIcon } from '@assets/icons/ThemeIcon';
 import { LogOutIcon } from '@assets/icons/LogOutIcon';
 import { Menu } from '@components/menu/Menu';
+import { ChatPlusIcon } from '@assets/icons/ChatPlusIcon';
 
 const UiPage: React.FC = () => {
   const { setTitle, setLeftButtons } = useHeaderBarContext();
@@ -47,6 +48,7 @@ const UiPage: React.FC = () => {
       <FuelIcon />
       <CalculatorIcon />
       <ChatIcon />
+      <ChatPlusIcon />
       <CarIcon />
       <ThemeIcon />
       <LogOutIcon />

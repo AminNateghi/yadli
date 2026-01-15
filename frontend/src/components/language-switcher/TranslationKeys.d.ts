@@ -48,6 +48,8 @@ export interface TranslationKeys {
   notifications: Notifications;
   profile: Profile;
   serviceSuggestion: ServiceSuggestion;
+  feedback: Feedback;
+  feedbackType: feedbackType;
 }
 
 interface Language {
@@ -434,6 +436,7 @@ interface Menu {
   reminders: string;
   notification: string;
   about: string;
+  feedback: string;
 }
 
 interface VehicleExpenseLevel {
@@ -549,4 +552,29 @@ interface ServiceSuggestion {
   Thermostat: string;
   GasCharging: string;
   Battery: string;
+}
+
+interface Feedback {
+  listTitle: string;
+  createTitle: string;
+  newButton: string;
+  emptyCaption: string;
+  createInfo1: string;
+  createInfo2: string;
+  createInfo3: string;
+  createInfo4: string;
+  createInfo5: string;
+  createInfo6: string;
+  createInfo7: string;
+  submitButton: string;
+  textPlaceholder: string;
+  noResponse: string;
+  markAsRead: string;
+}
+
+interface feedbackType {
+  Sent: string;
+  Read: string;
+  Responded: string;
+  Closed: string;
 }

@@ -6,6 +6,8 @@ import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
 import AboutPage from '@pages/about/AboutPage';
+import FeedbackCreate from '@pages/feedback/FeedbackCreate';
+import FeedbackPage from '@pages/feedback/FeedbackPage';
 
 const UiPage = lazy(() => import('@pages/ui/UiPage'));
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -131,6 +133,14 @@ const AppRoutes: React.FC = () => {
           <Route
             path={appRoute.page.about}
             element={suspenseUtils(<AboutPage />)}
+          />
+          <Route
+            path={appRoute.page.feedbacks}
+            element={suspenseUtils(<FeedbackPage />)}
+          />
+          <Route
+            path={appRoute.page.feedbackCreate}
+            element={suspenseUtils(<FeedbackCreate />)}
           />
 
           <Route

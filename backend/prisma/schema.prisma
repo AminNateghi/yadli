@@ -91,7 +91,6 @@ enum ServiceType {
 
 enum ExpenseType {
   Other
-
   Buy
   Sell
   Reimbursement
@@ -116,6 +115,13 @@ enum NotificationType {
   System
 }
 
+enum FeedbackType {
+  Sent // ارسال توسط کاربر
+  Read // خوانده شده توسط ادمین
+  Responded // جواب داده شد
+  Closed // جواب توسط کاربر خوانده و بسته شد
+}
+
 model User {
   id                   String    @id @default(uuid())
   firstName            String?
@@ -136,6 +142,7 @@ model User {
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   notifications Notification[]
+  feedbacks     Feedback[]
 
   @@map("user")
 }
@@ -270,4 +277,19 @@ model Notification {
   updatedAt DateTime @updatedAt
 
   @@map("notification")
+}
+
+model Feedback {
+  id       String       @id @default(uuid())
+  feedback String
+  status   FeedbackType
+  response String?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("feedback")
 }

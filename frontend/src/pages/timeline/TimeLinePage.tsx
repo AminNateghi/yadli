@@ -15,11 +15,11 @@ import { FuelIcon } from '@assets/icons/FuelIcon';
 import { MoneyIcon } from '@assets/icons/MoneyIcon';
 import { ServiceIcon } from '@assets/icons/ServiceIcon';
 import { ChatIcon } from '@assets/icons/ChatIcon';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import NotifyButton from '@components/menu/NotifyButton';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
-import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 dayjs.extend(relativeTime);
 
 const TimeLinePage: React.FC = () => {

@@ -1,5 +1,9 @@
 # Yad.li Changelog
 
+## 1.3.0
+
+- Implement Feedback Page
+
 ## 1.2.0
 
 - Implement Calculate Tires Expire Time

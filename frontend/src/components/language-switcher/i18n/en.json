@@ -40,6 +40,12 @@
     "noConnectionDescription": "Please check your internet connection.",
     "noConnectionRefreshButton": "Refresh Page"
   },
+  "feedbackType": {
+    "Sent": "Sent",
+    "Read": "Read",
+    "Responded": "Responded",
+    "Closed": "Closed"
+  },
   "fuelType": {
     "other": "Other",
     "petrol": "Petrol",
@@ -151,7 +157,8 @@
     "signOut": "Sign Out",
     "reminders": "Reminders",
     "notification": "Notification",
-    "about": "About Yadli"
+    "about": "About Yadli",
+    "feedback": "Feedback"
   },
   "language": {
     "title": "Change language (زبان)",
@@ -459,6 +466,23 @@
     "displayName": "DisplayName",
     "email": "Email",
     "mobile": "mobile"
+  },
+  "feedback": {
+    "listTitle": "Feedback",
+    "createTitle": "Create feedback",
+    "newButton": "New Feedback",
+    "emptyCaption": "If you encounter any issues or errors with the program's performance, or if you have suggestions for improving the program, please let us know. Rest assured that your feedback will be reviewed and responded to.",
+    "createInfo1": "If you wish to report an issue, please adhere to these guidelines:",
+    "createInfo2": "- Specify the name of the page where the problem occurred.",
+    "createInfo3": "- Describe the activity that led to this issue.",
+    "createInfo4": "If you have a suggestion for improvement, please follow these steps:",
+    "createInfo5": "- Provide a complete description of the subject.",
+    "createInfo6": "- Explain your reasons.",
+    "createInfo7": "We would be delighted to receive any comments or feedback you may have.",
+    "submitButton": "Submit",
+    "textPlaceholder": "Type your feedback here",
+    "noResponse": "No answer yet!",
+    "markAsRead": "Mark as Read"
   },
   "serviceSuggestion": {
     "EngineOil": "It's recommended to change the engine oil every 50,000 kilometers or every 6 months.",

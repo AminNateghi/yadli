@@ -17,6 +17,7 @@ import { NotificationModule } from './modules/notification/notification.module';
 import { PanelAuthModule } from './modules-panel/auth/panel-auth.module';
 import { PanelUsersModule } from './modules-panel/users/panel-users.module';
 import environment from './../src/environments/environment';
+import { FeedbackModule } from '@modules/feedback/feedback.module';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import environment from './../src/environments/environment';
     ReminderModule,
     VehicleModule,
     NotificationModule,
+    FeedbackModule,
 
     // admin panel modules:
     PanelAuthModule,

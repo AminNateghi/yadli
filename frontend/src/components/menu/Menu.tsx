@@ -17,6 +17,7 @@ import { LogOutIcon } from '@assets/icons/LogOutIcon';
 import { ChartIcon } from '@assets/icons/ChartIcon';
 import { CalculatorIcon } from '@assets/icons/CalculatorIcon';
 import { HistoryIcon } from '@assets/icons/HistoryIcon';
+import { ChatPlusIcon } from '@assets/icons/ChatPlusIcon';
 
 export const Menu: React.FC = () => {
   const { shouldNotify } = useHeaderBarContext();
@@ -125,6 +126,13 @@ export const Menu: React.FC = () => {
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />
           <Divider style={{ margin: 0 }} />
+          <Button
+            type='text'
+            icon={<ChatPlusIcon />}
+            onClick={() => handleNavigate(appRoute.page.feedbacks)}
+          >
+            {t('menu.feedback')}
+          </Button>
           <Button
             type='text'
             icon={
