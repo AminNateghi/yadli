@@ -5,11 +5,11 @@ import { setNavigateFunction } from './navigation';
 import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
 import { MainLayout } from '../layouts/main-layout/MainLayout';
 import { appRoute } from './appRouter';
-import AboutPage from '@pages/about/AboutPage';
-import FeedbackCreate from '@pages/feedback/FeedbackCreate';
-import FeedbackPage from '@pages/feedback/FeedbackPage';
 
 const UiPage = lazy(() => import('@pages/ui/UiPage'));
+const AboutPage = lazy(() => import('@pages/about/AboutPage'));
+const FeedbackCreate = lazy(() => import('@pages/feedback/FeedbackCreate'));
+const FeedbackPage = lazy(() => import('@pages/feedback/FeedbackPage'));
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 const ReportPage = lazy(() => import('@pages/report/ReportPage'));
 const OperationPage = lazy(() => import('@pages/operation/OperationPage'));

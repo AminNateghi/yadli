@@ -8,8 +8,8 @@ import { appRoute } from '@utils/appRouter';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { logout } from '@utils/authUtils';
 import { useUserProfile } from '@services/user/userQuery';
-import { EditIcon } from '@assets/icons/EditIcon';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
+import { EditIcon } from '@assets/icons/EditIcon';
 import { BellIcon } from '@assets/icons/BellIcon';
 import { ChatIcon } from '@assets/icons/ChatIcon';
 import { CarIcon } from '@assets/icons/CarIcon';
@@ -18,6 +18,7 @@ import { ChartIcon } from '@assets/icons/ChartIcon';
 import { CalculatorIcon } from '@assets/icons/CalculatorIcon';
 import { HistoryIcon } from '@assets/icons/HistoryIcon';
 import { ChatPlusIcon } from '@assets/icons/ChatPlusIcon';
+import { YadliIcon } from '@assets/icons/YadliIcon';
 
 export const Menu: React.FC = () => {
   const { shouldNotify } = useHeaderBarContext();
@@ -135,12 +136,7 @@ export const Menu: React.FC = () => {
           </Button>
           <Button
             type='text'
-            icon={
-              <img
-                src='/yadli-logo.png'
-                width='24px'
-              />
-            }
+            icon={<YadliIcon />}
             onClick={() => handleNavigate(appRoute.page.about)}
           >
             {t('menu.about')}
