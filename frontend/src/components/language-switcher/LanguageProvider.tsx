@@ -2,6 +2,7 @@ import React, { createContext, useState, useEffect, ReactNode, useContext } from
 import { LANGUAGE } from '@shared/dist';
 
 const LANG_KEY = 'lang';
+const defaultLanguage = 'fa-formal';
 
 interface LanguageContextType {
   language: LANGUAGE;
@@ -25,7 +26,7 @@ export const useLanguageContext = () => {
 
 export const LanguageProvider: React.FC<Props> = ({ children }) => {
   const storageLang = localStorage.getItem(LANG_KEY) as LANGUAGE;
-  const [language, setLanguage] = useState<LANGUAGE>(storageLang || 'en');
+  const [language, setLanguage] = useState<LANGUAGE>(storageLang || defaultLanguage);
   const [isRTL, setIsRTL] = useState<boolean>(language.includes('fa'));
 
   useEffect(() => {

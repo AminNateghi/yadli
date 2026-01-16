@@ -7,6 +7,10 @@ export const FONT_NAME_KEY = 'font-name';
 export type THEME_MODE = 'dark' | 'light' | 'auto';
 export type FONT_NAME = 'Segoe UI' | 'yekan' | 'bakh' | 'vazir' | 'samin' | 'iransans' | 'shabnam' | 'kahroba';
 
+const defaultTheme = 'auto';
+const defaultFontName = 'vazir';
+const defaultFontSize = 14;
+
 interface ContextProps {
   mode: THEME_MODE;
   setMode: (mode: THEME_MODE) => void;
@@ -34,9 +38,9 @@ export const ThemeProvider: React.FC<Props> = ({ children }) => {
   const storageMode = localStorage.getItem(DARK_MODE_KEY);
   const storageFontSize = localStorage.getItem(FONT_SIZE_KEY);
   const storageFontName = localStorage.getItem(FONT_NAME_KEY);
-  const [mode, setMode] = useState<THEME_MODE>(storageMode as THEME_MODE);
-  const [fontSize, setFontSize] = useState<number>(Number(storageFontSize) || 14);
-  const [font, setFont] = useState<FONT_NAME>(storageFontName as FONT_NAME);
+  const [mode, setMode] = useState<THEME_MODE>(storageMode ? (storageMode as THEME_MODE) : defaultTheme);
+  const [fontSize, setFontSize] = useState<number>(Number(storageFontSize) || defaultFontSize);
+  const [font, setFont] = useState<FONT_NAME>(storageFontName ? (storageFontName as FONT_NAME) : defaultFontName);
   const [osDark, setOsDark] = useState(false);
   const [antTheme, setAntTheme] = useState<MappingAlgorithm[]>([theme.defaultAlgorithm]);
 
