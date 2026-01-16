@@ -7,10 +7,10 @@ import { ThemeProvider } from '@components/theme-switcher/ThemeProvider';
 import { HeaderBarProvider } from '@components/header-bar/HeaderBarContext';
 import { NavigationBarProvider } from '@components/navigation-bar/NavigationContext';
 import { VehicleProvider } from '@components/select-vehicle/VehicleContext';
+import { ReminderProvider } from '@pages/reminder/ReminderContext';
 import UpdateNotification from '@components/update-notification/UpdateNotification';
 import AppRoutes from './utils/Routes';
 import '@assets/styles/styles.scss';
-import { ReminderProvider } from '@pages/reminder/ReminderContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 
