@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, Form, Input } from 'antd';
+import { Button, Form, Input, Space } from 'antd';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useLogin, useVerifyCode } from '@services/auth/authQuery';
@@ -51,7 +51,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
         onSuccess: res => {
           if (res?.accessToken) {
             setToken(res.accessToken, true);
-            setRefreshToken(res.TokensDto, true);
+            setRefreshToken(res.refreshToken, true);
             showMessage({ content: t('message.welcome'), status: 'info' });
             queryClient.invalidateQueries({ queryKey: ['vehicles'] });
             navigate(appRoute.tab.report);
@@ -86,8 +86,13 @@ const CodeForm: React.FC<Props> = ({ email }) => {
       onFinish={onFinish}
       requiredMark={false}
     >
-      <h2>{t('login.codeTitle')}</h2>
-      <h4>{t('login.codeSubTitle')}</h4>
+      <Space
+        align='center'
+        orientation='vertical'
+      >
+        <h2>{t('login.codeTitle')}</h2>
+        <h4>{t('login.codeSubTitle')}</h4>
+      </Space>
 
       <Form.Item
         name='code'

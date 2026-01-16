@@ -1,4 +1,4 @@
-import { Button, Form, Input } from 'antd';
+import { Button, Form, Input, Space } from 'antd';
 import { useLogin } from '@services/auth/authQuery';
 import type { LoginDto } from '@shared/dist';
 import { useTranslation } from '@components/language-switcher/useTranslation';
@@ -33,9 +33,13 @@ const LoginForm: React.FC<Props> = ({ onSuccess }) => {
       onFinish={onFinish}
       layout='horizontal'
     >
-      <h2>{t('login.loginTitle')}</h2>
-      <h4>{t('login.loginSubTitle')}</h4>
-
+      <Space
+        align='center'
+        orientation='vertical'
+      >
+        <h2>{t('login.loginTitle')}</h2>
+        <h4>{t('login.loginSubTitle')}</h4>
+      </Space>
       <Form.Item
         name='email'
         rules={[
