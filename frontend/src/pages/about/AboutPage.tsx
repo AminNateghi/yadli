@@ -11,7 +11,7 @@ const AboutPage: React.FC = () => {
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
-  const [version, setVersion] = useState<string>('');
+  const [version, setVersion] = useState<string>('0.0.0');
 
   useEffect(() => {
     setTitle('');
