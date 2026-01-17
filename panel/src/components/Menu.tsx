@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button, Divider, Drawer, Space } from 'antd';
 import { useNavigateFunction } from '@utils/navigationUtils';
 import { logout } from '@utils/authUtils';
+import { appRoute } from '@utils/appRouter';
 
 export const Menu: React.FC = () => {
   const navigate = useNavigateFunction();
@@ -36,7 +37,12 @@ export const Menu: React.FC = () => {
           orientation='vertical'
           style={{ width: '100%' }}
         >
-          <Button type='text'>menu 1</Button>
+          <Button
+            type='text'
+            onClick={() => handleNavigate(appRoute.page.users)}
+          >
+            Users
+          </Button>
           <Button type='text'>menu 2</Button>
 
           <Divider style={{ margin: 0 }} />

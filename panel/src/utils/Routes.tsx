@@ -5,6 +5,7 @@ import { setNavigateFunction } from './navigationUtils';
 import { appRoute } from './appRouter';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
+import PanelUsersPage from '@pages/PanelUsersPage';
 
 const LoginPage = lazy(() => import('@pages/auth/LoginPage'));
 const DashboardPage = lazy(() => import('@pages/DashboardPage'));
@@ -79,10 +80,10 @@ const AppRoutes: React.FC = () => {
             path={appRoute.page.dashboard}
             element={suspenseUtils(<DashboardPage />)}
           />
-          {/* <Route
-            path={appRoute.tab.operation}
-            element={suspenseUtils(<OperationPage />)}
-          />  */}
+          <Route
+            path={appRoute.page.users}
+            element={suspenseUtils(<PanelUsersPage />)}
+          />
         </Route>
       </Routes>
     </BrowserRouter>
