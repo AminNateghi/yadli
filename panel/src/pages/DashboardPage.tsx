@@ -1,4 +1,4 @@
-import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
+import { useHeaderBarContext } from '@components/HeaderBarContext';
 import { usePanelUserCount } from '@services/userQuery';
 import { Button, Card, Flex, Typography } from 'antd';
 import { useEffect } from 'react';
@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 const { Paragraph } = Typography;
 
 const DashboardPage: React.FC = () => {
-  const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setTitle, setRightButtons } = useHeaderBarContext();
 
   // Query
   const { data: dataUser, isLoading } = usePanelUserCount(true);
@@ -14,7 +14,6 @@ const DashboardPage: React.FC = () => {
   useEffect(() => {
     setTitle('Dashboard');
     setRightButtons(<Button>Logout</Button>);
-    setLeftButtons(<Button>ll</Button>);
   }, []);
 
   return (

@@ -1,0 +1,57 @@
+import React, { useState } from 'react';
+import { Button, Divider, Drawer, Space } from 'antd';
+import { useNavigateFunction } from '@utils/navigationUtils';
+import { logout } from '@utils/authUtils';
+
+export const Menu: React.FC = () => {
+  const navigate = useNavigateFunction();
+  const [visible, setVisible] = useState(false);
+
+  const handleNavigate = (path: string) => {
+    setVisible(false);
+    navigate(path);
+  };
+
+  const handleExit = () => {
+    logout();
+  };
+
+  return (
+    <>
+      <Button
+        type='text'
+        onClick={() => setVisible(true)}
+      >
+        |||
+      </Button>
+
+      <Drawer
+        open={visible}
+        title={'Yadli Panel'}
+        placement={'left'}
+        closable
+        onClose={() => setVisible(false)}
+      >
+        <Space
+          orientation='vertical'
+          style={{ width: '100%' }}
+        >
+          <Button type='text'>menu 1</Button>
+          <Button type='text'>menu 2</Button>
+
+          <Divider style={{ margin: 0 }} />
+          <Button type='text'>menu 3</Button>
+          <Divider style={{ margin: 0 }} />
+          <Button
+            type='text'
+            variant='link'
+            color='red'
+            onClick={handleExit}
+          >
+            Logout
+          </Button>
+        </Space>
+      </Drawer>
+    </>
+  );
+};
