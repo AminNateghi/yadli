@@ -27,3 +27,9 @@ export interface PanelUserDto {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export interface PanelUserCountDto {
+  total: number;
+  disabled: number;
+  online: number;
+}

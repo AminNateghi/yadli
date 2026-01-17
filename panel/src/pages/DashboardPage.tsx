@@ -23,10 +23,12 @@ const DashboardPage: React.FC = () => {
         size='small'
         title='Users'
         loading={isLoading}
+        style={{ minWidth: 200 }}
       >
-        <Paragraph>Total: {dataUser}</Paragraph>
-        <Paragraph>Active: 0 </Paragraph>
-        <Paragraph>Disabled: 0</Paragraph>
+        <Paragraph>Total: {dataUser?.total}</Paragraph>
+        <Paragraph>Active: {dataUser?.total! - dataUser?.disabled!} </Paragraph>
+        <Paragraph>Disabled: {dataUser?.disabled}</Paragraph>
+        <Paragraph>Online: {dataUser?.online}</Paragraph>
       </Card>
     </Flex>
   );

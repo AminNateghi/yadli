@@ -1,13 +1,24 @@
 import { PrismaService } from '@modules/_orm/prisma.service';
 import { Injectable } from '@nestjs/common';
-import type { PanelUserDto } from '@shared/dist';
+import type { PanelUserCountDto, PanelUserDto } from '@shared/dist';
+import dayjs from 'dayjs';
 
 @Injectable()
 export class PanelUsersService {
   constructor(private prisma: PrismaService) {}
 
-  async count(): Promise<number> {
-    return await this.prisma.user.count();
+  async count(): Promise<PanelUserCountDto> {
+    const total = await this.prisma.user.count();
+    const disabled = (await this.prisma.user.findMany({ where: { disabled: true } })).length;
+
+    const fiveMinutesAgo = dayjs().add(-10, 'minutes');
+    const online = (await this.prisma.user.findMany({ where: { updatedAt: { gte: fiveMinutesAgo.toDate() } } })).length;
+
+    return {
+      total,
+      disabled,
+      online,
+    };
   }
 
   async list(): Promise<PanelUserDto[] | null> {

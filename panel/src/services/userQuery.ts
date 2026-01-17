@@ -1,3 +1,4 @@
+import { PanelUserCountDto } from '@shared/dist';
 import { useQuery } from '@tanstack/react-query';
 import api from '@utils/httpClient';
 
@@ -11,6 +12,6 @@ const endPoint = {
 export const usePanelUserCount = (enabled: boolean) =>
   useQuery({
     queryKey: ['users-count'],
-    queryFn: () => api.get<number>(endPoint.count).json(),
+    queryFn: () => api.get<PanelUserCountDto>(endPoint.count).json(),
     enabled,
   });
