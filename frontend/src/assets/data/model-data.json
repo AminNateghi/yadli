@@ -1,0 +1,2305 @@
+[
+  {
+    "id": 599,
+    "brand_id": 100,
+    "title": "پارس",
+    "title_en": "Pars",
+    "image": {
+      "uuid": "37c5d959-84ad-48eb-966a-0b6a17410e92",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/37c5d95984ad48eb966a0b6a17410e92"
+    },
+    "seo_slug": "peugeot-pars",
+    "order": 10
+  },
+  {
+    "id": 598,
+    "brand_id": 100,
+    "title": "405",
+    "title_en": "405",
+    "image": {
+      "uuid": "a5d20b1f-e88c-4a94-a563-1c4b07910944",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/a5d20b1fe88c4a94a5631c4b07910944"
+    },
+    "seo_slug": "peugeot-405",
+    "order": 9
+  },
+  {
+    "id": 595,
+    "brand_id": 100,
+    "title": "206",
+    "title_en": "206",
+    "image": {
+      "uuid": "ebd787df-a6f2-4120-8439-1ee59743cf63",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/ebd787dfa6f2412084391ee59743cf63"
+    },
+    "seo_slug": "peugeot-206",
+    "order": 8
+  },
+  {
+    "id": 597,
+    "brand_id": 100,
+    "title": "207",
+    "title_en": "207",
+    "image": {
+      "uuid": "6da5ea5b-55de-41be-949d-1cd137698278",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/6da5ea5b55de41be949d1cd137698278"
+    },
+    "seo_slug": "peugeot-207",
+    "order": 7
+  },
+  {
+    "id": 503,
+    "brand_id": 100,
+    "title": "206 SD",
+    "title_en": "206-SD",
+    "image": {
+      "uuid": "c09f8407-5e25-400f-89b3-90c4ee44cf3a",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/c09f84075e25400f89b390c4ee44cf3a"
+    },
+    "seo_slug": "peugeot-206sd",
+    "order": 6
+  },
+  {
+    "id": 908,
+    "brand_id": 100,
+    "title": "2008",
+    "title_en": "2008",
+    "image": {
+      "uuid": "34d6f476-7044-4ca2-9c11-bb79f6e619e2",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/34d6f47670444ca29c11bb79f6e619e2"
+    },
+    "seo_slug": "peugeot-2008",
+    "order": 5
+  },
+  {
+    "id": 910,
+    "brand_id": 100,
+    "title": "207 SD",
+    "title_en": "207 SD",
+    "image": {
+      "uuid": "4d3542ae-aacc-4401-916f-fab562000f0f",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/4d3542aeaacc4401916ffab562000f0f"
+    },
+    "seo_slug": "peugeot-207sd",
+    "order": 4
+  },
+  {
+    "id": 593,
+    "brand_id": 100,
+    "title": "508",
+    "title_en": "508",
+    "image": {
+      "uuid": "f88587b5-4d1b-43e9-987a-e1a1c58d1262",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/f88587b54d1b43e9987ae1a1c58d1262"
+    },
+    "seo_slug": "peugeot-508",
+    "order": 3
+  },
+  {
+    "id": 590,
+    "brand_id": 100,
+    "title": "301",
+    "title_en": "301",
+    "image": null,
+    "seo_slug": "peugeot-301",
+    "order": 2
+  },
+  {
+    "id": 592,
+    "brand_id": 100,
+    "title": "407",
+    "title_en": "407",
+    "image": null,
+    "seo_slug": "peugeot-407",
+    "order": 1
+  },
+
+  {
+    "id": 599,
+    "brand_id": 100,
+    "title": "پارس",
+    "title_en": "Pars",
+    "image": {
+      "uuid": "37c5d959-84ad-48eb-966a-0b6a17410e92",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/37c5d95984ad48eb966a0b6a17410e92"
+    },
+    "seo_slug": "peugeot-pars",
+    "order": 10
+  },
+  {
+    "id": 598,
+    "brand_id": 100,
+    "title": "405",
+    "title_en": "405",
+    "image": {
+      "uuid": "a5d20b1f-e88c-4a94-a563-1c4b07910944",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/a5d20b1fe88c4a94a5631c4b07910944"
+    },
+    "seo_slug": "peugeot-405",
+    "order": 9
+  },
+  {
+    "id": 595,
+    "brand_id": 100,
+    "title": "206",
+    "title_en": "206",
+    "image": {
+      "uuid": "ebd787df-a6f2-4120-8439-1ee59743cf63",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/ebd787dfa6f2412084391ee59743cf63"
+    },
+    "seo_slug": "peugeot-206",
+    "order": 8
+  },
+  {
+    "id": 597,
+    "brand_id": 100,
+    "title": "207",
+    "title_en": "207",
+    "image": {
+      "uuid": "6da5ea5b-55de-41be-949d-1cd137698278",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/6da5ea5b55de41be949d1cd137698278"
+    },
+    "seo_slug": "peugeot-207",
+    "order": 7
+  },
+  {
+    "id": 503,
+    "brand_id": 100,
+    "title": "206 SD",
+    "title_en": "206-SD",
+    "image": {
+      "uuid": "c09f8407-5e25-400f-89b3-90c4ee44cf3a",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/c09f84075e25400f89b390c4ee44cf3a"
+    },
+    "seo_slug": "peugeot-206sd",
+    "order": 6
+  },
+  {
+    "id": 908,
+    "brand_id": 100,
+    "title": "2008",
+    "title_en": "2008",
+    "image": {
+      "uuid": "34d6f476-7044-4ca2-9c11-bb79f6e619e2",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/34d6f47670444ca29c11bb79f6e619e2"
+    },
+    "seo_slug": "peugeot-2008",
+    "order": 5
+  },
+  {
+    "id": 910,
+    "brand_id": 100,
+    "title": "207 SD",
+    "title_en": "207 SD",
+    "image": {
+      "uuid": "4d3542ae-aacc-4401-916f-fab562000f0f",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/4d3542aeaacc4401916ffab562000f0f"
+    },
+    "seo_slug": "peugeot-207sd",
+    "order": 4
+  },
+  {
+    "id": 593,
+    "brand_id": 100,
+    "title": "508",
+    "title_en": "508",
+    "image": {
+      "uuid": "f88587b5-4d1b-43e9-987a-e1a1c58d1262",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/f88587b54d1b43e9987ae1a1c58d1262"
+    },
+    "seo_slug": "peugeot-508",
+    "order": 3
+  },
+  {
+    "id": 590,
+    "brand_id": 100,
+    "title": "301",
+    "title_en": "301",
+    "image": null,
+    "seo_slug": "peugeot-301",
+    "order": 2
+  },
+  {
+    "id": 592,
+    "brand_id": 100,
+    "title": "407",
+    "title_en": "407",
+    "image": null,
+    "seo_slug": "peugeot-407",
+    "order": 1
+  },
+  {
+    "id": 798,
+    "brand_id": 134,
+    "title": "X22",
+    "title_en": "X22",
+    "image": {
+      "uuid": "54e6cfb3-1656-4f72-8b45-56eca9882168",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/54e6cfb316564f728b4556eca9882168"
+    },
+    "seo_slug": "mvm-x22",
+    "order": 12
+  },
+  {
+    "id": 793,
+    "brand_id": 134,
+    "title": "315 هاچبک",
+    "title_en": "Hatchback-315",
+    "image": {
+      "uuid": "4d79cf0c-07bf-4aa8-bbba-50023c568edd",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/4d79cf0c07bf4aa8bbba50023c568edd"
+    },
+    "seo_slug": "mvm-hatchback315",
+    "order": 11
+  },
+  {
+    "id": 791,
+    "brand_id": 134,
+    "title": "315 صندوق دار",
+    "title_en": "315-Sedan",
+    "image": null,
+    "seo_slug": "mvm-315sedan",
+    "order": 10
+  },
+  {
+    "id": 1138,
+    "brand_id": 134,
+    "title": "X33 کراس",
+    "title_en": "X33 Cross",
+    "image": {
+      "uuid": "01fe6f18-4a3a-48aa-9b9c-16389364571e",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/01fe6f184a3a48aa9b9c16389364571e"
+    },
+    "seo_slug": "mvm-x33cross",
+    "order": 9
+  },
+  {
+    "id": 800,
+    "brand_id": 134,
+    "title": "X33",
+    "title_en": "X33",
+    "image": {
+      "uuid": "7c859623-4966-415c-98fc-9cbb12a9bde6",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/7c8596234966415c98fc9cbb12a9bde6"
+    },
+    "seo_slug": "mvm-x33",
+    "order": 8
+  },
+  {
+    "id": 787,
+    "brand_id": 134,
+    "title": "X33s",
+    "title_en": "X33s",
+    "image": {
+      "uuid": "c9eea111-d090-4077-a498-74ce26c42560",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/c9eea111d0904077a49874ce26c42560"
+    },
+    "seo_slug": "mvm-x33s",
+    "order": 7
+  },
+  {
+    "id": 796,
+    "brand_id": 134,
+    "title": "530",
+    "title_en": "530",
+    "image": {
+      "uuid": "8c13b979-c2af-4e89-b447-b529dc48b176",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/8c13b979c2af4e89b447b529dc48b176"
+    },
+    "seo_slug": "mvm-530",
+    "order": 6
+  },
+  {
+    "id": 797,
+    "brand_id": 134,
+    "title": "550",
+    "title_en": "550",
+    "image": {
+      "uuid": "a5c7903e-d96d-418b-846e-bda62d9b9802",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/a5c7903ed96d418b846ebda62d9b9802"
+    },
+    "seo_slug": "mvm-550",
+    "order": 5
+  },
+  {
+    "id": 944,
+    "brand_id": 134,
+    "title": "X55",
+    "title_en": "X55",
+    "image": {
+      "uuid": "6f2a5f6f-c5df-4143-9e0e-80c4574d3af4",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/6f2a5f6fc5df41439e0e80c4574d3af4"
+    },
+    "seo_slug": "mvm-x55",
+    "order": 4
+  },
+  {
+    "id": 790,
+    "brand_id": 134,
+    "title": "110S",
+    "title_en": "110S",
+    "image": {
+      "uuid": "faef1968-514c-478c-9f9f-c3220a07bfbc",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/faef1968514c478c9f9fc3220a07bfbc"
+    },
+    "seo_slug": "mvm-110s",
+    "order": 3
+  },
+  {
+    "id": 1274,
+    "brand_id": 134,
+    "title": "آریزو 5ev",
+    "title_en": "arrizo5ev",
+    "image": {
+      "uuid": "781716c5-58fc-4709-a4d8-78428c3158d6",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/781716c558fc4709a4d878428c3158d6"
+    },
+    "seo_slug": "mvm-arrizo5ev",
+    "order": 2
+  },
+  {
+    "id": 789,
+    "brand_id": 134,
+    "title": "110",
+    "title_en": "110",
+    "image": {
+      "uuid": "b2ef798b-819f-4bb8-a375-d3ca8003ac5d",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/b2ef798b819f4bb8a375d3ca8003ac5d"
+    },
+    "seo_slug": "mvm-110",
+    "order": 1
+  },
+  {
+    "id": 627,
+    "brand_id": 103,
+    "title": "S5",
+    "title_en": "S5",
+    "image": {
+      "uuid": "9cd75cc0-8f8b-484d-9864-e8a3c019a14b",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/9cd75cc08f8b484d9864e8a3c019a14b"
+    },
+    "seo_slug": "jac-s5",
+    "order": 8
+  },
+  {
+    "id": 988,
+    "brand_id": 103,
+    "title": "J4",
+    "title_en": "J4",
+    "image": {
+      "uuid": "6b6b98ec-9261-4e99-b8e7-11e4218a272b",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/6b6b98ec92614e99b8e711e4218a272b"
+    },
+    "seo_slug": "jac-j4",
+    "order": 7
+  },
+  {
+    "id": 625,
+    "brand_id": 103,
+    "title": "J5",
+    "title_en": "J5",
+    "image": {
+      "uuid": "1250abd0-a7c4-4fb9-9af8-c632807da4e2",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/1250abd0a7c44fb99af8c632807da4e2"
+    },
+    "seo_slug": "jac-j5",
+    "order": 6
+  },
+  {
+    "id": 626,
+    "brand_id": 103,
+    "title": "S3",
+    "title_en": "S3",
+    "image": {
+      "uuid": "760c0f99-9447-42f3-8140-66f51b4eec6d",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/760c0f99944742f3814066f51b4eec6d"
+    },
+    "seo_slug": "jac-s3",
+    "order": 5
+  },
+  {
+    "id": 916,
+    "brand_id": 103,
+    "title": "J3 سدان",
+    "title_en": "J3-Sedan",
+    "image": null,
+    "seo_slug": "jac-j3sedan",
+    "order": 3
+  },
+  {
+    "id": 624,
+    "brand_id": 103,
+    "title": "J3 هاچ بک",
+    "title_en": "J3-Hatchback",
+    "image": null,
+    "seo_slug": "jac-j3hatchback",
+    "order": 2
+  },
+  {
+    "id": 1173,
+    "brand_id": 103,
+    "title": "E50A",
+    "title_en": "E50A",
+    "image": null,
+    "seo_slug": "jac-e50a",
+    "order": 1
+  },
+  {
+    "id": 513,
+    "brand_id": 138,
+    "title": "پلاس",
+    "title_en": "Plus",
+    "image": {
+      "uuid": "79e3ebd7-1b7e-4c14-bb87-4c5dddb92a16",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/79e3ebd71b7e4c14bb874c5dddb92a16"
+    },
+    "seo_slug": "dena-plus",
+    "order": 3
+  },
+  {
+    "id": 512,
+    "brand_id": 138,
+    "title": "معمولی",
+    "title_en": "Basic",
+    "image": {
+      "uuid": "0e9ed619-5001-415b-8e1d-9003e5109425",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/0e9ed6195001415b8e1d9003e5109425"
+    },
+    "seo_slug": "dena-basic",
+    "order": 2
+  },
+  {
+    "id": 1302,
+    "brand_id": 138,
+    "title": "پلاس EF7P",
+    "title_en": "Plus EF7P",
+    "image": {
+      "uuid": "d5a05f80-f61d-4020-9af6-d609b3e189b6",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/d5a05f80f61d40209af6d609b3e189b6"
+    },
+    "seo_slug": "dena-plusef7p",
+    "order": 1
+  },
+
+  {
+    "id": 856,
+    "brand_id": 132,
+    "title": "سانتافه (ix45)",
+    "title_en": "SantaFe (ix45)",
+    "image": {
+      "uuid": "0331f595-5ec9-40f9-8d77-915f0d574a86",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/0331f5955ec940f98d77915f0d574a86"
+    },
+    "seo_slug": "hyundai-santafe",
+    "order": 26
+  },
+  {
+    "id": 858,
+    "brand_id": 132,
+    "title": "سوناتا",
+    "title_en": "Sonata",
+    "image": {
+      "uuid": "032d0533-4b44-4a7c-96cf-9334822b4043",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/032d05334b444a7c96cf9334822b4043"
+    },
+    "seo_slug": "hyundai-sonata",
+    "order": 25
+  },
+  {
+    "id": 853,
+    "brand_id": 132,
+    "title": "توسان (ix35)",
+    "title_en": "Tucson (ix35)",
+    "image": {
+      "uuid": "7ed7d84b-40b2-4046-880a-7dd4fbc6d37f",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/7ed7d84b40b24046880a7dd4fbc6d37f"
+    },
+    "seo_slug": "hyundai-tucson",
+    "order": 24
+  },
+  {
+    "id": 848,
+    "brand_id": 132,
+    "title": "آزرا (گرنجور)",
+    "title_en": "Azera (Grandeur)",
+    "image": {
+      "uuid": "075f6fd7-411d-4e80-93d8-246d706b2a82",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/075f6fd7411d4e8093d8246d706b2a82"
+    },
+    "seo_slug": "hyundai-azeragrandeur",
+    "order": 23
+  },
+  {
+    "id": 850,
+    "brand_id": 132,
+    "title": "النترا",
+    "title_en": "Elantra",
+    "image": {
+      "uuid": "e7106943-7a3d-4a80-ae6a-130f17de9df4",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/e71069437a3d4a80ae6a130f17de9df4"
+    },
+    "seo_slug": "hyundai-elantra",
+    "order": 22
+  },
+  {
+    "id": 849,
+    "brand_id": 132,
+    "title": "آوانته",
+    "title_en": "Avante",
+    "image": {
+      "uuid": "7079384e-1952-4d4e-be25-980b8897b641",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/7079384e19524d4ebe25980b8897b641"
+    },
+    "seo_slug": "hyundai-avante",
+    "order": 21
+  },
+  {
+    "id": 843,
+    "brand_id": 132,
+    "title": "i20",
+    "title_en": "i20",
+    "image": {
+      "uuid": "f5557b8e-b981-4385-ba9a-2889708c84dd",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/f5557b8eb9814385ba9a2889708c84dd"
+    },
+    "seo_slug": "hyundai-i20",
+    "order": 20
+  },
+  {
+    "id": 844,
+    "brand_id": 132,
+    "title": "i20 (مونتاژ)",
+    "title_en": "i20-Assembled",
+    "image": {
+      "uuid": "967c94ca-9233-4fb2-912a-8ed9e11ee090",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/967c94ca92334fb2912a8ed9e11ee090"
+    },
+    "seo_slug": "hyundai-i20assembled",
+    "order": 19
+  },
+  {
+    "id": 845,
+    "brand_id": 132,
+    "title": "i30",
+    "title_en": "i30",
+    "image": null,
+    "seo_slug": "hyundai-i30",
+    "order": 18
+  },
+  {
+    "id": 842,
+    "brand_id": 132,
+    "title": "i10 (مونتاژ)",
+    "title_en": "i10-Assembled",
+    "image": null,
+    "seo_slug": "hyundai-i10assembled",
+    "order": 17
+  },
+  {
+    "id": 859,
+    "brand_id": 132,
+    "title": "وراکروز (ix55)",
+    "title_en": "Veracruz (ix55)",
+    "image": {
+      "uuid": "5c479427-4051-4330-af3d-de8ea5e46357",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/5c47942740514330af3dde8ea5e46357"
+    },
+    "seo_slug": "hyundai-veracruzix55",
+    "order": 16
+  },
+  {
+    "id": 851,
+    "brand_id": 132,
+    "title": "اکسنت",
+    "title_en": "Accent",
+    "image": {
+      "uuid": "8ec516c2-9dfe-49ce-9d4d-25914b3ed015",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/8ec516c29dfe49ce9d4d25914b3ed015"
+    },
+    "seo_slug": "hyundai-accent",
+    "order": 15
+  },
+  {
+    "id": 854,
+    "brand_id": 132,
+    "title": "جنسیس",
+    "title_en": "Genesis",
+    "image": {
+      "uuid": "c7e15a05-da3f-461a-a4bc-4d03ffbf13b0",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/c7e15a05da3f461aa4bc4d03ffbf13b0"
+    },
+    "seo_slug": "hyundai-genesis",
+    "order": 14
+  },
+  {
+    "id": 943,
+    "brand_id": 132,
+    "title": "النترا (مونتاژ)",
+    "title_en": "Elantra-Assembled",
+    "image": {
+      "uuid": "b515c00c-74b7-4ae3-bf8c-ecb0f3970a78",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/b515c00c74b74ae3bf8cecb0f3970a78"
+    },
+    "seo_slug": "hyundai-elantraassembled",
+    "order": 13
+  },
+  {
+    "id": 861,
+    "brand_id": 132,
+    "title": "ولستر",
+    "title_en": "Veloster",
+    "image": {
+      "uuid": "6d386a5b-2c48-4e5f-9c09-6177169412fd",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/6d386a5b2c484e5f9c096177169412fd"
+    },
+    "seo_slug": "hyundai-veloster",
+    "order": 12
+  },
+  {
+    "id": 903,
+    "brand_id": 132,
+    "title": "اکسنت (مونتاژ)",
+    "title_en": "Accent Assembled",
+    "image": {
+      "uuid": "85942668-41b5-45af-bba3-ad852b5b13b2",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/8594266841b545afbba3ad852b5b13b2"
+    },
+    "seo_slug": "hyundai-accentassembled",
+    "order": 11
+  },
+  {
+    "id": 855,
+    "brand_id": 132,
+    "title": "جنسیس کوپه",
+    "title_en": "Genesis-Coupe",
+    "image": {
+      "uuid": "9e3b3afa-4c64-4cef-ac2e-409394372178",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/9e3b3afa4c644cefac2e409394372178"
+    },
+    "seo_slug": "hyundai-genesiscoupe",
+    "order": 10
+  },
+  {
+    "id": 897,
+    "brand_id": 132,
+    "title": "سوناتا هیبرید",
+    "title_en": "Sonata Hybrid",
+    "image": {
+      "uuid": "fee635c0-ac3c-45e0-a076-30bdc588511d",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/fee635c0ac3c45e0a07630bdc588511d"
+    },
+    "seo_slug": "hyundai-sonatahybrid",
+    "order": 9
+  },
+  {
+    "id": 1204,
+    "brand_id": 132,
+    "title": "کونا",
+    "title_en": "kona",
+    "image": {
+      "uuid": "0e3b0285-4a0b-4a30-bb4c-79cc4110e12c",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/0e3b02854a0b4a30bb4c79cc4110e12c"
+    },
+    "seo_slug": "hyundai-kona",
+    "order": 8
+  },
+  {
+    "id": 1161,
+    "brand_id": 132,
+    "title": "کرتا",
+    "title_en": "Creta",
+    "image": {
+      "uuid": "901a8da7-7b27-4421-8978-ce7db30b782c",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/901a8da77b2744218978ce7db30b782c"
+    },
+    "seo_slug": "hyundai-creta",
+    "order": 7
+  },
+  {
+    "id": 1306,
+    "brand_id": 132,
+    "title": "ورنا",
+    "title_en": "Verna",
+    "image": null,
+    "seo_slug": "hyundai-verna",
+    "order": 6
+  },
+  {
+    "id": 847,
+    "brand_id": 132,
+    "title": "i40 استیشن",
+    "title_en": "i40-Wagon",
+    "image": null,
+    "seo_slug": "hyundai-i40wagon",
+    "order": 4
+  },
+  {
+    "id": 906,
+    "brand_id": 132,
+    "title": "i40",
+    "title_en": "i40",
+    "image": null,
+    "seo_slug": "hyundai-i40",
+    "order": 3
+  },
+  {
+    "id": 857,
+    "brand_id": 132,
+    "title": "سنتنیال",
+    "title_en": "Centennial",
+    "image": null,
+    "seo_slug": "hyundai-centennial",
+    "order": 2
+  },
+  {
+    "id": 862,
+    "brand_id": 132,
+    "title": "کوپه",
+    "title_en": "Coupe",
+    "image": null,
+    "seo_slug": "hyundai-coupe",
+    "order": 1
+  },
+  {
+    "id": 1378,
+    "brand_id": 132,
+    "title": "توسان L",
+    "title_en": "Tucson L",
+    "image": null,
+    "seo_slug": "hyundai-tucsonl",
+    "order": 0
+  },
+  {
+    "id": 1026,
+    "brand_id": 143,
+    "title": "R",
+    "title_en": "R",
+    "image": {
+      "uuid": "87da964d-7a6f-4963-b97b-d66ed0ed87f6",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/87da964d7a6f4963b97bd66ed0ed87f6"
+    },
+    "seo_slug": "quick-r",
+    "order": 8
+  },
+  {
+    "id": 1025,
+    "brand_id": 143,
+    "title": "ساده",
+    "title_en": "Basic",
+    "image": {
+      "uuid": "7e661fa9-d899-4dd1-9a46-1ff82b7d644f",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/7e661fa9d8994dd19a461ff82b7d644f"
+    },
+    "seo_slug": "quick-basic",
+    "order": 7
+  },
+  {
+    "id": 1096,
+    "brand_id": 143,
+    "title": "S",
+    "title_en": "S",
+    "image": {
+      "uuid": "84cfec6c-4690-4e4e-8642-e9cccd882ab0",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/84cfec6c46904e4e8642e9cccd882ab0"
+    },
+    "seo_slug": "quick-s",
+    "order": 6
+  },
+  {
+    "id": 1148,
+    "brand_id": 143,
+    "title": "GXR",
+    "title_en": "GXR",
+    "image": {
+      "uuid": "06ae754a-a8b4-485c-a861-fc79b81333b0",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/06ae754aa8b4485ca861fc79b81333b0"
+    },
+    "seo_slug": "quick-gxr",
+    "order": 5
+  },
+  {
+    "id": 1139,
+    "brand_id": 143,
+    "title": "GX",
+    "title_en": "GX",
+    "image": {
+      "uuid": "f919e0c8-5b9a-46cf-ab4a-458c26018445",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/f919e0c85b9a46cfab4a458c26018445"
+    },
+    "seo_slug": "quick-gx",
+    "order": 4
+  },
+  {
+    "id": 1128,
+    "brand_id": 143,
+    "title": "SR",
+    "title_en": "SR",
+    "image": {
+      "uuid": "051c64d3-f7ec-4715-959d-ae98d20aea6e",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/051c64d3f7ec4715959dae98d20aea6e"
+    },
+    "seo_slug": "quick-sr",
+    "order": 3
+  },
+  {
+    "id": 1027,
+    "brand_id": 143,
+    "title": "اتوماتیک فول پلاس",
+    "title_en": "Plus-Full Option",
+    "image": {
+      "uuid": "98a2580e-2bb5-4d95-842a-f2ea6c84d73a",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/98a2580e2bb54d95842af2ea6c84d73a"
+    },
+    "seo_slug": "quick-plus",
+    "order": 2
+  },
+  {
+    "id": 517,
+    "brand_id": 141,
+    "title": "LX",
+    "title_en": "EF7_lx",
+    "image": {
+      "uuid": "8a2dfb54-1102-406e-bdc6-3368694d7a6e",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/8a2dfb541102406ebdc63368694d7a6e"
+    },
+    "seo_slug": "samand-ef7",
+    "order": 5
+  },
+  {
+    "id": 887,
+    "brand_id": 141,
+    "title": "سورن",
+    "title_en": "Soren",
+    "image": {
+      "uuid": "8bbeaa8e-dedf-4c72-883e-b2a03cfb85f7",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/8bbeaa8ededf4c72883eb2a03cfb85f7"
+    },
+    "seo_slug": "samand-soren",
+    "order": 4
+  },
+  {
+    "id": 516,
+    "brand_id": 141,
+    "title": "SE",
+    "title_en": "SE",
+    "image": null,
+    "seo_slug": "samand-se",
+    "order": 3
+  },
+  {
+    "id": 1010,
+    "brand_id": 141,
+    "title": "X7",
+    "title_en": "X7",
+    "image": null,
+    "seo_slug": "samand-x7",
+    "order": 1
+  },
+  {
+    "id": 682,
+    "brand_id": 136,
+    "title": "صندوق دار",
+    "title_en": "Sedan",
+    "image": {
+      "uuid": "f0afc268-9d95-420f-a1cb-95560079d43d",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/f0afc2689d95420fa1cb95560079d43d"
+    },
+    "seo_slug": "tiba-sedan",
+    "order": 3
+  },
+  {
+    "id": 683,
+    "brand_id": 136,
+    "title": "هاچ بک",
+    "title_en": "Hatchback",
+    "image": {
+      "uuid": "bcf48578-5dfd-4082-b6f1-a8aaf273588e",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/bcf485785dfd4082b6f1a8aaf273588e"
+    },
+    "seo_slug": "tiba-hatchback",
+    "order": 2
+  },
+  {
+    "id": 1082,
+    "brand_id": 136,
+    "title": "صندوق دار پلاس",
+    "title_en": "PLUS",
+    "image": null,
+    "seo_slug": "tiba-plus",
+    "order": 1
+  },
+  {
+    "id": 1065,
+    "brand_id": 140,
+    "title": "S",
+    "title_en": "S",
+    "image": {
+      "uuid": "a9ebe979-8a18-4590-ab7c-ff378712f728",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/a9ebe9798a184590ab7cff378712f728"
+    },
+    "seo_slug": "saina-s",
+    "order": 6
+  },
+  {
+    "id": 685,
+    "brand_id": 140,
+    "title": "EX",
+    "title_en": "EX",
+    "image": {
+      "uuid": "01932637-344f-4512-adba-0025a0629660",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/01932637344f4512adba0025a0629660"
+    },
+    "seo_slug": "saina-ex",
+    "order": 5
+  },
+  {
+    "id": 1184,
+    "brand_id": 140,
+    "title": "GX",
+    "title_en": "GX",
+    "image": {
+      "uuid": "bca5f0cc-8a10-428b-a070-45d982285d0a",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/bca5f0cc8a10428ba07045d982285d0a"
+    },
+    "seo_slug": "saina-gx",
+    "order": 4
+  },
+  {
+    "id": 1078,
+    "brand_id": 140,
+    "title": "پلاس",
+    "title_en": "Plus",
+    "image": null,
+    "seo_slug": "saina-plus",
+    "order": 3
+  },
+  {
+    "id": 1008,
+    "brand_id": 140,
+    "title": "اتوماتیک",
+    "title_en": "Automatic",
+    "image": null,
+    "seo_slug": "saina-automatic",
+    "order": 2
+  },
+  {
+    "id": 1009,
+    "brand_id": 140,
+    "title": "SX",
+    "title_en": "SX",
+    "image": {
+      "uuid": "fd036d71-8c51-42f5-b704-a49ab8d8f7fd",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/fd036d718c5142f5b704a49ab8d8f7fd"
+    },
+    "seo_slug": "saina-sx",
+    "order": 1
+  },
+  {
+    "id": 1064,
+    "brand_id": 169,
+    "title": "G",
+    "title_en": "G",
+    "image": {
+      "uuid": "6dd54315-7f9d-4eb9-a2bd-e550b8e529f8",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/6dd543157f9d4eb9a2bde550b8e529f8"
+    },
+    "seo_slug": "shahin-g",
+    "order": 4
+  },
+  {
+    "id": 1178,
+    "brand_id": 169,
+    "title": "پلاس",
+    "title_en": "plus",
+    "image": {
+      "uuid": "0d02d30b-55af-4e1e-8cf9-6bd71d8a2c89",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/0d02d30b55af4e1e8cf96bd71d8a2c89"
+    },
+    "seo_slug": "shahin-plus",
+    "order": 3
+  },
+  {
+    "id": 1159,
+    "brand_id": 169,
+    "title": "GL",
+    "title_en": "gl",
+    "image": {
+      "uuid": "bb34c90d-a02d-4b22-a26a-cc87ba21b889",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/bb34c90da02d4b22a26acc87ba21b889"
+    },
+    "seo_slug": "shahin-gl",
+    "order": 2
+  },
+
+  {
+    "id": 646,
+    "brand_id": 109,
+    "title": "تندر90",
+    "title_en": "Tondar 90",
+    "image": {
+      "uuid": "95e3a30f-1085-40f7-8b8d-27be35f10f68",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/95e3a30f108540f78b8d27be35f10f68"
+    },
+    "seo_slug": "renault-tondar90",
+    "order": 21
+  },
+  {
+    "id": 643,
+    "brand_id": 109,
+    "title": "پارس تندر",
+    "title_en": "Pars Tondar",
+    "image": {
+      "uuid": "e95a7de6-2ca7-4386-8987-bbfb8f8f138f",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/e95a7de62ca743868987bbfb8f8f138f"
+    },
+    "seo_slug": "renault-parstondar",
+    "order": 20
+  },
+  {
+    "id": 651,
+    "brand_id": 109,
+    "title": "ساندرو",
+    "title_en": "Sandero",
+    "image": {
+      "uuid": "71447fb1-75e8-4cfb-afe3-0437c846e64e",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/71447fb175e84cfbafe30437c846e64e"
+    },
+    "seo_slug": "renault-sandero",
+    "order": 19
+  },
+  {
+    "id": 652,
+    "brand_id": 109,
+    "title": "ساندرو استپ وی",
+    "title_en": "Sandero-Stepway",
+    "image": {
+      "uuid": "2315c3cd-6130-4e5c-857b-6f8804ec92e7",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/2315c3cd61304e5c857b6f8804ec92e7"
+    },
+    "seo_slug": "renault-sanderostepway",
+    "order": 18
+  },
+  {
+    "id": 900,
+    "brand_id": 109,
+    "title": "مگان (مونتاژ)",
+    "title_en": "Megane-Assembled",
+    "image": null,
+    "seo_slug": "renault-meganeassembled",
+    "order": 17
+  },
+  {
+    "id": 1169,
+    "brand_id": 109,
+    "title": "مگان (وارداتی)",
+    "title_en": "megane",
+    "image": null,
+    "seo_slug": "renault-megane",
+    "order": 16
+  },
+  {
+    "id": 661,
+    "brand_id": 109,
+    "title": "کولیوس",
+    "title_en": "Koleos",
+    "image": {
+      "uuid": "d818db88-d114-4401-9507-4246506b70ee",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/d818db88d114440195074246506b70ee"
+    },
+    "seo_slug": "renault-koleos",
+    "order": 15
+  },
+  {
+    "id": 660,
+    "brand_id": 109,
+    "title": "کپچر",
+    "title_en": "Captur",
+    "image": {
+      "uuid": "ea51380b-8b61-48a7-b6c9-edc5818af038",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/ea51380b8b6148a7b6c9edc5818af038"
+    },
+    "seo_slug": "renault-captur",
+    "order": 14
+  },
+  {
+    "id": 650,
+    "brand_id": 109,
+    "title": "داستر",
+    "title_en": "Duster",
+    "image": {
+      "uuid": "fe6403c2-1522-44a4-8b03-9ad1b6b5d626",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/fe6403c2152244a48b039ad1b6b5d626"
+    },
+    "seo_slug": "renault-duster",
+    "order": 13
+  },
+  {
+    "id": 904,
+    "brand_id": 109,
+    "title": "تلیسمان",
+    "title_en": "Talisman",
+    "image": {
+      "uuid": "18c79b28-de3a-48fc-b0e4-dd181d092e03",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/18c79b28de3a48fcb0e4dd181d092e03"
+    },
+    "seo_slug": "renault-talisman",
+    "order": 12
+  },
+  {
+    "id": 655,
+    "brand_id": 109,
+    "title": "فلوئنس",
+    "title_en": "Fluence",
+    "image": null,
+    "seo_slug": "renault-fluence",
+    "order": 11
+  },
+  {
+    "id": 1260,
+    "brand_id": 109,
+    "title": "آرکانا XM3",
+    "title_en": "Arkana XM3",
+    "image": {
+      "uuid": "cdec12df-2316-4374-bffd-2655f10b0eff",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/cdec12df23164374bffd2655f10b0eff"
+    },
+    "seo_slug": "renault-arkanaxm3",
+    "order": 10
+  },
+  {
+    "id": 654,
+    "brand_id": 109,
+    "title": "سیمبل",
+    "title_en": "Symbol",
+    "image": null,
+    "seo_slug": "renault-symbol",
+    "order": 9
+  },
+  {
+    "id": 641,
+    "brand_id": 109,
+    "title": "اسکالا",
+    "title_en": "Scala",
+    "image": null,
+    "seo_slug": "renault-scala",
+    "order": 8
+  },
+  {
+    "id": 653,
+    "brand_id": 109,
+    "title": "سفران",
+    "title_en": "Safrane",
+    "image": null,
+    "seo_slug": "renault-safrane",
+    "order": 7
+  },
+  {
+    "id": 656,
+    "brand_id": 109,
+    "title": "لتیتود",
+    "title_en": "Latitude",
+    "image": null,
+    "seo_slug": "renault-latitude",
+    "order": 5
+  },
+  {
+    "id": 649,
+    "brand_id": 109,
+    "title": "تندر وانت",
+    "title_en": "Tondar Pickup",
+    "image": null,
+    "seo_slug": "renault-tondarpickup",
+    "order": 4
+  },
+  {
+    "id": 1003,
+    "brand_id": 109,
+    "title": "اسکالا کروک",
+    "title_en": "Scala-Convertible",
+    "image": null,
+    "seo_slug": "renault-scalaconvertible",
+    "order": 3
+  },
+  {
+    "id": 644,
+    "brand_id": 109,
+    "title": "لاگونا کوپه",
+    "title_en": "Laguna-Coupe",
+    "image": null,
+    "seo_slug": "renault-lagunacoupe",
+    "order": 2
+  },
+  {
+    "id": 1163,
+    "brand_id": 109,
+    "title": "ترافیک (ون)",
+    "title_en": "traffic van",
+    "image": null,
+    "seo_slug": "renault-trafficvan",
+    "order": 1
+  },
+  {
+    "id": 1280,
+    "brand_id": 175,
+    "title": "V4",
+    "title_en": "V4",
+    "image": {
+      "uuid": "a79d16c3-5f00-4a9a-9461-646db7371f25",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/a79d16c35f004a9a9461646db7371f25"
+    },
+    "seo_slug": "tara-v4",
+    "order": 5
+  },
+  {
+    "id": 1279,
+    "brand_id": 175,
+    "title": "V2",
+    "title_en": "V2",
+    "image": {
+      "uuid": "27bc846f-9264-42ab-93f1-697123662906",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/27bc846f926442ab93f1697123662906"
+    },
+    "seo_slug": "tara-v2",
+    "order": 4
+  },
+  {
+    "id": 1278,
+    "brand_id": 175,
+    "title": "V1plus",
+    "title_en": "V1plus",
+    "image": {
+      "uuid": "e322cd98-8ec2-442d-a186-776d1204defa",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/e322cd988ec2442da186776d1204defa"
+    },
+    "seo_slug": "tara-v1plus",
+    "order": 3
+  },
+  {
+    "id": 1277,
+    "brand_id": 175,
+    "title": "V1",
+    "title_en": "V1",
+    "image": {
+      "uuid": "7866b3d0-76eb-4fcf-8957-4df139647762",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/7866b3d076eb4fcf89574df139647762"
+    },
+    "seo_slug": "tara-v1",
+    "order": 2
+  },
+
+  {
+    "id": 1062,
+    "brand_id": 139,
+    "title": "پلاس",
+    "title_en": "Plus",
+    "image": {
+      "uuid": "2144c842-2062-4bfc-b94e-47e962c5f817",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/2144c84220624bfcb94e47e962c5f817"
+    },
+    "seo_slug": "runna-plus",
+    "order": 3
+  },
+  {
+    "id": 884,
+    "brand_id": 139,
+    "title": "LX",
+    "title_en": "LX",
+    "image": {
+      "uuid": "2fe98b56-a3ba-4e99-ba03-653d4cd85f29",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/2fe98b56a3ba4e99ba03653d4cd85f29"
+    },
+    "seo_slug": "runna-lx",
+    "order": 2
+  },
+  {
+    "id": 514,
+    "brand_id": 139,
+    "title": "EL",
+    "title_en": "EL",
+    "image": null,
+    "seo_slug": "runna-el",
+    "order": 1
+  },
+  {
+    "id": 1106,
+    "brand_id": 187,
+    "title": "تیگو 7 پرو",
+    "title_en": "Tiggo7pro",
+    "image": {
+      "uuid": "87f212f7-098e-445c-8e03-8f98f2ea3c99",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/87f212f7098e445c8e038f98f2ea3c99"
+    },
+    "seo_slug": "fownix-tiggo7pro",
+    "order": 9
+  },
+  {
+    "id": 1121,
+    "brand_id": 187,
+    "title": "FX",
+    "title_en": "FX",
+    "image": {
+      "uuid": "f35ea2ab-dd3a-442a-a15b-cbb1c676d5b4",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/f35ea2abdd3a442aa15bcbb1c676d5b4"
+    },
+    "seo_slug": "fownix-fx",
+    "order": 8
+  },
+  {
+    "id": 1114,
+    "brand_id": 187,
+    "title": "آریزو 6 پرو",
+    "title_en": "Arrizo6pro",
+    "image": {
+      "uuid": "09d08719-39c1-4b2d-b41b-581290f5518e",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/09d0871939c14b2db41b581290f5518e"
+    },
+    "seo_slug": "fownix-arrizo6pro",
+    "order": 7
+  },
+  {
+    "id": 1155,
+    "brand_id": 187,
+    "title": "آریزو 6 جی تی (GT Z6)",
+    "title_en": "Arrizo 6 GT (GT Z6)",
+    "image": {
+      "uuid": "be75be6c-34c0-466e-a7af-74192b99284b",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/be75be6c34c0466ea7af74192b99284b"
+    },
+    "seo_slug": "fownix-arrizo6gt",
+    "order": 6
+  },
+  {
+    "id": 1122,
+    "brand_id": 187,
+    "title": "تیگو 8 پرو مکس (PRO MAX F8)",
+    "title_en": "tiggo8 PRO MAX (PRO MAX F8)",
+    "image": {
+      "uuid": "ecc544f3-774c-4092-89fb-e7962d458376",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/ecc544f3774c409289fbe7962d458376"
+    },
+    "seo_slug": "fownix-f8promax",
+    "order": 5
+  },
+  {
+    "id": 1107,
+    "brand_id": 187,
+    "title": "تیگو 8 پرو",
+    "title_en": "Tiggo8pro",
+    "image": {
+      "uuid": "4edafc87-5952-4216-987c-51844f0da6c7",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/4edafc8759524216987c51844f0da6c7"
+    },
+    "seo_slug": "fownix-tiggo8pro",
+    "order": 4
+  },
+  {
+    "id": 1152,
+    "brand_id": 187,
+    "title": "تیگو 8 پرو هیبرید (PHEV PRO F8)",
+    "title_en": "tiggo8prohybrid (PHEV PRO F8)",
+    "image": {
+      "uuid": "afe1ad57-f33c-422c-9547-83b25de4d6c5",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/afe1ad57f33c422c954783b25de4d6c5"
+    },
+    "seo_slug": "fownix-f8pro",
+    "order": 3
+  },
+  {
+    "id": 1113,
+    "brand_id": 187,
+    "title": "تیگو 8",
+    "title_en": "Tiggo8",
+    "image": {
+      "uuid": "fca0ecca-5cef-48f1-b634-d554504a3766",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/fca0ecca5cef48f1b634d554504a3766"
+    },
+    "seo_slug": "fownix-tiggo8",
+    "order": 2
+  },
+  {
+    "id": 1172,
+    "brand_id": 187,
+    "title": "آریزو 8 (Z8)",
+    "title_en": "Arizo 8 (Z8)",
+    "image": {
+      "uuid": "75afa77f-8661-421c-a284-80c9cdb66e94",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/75afa77f8661421ca28480c9cdb66e94"
+    },
+    "seo_slug": "fownix-arizo8",
+    "order": 1
+  },
+  {
+    "id": 1333,
+    "brand_id": 187,
+    "title": "FX EV",
+    "title_en": "FX EV",
+    "image": null,
+    "seo_slug": "fownix-fxev",
+    "order": 0
+  },
+  {
+    "id": 1358,
+    "brand_id": 187,
+    "title": "آریزو 8 هیبرید (PHEV Z8)",
+    "title_en": "arrizo8hybrid",
+    "image": {
+      "uuid": "127fcb52-5d48-4cea-8745-1992406a9411",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/127fcb525d484cea87451992406a9411"
+    },
+    "seo_slug": "fownix-arrizo8hybrid",
+    "order": 0
+  },
+  {
+    "id": 803,
+    "brand_id": 137,
+    "title": "آریزو 5",
+    "title_en": "Arrizo 5",
+    "image": {
+      "uuid": "5dba709d-b0d1-48f8-8cd3-51c9532f4aed",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/5dba709db0d148f88cd351c9532f4aed"
+    },
+    "seo_slug": "chery-arrizo5",
+    "order": 7
+  },
+  {
+    "id": 805,
+    "brand_id": 137,
+    "title": "5T آریزو",
+    "title_en": "Arrizo 5T",
+    "image": {
+      "uuid": "003a0211-02db-4232-bb60-ef1177d1c9ca",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/003a021102db4232bb60ef1177d1c9ca"
+    },
+    "seo_slug": "chery-arrizo5t",
+    "order": 6
+  },
+  {
+    "id": 899,
+    "brand_id": 137,
+    "title": "تیگو 7",
+    "title_en": "Tiggo 7",
+    "image": {
+      "uuid": "de516eb1-a0ef-40b1-a45d-cc956cf9d2a5",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/de516eb1a0ef40b1a45dcc956cf9d2a5"
+    },
+    "seo_slug": "chery-tiggo7",
+    "order": 5
+  },
+  {
+    "id": 806,
+    "brand_id": 137,
+    "title": "تیگو 5",
+    "title_en": "Tiggo 5",
+    "image": {
+      "uuid": "d8068906-b432-4fb9-8e85-8b1196c36057",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/d8068906b4324fb98e858b1196c36057"
+    },
+    "seo_slug": "chery-tiggo5",
+    "order": 4
+  },
+  {
+    "id": 1053,
+    "brand_id": 137,
+    "title": "آریزو 6",
+    "title_en": "Arrizo 6",
+    "image": {
+      "uuid": "51786a29-3359-4288-8e00-111ca3bbd56f",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/51786a29335942888e00111ca3bbd56f"
+    },
+    "seo_slug": "chery-arrizo6",
+    "order": 3
+  },
+  {
+    "id": 989,
+    "brand_id": 137,
+    "title": "ویانا (A15)",
+    "title_en": "viana (A15)",
+    "image": null,
+    "seo_slug": "chery-a15",
+    "order": 2
+  },
+  {
+    "id": 838,
+    "brand_id": 130,
+    "title": "S7",
+    "title_en": "S7",
+    "image": {
+      "uuid": "c106c6d6-61cf-4ab8-a51f-e4930d7374fd",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/c106c6d661cf4ab8a51fe4930d7374fd"
+    },
+    "seo_slug": "haima-s7",
+    "order": 5
+  },
+  {
+    "id": 837,
+    "brand_id": 130,
+    "title": "S5",
+    "title_en": "S5",
+    "image": {
+      "uuid": "c701798e-1c2c-43fe-8ec4-e446f0353d33",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/c701798e1c2c43fe8ec4e446f0353d33"
+    },
+    "seo_slug": "haima-s5",
+    "order": 4
+  },
+  {
+    "id": 1305,
+    "brand_id": 130,
+    "title": "S5 پرو",
+    "title_en": "S5 Pro",
+    "image": {
+      "uuid": "fd2a82c2-2b87-4866-a11f-b6d3de0dc40c",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/fd2a82c22b874866a11fb6d3de0dc40c"
+    },
+    "seo_slug": "haima-s5pro",
+    "order": 3
+  },
+  {
+    "id": 1124,
+    "brand_id": 130,
+    "title": "8s",
+    "title_en": "8s",
+    "image": {
+      "uuid": "17cbad76-0f8f-4b54-995c-578d7c71979c",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/17cbad760f8f4b54995c578d7c71979c"
+    },
+    "seo_slug": "haima-8s",
+    "order": 2
+  },
+  {
+    "id": 1146,
+    "brand_id": 130,
+    "title": "7X",
+    "title_en": "7X",
+    "image": {
+      "uuid": "ed9c6d36-c54a-405e-a324-f82b2fe0a20d",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/webp",
+      "url": "https://media.khodro45.com/public/image/ed9c6d36c54a405ea324f82b2fe0a20d"
+    },
+    "seo_slug": "haima-x7",
+    "order": 1
+  },
+  {
+    "id": 527,
+    "brand_id": 94,
+    "title": "H330",
+    "title_en": "H330",
+    "image": {
+      "uuid": "6642189e-662c-4172-8be1-287af88e5907",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/6642189e662c41728be1287af88e5907"
+    },
+    "seo_slug": "brilliance-h330",
+    "order": 7
+  },
+  {
+    "id": 524,
+    "brand_id": 94,
+    "title": "H230",
+    "title_en": "H230",
+    "image": {
+      "uuid": "ff9b5aa9-3fd4-4323-be18-124d6212d94f",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/ff9b5aa93fd44323be18124d6212d94f"
+    },
+    "seo_slug": "brilliance-h230",
+    "order": 6
+  },
+  {
+    "id": 526,
+    "brand_id": 94,
+    "title": "H320",
+    "title_en": "H320",
+    "image": {
+      "uuid": "1eae25ff-e815-4395-9a5c-5b1fc75d36b5",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/1eae25ffe81543959a5c5b1fc75d36b5"
+    },
+    "seo_slug": "brilliance-h320",
+    "order": 5
+  },
+  {
+    "id": 525,
+    "brand_id": 94,
+    "title": "H220",
+    "title_en": "H220",
+    "image": {
+      "uuid": "61c40f95-d010-4e3a-9d16-465d3352dfad",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/61c40f95d0104e3a9d16465d3352dfad"
+    },
+    "seo_slug": "brilliance-h220",
+    "order": 4
+  },
+  {
+    "id": 523,
+    "brand_id": 94,
+    "title": "C3 کراس",
+    "title_en": "C3-Cross",
+    "image": {
+      "uuid": "0983a792-2d35-4dd7-b97a-93a74048a69b",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/png",
+      "url": "https://media.khodro45.com/public/image/0983a7922d354dd7b97a93a74048a69b"
+    },
+    "seo_slug": "brilliance-c3cross",
+    "order": 3
+  },
+  {
+    "id": 528,
+    "brand_id": 94,
+    "title": "V5",
+    "title_en": "V5",
+    "image": null,
+    "seo_slug": "brilliance-v5",
+    "order": 2
+  },
+  {
+    "id": 914,
+    "brand_id": 94,
+    "title": "H2L",
+    "title_en": "H2L",
+    "image": null,
+    "seo_slug": "brilliance-h2l",
+    "order": 1
+  },
+
+  {
+    "id": 782,
+    "brand_id": 124,
+    "title": "X60",
+    "title_en": "X60",
+    "image": {
+      "uuid": "cec0f13a-f30f-4b06-8486-005e349d9080",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/cec0f13af30f4b068486005e349d9080"
+    },
+    "seo_slug": "lifan-x60",
+    "order": 7
+  },
+  {
+    "id": 779,
+    "brand_id": 124,
+    "title": "620",
+    "title_en": "620",
+    "image": {
+      "uuid": "db2996d2-f9ed-4772-97a0-2b53eace8b6e",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/db2996d2f9ed477297a02b53eace8b6e"
+    },
+    "seo_slug": "lifan-620",
+    "order": 6
+  },
+  {
+    "id": 781,
+    "brand_id": 124,
+    "title": "X50",
+    "title_en": "X50",
+    "image": {
+      "uuid": "4987309e-bb1b-4b7f-8bb6-deae97f1ccf3",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/4987309ebb1b4b7f8bb6deae97f1ccf3"
+    },
+    "seo_slug": "lifan-x50",
+    "order": 5
+  },
+  {
+    "id": 780,
+    "brand_id": 124,
+    "title": "820",
+    "title_en": "820",
+    "image": {
+      "uuid": "a93310c2-a93e-408b-837d-6407a8fe68b7",
+      "file_type": {
+        "id": 1,
+        "title": "image"
+      },
+      "mime_type": "image/jpeg",
+      "url": "https://media.khodro45.com/public/image/a93310c2a93e408b837d6407a8fe68b7"
+    },
+    "seo_slug": "lifan-820",
+    "order": 4
+  },
+  {
+    "id": 778,
+    "brand_id": 124,
+    "title": "520i",
+    "title_en": "520i",
+    "image": null,
+    "seo_slug": "lifan-520i",
+    "order": 3
+  },
+  {
+    "id": 1070,
+    "brand_id": 124,
+    "title": "X70",
+    "title_en": "X70",
+    "image": null,
+    "seo_slug": "lifan-x70",
+    "order": 2
+  },
+  {
+    "id": 1300,
+    "brand_id": 124,
+    "title": "520",
+    "title_en": "520",
+    "image": null,
+    "seo_slug": "lifan-520",
+    "order": 1
+  }
+]

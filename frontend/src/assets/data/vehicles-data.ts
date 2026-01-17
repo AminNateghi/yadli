@@ -6883,10 +6883,6 @@ export const VEHICLE_BRANDS: IVehiclesBrand[] = [
         nameFa: 'نیسان ایکس ترا',
       },
       {
-        nameEn: 'Nissan X trail',
-        nameFa: 'نیسان ایکس تریل',
-      },
-      {
         nameEn: 'Nissan X-Trail',
         nameFa: 'نیسان ایکس تریل',
         children: [
