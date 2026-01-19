@@ -4,7 +4,7 @@ import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReportSummary } from '@services/reportQuery';
-import { Card, Descriptions, Spin, Space, Typography } from 'antd';
+import { Card, Descriptions, Spin, Space, Typography, Flex, Progress, Tag, ProgressProps } from 'antd';
 import { DescriptionsProps } from 'antd/lib';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { fieldAsDistance, fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
@@ -12,12 +12,19 @@ import { toJalaliAsLongString } from '@components/persian-datepicker/components/
 import { DATE_FORMAT } from '@utils/_constant';
 import { CarStatusCard } from './components/CalculateVehicleStatus';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
+import { useReminders } from '@services/reminderQuery';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import NotifyButton from '@components/menu/NotifyButton';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 dayjs.extend(relativeTime);
+
+const conicColors: ProgressProps['strokeColor'] = {
+  '0%': '#87d068',
+  '75%': '#ffe58f',
+  '100%': '#e04031ff',
+};
 
 const ReportPage: React.FC = () => {
   const { t, language } = useTranslation();
@@ -27,6 +34,7 @@ const ReportPage: React.FC = () => {
 
   // query
   const { data: dataReport, isLoading } = useReportSummary(true);
+  const { data: dataReminders, isLoading: isLoadingReminder } = useReminders(true);
 
   useEffect(() => {
     setTitle(t('reportTab.title'));
@@ -167,8 +175,11 @@ const ReportPage: React.FC = () => {
           size='middle'
           style={{ display: 'flex', padding: '16px 0' }}
         >
-          <Card size='small'>
-            <Typography.Text>
+          <Card
+            size='small'
+            style={{ textAlign: 'center' }}
+          >
+            <Typography.Text strong>
               {language == 'en'
                 ? t('reportTab.reportFromTo')
                     .replace('{0}', dataReport?.fromDate || '')
@@ -211,6 +222,33 @@ const ReportPage: React.FC = () => {
             <Descriptions items={itemsVehicleInfo} />
           </Card>
         </Space>
+      </Spin>
+
+      <Spin spinning={isLoadingReminder}>
+        <Card
+          size='small'
+          title={t('reminderForm.titleList')}
+        >
+          <Flex
+            gap={10}
+            wrap
+          >
+            {dataReminders?.data?.map(reminder => (
+              <Space
+                orientation='vertical'
+                align='center'
+              >
+                <Progress
+                  type='dashboard'
+                  size={95}
+                  percent={reminder.status.kmProgress}
+                  strokeColor={conicColors}
+                />
+                <Tag>{reminder.title}</Tag>
+              </Space>
+            ))}
+          </Flex>
+        </Card>
       </Spin>
     </>
   );
