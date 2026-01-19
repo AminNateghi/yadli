@@ -12,6 +12,7 @@ import { HashingService } from '@modules/auth/jwt/hashing.service';
 import { NotificationService } from '@modules/notification/notification.service';
 import { UsersService } from '@modules/users/users.service';
 import { ReminderService } from '@modules/reminder/reminder.service';
+import { FeedbackService } from '@modules/feedback/feedback.service';
 
 @Module({
   imports: [
@@ -38,7 +39,7 @@ import { ReminderService } from '@modules/reminder/reminder.service';
     JwtService,
     NotificationService,
     ReminderService,
-
+    FeedbackService,
     {
       provide: HashingService,
       useClass: BcryptService,

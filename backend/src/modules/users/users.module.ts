@@ -6,6 +6,7 @@ import { HashingService } from '../auth/jwt/hashing.service';
 import { BcryptService } from '../auth/jwt/bcrypt.service';
 import { NotificationService } from './../notification/notification.service';
 import { ReminderService } from './../reminder/reminder.service';
+import { FeedbackService } from '@modules/feedback/feedback.service';
 
 @Module({
   imports: [PrismaModule],
@@ -14,6 +15,7 @@ import { ReminderService } from './../reminder/reminder.service';
     UsersService,
     NotificationService,
     ReminderService,
+    FeedbackService,
     {
       provide: HashingService,
       useClass: BcryptService,

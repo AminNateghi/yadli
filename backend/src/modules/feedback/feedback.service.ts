@@ -52,4 +52,17 @@ export class FeedbackService {
 
     return { success: true };
   }
+
+  async shouldFeedback(userId: string): Promise<boolean> {
+    const feedbacks = await this.prisma.feedback.findMany({
+      where: { userId },
+    });
+
+    let result = false;
+    feedbacks.forEach(item => {
+      if (item.status == 'Responded') result = true;
+    });
+
+    return result;
+  }
 }

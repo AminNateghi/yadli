@@ -1,4 +1,4 @@
-import { Button, Collapse, Flex, Space, Spin, Typography } from 'antd';
+import { Button, Collapse, Flex, Space, Spin, Tag, Typography } from 'antd';
 import type { CollapseProps } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -55,7 +55,10 @@ const FeedbackPage: React.FC = () => {
               >
                 {item.feedback}
               </Text>
-              <Text style={{ fontSize: 12 }}>{tString(`feedbackType.${item.status}`)}</Text>
+              {item.status == 'Sent' && <Tag color='blue'>{tString(`feedbackType.${item.status}`)}</Tag>}
+              {item.status == 'Read' && <Tag color='orange'>{tString(`feedbackType.${item.status}`)}</Tag>}
+              {item.status == 'Responded' && <Tag color='green'>{tString(`feedbackType.${item.status}`)}</Tag>}
+              {item.status == 'Closed' && <Tag color='default'>{tString(`feedbackType.${item.status}`)}</Tag>}
             </Flex>
           ),
           children: (

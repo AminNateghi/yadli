@@ -2,7 +2,7 @@ import api from '@utils/httpClient';
 import type { UserResponseDto, UserPayloadDto } from '@shared/dist';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { queryClient } from '@utils/queryClient';
-import { setNotificationBadge, setReminderBadge } from '@utils/authUtils';
+import { setFeedbackBadge, setNotificationBadge, setReminderBadge } from '@utils/authUtils';
 
 const serviceName = 'user';
 
@@ -18,6 +18,7 @@ export const useUserProfile = (enabled: boolean) =>
     select: res => {
       setNotificationBadge(res.shouldNotification);
       setReminderBadge(res.shouldReminder);
+      setFeedbackBadge(res.shouldFeedback);
       return res;
     },
   });

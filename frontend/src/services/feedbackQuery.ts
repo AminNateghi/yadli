@@ -21,6 +21,7 @@ export const useFeedbackCreate = () =>
     mutationFn: (payload: FeedbackCreateDto) => api.post<BaseResponse<null>>(endpoint.url, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['feedbacks'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
     },
   });
 
@@ -29,5 +30,6 @@ export const useFeedbackMarkAsRead = () =>
     mutationFn: (payload: ById) => api.patch<BaseResponse<null>>(endpoint.markAsRead, { json: payload }).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['feedbacks'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
     },
   });

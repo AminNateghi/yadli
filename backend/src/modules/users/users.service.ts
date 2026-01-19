@@ -11,13 +11,15 @@ import type {
 import { PrismaService } from '../_orm/prisma.service';
 import { NotificationService } from '@modules/notification/notification.service';
 import { ReminderService } from '@modules/reminder/reminder.service';
+import { FeedbackService } from '@modules/feedback/feedback.service';
 
 @Injectable()
 export class UsersService {
   constructor(
     private prisma: PrismaService,
     private notifyService: NotificationService,
-    private reminderService: ReminderService
+    private reminderService: ReminderService,
+    private feedbackService: FeedbackService
   ) {}
 
   private async checkUser(userEmail: string) {
@@ -31,6 +33,7 @@ export class UsersService {
 
     const shouldNotification = await this.notifyService.shouldNotify(user.id);
     const shouldReminder = await this.reminderService.shouldReminder(user.defaultVehicle!);
+    const shouldFeedback = await this.feedbackService.shouldFeedback(user.id);
 
     return {
       displayName: user.displayName!,
@@ -44,6 +47,7 @@ export class UsersService {
       defaultVehicle: user.defaultVehicle!,
       shouldNotification,
       shouldReminder,
+      shouldFeedback,
     };
   }
 

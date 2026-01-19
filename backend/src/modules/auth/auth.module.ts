@@ -12,6 +12,7 @@ import { NotificationService } from '../notification/notification.service';
 import { AuthenticationGuard } from './jwt/auth.guard';
 import { PrismaModule } from '../_orm/prisma.module';
 import { ReminderService } from '@modules/reminder/reminder.service';
+import { FeedbackService } from '@modules/feedback/feedback.service';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { ReminderService } from '@modules/reminder/reminder.service';
     JwtService,
     NotificationService,
     ReminderService,
+    FeedbackService,
     {
       provide: HashingService,
       useClass: BcryptService,

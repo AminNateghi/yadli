@@ -6,6 +6,7 @@ export const AUTH_REFRESH_TOKEN_KEY = 'refresh-token';
 export const USER_KEY = 'user';
 export const NOTIFICATION_KEY = 'should-notify';
 export const REMINDER_KEY = 'should-reminder';
+export const FEEDBACK_KEY = 'should-feedback';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -103,4 +104,13 @@ export const getReminderBadge = (): boolean => {
 
 export const setReminderBadge = (status: boolean) => {
   localStorage.setItem(REMINDER_KEY, String(status));
+};
+
+export const getFeedbackBadge = (): boolean => {
+  const result = localStorage.getItem(FEEDBACK_KEY);
+  return result == 'true' ? true : false;
+};
+
+export const setFeedbackBadge = (status: boolean) => {
+  localStorage.setItem(FEEDBACK_KEY, String(status));
 };

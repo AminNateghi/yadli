@@ -21,7 +21,7 @@ import { ChatPlusIcon } from '@assets/icons/ChatPlusIcon';
 import { YadliIcon } from '@assets/icons/YadliIcon';
 
 export const Menu: React.FC = () => {
-  const { shouldNotify, shouldReminder } = useHeaderBarContext();
+  const { shouldNotify, shouldReminder, shouldFeedback } = useHeaderBarContext();
   const { t, language } = useTranslation();
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
@@ -76,24 +76,29 @@ export const Menu: React.FC = () => {
           orientation='vertical'
           style={{ width: '100%' }}
         >
-          <Badge dot={shouldNotify}>
-            <Button
-              type='text'
-              icon={<ChatIcon />}
-              onClick={() => handleNavigate(appRoute.page.notifications)}
-            >
-              {t('menu.notification')}
-            </Button>
-          </Badge>
-          <Badge dot={shouldReminder}>
-            <Button
-              type='text'
-              icon={<BellIcon />}
-              onClick={() => handleNavigate(appRoute.page.reminders)}
-            >
-              {t('menu.reminders')}
-            </Button>
-          </Badge>
+          <Button
+            type='text'
+            icon={
+              <Badge dot={shouldNotify}>
+                <ChatIcon />
+              </Badge>
+            }
+            onClick={() => handleNavigate(appRoute.page.notifications)}
+          >
+            {t('menu.notification')}
+          </Button>
+
+          <Button
+            type='text'
+            icon={
+              <Badge dot={shouldReminder}>
+                <BellIcon />
+              </Badge>
+            }
+            onClick={() => handleNavigate(appRoute.page.reminders)}
+          >
+            {t('menu.reminders')}
+          </Button>
           <Button
             type='text'
             icon={<CarIcon />}
@@ -129,9 +134,14 @@ export const Menu: React.FC = () => {
           <ThemeSwitcher />
           <LanguageSwitcher type='text' />
           <Divider style={{ margin: 0 }} />
+
           <Button
             type='text'
-            icon={<ChatPlusIcon />}
+            icon={
+              <Badge dot={shouldFeedback}>
+                <ChatPlusIcon />
+              </Badge>
+            }
             onClick={() => handleNavigate(appRoute.page.feedbacks)}
           >
             {t('menu.feedback')}

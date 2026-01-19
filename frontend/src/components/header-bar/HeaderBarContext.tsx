@@ -1,4 +1,4 @@
-import { getNotificationBadge, getReminderBadge } from '@utils/authUtils';
+import { getFeedbackBadge, getNotificationBadge, getReminderBadge } from '@utils/authUtils';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
 type HeaderBarContextType = {
@@ -12,6 +12,7 @@ type HeaderBarContextType = {
   setBackUrl: (url: string) => void;
   shouldNotify: boolean;
   shouldReminder: boolean;
+  shouldFeedback: boolean;
 };
 
 const HeaderBarContext = createContext<HeaderBarContextType | undefined>(undefined);
@@ -31,12 +32,14 @@ export const HeaderBarProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [backUrl, setBackUrl] = useState<string | undefined>('');
   const [shouldNotify, setShouldNotify] = useState<boolean>(false);
   const [shouldReminder, setShouldReminder] = useState<boolean>(false);
+  const [shouldFeedback, setShouldFeedback] = useState<boolean>(false);
 
   useEffect(() => {
     const checkNeedBadge = async () => {
       try {
         setShouldNotify(getNotificationBadge());
         setShouldReminder(getReminderBadge());
+        setShouldFeedback(getFeedbackBadge());
       } catch (error) {
         console.error('Failed to check storage notify');
       }
@@ -61,6 +64,7 @@ export const HeaderBarProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setBackUrl,
         shouldNotify,
         shouldReminder,
+        shouldFeedback,
       }}
     >
       {children}

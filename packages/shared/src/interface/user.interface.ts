@@ -64,6 +64,7 @@ export interface UserResponseDto extends UserDto {
 
   shouldNotification: boolean;
   shouldReminder: boolean;
+  shouldFeedback: boolean;
 }
 
 export interface UserCreateDto extends UserDto {

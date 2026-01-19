@@ -42,8 +42,8 @@
     "noConnectionRefreshButton": "یبار دیگه"
   },
   "feedbackType": {
-    "Sent": "ارسال شده",
-    "Read": "خوندیم",
+    "Sent": "پیام فرستادی",
+    "Read": "منتظر جواب باش",
     "Responded": "جواب دادیم",
     "Closed": "بسته شده"
   },
