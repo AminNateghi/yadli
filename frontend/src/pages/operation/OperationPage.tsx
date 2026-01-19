@@ -71,7 +71,7 @@ const OperationPage: React.FC = () => {
               justify='center'
               style={{ marginBottom: 10 }}
             >
-              <FuelIcon size={32} />
+              <FuelIcon size={38} />
             </Flex>
             <Space
               orientation='vertical'
@@ -93,7 +93,7 @@ const OperationPage: React.FC = () => {
               justify='center'
               style={{ marginBottom: 10 }}
             >
-              <MoneyIcon size={32} />
+              <MoneyIcon size={38} />
             </Flex>
             <Space
               orientation='vertical'
@@ -115,7 +115,7 @@ const OperationPage: React.FC = () => {
               justify='center'
               style={{ marginBottom: 10 }}
             >
-              <ServiceIcon size={32} />
+              <ServiceIcon size={38} />
             </Flex>
             <Space
               orientation='vertical'
