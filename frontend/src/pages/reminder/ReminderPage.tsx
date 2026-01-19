@@ -1,4 +1,4 @@
-import { useReminders } from '@services/reminder/reminderQuery';
+import { useReminders } from '@services/reminderQuery';
 import { Button, Col, Collapse, Flex, Progress, Row, Space, Spin, Tag, Typography } from 'antd';
 import type { CollapseProps, ProgressProps } from 'antd';
 import { useEffect, useState } from 'react';

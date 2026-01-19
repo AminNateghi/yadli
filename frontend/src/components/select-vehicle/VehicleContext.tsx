@@ -1,4 +1,4 @@
-import { useVehicles } from '@services/vehicle/vehicleQuery';
+import { useVehicles } from '@services/vehicleQuery';
 import { VehicleItem } from '@shared/dist';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 

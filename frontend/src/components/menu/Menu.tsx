@@ -7,7 +7,7 @@ import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher
 import { appRoute } from '@utils/appRouter';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { logout } from '@utils/authUtils';
-import { useUserProfile } from '@services/user/userQuery';
+import { useUserProfile } from '@services/userQuery';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { EditIcon } from '@assets/icons/EditIcon';
 import { BellIcon } from '@assets/icons/BellIcon';

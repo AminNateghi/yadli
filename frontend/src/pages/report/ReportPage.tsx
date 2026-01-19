@@ -3,7 +3,7 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useReportSummary } from '@services/report/reportQuery';
+import { useReportSummary } from '@services/reportQuery';
 import { Card, Descriptions, Spin, Space, Typography } from 'antd';
 import { DescriptionsProps } from 'antd/lib';
 import { useTranslation } from '@components/language-switcher/useTranslation';

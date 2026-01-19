@@ -4,11 +4,7 @@ import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { Menu } from '@components/menu/Menu';
-import {
-  useNotificationDelete,
-  useNotificationMarkAsRead,
-  useNotifications,
-} from '@services/notification/notificationQuery';
+import { useNotificationDelete, useNotificationMarkAsRead, useNotifications } from '@services/notificationQuery';
 import EmptyNotification from './EmptyNotification';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';

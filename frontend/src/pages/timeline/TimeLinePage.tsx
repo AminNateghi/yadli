@@ -3,7 +3,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { Divider, Space, Spin, theme, Timeline, TimelineItemProps, Typography } from 'antd';
-import { useVehicleHistory } from '@services/history/historyQuery';
+import { useVehicleHistory } from '@services/historyQuery';
 import { useNavigateFunction } from '@utils/navigationUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';

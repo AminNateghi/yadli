@@ -9,7 +9,7 @@ import { appRoute } from '@utils/appRouter';
 import { VehicleExpenseForm } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expense/expenseQuery';
+import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expenseQuery';
 import EmptyParking from '../EmptyParking';
 import ExpenseFormItems from './ExpenseFormItems';
 import ExpenseDeleteModal from './ExpenseDeleteModal';

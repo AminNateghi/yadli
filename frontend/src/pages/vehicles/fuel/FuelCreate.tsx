@@ -6,7 +6,7 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
-import { useVehicleFuelCreate } from '@services/fuel/fuelQuery';
+import { useVehicleFuelCreate } from '@services/fuelQuery';
 import { VehicleFuelCreate } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';

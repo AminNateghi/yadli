@@ -3,7 +3,7 @@ import { Button, Col, Collapse, CollapseProps, Divider, Flex, Row, Space, Spin, 
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
-import { useVehicles } from '@services/vehicle/vehicleQuery';
+import { useVehicles } from '@services/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import { fieldAsLiter } from '@utils/commonUtils';

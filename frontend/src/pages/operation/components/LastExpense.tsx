@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import { Skeleton, Space, Typography } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useVehicleLastExpense } from '@services/history/historyQuery';
+import { useVehicleLastExpense } from '@services/historyQuery';
 import { fieldAsMoney } from '@utils/commonUtils';
 
 const LastExpense: React.FC = () => {

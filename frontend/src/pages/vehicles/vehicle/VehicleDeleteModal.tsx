@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal, Button, Typography, Space, Flex } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useVehicleDelete } from '@services/vehicle/vehicleQuery';
+import { useVehicleDelete } from '@services/vehicleQuery';
 import { useNavigateFunction } from '@utils/navigationUtils';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';

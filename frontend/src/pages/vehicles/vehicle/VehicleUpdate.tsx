@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Button, Divider, Form, Input, InputNumber, Select, Space, Spin } from 'antd';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
-import { useVehicleDetails, useVehicleUpdate } from '@services/vehicle/vehicleQuery';
+import { useVehicleDetails, useVehicleUpdate } from '@services/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import type { Vehicle } from '@shared/dist';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';

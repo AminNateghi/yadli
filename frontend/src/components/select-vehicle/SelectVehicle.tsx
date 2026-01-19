@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Button, Modal, Radio, Flex } from 'antd';
-import { useVehicleDefaultUpdate } from '@services/vehicle/vehicleQuery';
+import { useVehicleDefaultUpdate } from '@services/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleContext } from './VehicleContext';
 import { useNavigate } from 'react-router';

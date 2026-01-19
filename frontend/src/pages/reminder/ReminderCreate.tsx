@@ -11,7 +11,7 @@ import { HistoryType, ReminderCreateDto, ReminderType, ServiceType } from '@shar
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useReminderCreate } from '@services/reminder/reminderQuery';
+import { useReminderCreate } from '@services/reminderQuery';
 import {
   expenseTypeOptions,
   historyTypeOptions,

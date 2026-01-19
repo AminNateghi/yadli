@@ -11,7 +11,7 @@ import { appRoute } from '@utils/appRouter';
 import { HistoryType, ReminderType, ReminderUpdateDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useReminderById, useReminderUpdate } from '@services/reminder/reminderQuery';
+import { useReminderById, useReminderUpdate } from '@services/reminderQuery';
 import {
   expenseTypeOptions,
   historyTypeOptions,

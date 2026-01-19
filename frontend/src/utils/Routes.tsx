@@ -2,8 +2,8 @@ import React, { lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router';
 import { suspenseUtils } from './suspenseUtils';
 import { setNavigateFunction } from './navigationUtils';
-import { AuthLayout } from '../layouts/auth-layout/AuthLayout';
-import { MainLayout } from '../layouts/main-layout/MainLayout';
+import { AuthLayout } from '../layouts/AuthLayout';
+import { MainLayout } from '../layouts/MainLayout';
 import { appRoute } from './appRouter';
 
 const UiPage = lazy(() => import('@pages/ui/UiPage'));

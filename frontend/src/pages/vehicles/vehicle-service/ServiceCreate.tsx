@@ -10,7 +10,7 @@ import { VehicleServiceDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useVehicleServiceCreate } from '@services/service/serviceQuery';
+import { useVehicleServiceCreate } from '@services/serviceQuery';
 import { useReminderContext } from '@pages/reminder/ReminderContext';
 import EmptyParking from '../EmptyParking';
 import ServiceFormItems from './ServiceFormItems';

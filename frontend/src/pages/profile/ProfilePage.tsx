@@ -4,7 +4,7 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { useNavigateFunction } from '@utils/navigationUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useUserProfile, useUserProfileUpdate } from '@services/user/userQuery';
+import { useUserProfile, useUserProfileUpdate } from '@services/userQuery';
 import { Button, Form, Input, Spin } from 'antd';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';

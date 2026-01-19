@@ -9,7 +9,7 @@ import { appRoute } from '@utils/appRouter';
 import { VehicleServiceDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useVehicleServiceById, useVehicleServiceUpdate } from '@services/service/serviceQuery';
+import { useVehicleServiceById, useVehicleServiceUpdate } from '@services/serviceQuery';
 import EmptyParking from '../EmptyParking';
 import ServiceFormItems from './ServiceFormItems';
 import ServiceDeleteModal from './ServiceDeleteModal';

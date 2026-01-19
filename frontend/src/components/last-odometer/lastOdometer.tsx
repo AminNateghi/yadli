@@ -1,5 +1,5 @@
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useVehicleLastOdometer } from '@services/history/historyQuery';
+import { useVehicleLastOdometer } from '@services/historyQuery';
 import { REGEX_SEPARATE_NUMBER } from '@utils/_constant';
 import { Skeleton, Space } from 'antd';
 

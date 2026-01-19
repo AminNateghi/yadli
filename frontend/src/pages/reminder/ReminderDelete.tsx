@@ -3,7 +3,7 @@ import { Modal, Button, Typography, Space, Flex } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
-import { useReminderDelete } from '@services/reminder/reminderQuery';
+import { useReminderDelete } from '@services/reminderQuery';
 import { useNavigateFunction } from '@utils/navigationUtils';
 
 interface Props {

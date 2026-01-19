@@ -1,5 +1,5 @@
 import { Button, Form, Input, Space } from 'antd';
-import { useLogin } from '@services/auth/authQuery';
+import { useLogin } from '@services/authQuery';
 import type { LoginDto } from '@shared/dist';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 

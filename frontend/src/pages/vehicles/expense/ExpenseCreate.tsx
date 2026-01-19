@@ -10,7 +10,7 @@ import { VehicleExpenseForm } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
-import { useVehicleExpenseCreate } from '@services/expense/expenseQuery';
+import { useVehicleExpenseCreate } from '@services/expenseQuery';
 import EmptyParking from '../EmptyParking';
 import ExpenseFormItems from './ExpenseFormItems';
 

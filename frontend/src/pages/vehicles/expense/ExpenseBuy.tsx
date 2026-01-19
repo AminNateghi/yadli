@@ -7,7 +7,7 @@ import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
-import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expense/expenseQuery';
+import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expenseQuery';
 import { VehicleExpenseForm } from '@shared/dist';
 import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';

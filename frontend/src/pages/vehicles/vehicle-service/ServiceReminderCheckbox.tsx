@@ -1,6 +1,6 @@
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useReminderContext } from '@pages/reminder/ReminderContext';
-import { useReminders } from '@services/reminder/reminderQuery';
+import { useReminders } from '@services/reminderQuery';
 import { ServiceType } from '@shared/dist';
 import { serviceNeedToCheck } from '@utils/optionsItemsUtils';
 import { Alert, Checkbox, Form, Space } from 'antd';

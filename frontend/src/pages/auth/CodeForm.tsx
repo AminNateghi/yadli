@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { Button, Form, Input, Space } from 'antd';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useLogin, useVerifyCode } from '@services/auth/authQuery';
+import { useLogin, useVerifyCode } from '@services/authQuery';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { VerifyCodeDto } from '@shared/dist';
