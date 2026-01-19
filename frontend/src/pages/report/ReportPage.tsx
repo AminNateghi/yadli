@@ -9,14 +9,14 @@ import { DescriptionsProps } from 'antd/lib';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { fieldAsDistance, fieldAsLiter, fieldAsMoney } from '@utils/commonUtils';
 import { toJalaliAsLongString } from '@components/persian-datepicker/components/jalaliUtils';
-import EmptyParking from '@pages/vehicles/EmptyParking';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
-import 'dayjs/locale/fa';
 import { DATE_FORMAT } from '@utils/_constant';
 import { CarStatusCard } from './components/CalculateVehicleStatus';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
+import EmptyParking from '@pages/vehicles/EmptyParking';
 import NotifyButton from '@components/menu/NotifyButton';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import 'dayjs/locale/fa';
 dayjs.extend(relativeTime);
 
 const ReportPage: React.FC = () => {
