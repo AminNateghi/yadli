@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Alert, Button, Form, Input, Space, Typography } from 'antd';
 import { appRoute } from '@utils/appRouter';
-import { useNavigateFunction } from '@utils/navigation';
+import { useNavigateFunction } from '@utils/navigationUtils';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';

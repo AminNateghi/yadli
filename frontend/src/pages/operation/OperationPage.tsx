@@ -3,13 +3,14 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { Menu } from '@components/menu/Menu';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { Card, Col, Flex, Row, Space } from 'antd';
-import { useNavigateFunction } from '@utils/navigation';
 import { appRoute } from '@utils/appRouter';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { FuelIcon } from '@assets/icons/FuelIcon';
 import { MoneyIcon } from '@assets/icons/MoneyIcon';
 import { ServiceIcon } from '@assets/icons/ServiceIcon';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
+import { useNavigateFunction } from '@utils/navigationUtils';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import LastFuel from './components/LastFuel';
@@ -18,7 +19,6 @@ import LastService from './components/LastService';
 import NotifyButton from '@components/menu/NotifyButton';
 import dayjs from 'dayjs';
 import 'dayjs/locale/fa';
-import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 dayjs.extend(relativeTime);
 
 const OperationPage: React.FC = () => {

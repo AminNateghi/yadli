@@ -1,4 +1,4 @@
-import { Button, Collapse, Flex, Spin } from 'antd';
+import { Button, Collapse, Flex, Space, Spin, Tag } from 'antd';
 import { CollapseProps, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -17,7 +17,7 @@ dayjs.extend(relativeTime);
 
 const NotificationPage: React.FC = () => {
   const { t, language } = useTranslation();
-  const { setTitle, setLeftButtons, setRightButtons, setShouldNotify } = useHeaderBarContext();
+  const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // query
@@ -29,11 +29,7 @@ const NotificationPage: React.FC = () => {
     setTitle(t('notifications.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<></>);
-
-    dataNotification?.data?.forEach(notify => {
-      if (!notify.isRead) setShouldNotify(true);
-    });
-  }, [dataNotification]);
+  }, []);
 
   const handleMarkAsRead = (notifyId: string) => {
     serviceMarkAsRead({ id: notifyId });
@@ -54,7 +50,17 @@ const NotificationPage: React.FC = () => {
               align='center'
               justify='space-between'
             >
-              {notify.title}
+              <Space>
+                {!notify.isRead && (
+                  <Tag
+                    color='green'
+                    variant='outlined'
+                  >
+                    {t('message.new')}
+                  </Tag>
+                )}
+                {notify.title}
+              </Space>
               <Typography.Text>
                 {dayjs(notify.dateTime)
                   .locale(language == 'en' ? 'en' : 'fa')

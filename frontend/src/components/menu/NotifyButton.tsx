@@ -1,21 +1,21 @@
 import { Badge, Button } from 'antd';
 import { appRoute } from '@utils/appRouter';
-import { useNavigateFunction } from '@utils/navigation';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
-import { ChatIcon } from '@assets/icons/ChatIcon';
+import { BellIcon } from '@assets/icons/BellIcon';
+import { useNavigateFunction } from '@utils/navigationUtils';
 
 const NotifyButton: React.FC = () => {
   const navigate = useNavigateFunction();
-  const { shouldNotify } = useHeaderBarContext();
+  const { shouldReminder } = useHeaderBarContext();
 
   const handleReminder = () => {
-    navigate(appRoute.page.notifications);
+    navigate(appRoute.page.reminders);
   };
 
   return (
-    <Badge dot={shouldNotify}>
+    <Badge dot={shouldReminder}>
       <Button
-        icon={<ChatIcon />}
+        icon={<BellIcon />}
         variant='link'
         type='link'
         onClick={handleReminder}

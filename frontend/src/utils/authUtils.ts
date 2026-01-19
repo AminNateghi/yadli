@@ -4,6 +4,8 @@ import { appRoute } from './appRouter';
 export const AUTH_TOKEN_KEY = 'token';
 export const AUTH_REFRESH_TOKEN_KEY = 'refresh-token';
 export const USER_KEY = 'user';
+export const NOTIFICATION_KEY = 'should-notify';
+export const REMINDER_KEY = 'should-reminder';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -53,6 +55,8 @@ export const removeTokens = (): void => {
   sessionStorage.removeItem(AUTH_REFRESH_TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
   sessionStorage.removeItem(USER_KEY);
+  localStorage.removeItem(NOTIFICATION_KEY);
+  localStorage.removeItem(REMINDER_KEY);
 };
 
 export const isValidToken = (token: string): boolean => {
@@ -81,4 +85,22 @@ export const getTokenFromStore = (): tokenFromStore => {
 export const logout = () => {
   removeTokens();
   window.location.href = appRoute.login;
+};
+
+export const getNotificationBadge = (): boolean => {
+  const result = localStorage.getItem(NOTIFICATION_KEY);
+  return result == 'true' ? true : false;
+};
+
+export const setNotificationBadge = (status: boolean) => {
+  localStorage.setItem(NOTIFICATION_KEY, String(status));
+};
+
+export const getReminderBadge = (): boolean => {
+  const result = localStorage.getItem(REMINDER_KEY);
+  return result == 'true' ? true : false;
+};
+
+export const setReminderBadge = (status: boolean) => {
+  localStorage.setItem(REMINDER_KEY, String(status));
 };

@@ -149,7 +149,7 @@ export class PanelAuthService {
     ]);
     const response: TokensDto = {
       accessToken,
-      TokensDto: refreshToken,
+      refreshToken,
     };
     return response;
   }

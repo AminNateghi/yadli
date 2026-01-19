@@ -46,7 +46,7 @@ export class FuelService {
     };
   }
 
-  async create(payload: VehicleFuelCreate, defaultVehicleId: string): Promise<BaseResponse<ById>> {
+  async create(payload: VehicleFuelCreate, defaultVehicleId: string): Promise<BaseResponse<null>> {
     const { price = 0, liters = 0, fullTank = false } = payload.fuel || {};
 
     const result = await this.prisma.historyVehicle.create({
@@ -73,10 +73,10 @@ export class FuelService {
     // emit event
     this.eventEmitter.emit('reminder.check', defaultVehicleId);
 
-    return { success: true, data: { id: result.id } };
+    return { success: true };
   }
 
-  async update(payload: VehicleFuelUpdate, defaultVehicleId: string): Promise<BaseResponse<ById>> {
+  async update(payload: VehicleFuelUpdate, defaultVehicleId: string): Promise<BaseResponse<null>> {
     const result = await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {
@@ -94,7 +94,7 @@ export class FuelService {
     // emit event
     this.eventEmitter.emit('reminder.check', defaultVehicleId);
 
-    return { success: true, data: { id: result.id } };
+    return { success: true };
   }
 
   async delete(payload: ById): Promise<BaseResponse<null>> {

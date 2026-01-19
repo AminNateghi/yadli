@@ -1,13 +1,17 @@
-import api from '../../utils/httpClient';
+import api from '@utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { BaseResponse, ById, VehicleFuelCreate, VehicleFuelResponse, VehicleFuelUpdate } from '@shared/dist';
+import {
+  BaseResponse,
+  ById,
+  ShouldNotificationDto,
+  VehicleFuelCreate,
+  VehicleFuelResponse,
+  VehicleFuelUpdate,
+} from '@shared/dist';
 import { queryClient } from '@utils/queryClient';
+import { setNotificationBadge } from '@utils/authUtils';
 
 const endPoint = 'fuel';
-
-// const endPoint = {
-//   create: serviceName ,
-// };
 
 export const useVehicleFuelById = (enabled: boolean, id: string) =>
   useQuery({
@@ -18,19 +22,25 @@ export const useVehicleFuelById = (enabled: boolean, id: string) =>
 
 export const useVehicleFuelCreate = () =>
   useMutation({
-    mutationFn: (payload: VehicleFuelCreate) => api.post<BaseResponse<ById>>(endPoint, { json: payload }).json(),
-    onSettled: () => {
+    mutationFn: (payload: VehicleFuelCreate) =>
+      api.post<BaseResponse<ShouldNotificationDto>>(endPoint, { json: payload }).json(),
+    onSettled: res => {
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
       queryClient.invalidateQueries({ queryKey: ['notification'] });
+
+      if (res?.data?.shouldNotification) setNotificationBadge(true);
     },
   });
 
 export const useVehicleFuelUpdate = () =>
   useMutation({
-    mutationFn: (payload: VehicleFuelUpdate) => api.patch<BaseResponse<ById>>(endPoint, { json: payload }).json(),
-    onSettled: () => {
+    mutationFn: (payload: VehicleFuelUpdate) =>
+      api.patch<BaseResponse<ShouldNotificationDto>>(endPoint, { json: payload }).json(),
+    onSettled: res => {
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });
       queryClient.invalidateQueries({ queryKey: ['notification'] });
+
+      if (res?.data?.shouldNotification) setNotificationBadge(true);
     },
   });
 

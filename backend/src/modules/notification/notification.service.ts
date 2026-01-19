@@ -47,6 +47,20 @@ export class NotificationService {
     };
   }
 
+  async shouldNotify(userId: string): Promise<boolean> {
+    const notifications = await this.prisma.notification.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    let result = false;
+    notifications.forEach(item => {
+      if (!item.isRead) result = true;
+    });
+
+    return result;
+  }
+
   async markAsRead(notificationId: string): Promise<BaseResponse<null>> {
     const result = await this.prisma.notification.update({
       where: { id: notificationId },

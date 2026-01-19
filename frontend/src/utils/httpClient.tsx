@@ -1,6 +1,6 @@
 import ky from 'ky';
 import { getRefreshToken, getToken, removeTokens, setRefreshToken, setToken } from './authUtils';
-import { useNavigateFunction } from './navigation';
+import { useNavigateFunction } from './navigationUtils';
 import { appRoute } from './appRouter';
 import { TokensDto } from '@shared/dist';
 

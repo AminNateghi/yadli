@@ -159,6 +159,17 @@ export class ReminderService {
     return { success: true };
   }
 
+  async shouldReminder(defaultVehicleId: string): Promise<boolean> {
+    const reminders = await this.list(defaultVehicleId);
+
+    let result = false;
+    reminders.data?.forEach(item => {
+      if (item.status.shouldNotify) result = true;
+    });
+
+    return result;
+  }
+
   async findById(payload: ById): Promise<BaseResponse<ReminderDto>> {
     const result = await this.prisma.reminder.findFirst({
       where: { id: payload.id },
@@ -221,6 +232,8 @@ export class ReminderService {
     if (!reminder) {
       throw new HttpException('Reminder Not Found!', HttpStatus.NOT_FOUND);
     }
+
+    await this.prisma.reminder.update({ where: { id: payload.reminderId }, data: { notificationSent: false } });
 
     let historyRecord;
 
@@ -324,6 +337,6 @@ export class ReminderService {
       updateData.lastServiceKm = odometer;
     }
 
-    await this.prisma.reminder.update({ where: { id }, data: updateData });
+    await this.prisma.reminder.update({ where: { id }, data: { ...updateData } });
   }
 }

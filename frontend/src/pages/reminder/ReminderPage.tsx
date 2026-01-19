@@ -1,5 +1,5 @@
 import { useReminders } from '@services/reminder/reminderQuery';
-import { Button, Col, Collapse, Flex, Progress, Row, Space, Spin, Typography } from 'antd';
+import { Button, Col, Collapse, Flex, Progress, Row, Space, Spin, Tag, Typography } from 'antd';
 import type { CollapseProps, ProgressProps } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -52,13 +52,23 @@ const ReminderPage: React.FC = () => {
               justify='space-between'
               align='center'
             >
-              {reminder.title}
+              <Space>
+                {reminder.status.shouldNotify && (
+                  <Tag
+                    color='green'
+                    variant='outlined'
+                  >
+                    {t('message.new')}
+                  </Tag>
+                )}
+                {reminder.title}
+              </Space>
               <Progress
                 percent={reminder.status.kmProgress}
                 percentPosition={{ align: 'end' }}
-                size={[130, 5]}
+                size={[100, 5]}
                 strokeColor={conicColors}
-                style={{ direction: 'ltr', width: 130, fontSize: 10 }}
+                style={{ direction: 'ltr', width: 100, fontSize: 10 }}
                 showInfo={false}
               />
             </Flex>
@@ -68,14 +78,12 @@ const ReminderPage: React.FC = () => {
               <Col flex={1}>
                 <Space orientation='vertical'>
                   <>
-                    {/* {reminder.status.kmRemaining !== 0 && ( */}
                     <Text>
                       {reminder.status.kmRemaining >= 0
                         ? t('reminderForm.distanceReminding')
                         : t('reminderForm.distancePassed')}{' '}
                       {fieldAsDistance(reminder.status.kmRemaining, t)}
                     </Text>
-                    {/* )} */}
                     {reminder.status.dueDate && reminder.status.daysRemaining! > 0 && (
                       <Text>
                         {t('reminderForm.daysReminding')} {reminder.status.daysRemaining!}

@@ -5,7 +5,7 @@ import {
   VehicleLastFuelResponse,
   VehicleLastServiceResponse,
 } from '@shared/dist';
-import api from '../../utils/httpClient';
+import api from '@utils/httpClient';
 import { useQuery } from '@tanstack/react-query';
 
 const serviceName = 'history';

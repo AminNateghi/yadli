@@ -1,10 +1,10 @@
 import React from 'react';
 import { Modal, Button, Typography, Space, Flex } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { useNavigateFunction } from '@utils/navigation';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useReminderDelete } from '@services/reminder/reminderQuery';
+import { useNavigateFunction } from '@utils/navigationUtils';
 
 interface Props {
   id: string;

@@ -61,6 +61,9 @@ export interface UserResponseDto extends UserDto {
   defaultLanguage: string;
   defaultTheme: string;
   defaultVehicle: string;
+
+  shouldNotification: boolean;
+  shouldReminder: boolean;
 }
 
 export interface UserCreateDto extends UserDto {

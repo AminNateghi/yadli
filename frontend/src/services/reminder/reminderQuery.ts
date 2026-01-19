@@ -8,7 +8,7 @@ import {
   ReminderListDto,
   ReminderUpdateDto,
 } from '@shared/dist';
-import api from '../../utils/httpClient';
+import api from '@utils/httpClient';
 import { queryClient } from '@utils/queryClient';
 
 const serviceName = 'reminder';

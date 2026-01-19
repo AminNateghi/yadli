@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { PrismaModule } from '../_orm/prisma.module';
 import { ReminderController } from './reminder.controller';
 import { ReminderService } from './reminder.service';
-import { NotificationService } from './../notification/notification.service';
+import { NotificationService } from '@modules/notification/notification.service';
 
 @Module({
   imports: [PrismaModule],

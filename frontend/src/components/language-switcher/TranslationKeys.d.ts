@@ -192,6 +192,7 @@ interface Message {
   lang: string;
   required: string;
   emailMessage: string;
+  new: string;
   liter: string;
   kw: string;
   km: string;

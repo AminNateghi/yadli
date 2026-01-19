@@ -21,7 +21,7 @@ import { ChatPlusIcon } from '@assets/icons/ChatPlusIcon';
 import { YadliIcon } from '@assets/icons/YadliIcon';
 
 export const Menu: React.FC = () => {
-  const { shouldNotify } = useHeaderBarContext();
+  const { shouldNotify, shouldReminder } = useHeaderBarContext();
   const { t, language } = useTranslation();
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
@@ -85,13 +85,15 @@ export const Menu: React.FC = () => {
               {t('menu.notification')}
             </Button>
           </Badge>
-          <Button
-            type='text'
-            icon={<BellIcon />}
-            onClick={() => handleNavigate(appRoute.page.reminders)}
-          >
-            {t('menu.reminders')}
-          </Button>
+          <Badge dot={shouldReminder}>
+            <Button
+              type='text'
+              icon={<BellIcon />}
+              onClick={() => handleNavigate(appRoute.page.reminders)}
+            >
+              {t('menu.reminders')}
+            </Button>
+          </Badge>
           <Button
             type='text'
             icon={<CarIcon />}

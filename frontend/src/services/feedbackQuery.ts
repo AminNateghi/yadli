@@ -1,4 +1,4 @@
-import api from '../utils/httpClient';
+import api from '@utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { BaseResponse, ById, FeedbackCreateDto, FeedbackDto } from '@shared/dist';
 import { queryClient } from '@utils/queryClient';

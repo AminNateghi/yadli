@@ -1,5 +1,5 @@
 import { BaseResponse, UserVehiclesResponse, VehicleResponse, Vehicle, VehicleUpdate, ById } from '@shared/dist';
-import api from '../../utils/httpClient';
+import api from '@utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { queryClient } from '@utils/queryClient';
 

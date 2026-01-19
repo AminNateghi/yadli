@@ -1,4 +1,4 @@
-import api from '../../utils/httpClient';
+import api from '@utils/httpClient';
 import type { LoginDto, RefreshTokenDto, TokensDto, VerifyCodeDto } from '@shared/dist';
 import { useMutation } from '@tanstack/react-query';
 

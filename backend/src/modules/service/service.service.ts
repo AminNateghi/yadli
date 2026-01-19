@@ -32,7 +32,7 @@ export class ServiceService {
     };
   }
 
-  async create(payload: VehicleServiceDto, defaultVehicleId: string): Promise<BaseResponse<ById>> {
+  async create(payload: VehicleServiceDto, defaultVehicleId: string): Promise<BaseResponse<null>> {
     const result = await this.prisma.historyVehicle.create({
       data: {
         dateTime: payload.dateTime,
@@ -51,10 +51,10 @@ export class ServiceService {
     // emit event
     this.eventEmitter.emit('reminder.check', defaultVehicleId);
 
-    return { success: true, data: { id: result.id } };
+    return { success: true };
   }
 
-  async update(payload: VehicleServiceUpdateDto, defaultVehicleId: string): Promise<BaseResponse<ById>> {
+  async update(payload: VehicleServiceUpdateDto, defaultVehicleId: string): Promise<BaseResponse<null>> {
     const result = await this.prisma.historyVehicle.update({
       where: { id: payload.id },
       data: {
@@ -72,7 +72,7 @@ export class ServiceService {
     // emit event
     this.eventEmitter.emit('reminder.check', defaultVehicleId);
 
-    return { success: true, data: { id: result.id } };
+    return { success: true };
   }
 
   async delete(payload: ById): Promise<BaseResponse<null>> {

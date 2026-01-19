@@ -9,10 +9,16 @@ import type {
   UserPayloadDto,
 } from '@shared/dist';
 import { PrismaService } from '../_orm/prisma.service';
+import { NotificationService } from '@modules/notification/notification.service';
+import { ReminderService } from '@modules/reminder/reminder.service';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private notifyService: NotificationService,
+    private reminderService: ReminderService
+  ) {}
 
   private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
@@ -20,54 +26,11 @@ export class UsersService {
     return user;
   }
 
-  // private async userDefaultVehicle(userId: string, defaultVehicleId: string): Promise<UserVehiclesResponse> {
-  //   let result: UserVehiclesResponse;
-
-  //   const userVehicles = await this.prisma.vehicle.findMany({
-  //     where: { userId: userId },
-  //     select: {
-  //       id: true,
-  //       name: true,
-  //       brandName: true,
-  //       disabled: true,
-  //       fuelType: true,
-  //       tankCapacity: true,
-  //     },
-  //   });
-
-  //   if (defaultVehicleId) {
-  //     const vehicleInfo = await this.prisma.vehicle.findFirst({
-  //       where: { id: defaultVehicleId },
-  //       select: {
-  //         id: true,
-  //         name: true,
-  //         brandName: true,
-  //         disabled: true,
-  //         tankCapacity: true,
-  //         fuelType: true,
-  //       },
-  //     });
-  //     if (vehicleInfo) {
-  //       result = {
-  //         defaultVehicle: vehicleInfo,
-  //         vehicles: userVehicles,
-  //       };
-  //     } else if (userVehicles && userVehicles?.length > 0) {
-  //       const firstVehicle = userVehicles[0];
-  //       if (firstVehicle) {
-  //         result = {
-  //           defaultVehicle: firstVehicle,
-  //           vehicles: userVehicles,
-  //         };
-  //       }
-  //     }
-  //   }
-
-  //   return result!;
-  // }
-
   async view(userEmail: string): Promise<UserResponseDto> {
     const user = await this.checkUser(userEmail);
+
+    const shouldNotification = await this.notifyService.shouldNotify(user.id);
+    const shouldReminder = await this.reminderService.shouldReminder(user.defaultVehicle!);
 
     return {
       displayName: user.displayName!,
@@ -79,6 +42,8 @@ export class UsersService {
       defaultLanguage: user.defaultLanguage!,
       defaultTheme: user.defaultTheme!,
       defaultVehicle: user.defaultVehicle!,
+      shouldNotification,
+      shouldReminder,
     };
   }
 
