@@ -68,6 +68,7 @@ export const useVehicleDefaultUpdate = () =>
   useMutation({
     mutationFn: (payload: ById) => api.post(endPoint.defaultUpdate, { searchParams: { ...payload } }).json(),
     onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['vehicles'] });
       queryClient.invalidateQueries({ queryKey: ['last-odometer'] });
       queryClient.invalidateQueries({ queryKey: ['last-fuel'] });
       queryClient.invalidateQueries({ queryKey: ['vehicle-history'] });

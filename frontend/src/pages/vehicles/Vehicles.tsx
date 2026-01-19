@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Button, Col, Collapse, CollapseProps, Divider, Flex, Row, Space, Spin, Typography } from 'antd';
+import { Button, Col, Collapse, CollapseProps, Divider, Flex, Row, Space, Spin, Tag, Typography } from 'antd';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
-import { useVehicles } from '@services/vehicleQuery';
+import { useVehicleDefaultUpdate, useVehicles } from '@services/vehicleQuery';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import { fieldAsLiter } from '@utils/commonUtils';
+import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import EmptyParking from './EmptyParking';
 
 const { Text } = Typography;
@@ -15,10 +16,12 @@ const Vehicles: React.FC = () => {
   const navigate = useNavigate();
   const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setDefaultVehicle } = useVehicleContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // queries
   const { data, isLoading } = useVehicles();
+  const { mutateAsync: saveDefault, isPending } = useVehicleDefaultUpdate();
 
   useEffect(() => {
     setTitle(t('vehicles.title'));
@@ -45,7 +48,8 @@ const Vehicles: React.FC = () => {
               align='center'
             >
               <span>{vehicle.name}</span>
-              <span>{vehicle.disabled ? t('message.disabled') : ''}</span>
+              <span>{vehicle.disabled ? <Tag color='default'>{t('message.disabled')}</Tag> : ''}</span>
+              {data.defaultVehicle.id == vehicle.id && <Tag color='green'>{t('message.default')}</Tag>}
             </Flex>
           ),
           children: (
@@ -58,12 +62,23 @@ const Vehicles: React.FC = () => {
                 </Space>
               </Col>
               <Col>
-                <Button
-                  size='small'
-                  onClick={() => handleUpdate(vehicle.id)}
-                >
-                  {t('message.edit')}
-                </Button>
+                <Space>
+                  {data.defaultVehicle.id != vehicle.id && !vehicle.disabled && (
+                    <Button
+                      size='small'
+                      loading={isPending}
+                      onClick={() => handleDefault(vehicle.id)}
+                    >
+                      {t('message.default')}
+                    </Button>
+                  )}
+                  <Button
+                    size='small'
+                    onClick={() => handleUpdate(vehicle.id)}
+                  >
+                    {t('message.edit')}
+                  </Button>
+                </Space>
               </Col>
             </Row>
           ),
@@ -80,6 +95,16 @@ const Vehicles: React.FC = () => {
 
   const handleUpdate = (id: string) => {
     navigate(appRoute.page.vehicleUpdate.replace(':id', id));
+  };
+
+  const handleDefault = async (id: string) => {
+    const item = data?.vehicles?.find(m => m.id === id);
+    console.log(item);
+
+    if (item) {
+      setDefaultVehicle(item);
+      await saveDefault({ id: item.id });
+    }
   };
 
   if (data?.vehicles?.length == 0) {
