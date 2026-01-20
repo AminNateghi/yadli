@@ -37,7 +37,7 @@ const VehicleCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.page.vehicles)}
-        icon={<ArrowIcon />}
+        icon={<ArrowIcon rotate={language == 'en' ? 180 : 0} />}
       />
     );
 

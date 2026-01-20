@@ -17,7 +17,7 @@ import dayjs from 'dayjs';
 
 const ServiceUpdate: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
@@ -48,7 +48,7 @@ const ServiceUpdate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.tab.timeline)}
-        icon={<ArrowIcon />}
+        icon={<ArrowIcon rotate={language == 'en' ? 180 : 0} />}
       />
     );
 

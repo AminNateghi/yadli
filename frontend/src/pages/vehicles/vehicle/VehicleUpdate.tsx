@@ -18,7 +18,7 @@ const { TextArea } = Input;
 const VehicleUpdate: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-  const { t, tString } = useTranslation();
+  const { t, tString, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
   const [form] = Form.useForm<Vehicle>();
@@ -41,7 +41,7 @@ const VehicleUpdate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.page.vehicles)}
-        icon={<ArrowIcon />}
+        icon={<ArrowIcon rotate={language == 'en' ? 180 : 0} />}
       />
     );
 

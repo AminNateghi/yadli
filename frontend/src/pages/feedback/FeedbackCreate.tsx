@@ -12,7 +12,7 @@ import { ArrowIcon } from '@assets/icons/ArrowIcon';
 
 const FeedbackCreate: React.FC = () => {
   const navigate = useNavigateFunction();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
   const [form] = Form.useForm<FeedbackCreateDto>();
@@ -26,7 +26,7 @@ const FeedbackCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.page.feedbacks)}
-        icon={<ArrowIcon />}
+        icon={<ArrowIcon rotate={language == 'en' ? 180 : 0} />}
       />
     );
     setRightButtons(<></>);

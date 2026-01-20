@@ -16,7 +16,7 @@ import dayjs from 'dayjs';
 const FuelUpdate: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
   const [form] = Form.useForm<VehicleFuelUpdate>();
@@ -46,7 +46,7 @@ const FuelUpdate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.tab.timeline)}
-        icon={<ArrowIcon />}
+        icon={<ArrowIcon rotate={language == 'en' ? 180 : 0} />}
       />
     );
 

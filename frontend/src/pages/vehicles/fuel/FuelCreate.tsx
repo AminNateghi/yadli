@@ -16,7 +16,7 @@ import EmptyParking from '../EmptyParking';
 
 const FuelCreate: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
@@ -34,7 +34,7 @@ const FuelCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.tab.operation)}
-        icon={<ArrowIcon />}
+        icon={<ArrowIcon rotate={language == 'en' ? 180 : 0} />}
       />
     );
     setRightButtons(<></>);

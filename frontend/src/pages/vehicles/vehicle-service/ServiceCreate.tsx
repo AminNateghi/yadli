@@ -18,7 +18,7 @@ import { ReminderState } from '@pages/reminder/ReminderCreate';
 
 const ServiceCreate: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { needReminder } = useReminderContext();
   const { emptyParking } = useVehicleContext();
@@ -37,7 +37,7 @@ const ServiceCreate: React.FC = () => {
       <Button
         type='link'
         onClick={() => navigate(appRoute.tab.operation)}
-        icon={<ArrowIcon />}
+        icon={<ArrowIcon rotate={language == 'en' ? 180 : 0} />}
       />
     );
 
