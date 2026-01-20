@@ -487,21 +487,21 @@
     "markAsRead": "Mark as Read"
   },
   "serviceSuggestion": {
-    "EngineOil": "It's recommended to change the engine oil every 50,000 kilometers or every 6 months.",
-    "TimingBelt": "It's recommended to change the timing belt and hydraulic pump every 50,000 to 60,000 kilometers or every 4 to 5 years.",
-    "SparkPlug": "It's recommended to change the ordinary seals every 25,000 kilometers, the standard seals every 80,000 kilometers, and the platinum seals every 100,000 kilometers, even if they seem fine. Replace the wires every 5 years, or if they seem fine.",
-    "GearboxOil": "It's recommended to change the automatic transmission fluid every 80,000 kilometers or every 5 years, and for manual transmissions, every 50,000 kilometers or every 3 years.",
-    "ClutchPlate": "The lifespan of a clutch page in different vehicles varies on average between 100,000 to 150,000 kilometers, but if you notice this sign, replace it: decreased engine speed, pedal sinkage, vehicle oscillation while applying the clutch, and starting movement.",
-    "DifferentialOil": "It's recommended to change the differential fluid every 70,000 kilometers depending on the type of vehicle and the type of oil.",
+    "EngineOil": "It's recommended to change the engine oil every 50,000 km or every 6 months.",
+    "TimingBelt": "It's recommended to change the timing belt and hydraulic pump every 50,000 to 60,000 km or every 4 to 5 years.",
+    "SparkPlug": "It's recommended to change the ordinary seals every 25,000 km, the standard seals every 80,000 km, and the platinum seals every 100,000 km, even if they seem fine. Replace the wires every 5 years, or if they seem fine.",
+    "GearboxOil": "It's recommended to change the automatic transmission fluid every 80,000 km or every 5 years, and for manual transmissions, every 50,000 km or every 3 years.",
+    "ClutchPlate": "The lifespan of a clutch page in different vehicles varies on average between 100,000 to 150,000 km, but if you notice this sign, replace it: decreased engine speed, pedal sinkage, vehicle oscillation while applying the clutch, and starting movement.",
+    "DifferentialOil": "It's recommended to change the differential fluid every 70,000 km depending on the type of vehicle and the type of oil.",
     "Wiper": "It's recommended to check the windshield wiper blades before winter and replace them if they are dry. It's better to replace the windshield wiper blades every year.",
-    "FrontBrakePads": "Depending on the type of vehicle and driving conditions, check the front brake lines every 20,000 kilometers or every 12 months. If replacement is needed, if you see these signs, replace the worn-out brake lines: sputtering sound, long stopping distance, pedal vibration and burning smell, car pulling to one side when braking, dashboard warning light on, reduced coolant level, burned disc surface, and worn pads.",
-    "BackBrakePads": "Depending on the type of vehicle and driving conditions, check the rear brake lines every 70,000 kilometers or every 12 months. If replacement is needed, if you see these signs, replace the worn-out brake lines: sputtering sound, long stopping distance, pedal vibration and burning smell, car pulling to one side when braking, dashboard warning light on, reduced coolant level, burned disc surface, and worn pads.",
+    "FrontBrakePads": "Depending on the type of vehicle and driving conditions, check the front brake lines every 20,000 km or every 12 months. If replacement is needed, if you see these signs, replace the worn-out brake lines: sputtering sound, long stopping distance, pedal vibration and burning smell, car pulling to one side when braking, dashboard warning light on, reduced coolant level, burned disc surface, and worn pads.",
+    "BackBrakePads": "Depending on the type of vehicle and driving conditions, check the rear brake lines every 70,000 km or every 12 months. If replacement is needed, if you see these signs, replace the worn-out brake lines: sputtering sound, long stopping distance, pedal vibration and burning smell, car pulling to one side when braking, dashboard warning light on, reduced coolant level, burned disc surface, and worn pads.",
     "BrakeOil": "",
-    "Tires": "Depending on the type of rubber and driving conditions, the useful life of the rubber is as follows: summer rubber 50,000 kilometers, winter rubber 60,000 kilometers, four-season rubber 55,000 kilometers, and if the depth of wear is less than 3 millimeters. The lifespan of the rubber after production is about 5 years.",
-    "HydraulicOil": "It's recommended to change the hydraulic fluid every 70,000 kilometers or every 4 years. If you notice these symptoms, it's time for replacement: whistling noise when turning the steering wheel, a heavier steering wheel, unusual steering wheel rotation during movement, and oil leakage from the hydraulic system.",
-    "Coolant": "It's recommended to use coolant and antifreeze in your radiator and replace them every 2 years or every 40,000 kilometers.",
+    "Tires": "Depending on the type of rubber and driving conditions, the useful life of the rubber is as follows: summer rubber 50,000 km, winter rubber 60,000 km, four-season rubber 55,000 km, and if the depth of wear is less than 3 millimeters. The lifespan of the rubber after production is about 5 years.",
+    "HydraulicOil": "It's recommended to change the hydraulic fluid every 70,000 km or every 4 years. If you notice these symptoms, it's time for replacement: whistling noise when turning the steering wheel, a heavier steering wheel, unusual steering wheel rotation during movement, and oil leakage from the hydraulic system.",
+    "Coolant": "It's recommended to use coolant and antifreeze in your radiator and replace them every 2 years or every 40,000 km.",
     "Thermostat": "It's recommended to change the thermostat every 2 years. For longer lifespan of the radiator and thermostat, use coolant.",
-    "GasCharging": "Check the air conditioning system every 2 years or every 50,000 kilometers and recharge it if necessary.",
+    "GasCharging": "Check the air conditioning system every 2 years or every 50,000 km and recharge it if necessary.",
     "Battery": "Check the battery voltage every 18 months and replace it if necessary."
   }
 }
