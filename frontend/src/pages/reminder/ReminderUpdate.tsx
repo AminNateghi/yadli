@@ -22,6 +22,7 @@ import {
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import ReminderDelete from './ReminderDelete';
+import { DATE_FORMAT } from '@utils/_constant';
 //#endregion
 
 //#region Component
@@ -193,6 +194,7 @@ const ReminderUpdate: React.FC = () => {
                 <DatePicker
                   style={{ width: '50%' }}
                   placeholder={''}
+                  format={DATE_FORMAT}
                 />
               </Form.Item>
             ) : (

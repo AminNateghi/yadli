@@ -235,6 +235,7 @@ const ReportPage: React.FC = () => {
           >
             {dataReminders?.data?.map(reminder => (
               <Space
+                key={reminder.id}
                 orientation='vertical'
                 align='center'
               >

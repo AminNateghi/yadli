@@ -24,7 +24,7 @@ export interface VehicleExpense extends ID {
 export interface VehicleExpenseForm {
   expense: VehicleExpense;
   vehicleId: string;
-  dateTime: string;
+  dateTime: Date;
   odometer: number;
   price: number;
   place?: string;

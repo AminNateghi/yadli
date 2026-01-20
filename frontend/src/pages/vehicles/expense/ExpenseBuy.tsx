@@ -9,8 +9,9 @@ import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expenseQuery';
 import { VehicleExpenseForm } from '@shared/dist';
-import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
+import { DATE_FORMAT, REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
+import dayjs from 'dayjs';
 
 const { TextArea } = Input;
 
@@ -49,7 +50,7 @@ const ExpenseBuy: React.FC = () => {
 
   useEffect(() => {
     if (dataSource?.success) {
-      form.setFieldsValue({ ...dataSource.data });
+      form.setFieldsValue({ ...dataSource.data, dateTime: dayjs(dataSource.data?.dateTime) });
     }
   }, [dataSource]);
 
@@ -63,8 +64,6 @@ const ExpenseBuy: React.FC = () => {
             { ...values, id },
             {
               onSuccess(res) {
-                console.log(res);
-
                 if (res?.success) {
                   showMessage({ content: t('vehicleUpdate.toastSuccess'), status: 'success' });
                   navigate(appRoute.tab.timeline);
@@ -98,6 +97,7 @@ const ExpenseBuy: React.FC = () => {
           >
             <DatePicker
               style={{ width: '100%' }}
+              format={DATE_FORMAT}
               placeholder={t('vehicleCreate.datePlaceholder')}
             />
           </Form.Item>

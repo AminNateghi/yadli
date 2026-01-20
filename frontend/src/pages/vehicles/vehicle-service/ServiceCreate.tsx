@@ -57,7 +57,6 @@ const ServiceCreate: React.FC = () => {
           {
             onSettled() {
               showMessage({ content: t('message.toastSave'), status: 'success' });
-              console.log(needReminder);
 
               if (needReminder)
                 navigate(appRoute.page.reminderCreate, {

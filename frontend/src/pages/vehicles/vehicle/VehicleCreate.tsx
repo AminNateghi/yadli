@@ -10,7 +10,7 @@ import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { useVehicleExpenseCreate } from '@services/expenseQuery';
 import { VehicleExpenseForm, Vehicle } from '@shared/dist';
-import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
+import { DATE_FORMAT, REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import dayjs from 'dayjs';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import { fuelTypeOptions } from '@utils/optionsItemsUtils';
@@ -64,7 +64,7 @@ const VehicleCreate: React.FC = () => {
             const payload: VehicleExpenseForm = {
               ...valuesExpense,
               vehicleId: vehicleId!,
-              dateTime: dayjs(valuesExpense.dateTime).toISOString(),
+              dateTime: dayjs(valuesExpense.dateTime).toDate(),
               expense: { type: 'Buy' },
             };
             delete (payload as any).date;
@@ -173,6 +173,7 @@ const VehicleCreate: React.FC = () => {
           >
             <DatePicker
               style={{ width: '100%' }}
+              format={DATE_FORMAT}
               placeholder={t('vehicleCreate.datePlaceholder')}
             />
           </Form.Item>

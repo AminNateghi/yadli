@@ -22,6 +22,7 @@ import {
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import ReminderServiceSuggestion from './ReminderServiceSuggestion';
 import ServiceTypeTires from '@components/service-type-tires/ServiceTypeTires';
+import { DATE_FORMAT } from '@utils/_constant';
 //#endregion
 
 export interface ReminderState {
@@ -199,6 +200,7 @@ const ReminderCreate: React.FC = () => {
               <DatePicker
                 style={{ width: '50%' }}
                 placeholder=''
+                format={DATE_FORMAT}
               />
             </Form.Item>
           </>

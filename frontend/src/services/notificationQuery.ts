@@ -20,7 +20,6 @@ export const useNotifications = (enabled: boolean) =>
       res.data?.forEach(item => {
         if (!item.isRead) result = true;
       });
-      console.log('nf q', result);
       setNotificationBadge(result);
 
       return res;

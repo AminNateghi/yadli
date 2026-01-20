@@ -13,6 +13,7 @@ import { useVehicleServiceById, useVehicleServiceUpdate } from '@services/servic
 import EmptyParking from '../EmptyParking';
 import ServiceFormItems from './ServiceFormItems';
 import ServiceDeleteModal from './ServiceDeleteModal';
+import dayjs from 'dayjs';
 
 const ServiceUpdate: React.FC = () => {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ const ServiceUpdate: React.FC = () => {
 
   useEffect(() => {
     if (dataSource?.success) {
-      form.setFieldsValue({ ...dataSource.data });
+      form.setFieldsValue({ ...dataSource.data, dateTime: dayjs(dataSource.data?.dateTime) });
     }
   }, [dataSource]);
 

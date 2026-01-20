@@ -53,7 +53,7 @@ export interface VehicleService extends ID {
 export interface VehicleServiceDto {
   service: VehicleService;
   vehicleId: string;
-  dateTime: string;
+  dateTime: Date;
   odometer: number;
   price: number;
   place?: string;

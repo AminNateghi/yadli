@@ -99,7 +99,6 @@ const Vehicles: React.FC = () => {
 
   const handleDefault = async (id: string) => {
     const item = data?.vehicles?.find(m => m.id === id);
-    console.log(item);
 
     if (item) {
       setDefaultVehicle(item);

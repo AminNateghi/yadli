@@ -1,7 +1,7 @@
 import React from 'react';
 import { DatePicker, Form, FormInstance, Input, InputNumber, Select } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
+import { DATE_FORMAT, REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleExpenseForm } from '@shared/dist';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import { expenseTypeOptions } from '@utils/optionsItemsUtils';
@@ -25,6 +25,7 @@ const ExpenseFormItems: React.FC<Props> = ({ form, editMode }) => {
         >
           <DatePicker
             style={{ width: '100%' }}
+            format={DATE_FORMAT}
             placeholder={t('vehicle.datePlaceholder')}
           />
         </Form.Item>

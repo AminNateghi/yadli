@@ -12,7 +12,7 @@ import { ReminderCompleteDto } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useReminderComplete } from '@services/reminderQuery';
-import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
+import { DATE_FORMAT, REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import LastOdometer from '@components/last-odometer/lastOdometer';
@@ -110,6 +110,7 @@ const ReminderComplete: React.FC = () => {
           >
             <DatePicker
               style={{ width: '100%' }}
+              format={DATE_FORMAT}
               placeholder={t('vehicle.datePlaceholder')}
             />
           </Form.Item>

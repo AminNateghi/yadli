@@ -1,7 +1,7 @@
 import React from 'react';
 import { Checkbox, DatePicker, Form, FormInstance, Input, InputNumber } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
-import { REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
+import { DATE_FORMAT, REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 import { VehicleFuelForm } from '@shared/dist';
 import { safeDivision } from '@utils/commonUtils';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
@@ -52,10 +52,8 @@ const FuelFormItems: React.FC<Props> = ({ form, editMode }) => {
         >
           <DatePicker
             style={{ width: '100%' }}
+            format={DATE_FORMAT}
             placeholder={t('vehicle.datePlaceholder')}
-            onChange={value => {
-              console.log(value);
-            }}
           />
         </Form.Item>
       ) : (

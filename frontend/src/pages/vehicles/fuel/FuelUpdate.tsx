@@ -11,6 +11,7 @@ import { VehicleFuelUpdate } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import FuelFormItems from './FuelFormItems';
 import FuelDeleteModal from './FuelDeleteModal';
+import dayjs from 'dayjs';
 
 const FuelUpdate: React.FC = () => {
   const navigate = useNavigate();
@@ -34,7 +35,7 @@ const FuelUpdate: React.FC = () => {
 
   useEffect(() => {
     if (dataSource?.success) {
-      form.setFieldsValue({ ...dataSource.data });
+      form.setFieldsValue({ ...dataSource.data, dateTime: dayjs(dataSource.data?.dateTime) });
     }
   }, [dataSource]);
 

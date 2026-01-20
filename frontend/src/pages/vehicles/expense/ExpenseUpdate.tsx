@@ -13,6 +13,7 @@ import { useVehicleExpenseById, useVehicleExpenseUpdate } from '@services/expens
 import EmptyParking from '../EmptyParking';
 import ExpenseFormItems from './ExpenseFormItems';
 import ExpenseDeleteModal from './ExpenseDeleteModal';
+import dayjs from 'dayjs';
 
 const ExpenseUpdate: React.FC = () => {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ const ExpenseUpdate: React.FC = () => {
 
   useEffect(() => {
     if (dataSource?.success) {
-      form.setFieldsValue({ ...dataSource.data });
+      form.setFieldsValue({ ...dataSource.data, dateTime: dayjs(dataSource.data?.dateTime) });
     }
   }, [dataSource]);
 
