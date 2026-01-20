@@ -191,14 +191,14 @@ const ReminderCreate: React.FC = () => {
               name='targetKm'
               label={t('reminderForm.byDistanceJustOne')}
             >
-              <InputNumber style={{ width: '50%' }} />
+              <InputNumber style={{ width: '100%' }} />
             </Form.Item>
             <Form.Item
               name='targetDate'
               label={t('reminderForm.byDate')}
             >
               <DatePicker
-                style={{ width: '50%' }}
+                style={{ width: '100%' }}
                 placeholder=''
                 format={DATE_FORMAT}
               />
@@ -213,7 +213,7 @@ const ReminderCreate: React.FC = () => {
               name='intervalKm'
               label={t('reminderForm.byDistance')}
             >
-              <InputNumber style={{ width: '50%' }} />
+              <InputNumber style={{ width: '100%' }} />
             </Form.Item>
 
             <Form.Item
@@ -222,7 +222,7 @@ const ReminderCreate: React.FC = () => {
             >
               <Select
                 options={reminderRepeatTypeOptions(t)}
-                style={{ width: '50%' }}
+                style={{ width: '100%' }}
               />
             </Form.Item>
           </>

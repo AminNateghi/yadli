@@ -182,7 +182,7 @@ const ReminderUpdate: React.FC = () => {
               name='targetKm'
               label={t('reminderForm.byDistanceJustOne')}
             >
-              <InputNumber style={{ width: '50%' }} />
+              <InputNumber style={{ width: '100%' }} />
             </Form.Item>
 
             {language == 'en' ? (
@@ -192,7 +192,7 @@ const ReminderUpdate: React.FC = () => {
                 rules={[{ required: true, message: t('message.required') }]}
               >
                 <DatePicker
-                  style={{ width: '50%' }}
+                  style={{ width: '100%' }}
                   placeholder={''}
                   format={DATE_FORMAT}
                 />
@@ -205,7 +205,7 @@ const ReminderUpdate: React.FC = () => {
               >
                 <PersianDatePicker
                   placeholder={''}
-                  style={{ width: '50%' }}
+                  style={{ width: '100%' }}
                   onChange={value => form.setFieldValue('targetDate', value?.date?.toISOString())}
                 />
               </Form.Item>
@@ -220,7 +220,7 @@ const ReminderUpdate: React.FC = () => {
               name='intervalKm'
               label={t('reminderForm.byDistance')}
             >
-              <InputNumber style={{ width: '50%' }} />
+              <InputNumber style={{ width: '100%' }} />
             </Form.Item>
 
             <Form.Item
@@ -229,7 +229,7 @@ const ReminderUpdate: React.FC = () => {
             >
               <Select
                 options={reminderRepeatTypeOptions(t)}
-                style={{ width: '50%' }}
+                style={{ width: '100%' }}
               />
             </Form.Item>
           </>
