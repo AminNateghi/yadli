@@ -1,7 +1,7 @@
 import { useHeaderBarContext } from '@components/HeaderBarContext';
 import { usePanelUsers } from '@services/userQuery';
-import { PanelUserDto } from '@shared/dist';
-import { Divider, Table, TableColumnsType } from 'antd';
+import { PanelUserDto, PanelVehicleDto } from '@shared/dist';
+import { Divider, Space, Table, TableColumnsType, Tag } from 'antd';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { useEffect } from 'react';
@@ -17,6 +17,10 @@ const PanelUsersPage: React.FC = () => {
 
   const columns: TableColumnsType<PanelUserDto> = [
     {
+      title: '#V',
+      render: (_, record) => record.vehicles?.length,
+    },
+    {
       title: 'First Name',
       render: (_, record) => (
         <>
@@ -29,10 +33,6 @@ const PanelUsersPage: React.FC = () => {
     {
       title: 'Display Name',
       render: (_, record) => record.displayName,
-    },
-    {
-      title: 'Vehicle Count',
-      render: (_, record) => record.vehicles?.length,
     },
     {
       title: 'Email',
@@ -72,13 +72,46 @@ const PanelUsersPage: React.FC = () => {
     },
   ];
 
+  const columnsVehicle = (defaultVehicle: string): TableColumnsType<PanelVehicleDto> => [
+    {
+      title: 'Name',
+      render: (_, record) => (
+        <Space>
+          {record.name}
+          {defaultVehicle == record.id && <Tag color='green'>Default</Tag>}
+        </Space>
+      ),
+    },
+    {
+      title: 'Fuel Type',
+      render: (_, record) => record.fuelType,
+    },
+    {
+      title: 'Disabled?',
+      render: (_, record) => (record.disabled ? 'Yes' : 'No'),
+    },
+  ];
+
   return (
     <Table
       rowKey={row => row.id}
       loading={isLoading}
       columns={columns}
       dataSource={dataUsers}
+      bordered
       scroll={{ x: 'max-content' }}
+      expandable={{
+        expandedRowRender: vehicle => (
+          <Table
+            rowKey={row => row.id}
+            bordered
+            size='small'
+            pagination={false}
+            columns={columnsVehicle(vehicle.defaultVehicle!)}
+            dataSource={vehicle.vehicles!}
+          />
+        ),
+      }}
     />
   );
 };
