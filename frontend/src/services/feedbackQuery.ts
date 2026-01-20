@@ -2,6 +2,7 @@ import api from '@utils/httpClient';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { BaseResponse, ById, FeedbackCreateDto, FeedbackDto } from '@shared/dist';
 import { queryClient } from '@utils/queryClient';
+import { setFeedbackBadge } from '@utils/authUtils';
 
 const serviceName = 'feedback';
 const endpoint = {
@@ -14,6 +15,15 @@ export const useFeedbacks = (enabled: boolean) =>
     queryKey: ['feedbacks'],
     queryFn: () => api.get<BaseResponse<FeedbackDto[]>>(endpoint.url).json(),
     enabled,
+    select: res => {
+      let result = false;
+      res.data?.forEach(item => {
+        if (item.status == 'Responded') result = true;
+      });
+      setFeedbackBadge(result);
+
+      return res;
+    },
   });
 
 export const useFeedbackCreate = () =>
