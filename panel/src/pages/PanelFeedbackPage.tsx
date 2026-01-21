@@ -5,6 +5,7 @@ import { PanelFeedbackDto } from '@shared/dist';
 import { Divider, Table, TableColumnsType, Tag } from 'antd';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
+import PanelFeedbackAnswerModal from './PanelFeedbackAnwserModal';
 dayjs.extend(relativeTime);
 
 const PanelFeedbackPage: React.FC = () => {
@@ -16,6 +17,10 @@ const PanelFeedbackPage: React.FC = () => {
   }, []);
 
   const columns: TableColumnsType<PanelFeedbackDto> = [
+    {
+      title: 'Action',
+      render: (_, record) => <PanelFeedbackAnswerModal id={record.id} />,
+    },
     {
       title: 'User Info',
       render: (_, record) => (

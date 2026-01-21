@@ -71,12 +71,13 @@ const FeedbackPage: React.FC = () => {
                   align='center'
                   justify='space-between'
                 >
-                  <Text type='secondary'>
+                  <Tag>
                     {dayjs(item.createdAt)
                       .locale(language == 'en' ? 'en' : 'fa')
                       .toNow(true)}{' '}
                     {t('timelineTab.ago')}
-                  </Text>
+                  </Tag>
+
                   {item.response && item.status !== 'Closed' && (
                     <Button
                       size='small'
@@ -90,12 +91,6 @@ const FeedbackPage: React.FC = () => {
                 {item.response ? (
                   <Space orientation='vertical'>
                     <Text>{item.response}</Text>
-                    <Text>
-                      {dayjs(item.updatedAt)
-                        .locale(language == 'en' ? 'en' : 'fa')
-                        .toNow(true)}{' '}
-                      {t('timelineTab.ago')}
-                    </Text>
                   </Space>
                 ) : (
                   <Text type='secondary'>{t('feedback.noResponse')}</Text>

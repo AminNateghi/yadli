@@ -22,3 +22,8 @@ export interface PanelFeedbackCountDto {
   responded: number;
   closed: number;
 }
+
+export interface PanelFeedbackUpdateDto {
+  id: string;
+  answer: string;
+}

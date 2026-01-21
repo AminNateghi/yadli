@@ -1,6 +1,6 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch } from '@nestjs/common';
 import { PanelFeedbackService } from './panel-feedback.service';
-import type { ById } from '@shared/dist';
+import type { ById, PanelFeedbackUpdateDto } from '@shared/dist';
 import { AuthGuard, RolesType } from '@modules/auth/jwt/roles.decorator';
 
 @AuthGuard(RolesType.Admin)
@@ -21,5 +21,10 @@ export class PanelFeedbackController {
   @Get(':id')
   async view(@Param() payload: ById) {
     return this.feedbackService.view(payload.id);
+  }
+
+  @Patch()
+  async answer(@Body() payload: PanelFeedbackUpdateDto) {
+    return this.feedbackService.answer(payload);
   }
 }

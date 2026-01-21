@@ -43,26 +43,19 @@ const NotificationPage: React.FC = () => {
           key: notify.id,
           label: (
             <Flex
-              align='center'
+              align='flex-start'
               justify='space-between'
             >
-              <Space>
-                {!notify.isRead && (
-                  <Tag
-                    color='green'
-                    variant='outlined'
-                  >
-                    {t('message.new')}
-                  </Tag>
-                )}
-                {notify.title}
-              </Space>
-              <Typography.Text>
-                {dayjs(notify.dateTime)
-                  .locale(language == 'en' ? 'en' : 'fa')
-                  .toNow(true)}{' '}
-                {t('timelineTab.ago')}
-              </Typography.Text>
+              {notify.title}
+
+              {!notify.isRead && (
+                <Tag
+                  color='green'
+                  variant='outlined'
+                >
+                  {t('message.new')}
+                </Tag>
+              )}
             </Flex>
           ),
           children: notify.message ? (
@@ -70,7 +63,15 @@ const NotificationPage: React.FC = () => {
               align='center'
               justify='space-between'
             >
-              <Typography.Text>{notify.message}</Typography.Text>
+              <Space orientation='vertical'>
+                <Tag>
+                  {dayjs(notify.dateTime)
+                    .locale(language == 'en' ? 'en' : 'fa')
+                    .toNow(true)}{' '}
+                  {t('timelineTab.ago')}
+                </Tag>
+                <Typography.Text>{notify.message}</Typography.Text>
+              </Space>
 
               {!notify.isRead ? (
                 <Button
