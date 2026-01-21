@@ -1,4 +1,5 @@
 import { useHeaderBarContext } from '@components/HeaderBarContext';
+import { usePanelFeedbackCount } from '@services/panel-feedbackQuery';
 import { usePanelUserCount } from '@services/userQuery';
 import { appRoute } from '@utils/appRouter';
 import { useNavigateFunction } from '@utils/navigationUtils';
@@ -12,7 +13,8 @@ const DashboardPage: React.FC = () => {
   const { setTitle, setRightButtons } = useHeaderBarContext();
 
   // Query
-  const { data: dataUser, isLoading } = usePanelUserCount(true);
+  const { data: dataUser, isLoading: isLoadingUsers } = usePanelUserCount(true);
+  const { data: dataFeedback, isLoading: isLoadingFeedbacks } = usePanelFeedbackCount(true);
 
   useEffect(() => {
     setTitle('Dashboard');
@@ -36,13 +38,34 @@ const DashboardPage: React.FC = () => {
             List
           </Button>
         }
-        loading={isLoading}
+        loading={isLoadingUsers}
         style={{ minWidth: 200 }}
       >
         <Paragraph>Total: {dataUser?.total}</Paragraph>
         <Paragraph>Active: {dataUser?.total! - dataUser?.disabled!} </Paragraph>
         <Paragraph>Disabled: {dataUser?.disabled}</Paragraph>
         <Paragraph>Online: {dataUser?.online}</Paragraph>
+      </Card>
+
+      <Card
+        size='small'
+        title='Feedback'
+        extra={
+          <Button
+            size='small'
+            onClick={() => handleNavigate(appRoute.page.feedbacks)}
+          >
+            List
+          </Button>
+        }
+        loading={isLoadingFeedbacks}
+        style={{ minWidth: 200 }}
+      >
+        <Paragraph>Total: {dataFeedback?.total}</Paragraph>
+        <Paragraph color='red'>New: {dataFeedback?.sent}</Paragraph>
+        <Paragraph color='blue'>Reads: {dataFeedback?.read}</Paragraph>
+        <Paragraph color='green'>Answered: {dataFeedback?.responded}</Paragraph>
+        <Paragraph>Closed: {dataFeedback?.closed}</Paragraph>
       </Card>
     </Flex>
   );

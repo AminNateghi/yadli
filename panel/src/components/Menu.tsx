@@ -39,14 +39,25 @@ export const Menu: React.FC = () => {
         >
           <Button
             type='text'
+            onClick={() => handleNavigate(appRoute.page.dashboard)}
+          >
+            Dashboard
+          </Button>
+          <Divider style={{ margin: 0 }} />
+
+          <Button
+            type='text'
             onClick={() => handleNavigate(appRoute.page.users)}
           >
             Users
           </Button>
-          <Button type='text'>menu 2</Button>
+          <Button
+            type='text'
+            onClick={() => handleNavigate(appRoute.page.feedbacks)}
+          >
+            Feedbacks
+          </Button>
 
-          <Divider style={{ margin: 0 }} />
-          <Button type='text'>menu 3</Button>
           <Divider style={{ margin: 0 }} />
           <Button
             type='text'

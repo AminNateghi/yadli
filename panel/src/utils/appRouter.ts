@@ -8,6 +8,7 @@ interface AppRoute {
   page: {
     dashboard: string;
     users: string;
+    feedbacks: string;
   };
 
   login: string;
@@ -20,6 +21,7 @@ export const appRoute: AppRoute = {
   page: {
     dashboard: sectionPage + '/dashboard',
     users: sectionPage + '/users',
+    feedbacks: sectionPage + '/feedbacks',
   },
 
   login: sectionAuth + '/login',

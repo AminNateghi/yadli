@@ -13,3 +13,4 @@ export * from './interface/feedback.interface.js';
 
 export * from './interface/panel-user.interface.js';
 export * from './interface/panel-vehicle.interface.js';
+export * from './interface/panel-feedback.interface.js';

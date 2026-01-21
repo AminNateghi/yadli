@@ -8,11 +8,11 @@ export class PanelUsersService {
   constructor(private prisma: PrismaService) {}
 
   async count(): Promise<PanelUserCountDto> {
-    const total = await this.prisma.user.count();
-    const disabled = (await this.prisma.user.findMany({ where: { disabled: true } })).length;
-
+    const users = await this.prisma.user.findMany();
+    const total = users.length;
+    const disabled = users.filter(i => i.disabled).length;
     const fiveMinutesAgo = dayjs().add(-10, 'minutes');
-    const online = (await this.prisma.user.findMany({ where: { updatedAt: { gte: fiveMinutesAgo.toDate() } } })).length;
+    const online = users.filter(i => i.updatedAt >= fiveMinutesAgo.toDate()).length;
 
     return {
       total,

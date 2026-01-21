@@ -1,6 +1,6 @@
 import { Controller, Get, Param } from '@nestjs/common';
-import { PanelUsersService } from './panel-users.service';
 import type { ById } from '@shared/dist';
+import { PanelUsersService } from './panel-users.service';
 import { AuthGuard, RolesType } from '@modules/auth/jwt/roles.decorator';
 
 @AuthGuard(RolesType.Admin)

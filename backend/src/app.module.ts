@@ -14,10 +14,11 @@ import { ServiceModule } from './modules/service/service.module';
 import { ReminderModule } from './modules/reminder/reminder.module';
 import { MailerCustomModule } from './modules/notification/mailer.module';
 import { NotificationModule } from './modules/notification/notification.module';
+import { FeedbackModule } from '@modules/feedback/feedback.module';
 import { PanelAuthModule } from './modules-panel/auth/panel-auth.module';
 import { PanelUsersModule } from './modules-panel/users/panel-users.module';
+import { PanelFeedbackModule } from './modules-panel/feedback/panel-feedback.module';
 import environment from './../src/environments/environment';
-import { FeedbackModule } from '@modules/feedback/feedback.module';
 
 @Module({
   imports: [
@@ -45,6 +46,7 @@ import { FeedbackModule } from '@modules/feedback/feedback.module';
     // admin panel modules:
     PanelAuthModule,
     PanelUsersModule,
+    PanelFeedbackModule,
   ],
 })
 export class AppModule {}
