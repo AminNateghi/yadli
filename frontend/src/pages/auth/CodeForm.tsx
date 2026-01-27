@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, Form, Input, Space } from 'antd';
+import { Alert, Button, Form, Input, Space } from 'antd';
 import { setRefreshToken, setToken } from '@utils/authUtils';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { useLogin, useVerifyCode } from '@services/authQuery';
@@ -18,6 +18,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
   const [form] = Form.useForm();
   const [timer, setTimer] = useState<number>(180);
   const [isTimerActive, setIsTimerActive] = useState<boolean>(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const navigate = useNavigate();
 
   // queries
@@ -45,6 +46,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
 
   // events
   const onFinish = (values: VerifyCodeDto) => {
+    setErrorMessage(null);
     send(
       { email: email, code: Number(values.code) },
       {
@@ -56,10 +58,7 @@ const CodeForm: React.FC<Props> = ({ email }) => {
             queryClient.invalidateQueries({ queryKey: ['vehicles'] });
             navigate(appRoute.tab.report);
           } else {
-            showMessage({
-              content: t('login.codeIncorrect'),
-              status: 'warning',
-            });
+            setErrorMessage(t('login.codeIncorrect'));
           }
         },
       }
@@ -96,6 +95,15 @@ const CodeForm: React.FC<Props> = ({ email }) => {
 
       <Form.Item
         name='code'
+        extra={
+          errorMessage ? (
+            <Alert
+              type='error'
+              title={errorMessage}
+              style={{ marginTop: 10 }}
+            />
+          ) : null
+        }
         rules={[{ required: true, message: t('message.required') }]}
       >
         <Input
