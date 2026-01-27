@@ -16,7 +16,10 @@ import { ExpenseType, ServiceType } from '@prisma/client';
 
 @Injectable()
 export class ReminderService {
-  constructor(private readonly prisma: PrismaService, private notifyService: NotificationService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private notifyService: NotificationService
+  ) {}
 
   // --- Helper Methods ---
 
@@ -28,55 +31,70 @@ export class ReminderService {
     return { odometer: result._max.odometer ?? 0, dateTime: result._max.dateTime ?? new Date() };
   }
 
-  private calculateStatus(reminder: ReminderDto, currentKm: number): ReminderListDto {
-    const now = new Date();
-    let dueKm = 0;
-    let dueDate = null;
-    let totalKmSpan = 0;
+  private calculateStatus(reminder: ReminderDto, lastOdometer: number): ReminderListDto {
+    let dueKm: number | null = null;
+    let dueDate: Date | null = null;
+    const currentDate: Date = new Date();
+    let startDate: Date | null = null;
 
+    // 1. Determine Due Points
     if (reminder.type === 'OneTime') {
-      dueKm = reminder.targetKm || 0;
+      dueKm = reminder.targetKm ?? null;
       dueDate = reminder.targetDate ? new Date(reminder.targetDate) : null;
-      totalKmSpan = dueKm;
     } else {
-      // REPEATING
-      dueKm = (reminder.lastServiceKm ?? 0) + (reminder.intervalKm ?? 0);
-      if (reminder.lastServiceDate && reminder.intervalDays) {
-        dueDate = new Date(reminder.lastServiceDate);
-        dueDate.setDate(dueDate.getDate() + reminder.intervalDays);
+      // Repeating logic: Last Service + Interval
+      if (reminder.lastServiceKm != null && reminder.intervalKm != null) {
+        dueKm = reminder.lastServiceKm + reminder.intervalKm;
       }
-      totalKmSpan = reminder.intervalKm || 0;
+      if (reminder.lastServiceDate && reminder.intervalDays != null) {
+        startDate = new Date(reminder.lastServiceDate);
+        dueDate = new Date(startDate);
+        dueDate.setDate(startDate.getDate() + reminder.intervalDays);
+      }
     }
 
-    const kmRemaining = dueKm - currentKm;
-    const daysRemaining = dueDate ? Math.ceil((dueDate.getTime() - now.getTime()) / (1000 * 3600 * 24)) : null;
+    // 2. Calculate Remaining Values
+    const kmRemaining = dueKm !== null ? dueKm - lastOdometer : null;
 
-    // Calculate Percentages for Progress Bars
-    let kmProgress = 0;
-    if (totalKmSpan > 0 && kmRemaining < totalKmSpan) {
-      kmProgress = Math.min(100, Math.max(0, ((totalKmSpan - kmRemaining) / totalKmSpan) * 100));
+    let daysRemaining: number | null = null;
+    if (dueDate) {
+      const diffTime = dueDate.getTime() - currentDate.getTime();
+      daysRemaining = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     }
-    if (kmRemaining < 0) kmProgress = 100;
 
-    // --- FIX START ---
-    // check if we are actually tracking KM (totalKmSpan > 0)
-    // check if we are actually tracking Date (dueDate !== null)
+    // 3. Calculate Progress Percent
+    // Formula: ((Current - Start) / (Due - Start)) * 100
+    let totalProgress = 0;
+    // Strategy A: If Mileage Interval exists, use KM progress
+    if (reminder.intervalKm && reminder.intervalKm > 0 && dueKm !== null) {
+      const startKm = reminder.type === 'Repeating' ? (reminder.lastServiceKm ?? 0) : 0;
+      const traveled = lastOdometer - startKm;
+      totalProgress = (traveled / reminder.intervalKm) * 100;
+    }
+    // Strategy B: Fallback to Date progress if intervalDays exists
+    else if (startDate && dueDate && reminder.intervalDays) {
+      const totalDuration = dueDate.getTime() - startDate.getTime();
+      const elapsed = currentDate.getTime() - startDate.getTime();
 
-    const isKmOverdue = totalKmSpan > 0 && kmRemaining < 0;
-    const isDateOverdue = daysRemaining !== null && daysRemaining < 0;
+      if (totalDuration > 0) {
+        totalProgress = (elapsed / totalDuration) * 100;
+      }
+    }
 
-    const shouldNotify = isKmOverdue || isDateOverdue;
-    // --- FIX END ---
+    // Clamp between 0-100 and format
+    totalProgress = Math.min(Math.max(totalProgress, 0), 100);
+
+    const shouldNotify = totalProgress >= 100;
 
     return {
       ...reminder,
       status: {
-        dueKm,
-        dueDate,
-        kmRemaining,
-        daysRemaining,
-        kmProgress: Math.round(kmProgress),
-        shouldNotify,
+        dueKm: dueKm!,
+        dueDate: dueDate,
+        kmRemaining: kmRemaining!,
+        daysRemaining: daysRemaining,
+        kmProgress: Number(totalProgress.toFixed(0)),
+        shouldNotify: shouldNotify,
       },
     };
   }

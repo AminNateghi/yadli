@@ -232,12 +232,14 @@ const ReportPage: React.FC = () => {
           <Flex
             gap={10}
             wrap
+            justify='space-around'
           >
             {dataReminders?.data?.map(reminder => (
               <Space
                 key={reminder.id}
                 orientation='vertical'
                 align='center'
+                size={0}
               >
                 <Progress
                   type='dashboard'
