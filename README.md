@@ -2,6 +2,12 @@
 
 ## Build shared library
 
+Run all projects:
+
+```sh
+pnpm nx run-many -t serve -p panel frontend backend
+```
+
 shared library:
 
 ```sh

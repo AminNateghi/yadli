@@ -52,6 +52,8 @@ const ReminderPage: React.FC = () => {
               justify='space-between'
               align='center'
             >
+              {reminder.title}
+
               <Space>
                 {reminder.status.shouldNotify && (
                   <Tag
@@ -61,16 +63,15 @@ const ReminderPage: React.FC = () => {
                     {t('message.new')}
                   </Tag>
                 )}
-                {reminder.title}
+                <Progress
+                  percent={reminder.status.kmProgress}
+                  percentPosition={{ align: 'end' }}
+                  size={[100, 5]}
+                  strokeColor={conicColors}
+                  style={{ direction: 'ltr', width: 100, fontSize: 10 }}
+                  showInfo={false}
+                />
               </Space>
-              <Progress
-                percent={reminder.status.kmProgress}
-                percentPosition={{ align: 'end' }}
-                size={[100, 5]}
-                strokeColor={conicColors}
-                style={{ direction: 'ltr', width: 100, fontSize: 10 }}
-                showInfo={false}
-              />
             </Flex>
           ),
           children: (
