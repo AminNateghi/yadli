@@ -1,6 +1,7 @@
 import { message } from 'antd';
 import { REGEX_SEPARATE_NUMBER } from './_constant';
 import { NestedKeyOf, TranslationKeys } from '@components/language-switcher/TranslationKeys';
+import { FONT_NAME_KEY } from '@components/theme-switcher/ThemeProvider';
 
 type TranslationFunction = (key: NestedKeyOf<TranslationKeys>) => string;
 
@@ -21,6 +22,7 @@ export const showMessage = (dataSource: MessageResponse) => {
     duration = 6;
   }
 
+  const storageFontName = localStorage.getItem(FONT_NAME_KEY);
   const key = 'messageKey';
   message.open({
     key: key,
@@ -28,6 +30,10 @@ export const showMessage = (dataSource: MessageResponse) => {
     content: dataSource.content,
     duration: duration ?? 3,
     onClick: () => message.destroy(key),
+    style: {
+      fontFamily: storageFontName!,
+      fontSize: 12,
+    },
   });
 };
 
