@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DatePicker, Form, FormInstance, Input, InputNumber, Select } from 'antd';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { DATE_FORMAT, REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
-import { VehicleExpenseForm } from '@shared/dist';
-import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
+import { ExpenseType, VehicleExpenseForm } from '@shared/dist';
 import { expenseTypeOptions } from '@utils/optionsItemsUtils';
+import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import LastOdometer from '@components/last-odometer/lastOdometer';
+import ExpenseReminderCheckbox from './ExpenseReminderCheckbox';
 
 interface Props {
   editMode: boolean;
@@ -14,6 +15,7 @@ interface Props {
 
 const ExpenseFormItems: React.FC<Props> = ({ form, editMode }) => {
   const { t, language } = useTranslation();
+  const [expenseType, setExpenseType] = useState<ExpenseType>();
 
   return (
     <>
@@ -64,6 +66,7 @@ const ExpenseFormItems: React.FC<Props> = ({ form, editMode }) => {
         <Select
           placeholder={t('expenseForm.expenseTypePlaceholder')}
           options={expenseTypeOptions(t)}
+          onChange={value => setExpenseType(value)}
         />
       </Form.Item>
 
@@ -98,6 +101,8 @@ const ExpenseFormItems: React.FC<Props> = ({ form, editMode }) => {
           rows={3}
         />
       </Form.Item>
+
+      <ExpenseReminderCheckbox expenseType={expenseType!} />
     </>
   );
 };

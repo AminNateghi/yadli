@@ -12,9 +12,9 @@ import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useVehicleServiceCreate } from '@services/serviceQuery';
 import { useReminderContext } from '@pages/reminder/ReminderContext';
+import { ReminderState } from '@pages/reminder/ReminderCreate';
 import EmptyParking from '../EmptyParking';
 import ServiceFormItems from './ServiceFormItems';
-import { ReminderState } from '@pages/reminder/ReminderCreate';
 
 const ServiceCreate: React.FC = () => {
   const navigate = useNavigate();

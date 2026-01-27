@@ -40,7 +40,7 @@ const ServiceReminderCheckbox: React.FC<Props> = ({ serviceType }) => {
               {t('reminderForm.needReminder')}
             </Checkbox>
             <Alert
-              description={t('reminderForm.reminderDescription')}
+              description={t('reminderForm.reminderDescriptionForService')}
               type='warning'
             ></Alert>
           </Space>

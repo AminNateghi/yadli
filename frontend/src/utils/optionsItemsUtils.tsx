@@ -19,6 +19,13 @@ export const serviceNeedToCheck: string[] = [
   'Battery',
 ];
 
+export const expenseNeedToCheck: string[] = [
+  'CertificateRenewal',
+  'InsuranceSecondPerson',
+  'InsuranceBody',
+  'TechnicalInspection',
+];
+
 export function reminderRepeatTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => string) {
   return [
     { value: 0, label: t('reminderDays.ZeroDays') },

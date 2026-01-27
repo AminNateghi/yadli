@@ -453,7 +453,8 @@
     "isDone": "Mark as done",
     "reminder": "Reminder",
     "needReminder": "Need Reminder",
-    "reminderDescription": "Some services require periodic reminders, in order to avoid additional costs, it is better to define a reminder for this service."
+    "reminderDescriptionForService": "Some services require periodic reminders, in order to avoid additional costs, it is better to define a reminder for this service.",
+    "reminderDescriptionForExpense": "Some expenses require an annual extension, and to avoid forgetting about them, it is suggested to define a reminder for this purpose."
   },
   "notifications": {
     "title": "Notifications",

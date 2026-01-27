@@ -518,7 +518,8 @@ interface ReminderForm {
   isDone: string;
   reminder: string;
   needReminder: string;
-  reminderDescription: string;
+  reminderDescriptionForService: string;
+  reminderDescriptionForExpense: string;
 }
 
 interface Notifications {

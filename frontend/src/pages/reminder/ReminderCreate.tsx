@@ -7,7 +7,7 @@ import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import { ArrowIcon } from '@assets/icons/ArrowIcon';
 import { appRoute } from '@utils/appRouter';
-import { HistoryType, ReminderCreateDto, ReminderType, ServiceType } from '@shared/dist';
+import { ExpenseType, HistoryType, ReminderCreateDto, ReminderType, ServiceType } from '@shared/dist';
 import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
@@ -27,7 +27,8 @@ import { DATE_FORMAT } from '@utils/_constant';
 
 export interface ReminderState {
   historyType: HistoryType;
-  serviceType: ServiceType;
+  serviceType?: ServiceType;
+  expenseType?: ExpenseType;
 }
 
 //#region Component
@@ -76,6 +77,7 @@ const ReminderCreate: React.FC = () => {
         setHistoryType(state.historyType);
         form.setFieldValue('serviceType', state.serviceType);
         setServiceType(state.serviceType);
+        form.setFieldValue('expenseType', state.expenseType);
       }
     }
 

@@ -11,13 +11,16 @@ import { showMessage } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
 import { useVehicleExpenseCreate } from '@services/expenseQuery';
+import { useReminderContext } from '@pages/reminder/ReminderContext';
 import EmptyParking from '../EmptyParking';
 import ExpenseFormItems from './ExpenseFormItems';
+import { ReminderState } from '@pages/reminder/ReminderCreate';
 
 const ExpenseCreate: React.FC = () => {
   const navigate = useNavigate();
   const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { needReminder } = useReminderContext();
   const { emptyParking } = useVehicleContext();
   const { setNavigationVisible } = useNavigationBarContext();
 
@@ -53,7 +56,12 @@ const ExpenseCreate: React.FC = () => {
           {
             onSettled() {
               showMessage({ content: t('message.toastSave'), status: 'success' });
-              navigate(appRoute.tab.operation);
+
+              if (needReminder)
+                navigate(appRoute.page.reminderCreate, {
+                  state: { historyType: 'Expense', expenseType: values.expense.type } as ReminderState,
+                });
+              else navigate(appRoute.tab.operation);
             },
             onError() {
               showMessage({ content: t('message.toastError'), status: 'error' });
