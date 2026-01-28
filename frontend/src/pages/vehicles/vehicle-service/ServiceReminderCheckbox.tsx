@@ -19,6 +19,10 @@ const ServiceReminderCheckbox: React.FC<Props> = ({ serviceType }) => {
   const { data: dataReminder } = useReminders(true);
 
   useEffect(() => {
+    setNeedReminder(false);
+  }, []);
+
+  useEffect(() => {
     if (serviceType && serviceNeedToCheck.includes(serviceType)) {
       const reminder = dataReminder?.data?.find(r => r.serviceType == serviceType);
       if (reminder) setShowReminder(false);
