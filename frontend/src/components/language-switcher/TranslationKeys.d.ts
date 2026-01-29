@@ -358,6 +358,7 @@ interface ServiceType {
   BackBrakePads: string;
   BrakeOil: string;
   Tires: string;
+  TiresRepair: string;
   Ring: string;
   SteeringRepair: string;
   HydraulicOil: string;

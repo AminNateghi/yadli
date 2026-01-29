@@ -169,6 +169,7 @@ export function serviceTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => str
         { value: 'SteeringRepair', label: t('serviceType.SteeringRepair') },
         { value: 'HydraulicOil', label: t('serviceType.HydraulicOil') },
         { value: 'Tires', label: t('serviceType.Tires') },
+        { value: 'TiresTiresRepair', label: t('serviceType.TiresRepair') },
         { value: 'Ring', label: t('serviceType.Ring') },
       ],
     },

@@ -5,8 +5,8 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
-  // url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
+  // url      = env("DATABASE_URL")
+  url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
 }
 
 enum VehicleType {
@@ -69,6 +69,7 @@ enum ServiceType {
   BackBrakePads // لنت ترمز عقب
   BrakeOil // روغن ترمز
   Tires // لاستیک
+  TiresRepair // تعمیرات لاستیک
   Ring // رینگ
 
   SteeringRepair // تعمیرات فرمان
