@@ -98,6 +98,7 @@ export function serviceTypeOptions(t: (key: NestedKeyOf<TranslationKeys>) => str
         { value: 'TimingBelt', label: t('serviceType.TimingBelt') },
         { value: 'CylinderHeadGasket', label: t('serviceType.CylinderHeadGasket') },
         { value: 'SparkPlug', label: t('serviceType.SparkPlug') },
+        { value: 'FuelAdditive', label: t('serviceType.FuelAdditive') },
       ],
     },
 

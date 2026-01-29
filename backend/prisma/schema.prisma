@@ -5,8 +5,8 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // url      = env("DATABASE_URL")
-  url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
+  url      = env("DATABASE_URL")
+  // url      = "postgresql://dev:aMin@192.168.67.28:5432/yadli_db"
 }
 
 enum VehicleType {
@@ -43,6 +43,7 @@ enum ServiceType {
   TimingBelt // تسمه تایم و دینام
   CylinderHeadGasket // واشر سرسیلندر
   SparkPlug // شمع و وایر
+  FuelAdditive // مکمل سوخت
 
   GearboxRepair // تعمیرات گیربکس
   GearboxOil // روغن گیربکس
@@ -68,12 +69,12 @@ enum ServiceType {
   FrontBrakePads // لنت ترمز جلو
   BackBrakePads // لنت ترمز عقب
   BrakeOil // روغن ترمز
-  Tires // لاستیک
-  TiresRepair // تعمیرات لاستیک
-  Ring // رینگ
 
   SteeringRepair // تعمیرات فرمان
   HydraulicOil // روغن هیدرولیک فرمان
+  Tires // لاستیک
+  TiresRepair // تعمیرات لاستیک
+  Ring // رینگ
 
   RadiatorRepair // تعمیرات رادیاتور
   AirConditioning // تعمیرات کولر و بخاری

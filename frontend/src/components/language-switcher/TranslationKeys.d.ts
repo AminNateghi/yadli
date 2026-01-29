@@ -322,6 +322,7 @@ interface ExpenseType {
 }
 
 interface ServiceType {
+  FuelAdditive: string;
   GroupEngine: string;
   GroupGearbox: string;
   GroupBody: string;

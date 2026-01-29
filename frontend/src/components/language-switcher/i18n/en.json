@@ -78,6 +78,7 @@
     "TechnicalInspection": "TechnicalInspection"
   },
   "serviceType": {
+    "FuelAdditive": "Fuel Additive",
     "GroupEngine": "Engine",
     "GroupGearbox": "Gearbox",
     "GroupBody": "Body",

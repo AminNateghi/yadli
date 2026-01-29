@@ -78,6 +78,7 @@
     "TechnicalInspection": "معاینه فنی"
   },
   "serviceType": {
+    "FuelAdditive": "مکمل سوخت",
     "GroupEngine": "موتور",
     "GroupGearbox": "گیربکس",
     "GroupBody": "بدنه",
