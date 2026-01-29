@@ -22,7 +22,7 @@ import {
 import EmptyParking from '@pages/vehicles/EmptyParking';
 import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 import ReminderDelete from './ReminderDelete';
-import { DATE_FORMAT } from '@utils/_constant';
+import { DATE_FORMAT, REGEX_SEPARATE_NUMBER, REGEX_SEPARATE_SIGN } from '@utils/_constant';
 //#endregion
 
 //#region Component
@@ -182,7 +182,12 @@ const ReminderUpdate: React.FC = () => {
               name='targetKm'
               label={t('reminderForm.byDistanceJustOne')}
             >
-              <InputNumber style={{ width: '100%' }} />
+              <InputNumber
+                style={{ width: '100%' }}
+                precision={0}
+                formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+                parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
+              />
             </Form.Item>
 
             {language == 'en' ? (
@@ -218,7 +223,12 @@ const ReminderUpdate: React.FC = () => {
               name='intervalKm'
               label={t('reminderForm.byDistance')}
             >
-              <InputNumber style={{ width: '100%' }} />
+              <InputNumber
+                style={{ width: '100%' }}
+                precision={0}
+                formatter={value => `${value}`.replace(REGEX_SEPARATE_NUMBER, ',')}
+                parser={value => value?.replace(REGEX_SEPARATE_SIGN, '') as unknown as number}
+              />
             </Form.Item>
 
             <Form.Item
