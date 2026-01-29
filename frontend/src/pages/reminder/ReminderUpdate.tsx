@@ -189,7 +189,6 @@ const ReminderUpdate: React.FC = () => {
               <Form.Item
                 label={t('reminderForm.byDate')}
                 name='targetDate'
-                rules={[{ required: true, message: t('message.required') }]}
               >
                 <DatePicker
                   style={{ width: '100%' }}
@@ -201,7 +200,6 @@ const ReminderUpdate: React.FC = () => {
               <Form.Item
                 label={t('reminderForm.byDate')}
                 name='targetDate'
-                rules={[{ required: true, message: t('message.required') }]}
               >
                 <PersianDatePicker
                   placeholder={''}
