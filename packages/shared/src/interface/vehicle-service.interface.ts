@@ -2,6 +2,7 @@ import { ID } from './base.interface.js';
 
 const ServiceTypeEnum = {
   Other: 'Other',
+  FuelAdditive: 'FuelAdditive',
   EngineRepair: 'EngineRepair',
   EngineOil: 'EngineOil',
   TimingBelt: 'TimingBelt',
@@ -29,6 +30,7 @@ const ServiceTypeEnum = {
   BackBrakePads: 'BackBrakePads',
   BrakeOil: 'BrakeOil',
   Tires: 'Tires',
+  TiresRepair: 'TiresRepair',
   Ring: 'Ring',
   SteeringRepair: 'SteeringRepair',
   HydraulicOil: 'HydraulicOil',
