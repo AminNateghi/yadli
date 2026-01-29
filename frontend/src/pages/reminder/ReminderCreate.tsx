@@ -23,6 +23,7 @@ import EmptyParking from '@pages/vehicles/EmptyParking';
 import ReminderServiceSuggestion from './ReminderServiceSuggestion';
 import ServiceTypeTires from '@components/service-type-tires/ServiceTypeTires';
 import { DATE_FORMAT } from '@utils/_constant';
+import PersianDatePicker from '@components/persian-datepicker/PersianDatePicker';
 //#endregion
 
 export interface ReminderState {
@@ -195,16 +196,25 @@ const ReminderCreate: React.FC = () => {
             >
               <InputNumber style={{ width: '100%' }} />
             </Form.Item>
-            <Form.Item
-              name='targetDate'
-              label={t('reminderForm.byDate')}
-            >
-              <DatePicker
-                style={{ width: '100%' }}
-                placeholder=''
-                format={DATE_FORMAT}
-              />
-            </Form.Item>
+            {language == 'en' ? (
+              <Form.Item
+                label={t('reminderForm.byDate')}
+                name='targetDate'
+              >
+                <DatePicker
+                  style={{ width: '100%' }}
+                  placeholder=''
+                  format={DATE_FORMAT}
+                />
+              </Form.Item>
+            ) : (
+              <Form.Item
+                label={t('reminderForm.byDate')}
+                name='targetDate'
+              >
+                <PersianDatePicker onChange={value => form.setFieldValue('targetDate', value?.date.toISOString())} />
+              </Form.Item>
+            )}
           </>
         )}
 
