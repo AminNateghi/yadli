@@ -104,22 +104,24 @@ export class ReminderService {
 
     // Enhance reminders with calculated "Remaining" and "Progress" data
     const lastTransaction = await this.lastTransaction(defaultVehicleId);
-    const result = reminders.map(r =>
-      this.calculateStatus(
-        {
-          ...r,
-          vehicleId: r.vehicleId || defaultVehicleId,
-          targetDate: r.targetDate?.toISOString()! ?? null,
-          targetKm: r.targetKm ?? 0,
-          lastServiceDate: r.lastServiceDate?.toISOString()! ?? null,
-          lastServiceKm: r.lastServiceKm ?? 0,
-          intervalDays: r.intervalDays ?? 0,
-          intervalKm: r.intervalKm ?? 0,
-          note: r.note! ?? null,
-        },
-        lastTransaction.odometer
+    const result = reminders
+      .map(r =>
+        this.calculateStatus(
+          {
+            ...r,
+            vehicleId: r.vehicleId || defaultVehicleId,
+            targetDate: r.targetDate?.toISOString()! ?? null,
+            targetKm: r.targetKm ?? 0,
+            lastServiceDate: r.lastServiceDate?.toISOString()! ?? null,
+            lastServiceKm: r.lastServiceKm ?? 0,
+            intervalDays: r.intervalDays ?? 0,
+            intervalKm: r.intervalKm ?? 0,
+            note: r.note! ?? null,
+          },
+          lastTransaction.odometer
+        )
       )
-    );
+      .sort((a, b) => b.status.kmProgress - a.status.kmProgress);
 
     return { success: true, data: result };
   }
