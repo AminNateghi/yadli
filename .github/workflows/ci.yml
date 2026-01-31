@@ -45,6 +45,9 @@ jobs:
             export MAILER_SECURE=$MAILER_SECURE
             export MAILER_AUTH_USER=$MAILER_AUTH_USER
             export MAILER_AUTH_PASSWORD=$MAILER_AUTH_PASSWORD
+            export PANEL_USERNAME=$PANEL_USERNAME
+            export PANEL_PASSWORD=$PANEL_PASSWORD
+            export PANEL_EMAIL=$PANEL_EMAIL
             source ~/.nvm/nvm.sh
 
             echo "Pull sourcecode..."
@@ -59,8 +62,10 @@ jobs:
             pnpm prisma migrate deploy --schema=./backend/prisma/schema.prisma
             pnpm nx run @yadli/shared:typecheck
             pnpm nx run @yadli/frontend:build
+            pnpm nx run @yadli/panel:build
             pnpm nx run @yadli/backend:build
-            cp -a ~/yadli_src/yadli/frontend/dist/. /var/www/html/client
+            cp -a ~/yadli_src/yadli/frontend/dist/. /var/www/client
+            cp -a ~/yadli_src/yadli/panel/dist/. /var/www/panel
 
             echo "Deployment complete!"
 
