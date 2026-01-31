@@ -19,7 +19,8 @@ const PanelFeedbackPage: React.FC = () => {
   const columns: TableColumnsType<PanelFeedbackDto> = [
     {
       title: 'Action',
-      render: (_, record) => <PanelFeedbackAnswerModal id={record.id} />,
+      render: (_, record) =>
+        record.status !== 'Responded' && record.status !== 'Closed' && <PanelFeedbackAnswerModal id={record.id} />,
     },
     {
       title: 'User Info',

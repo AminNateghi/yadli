@@ -69,7 +69,7 @@ const PanelFeedbackAnswerModal: React.FC<Props> = ({ id }) => {
       <Button
         size='small'
         color='blue'
-        variant='filled'
+        variant='outlined'
         onClick={handleShowModal}
       >
         Answer
