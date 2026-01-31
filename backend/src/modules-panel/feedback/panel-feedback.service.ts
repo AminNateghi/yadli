@@ -5,7 +5,10 @@ import type { PanelFeedbackCountDto, PanelFeedbackDto, PanelFeedbackUpdateDto } 
 
 @Injectable()
 export class PanelFeedbackService {
-  constructor(private prisma: PrismaService, private notifyService: NotificationService) {}
+  constructor(
+    private prisma: PrismaService,
+    private notifyService: NotificationService
+  ) {}
 
   async list(): Promise<PanelFeedbackDto[] | null> {
     const feedbacks = await this.prisma.feedback.findMany({
@@ -108,7 +111,7 @@ export class PanelFeedbackService {
     });
 
     // send notify to user
-    this.notifyService.notifyUser(
+    this.notifyService.sendNotificationToUser(
       user?.id!,
       user?.defaultLanguage == 'en' ? 'Your feedback has been responded' : 'به بازخورد شما پاسخ داده شده است',
       user?.defaultLanguage == 'en'

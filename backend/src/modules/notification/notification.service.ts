@@ -1,9 +1,11 @@
 import { MailerService } from '@nestjs-modules/mailer';
-import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { BaseResponse, ById, NotificationDto } from '@shared/dist';
 import { Environment } from '../../environments/environment.interface';
 import { PrismaService } from './../_orm/prisma.service';
+
+type EmailTemplate = 'notification' | 'login-by-code';
 
 @Injectable()
 export class NotificationService {
@@ -13,7 +15,7 @@ export class NotificationService {
     private configService: ConfigService<Environment>
   ) {}
 
-  async notifyUser(userId: string, title: string, message: string) {
+  async sendNotificationToUser(userId: string, title: string, message: string) {
     // Create In-App Notification
     await this.prisma.notification.create({
       data: {
@@ -81,43 +83,43 @@ export class NotificationService {
     return { success: true };
   }
 
-  async sendEmailToken(to: string, code: number, defaultLanguage: string): Promise<boolean> {
+  private async sendEmail(
+    to: string,
+    title: string,
+    content: string,
+    defaultLanguage: string,
+    template: EmailTemplate
+  ): Promise<boolean> {
     try {
       const from = this.configService.get('mailerAuthUser');
 
       await this.mailerService.sendMail({
         to: to,
         from: `Yad.li <${from}>`,
-        subject: defaultLanguage == 'en' ? 'Token Code' : 'کد ورود',
-        template: `login-by-code_${defaultLanguage}`,
+        subject: title,
+        template: `${template}_${defaultLanguage}`,
         context: {
-          code: code,
+          content: content,
         },
       });
+
       return true;
     } catch (error) {
-      Logger.error('NotificationService.sendEmailToken', error);
       return false;
     }
   }
 
-  async sendEmailNotification(to: string, title: string, defaultLanguage: string): Promise<boolean> {
-    try {
-      const from = this.configService.get('mailerAuthUser');
+  async sendEmailToken(to: string, code: number, defaultLanguage: string): Promise<boolean> {
+    const title = defaultLanguage == 'en' ? 'Token Code' : 'کد ورود';
+    return this.sendEmail(to, title, code.toString(), defaultLanguage, 'login-by-code');
+  }
 
-      await this.mailerService.sendMail({
-        to: to,
-        from: `Yad.li <${from}>`,
-        subject: defaultLanguage == 'en' ? 'Notification' : 'یادآوری',
-        template: `notification_${defaultLanguage}`,
-        context: {
-          title: title,
-        },
-      });
+  async sendEmailNotification(to: string, content: string, defaultLanguage: string): Promise<boolean> {
+    const title = defaultLanguage == 'en' ? 'Reminder' : 'یادآوری';
+    return this.sendEmail(to, title, content, defaultLanguage, 'notification');
+  }
 
-      return true;
-    } catch (error) {
-      return false;
-    }
+  async sendEmailFromAdmin(to: string, title: string, content: string, defaultLanguage: string): Promise<boolean> {
+    return this.sendEmail(to, title, content, defaultLanguage, 'notification');
   }
 }

@@ -1,5 +1,5 @@
-import { Controller, Get, Param } from '@nestjs/common';
-import type { ById } from '@shared/dist';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import type { ById, PanelUserNotificationDto } from '@shared/dist';
 import { PanelUsersService } from './panel-users.service';
 import { AuthGuard, RolesType } from '@modules/auth/jwt/roles.decorator';
 
@@ -21,5 +21,10 @@ export class PanelUsersController {
   @Get(':id')
   async view(@Param() payload: ById) {
     return this.userService.view(payload.id);
+  }
+
+  @Post('notification')
+  async notification(@Body() payload: PanelUserNotificationDto) {
+    return this.userService.notification(payload);
   }
 }

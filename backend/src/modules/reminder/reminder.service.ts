@@ -231,7 +231,7 @@ export class ReminderService {
           where: { id: reminder.id },
           data: { notificationSent: true },
         });
-        this.notifyService.notifyUser(currentUser?.id!, reminder.title, reminder.note ?? reminder.title);
+        this.notifyService.sendNotificationToUser(currentUser?.id!, reminder.title, reminder.note ?? reminder.title);
         this.notifyService.sendEmailNotification(currentUser?.email!, reminder.title, currentUser?.defaultLanguage!);
       }
     });

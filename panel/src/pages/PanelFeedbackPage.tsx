@@ -5,7 +5,7 @@ import { PanelFeedbackDto } from '@shared/dist';
 import { Divider, Table, TableColumnsType, Tag } from 'antd';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import PanelFeedbackAnswerModal from './PanelFeedbackAnwserModal';
+import PanelFeedbackAnswerModal from './components/PanelFeedbackAnwserModal';
 dayjs.extend(relativeTime);
 
 const PanelFeedbackPage: React.FC = () => {

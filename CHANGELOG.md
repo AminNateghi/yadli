@@ -4,7 +4,7 @@
 
 - 2024-06-20 First Init - NX v19, NestJS v10, Prisma v5, Angular v18
 - 2025-01-07 Migrate to NX v20
-- 2025-04-12 Change Platform to React v18, AntDesign v5
+- 2025-04-12 Change Platform from Angular to React v18, AntDesign v5
 - 2025-05-24 Migrate to NX v21
 - 2025-06-31 Migrate to NestJS v11, Prisma v6, React v19
 - 2025-07-04 Migrate to ky http client library
@@ -30,3 +30,4 @@
 - Implement Service Type Suggestion
 - Implement Calculate Tires Expire Time
 - Implement Feedback Page
+- Implement Send Message to User in AdminPanel

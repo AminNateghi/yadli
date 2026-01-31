@@ -5,17 +5,24 @@ import { Divider, Space, Table, TableColumnsType, Tag } from 'antd';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { useEffect } from 'react';
+import PanelSendNotificationModal from './components/PanelSendNotificationModal';
 dayjs.extend(relativeTime);
 
 const PanelUsersPage: React.FC = () => {
-  const { setTitle } = useHeaderBarContext();
+  const { setTitle, setRightButtons } = useHeaderBarContext();
   const { data: dataUsers, isLoading } = usePanelUsers(true);
 
   useEffect(() => {
     setTitle('Users');
+    setRightButtons(<PanelSendNotificationModal userId={null} />);
   }, []);
 
   const columns: TableColumnsType<PanelUserDto> = [
+    {
+      title: 'Action',
+      fixed: 'left',
+      render: (_, record) => <PanelSendNotificationModal userId={record.id} />,
+    },
     {
       title: '#V',
       render: (_, record) => record.vehicles?.length,
@@ -36,6 +43,7 @@ const PanelUsersPage: React.FC = () => {
     },
     {
       title: 'Email',
+      fixed: 'left',
       render: (_, record) => record.email,
     },
     {

@@ -1,4 +1,4 @@
-import { Button, Collapse, Flex, Space, Spin, Tag } from 'antd';
+import { Button, Collapse, Flex, Spin, Tag } from 'antd';
 import { CollapseProps, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -59,41 +59,42 @@ const NotificationPage: React.FC = () => {
             </Flex>
           ),
           children: notify.message ? (
-            <Flex
-              align='center'
-              justify='space-between'
-            >
-              <Space orientation='vertical'>
+            <>
+              <Flex
+                justify='space-between'
+                style={{ marginBottom: 16 }}
+              >
                 <Tag>
                   {dayjs(notify.dateTime)
                     .locale(language == 'en' ? 'en' : 'fa')
                     .toNow(true)}{' '}
                   {t('timelineTab.ago')}
                 </Tag>
-                <Typography.Text>{notify.message}</Typography.Text>
-              </Space>
 
-              {!notify.isRead ? (
-                <Button
-                  size='small'
-                  loading={isPending}
-                  onClick={() => handleMarkAsRead(notify.id)}
-                >
-                  {t('notifications.isRead')}
-                </Button>
-              ) : (
-                <Button
-                  color='red'
-                  type='primary'
-                  variant='outlined'
-                  size='small'
-                  loading={isPendingDelete}
-                  onClick={() => handleDelete(notify.id)}
-                >
-                  {t('message.delete')}
-                </Button>
-              )}
-            </Flex>
+                {!notify.isRead ? (
+                  <Button
+                    size='small'
+                    loading={isPending}
+                    onClick={() => handleMarkAsRead(notify.id)}
+                  >
+                    {t('notifications.isRead')}
+                  </Button>
+                ) : (
+                  <Button
+                    color='red'
+                    type='primary'
+                    variant='outlined'
+                    size='small'
+                    loading={isPendingDelete}
+                    onClick={() => handleDelete(notify.id)}
+                  >
+                    {t('message.delete')}
+                  </Button>
+                )}
+              </Flex>
+
+              <Typography.Text>{notify.message}</Typography.Text>
+            </>
           ) : (
             t('message.noDate')
           ),

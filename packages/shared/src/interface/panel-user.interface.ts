@@ -33,3 +33,13 @@ export interface PanelUserCountDto {
   disabled: number;
   online: number;
 }
+
+export interface PanelUserNotificationDto {
+  titleFa: string;
+  titleEn: string;
+  contentFa: string;
+  contentEn: string;
+  sendToDisabledUser: boolean;
+  sendToNotConfirmedUserEmail: boolean;
+  userId: string | null;
+}
