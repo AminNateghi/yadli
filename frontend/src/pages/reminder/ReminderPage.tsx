@@ -79,12 +79,14 @@ const ReminderPage: React.FC = () => {
               <Col flex={1}>
                 <Space orientation='vertical'>
                   <>
-                    <Text>
-                      {reminder.status.kmRemaining >= 0
-                        ? t('reminderForm.distanceReminding')
-                        : t('reminderForm.distancePassed')}{' '}
-                      {fieldAsDistance(reminder.status.kmRemaining, t)}
-                    </Text>
+                    {reminder.intervalKm! > 0 && (
+                      <Text>
+                        {reminder.status.kmRemaining >= 0
+                          ? t('reminderForm.distanceReminding')
+                          : t('reminderForm.distancePassed')}{' '}
+                        {fieldAsDistance(reminder.status.kmRemaining, t)}
+                      </Text>
+                    )}
                     {reminder.status.dueDate && reminder.status.daysRemaining! > 0 && (
                       <Text>
                         {t('reminderForm.daysReminding')} {reminder.status.daysRemaining!}
