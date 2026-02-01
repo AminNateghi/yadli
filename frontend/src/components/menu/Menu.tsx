@@ -62,7 +62,9 @@ export const Menu: React.FC = () => {
         type='text'
         onClick={() => setVisible(true)}
       >
-        <DotsIcon />
+        <Badge dot={shouldReminder || shouldFeedback || shouldNotify}>
+          <DotsIcon />
+        </Badge>
       </Button>
 
       <Drawer
@@ -78,6 +80,7 @@ export const Menu: React.FC = () => {
         >
           <Button
             type='text'
+            color={'red'}
             icon={
               <Badge dot={shouldNotify}>
                 <ChatIcon />
