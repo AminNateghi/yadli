@@ -8,12 +8,14 @@ import { useTranslation } from '@components/language-switcher/useTranslation';
 import { appRoute } from '@utils/appRouter';
 import { fieldAsLiter } from '@utils/commonUtils';
 import { useVehicleContext } from '@components/select-vehicle/VehicleContext';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import EmptyParking from './EmptyParking';
 
 const { Text } = Typography;
 
 const Vehicles: React.FC = () => {
   const navigate = useNavigate();
+  const [animationRef] = useAutoAnimate();
   const { t, tString } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setDefaultVehicle } = useVehicleContext();
@@ -114,6 +116,7 @@ const Vehicles: React.FC = () => {
     <>
       <Spin spinning={isLoading}>
         <Collapse
+          ref={animationRef}
           items={dataSource}
           expandIconPlacement='end'
         />

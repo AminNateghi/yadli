@@ -7,6 +7,7 @@ import { appRoute } from '@utils/appRouter';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useFeedbackMarkAsRead, useFeedbacks } from '@services/feedbackQuery';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import EmptyFeedback from './EmptyFeedback';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
@@ -17,6 +18,7 @@ const { Text } = Typography;
 
 const FeedbackPage: React.FC = () => {
   const navigate = useNavigate();
+  const [animationRef] = useAutoAnimate();
   const { t, tString, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
@@ -127,6 +129,7 @@ const FeedbackPage: React.FC = () => {
   return (
     <Spin spinning={isLoading}>
       <Collapse
+        ref={animationRef}
         items={dataSource}
         expandIconPlacement='end'
       />

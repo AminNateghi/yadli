@@ -19,6 +19,7 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 dayjs.extend(relativeTime);
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 
 const conicColors: ProgressProps['strokeColor'] = {
   '0%': '#87d068',
@@ -31,6 +32,7 @@ const ReportPage: React.FC = () => {
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { setNavigationVisible } = useNavigationBarContext();
   const { emptyParking } = useVehicleContext();
+  const [animationRef] = useAutoAnimate();
 
   // query
   const { data: dataReport, isLoading } = useReportSummary(true);
@@ -163,96 +165,98 @@ const ReportPage: React.FC = () => {
 
   return (
     <>
-      <SelectVehicle />
+      <div ref={animationRef}>
+        <SelectVehicle />
 
-      <Spin
-        size='large'
-        spinning={isLoading}
-        style={{ display: 'block', margin: '20px auto' }}
-      >
-        <Space
-          orientation='vertical'
-          size='middle'
-          style={{ display: 'flex', padding: '16px 0' }}
+        <Spin
+          size='large'
+          spinning={isLoading}
+          style={{ display: 'block', margin: '20px auto' }}
         >
+          <Space
+            orientation='vertical'
+            size='middle'
+            style={{ display: 'flex', padding: '16px 0' }}
+          >
+            <Card
+              size='small'
+              style={{ textAlign: 'center' }}
+            >
+              <Typography.Text strong>
+                {language == 'en'
+                  ? t('reportTab.reportFromTo')
+                      .replace('{0}', dataReport?.fromDate || '')
+                      .replace('{1}', dataReport?.toDate || '')
+                  : t('reportTab.reportFromTo')
+                      .replace('{0}', toJalaliAsLongString(dataReport?.fromDate!) || '')
+                      .replace('{1}', toJalaliAsLongString(dataReport?.toDate!) || '')}
+              </Typography.Text>
+            </Card>
+
+            {/* Cost Summary Card */}
+            <Card
+              size='small'
+              title={t('reportTab.cost')}
+            >
+              <Descriptions items={itemsCost} />
+            </Card>
+
+            {/* Distance Summary Card */}
+            <Card
+              size='small'
+              title={t('reportTab.distance')}
+            >
+              <Descriptions items={itemsDistance} />
+            </Card>
+
+            {/* Refueling Summary Card */}
+            <Card
+              size='small'
+              title={t('reportTab.refueling')}
+            >
+              <Descriptions items={itemsRefueling} />
+            </Card>
+
+            {/* Vehicle Info */}
+            <Card
+              size='small'
+              title={t('reportTab.vehicleStatus')}
+            >
+              <Descriptions items={itemsVehicleInfo} />
+            </Card>
+          </Space>
+        </Spin>
+
+        <Spin spinning={isLoadingReminder}>
           <Card
             size='small'
-            style={{ textAlign: 'center' }}
+            title={t('reminderForm.titleList')}
           >
-            <Typography.Text strong>
-              {language == 'en'
-                ? t('reportTab.reportFromTo')
-                    .replace('{0}', dataReport?.fromDate || '')
-                    .replace('{1}', dataReport?.toDate || '')
-                : t('reportTab.reportFromTo')
-                    .replace('{0}', toJalaliAsLongString(dataReport?.fromDate!) || '')
-                    .replace('{1}', toJalaliAsLongString(dataReport?.toDate!) || '')}
-            </Typography.Text>
+            <Flex
+              gap={10}
+              wrap
+              justify='space-around'
+            >
+              {dataReminders?.data?.map(reminder => (
+                <Space
+                  key={reminder.id}
+                  orientation='vertical'
+                  align='center'
+                  size={0}
+                >
+                  <Progress
+                    type='dashboard'
+                    size={95}
+                    percent={reminder.status.kmProgress}
+                    strokeColor={conicColors}
+                  />
+                  <Tag>{reminder.title}</Tag>
+                </Space>
+              ))}
+            </Flex>
           </Card>
-
-          {/* Cost Summary Card */}
-          <Card
-            size='small'
-            title={t('reportTab.cost')}
-          >
-            <Descriptions items={itemsCost} />
-          </Card>
-
-          {/* Distance Summary Card */}
-          <Card
-            size='small'
-            title={t('reportTab.distance')}
-          >
-            <Descriptions items={itemsDistance} />
-          </Card>
-
-          {/* Refueling Summary Card */}
-          <Card
-            size='small'
-            title={t('reportTab.refueling')}
-          >
-            <Descriptions items={itemsRefueling} />
-          </Card>
-
-          {/* Vehicle Info */}
-          <Card
-            size='small'
-            title={t('reportTab.vehicleStatus')}
-          >
-            <Descriptions items={itemsVehicleInfo} />
-          </Card>
-        </Space>
-      </Spin>
-
-      <Spin spinning={isLoadingReminder}>
-        <Card
-          size='small'
-          title={t('reminderForm.titleList')}
-        >
-          <Flex
-            gap={10}
-            wrap
-            justify='space-around'
-          >
-            {dataReminders?.data?.map(reminder => (
-              <Space
-                key={reminder.id}
-                orientation='vertical'
-                align='center'
-                size={0}
-              >
-                <Progress
-                  type='dashboard'
-                  size={95}
-                  percent={reminder.status.kmProgress}
-                  strokeColor={conicColors}
-                />
-                <Tag>{reminder.title}</Tag>
-              </Space>
-            ))}
-          </Flex>
-        </Card>
-      </Spin>
+        </Spin>
+      </div>
     </>
   );
 };

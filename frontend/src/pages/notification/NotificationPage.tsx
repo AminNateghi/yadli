@@ -10,9 +10,11 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 import { showMessage } from '@utils/commonUtils';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 dayjs.extend(relativeTime);
 
 const NotificationPage: React.FC = () => {
+  const [animationRef] = useAutoAnimate();
   const { t, language } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
@@ -120,6 +122,7 @@ const NotificationPage: React.FC = () => {
     <>
       <Spin spinning={isLoading}>
         <Collapse
+          ref={animationRef}
           items={dataSource}
           expandIconPlacement='end'
         />

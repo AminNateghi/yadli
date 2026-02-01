@@ -9,12 +9,14 @@ import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { fieldAsDistance } from '@utils/commonUtils';
 import { SelectVehicle } from '@components/select-vehicle/SelectVehicle';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import EmptyReminder from './EmptyReminder';
 
 const { Text } = Typography;
 
 const ReminderPage: React.FC = () => {
   const navigate = useNavigate();
+  const [animationRef] = useAutoAnimate();
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
@@ -142,6 +144,7 @@ const ReminderPage: React.FC = () => {
 
       <Spin spinning={isLoading}>
         <Collapse
+          ref={animationRef}
           items={dataSource}
           expandIconPlacement='end'
         />
