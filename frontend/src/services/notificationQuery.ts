@@ -7,6 +7,8 @@ const serviceName = 'notification';
 const endpoint = {
   url: serviceName,
   markAsRead: serviceName + '/mark-as-read',
+  markAllAsRead: serviceName + '/mark-all-as-read',
+  deleteAll: serviceName + '/delete-all',
 };
 
 export const useNotifications = (enabled: boolean) =>
@@ -25,9 +27,27 @@ export const useNotificationMarkAsRead = () =>
     },
   });
 
+export const useNotificationMarkAllAsRead = () =>
+  useMutation({
+    mutationFn: () => api.patch<BaseResponse<null>>(endpoint.markAllAsRead).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+    },
+  });
+
 export const useNotificationDelete = () =>
   useMutation({
     mutationFn: (payload: ById) => api.delete<BaseResponse<null>>(endpoint.url, { json: payload }).json(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['notification'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+    },
+  });
+
+export const useNotificationDeleteAll = () =>
+  useMutation({
+    mutationFn: () => api.delete<BaseResponse<null>>(endpoint.deleteAll).json(),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['notification'] });
       queryClient.invalidateQueries({ queryKey: ['user-profile'] });

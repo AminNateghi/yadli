@@ -461,7 +461,9 @@
   "notifications": {
     "title": "اعلان‌ها",
     "emptyMessage": "هیچ اعلانی در دسترس نیست.",
-    "isRead": "خواندم"
+    "isRead": "خواندم",
+    "markAllAsRead": "همه خوانده شده",
+    "deleteAll": "حذف همه"
   },
   "profile": {
     "title": "مشخصات کاربر",

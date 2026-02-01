@@ -31,3 +31,4 @@
 - Implement Calculate Tires Expire Time
 - Implement Feedback Page
 - Implement Send Message to User in AdminPanel
+- Implement Mark All as Read / Delete All notification

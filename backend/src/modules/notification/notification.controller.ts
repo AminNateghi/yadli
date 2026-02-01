@@ -8,7 +8,10 @@ import { NotificationService } from './notification.service';
 @AuthGuard(RolesType.User)
 @Controller('notification')
 export class NotificationController {
-  constructor(private readonly prisma: PrismaService, private notifyService: NotificationService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private notifyService: NotificationService
+  ) {}
 
   private async checkUser(userEmail: string) {
     const user = await this.prisma.user.findFirst({ where: { email: userEmail } });
@@ -22,15 +25,27 @@ export class NotificationController {
     return this.notifyService.list(currentUser.id);
   }
 
+  @Delete()
+  async delete(@CurrentUser() user: { email: string }, @Body() payload: ById) {
+    await this.checkUser(user.email);
+    return this.notifyService.delete(payload);
+  }
+
   @Patch('mark-as-read')
   async markAsRead(@CurrentUser() user: { email: string }, @Body() payload: ById) {
     await this.checkUser(user.email);
     return this.notifyService.markAsRead(payload.id);
   }
 
-  @Delete()
-  async delete(@CurrentUser() user: { email: string }, @Body() payload: ById) {
-    await this.checkUser(user.email);
-    return this.notifyService.delete(payload);
+  @Patch('mark-all-as-read')
+  async markAllAsRead(@CurrentUser() user: { email: string }) {
+    const currentUser = await this.checkUser(user.email);
+    return this.notifyService.markAllAsRead(currentUser.id);
+  }
+
+  @Delete('delete-all')
+  async deleteAll(@CurrentUser() user: { email: string }) {
+    const currentUser = await this.checkUser(user.email);
+    return this.notifyService.deleteAll(currentUser.id);
   }
 }

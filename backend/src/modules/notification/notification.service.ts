@@ -75,8 +75,27 @@ export class NotificationService {
     return { success: true };
   }
 
+  async markAllAsRead(userId: string): Promise<BaseResponse<null>> {
+    const result = await this.prisma.notification.updateMany({
+      where: { isRead: false, userId },
+      data: { isRead: true },
+    });
+
+    if (!result) throw new HttpException('Error on create!', HttpStatus.BAD_REQUEST);
+
+    return { success: true };
+  }
+
   async delete(payload: ById): Promise<BaseResponse<null>> {
     const result = await this.prisma.notification.delete({ where: { id: payload.id } });
+
+    if (!result) throw new HttpException('Error on delete!', HttpStatus.BAD_REQUEST);
+
+    return { success: true };
+  }
+
+  async deleteAll(userId: string): Promise<BaseResponse<null>> {
+    const result = await this.prisma.notification.deleteMany({ where: { isRead: true, userId } });
 
     if (!result) throw new HttpException('Error on delete!', HttpStatus.BAD_REQUEST);
 

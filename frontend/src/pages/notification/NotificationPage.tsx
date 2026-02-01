@@ -1,16 +1,23 @@
-import { Button, Collapse, Flex, Tag } from 'antd';
+import { Button, Collapse, Dropdown, Flex, MenuProps, Tag } from 'antd';
 import { CollapseProps, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
 import { useTranslation } from '@components/language-switcher/useTranslation';
 import { Menu } from '@components/menu/Menu';
-import { useNotificationDelete, useNotificationMarkAsRead, useNotifications } from '@services/notificationQuery';
+import {
+  useNotificationDelete,
+  useNotificationDeleteAll,
+  useNotificationMarkAllAsRead,
+  useNotificationMarkAsRead,
+  useNotifications,
+} from '@services/notificationQuery';
 import EmptyNotification from './EmptyNotification';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
 import { showMessage } from '@utils/commonUtils';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
+import { DotsIcon } from '@assets/icons/DotsIcon';
 dayjs.extend(relativeTime);
 
 const NotificationPage: React.FC = () => {
@@ -23,12 +30,42 @@ const NotificationPage: React.FC = () => {
   const { data: dataNotification } = useNotifications(true);
   const { mutate: serviceMarkAsRead, isPending } = useNotificationMarkAsRead();
   const { mutate: serviceDelete, isPending: isPendingDelete } = useNotificationDelete();
+  const { mutate: serviceDeleteAll, isPending: isPendingDeleteAll } = useNotificationDeleteAll();
+  const { mutate: serviceMarkAll, isPending: isPendingMarkAll } = useNotificationMarkAllAsRead();
+
+  const menuItems: MenuProps['items'] = [
+    {
+      label: t('notifications.markAllAsRead'),
+      key: 'mark-all-as-read',
+      onClick: () => serviceMarkAll(),
+    },
+
+    {
+      label: t('notifications.deleteAll'),
+      key: 'delete-all',
+      danger: true,
+      onClick: () => serviceDeleteAll(),
+    },
+  ];
 
   useEffect(() => {
     setTitle(t('notifications.title'));
     setLeftButtons(<Menu />);
-    setRightButtons(<></>);
-  }, []);
+    if (dataNotification?.data?.length! > 0) {
+      setRightButtons(
+        <Dropdown menu={{ items: menuItems }}>
+          <Button loading={isPendingDeleteAll || isPendingMarkAll}>
+            <DotsIcon
+              rotate={90}
+              size={16}
+            />
+          </Button>
+        </Dropdown>
+      );
+    } else {
+      setRightButtons(<></>);
+    }
+  }, [dataNotification]);
 
   const handleMarkAsRead = (notifyId: string) => {
     serviceMarkAsRead({ id: notifyId });

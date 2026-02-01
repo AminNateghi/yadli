@@ -461,7 +461,9 @@
   "notifications": {
     "title": "Notifications",
     "emptyMessage": "No notifications available.",
-    "isRead": "Mark as read"
+    "isRead": "Mark as read",
+    "markAllAsRead": "Mark all az read",
+    "deleteAll": "Delete all"
   },
   "profile": {
     "title": "Profile",

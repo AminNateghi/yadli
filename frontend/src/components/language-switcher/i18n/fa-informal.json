@@ -461,7 +461,9 @@
   "notifications": {
     "title": "نوتیف‌ها",
     "emptyMessage": "هیچ نوتیفی نداری.",
-    "isRead": "خوندم"
+    "isRead": "خوندم",
+    "markAllAsRead": "همه رو خوندم",
+    "deleteAll": "همه پاک شن"
   },
   "profile": {
     "title": "پروفایل",

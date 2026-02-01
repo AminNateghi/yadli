@@ -528,6 +528,8 @@ interface Notifications {
   title: string;
   emptyMessage: string;
   isRead: string;
+  markAllAsRead: string;
+  deleteAll: string;
 }
 
 interface Profile {
