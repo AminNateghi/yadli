@@ -9,6 +9,7 @@ import EmptyNotification from './EmptyNotification';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/fa';
+import { showMessage } from '@utils/commonUtils';
 dayjs.extend(relativeTime);
 
 const NotificationPage: React.FC = () => {
@@ -32,7 +33,14 @@ const NotificationPage: React.FC = () => {
   };
 
   const handleDelete = (id: string) => {
-    serviceDelete({ id: id });
+    serviceDelete(
+      { id: id },
+      {
+        onSettled: () => {
+          showMessage({ status: 'success', content: t('message.toastDelete') });
+        },
+      }
+    );
   };
 
   useEffect(() => {
