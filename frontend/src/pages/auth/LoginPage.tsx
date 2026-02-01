@@ -7,11 +7,12 @@ import { LanguageSwitcher } from '@components/language-switcher/LanguageSwitcher
 const LoginPage: React.FC = () => {
   const [email, setEmail] = useState<string>('');
   const [tokenMode, setTokenMode] = useState<boolean>(false);
-  const { setLeftButtons, setTitle } = useHeaderBarContext();
+  const { setLeftButtons, setRightButtons, setTitle } = useHeaderBarContext();
 
   useEffect(() => {
     setTitle('');
     setLeftButtons(<LanguageSwitcher type='icon' />);
+    setRightButtons(<></>);
   }, []);
 
   return (
