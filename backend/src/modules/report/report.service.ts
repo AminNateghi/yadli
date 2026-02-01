@@ -184,7 +184,7 @@ export class ReportService {
         byKm: Number(refuelingByKm.toFixed(2)),
         fillUps: fillUps,
         totalVolume: totalVolume,
-        generalAverage: Number(generalAverageLitersPer100Km.toFixed(2)),
+        generalAverage: Number(generalAverageLitersPer100Km.toFixed(1)),
         distanceBetweenFillUps: Number(distanceBetweenFillUps.toFixed(0)),
         fillUpsPerMonth: Number(fillUpsPerMonth.toFixed(1)),
       },
