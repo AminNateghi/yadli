@@ -1,4 +1,4 @@
-import { Button, Collapse, Flex, Space, Spin, Tag, Typography } from 'antd';
+import { Button, Collapse, Divider, Flex, Space, Spin, Tag, Typography } from 'antd';
 import type { CollapseProps } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -67,17 +67,7 @@ const FeedbackPage: React.FC = () => {
                 orientation='vertical'
                 style={{ width: '100%' }}
               >
-                <Flex
-                  align='center'
-                  justify='space-between'
-                >
-                  <Tag>
-                    {dayjs(item.createdAt)
-                      .locale(language == 'en' ? 'en' : 'fa')
-                      .toNow(true)}{' '}
-                    {t('timelineTab.ago')}
-                  </Tag>
-
+                <Flex justify='flex-end'>
                   {item.response && item.status !== 'Closed' && (
                     <Button
                       size='small'
@@ -89,9 +79,31 @@ const FeedbackPage: React.FC = () => {
                   )}
                 </Flex>
                 {item.response ? (
-                  <Space orientation='vertical'>
-                    <Text>{item.response}</Text>
-                  </Space>
+                  <>
+                    <Space orientation='vertical'>
+                      <Text>
+                        <Tag>
+                          {dayjs(item.createdAt)
+                            .locale(language == 'en' ? 'en' : 'fa')
+                            .toNow(true)}{' '}
+                          {t('timelineTab.ago')}
+                        </Tag>
+                      </Text>
+                      <Text>{item.feedback}</Text>
+                    </Space>
+                    <Divider size='small' />
+                    <Space orientation='vertical'>
+                      <Text>
+                        <Tag>
+                          {dayjs(item.updatedAt)
+                            .locale(language == 'en' ? 'en' : 'fa')
+                            .toNow(true)}{' '}
+                          {t('timelineTab.ago')}
+                        </Tag>
+                      </Text>
+                      <Text>{item.response}</Text>
+                    </Space>
+                  </>
                 ) : (
                   <Text type='secondary'>{t('feedback.noResponse')}</Text>
                 )}
