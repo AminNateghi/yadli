@@ -134,3 +134,43 @@ img {
   -ms-user-select: none; /* Internet Explorer/Edge */
   user-select: none; /* Non-prefixed version */
 }
+
+.transition-group {
+  display: grid;
+  grid-template-areas: 'main';
+  overflow: hidden;
+  width: 100%;
+}
+
+.page-step {
+  grid-area: main;
+  width: 100%;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out forwards;
+  z-index: 2;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-in-out forwards;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

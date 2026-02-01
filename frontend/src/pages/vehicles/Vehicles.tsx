@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Col, Collapse, CollapseProps, Divider, Flex, Row, Space, Spin, Tag, Typography } from 'antd';
+import { Button, Col, Collapse, CollapseProps, Divider, Flex, Row, Space, Tag, Typography } from 'antd';
 import { useNavigate } from 'react-router';
 import { Menu } from '@components/menu/Menu';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -22,7 +22,7 @@ const Vehicles: React.FC = () => {
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // queries
-  const { data, isLoading } = useVehicles();
+  const { data } = useVehicles();
   const { mutateAsync: saveDefault, isPending } = useVehicleDefaultUpdate();
 
   useEffect(() => {
@@ -113,15 +113,11 @@ const Vehicles: React.FC = () => {
   }
 
   return (
-    <>
-      <Spin spinning={isLoading}>
-        <Collapse
-          ref={animationRef}
-          items={dataSource}
-          expandIconPlacement='end'
-        />
-      </Spin>
-    </>
+    <Collapse
+      ref={animationRef}
+      items={dataSource}
+      expandIconPlacement='end'
+    />
   );
 };
 

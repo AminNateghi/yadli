@@ -72,6 +72,7 @@ const AppRoutes: React.FC = () => {
   return (
     <BrowserRouter>
       <NavigationSetter />
+
       <Routes>
         <Route>
           <Route

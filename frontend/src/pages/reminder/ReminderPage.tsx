@@ -1,5 +1,5 @@
 import { useReminders } from '@services/reminderQuery';
-import { Button, Col, Collapse, Flex, Progress, Row, Space, Spin, Tag, Typography } from 'antd';
+import { Button, Col, Collapse, Flex, Progress, Row, Space, Tag, Typography } from 'antd';
 import type { CollapseProps, ProgressProps } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -142,13 +142,11 @@ const ReminderPage: React.FC = () => {
     <>
       <SelectVehicle />
 
-      <Spin spinning={isLoading}>
-        <Collapse
-          ref={animationRef}
-          items={dataSource}
-          expandIconPlacement='end'
-        />
-      </Spin>
+      <Collapse
+        ref={animationRef}
+        items={dataSource}
+        expandIconPlacement='end'
+      />
     </>
   );
 };

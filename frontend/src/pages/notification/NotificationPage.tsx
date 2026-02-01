@@ -1,4 +1,4 @@
-import { Button, Collapse, Flex, Spin, Tag } from 'antd';
+import { Button, Collapse, Flex, Tag } from 'antd';
 import { CollapseProps, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useHeaderBarContext } from '@components/header-bar/HeaderBarContext';
@@ -20,7 +20,7 @@ const NotificationPage: React.FC = () => {
   const [dataSource, setDataSource] = useState<CollapseProps['items']>([]);
 
   // query
-  const { data: dataNotification, isLoading } = useNotifications(true);
+  const { data: dataNotification } = useNotifications(true);
   const { mutate: serviceMarkAsRead, isPending } = useNotificationMarkAsRead();
   const { mutate: serviceDelete, isPending: isPendingDelete } = useNotificationDelete();
 
@@ -119,15 +119,11 @@ const NotificationPage: React.FC = () => {
   }
 
   return (
-    <>
-      <Spin spinning={isLoading}>
-        <Collapse
-          ref={animationRef}
-          items={dataSource}
-          expandIconPlacement='end'
-        />
-      </Spin>
-    </>
+    <Collapse
+      ref={animationRef}
+      items={dataSource}
+      expandIconPlacement='end'
+    />
   );
 };
 
