@@ -25,8 +25,8 @@ export const useHeaderBarContext = () => {
 
 export const HeaderBarProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [title, setTitle] = useState<string>('');
-  const [leftButtons, setLeftButtons] = useState<React.JSX.Element | null>(null);
-  const [rightButtons, setRightButtons] = useState<React.JSX.Element | null>(null);
+  const [leftButtons, setLeftButtons] = useState<React.JSX.Element | null>(<></>);
+  const [rightButtons, setRightButtons] = useState<React.JSX.Element | null>(<></>);
   const [backUrl, setBackUrl] = useState<string | undefined>('');
   const [shouldNotify, setShouldNotify] = useState<boolean>(false);
 

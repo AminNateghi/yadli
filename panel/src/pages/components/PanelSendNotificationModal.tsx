@@ -61,7 +61,7 @@ const PanelSendNotificationModal: React.FC<Props> = ({ userId }) => {
         variant='outlined'
         onClick={handleShowModal}
       >
-        {userId ? 'Message' : 'Send Message To All'}
+        {userId ? 'Meg' : 'Message To All'}
       </Button>
 
       <Modal

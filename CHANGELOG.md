@@ -32,3 +32,21 @@
 - Implement Feedback Page
 - Implement Send Message to User in AdminPanel
 - Implement Mark All as Read / Delete All notification
+
+- 🆕 New feature
+- 🐞 Bug fix
+- 📝 Site / documentation improvement
+- 📽️ Demo improvement
+- 💄 Component style improvement
+- 🤖 TypeScript definition improvement
+- 📦 Bundle size optimization
+- ⚡️ Performance optimization
+- ⭐️ Feature enhancement
+- 🌐 Internationalization
+- ⚒️ Refactoring
+- 🎨 Code style optimization
+- ✅ Test Case
+- 🔀 Branch merge
+- ⏩ Workflow
+- ⌨️ Accessibility improvement
+- ❓ Other (about what?)

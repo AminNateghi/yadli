@@ -6,14 +6,17 @@ import { Divider, Table, TableColumnsType, Tag } from 'antd';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import PanelFeedbackAnswerModal from './components/PanelFeedbackAnwserModal';
+import { Menu } from '@components/Menu';
 dayjs.extend(relativeTime);
 
 const PanelFeedbackPage: React.FC = () => {
-  const { setTitle } = useHeaderBarContext();
+  const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
   const { data: dataFeedbacks, isLoading } = usePanelFeedbacks(true);
 
   useEffect(() => {
     setTitle('Feedbacks');
+    setLeftButtons(<Menu />);
+    setRightButtons(<></>);
   }, []);
 
   const columns: TableColumnsType<PanelFeedbackDto> = [

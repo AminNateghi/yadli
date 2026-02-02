@@ -1,20 +1,24 @@
 import { useHeaderBarContext } from '@components/HeaderBarContext';
 import { usePanelUsers } from '@services/userQuery';
 import { PanelUserDto, PanelVehicleDto } from '@shared/dist';
-import { Divider, Space, Table, TableColumnsType, Tag } from 'antd';
+import { Divider, Flex, Space, Table, TableColumnsType, Tag, Typography } from 'antd';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { useEffect } from 'react';
 import PanelSendNotificationModal from './components/PanelSendNotificationModal';
+import { Menu } from '@components/Menu';
 dayjs.extend(relativeTime);
 
+const { Text } = Typography;
+
 const PanelUsersPage: React.FC = () => {
-  const { setTitle, setRightButtons } = useHeaderBarContext();
+  const { setTitle, setRightButtons, setLeftButtons } = useHeaderBarContext();
   const { data: dataUsers, isLoading } = usePanelUsers(true);
 
   useEffect(() => {
     setTitle('Users');
     setRightButtons(<PanelSendNotificationModal userId={null} />);
+    setLeftButtons(<Menu />);
   }, []);
 
   const columns: TableColumnsType<PanelUserDto> = [
@@ -43,20 +47,21 @@ const PanelUsersPage: React.FC = () => {
     },
     {
       title: 'Email',
-      fixed: 'left',
-      render: (_, record) => record.email,
-    },
-    {
-      title: 'Email Confirmed?',
-      render: (_, record) => (record.emailConfirmed ? 'Yes' : 'No'),
+      render: (_, record) => (
+        <Flex justify='space-between'>
+          <Text>{record.email}</Text>
+          <Text>{record.emailConfirmed ? '✔️' : '❌'}</Text>
+        </Flex>
+      ),
     },
     {
       title: 'Mobile',
-      render: (_, record) => record.mobile,
-    },
-    {
-      title: 'Mobile Confirmed?',
-      render: (_, record) => (record.mobileConfirmed ? 'Yes' : 'No'),
+      render: (_, record) => (
+        <Flex justify='space-between'>
+          <Text>{record.mobile}</Text>
+          <Text>{record.mobileConfirmed ? '✔️' : '❌'}</Text>
+        </Flex>
+      ),
     },
     {
       title: 'Disabled?',
