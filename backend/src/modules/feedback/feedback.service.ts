@@ -10,7 +10,7 @@ export class FeedbackService {
     const feedbacks = await this.prisma.feedback.findMany({
       where: { userId: userId },
       orderBy: {
-        createdAt: 'asc',
+        createdAt: 'desc',
       },
     });
 
