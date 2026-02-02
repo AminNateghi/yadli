@@ -9,6 +9,7 @@ import { Button, Form, Input, Spin } from 'antd';
 import { showMessage } from '@utils/commonUtils';
 import { appRoute } from '@utils/appRouter';
 import { UserResponseDto } from '@shared/dist';
+import { useNavigationBarContext } from '@components/navigation-bar/NavigationContext';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import NotifyButton from '@components/menu/NotifyButton';
 import 'dayjs/locale/fa';
@@ -18,6 +19,7 @@ const ProfilePage: React.FC = () => {
   const navigate = useNavigateFunction();
   const { t } = useTranslation();
   const { setTitle, setLeftButtons, setRightButtons } = useHeaderBarContext();
+  const { setNavigationVisible } = useNavigationBarContext();
 
   const [form] = Form.useForm<UserResponseDto>();
 
@@ -29,6 +31,7 @@ const ProfilePage: React.FC = () => {
     setTitle(t('profile.title'));
     setLeftButtons(<Menu />);
     setRightButtons(<NotifyButton />);
+    setNavigationVisible(false);
   }, []);
 
   useEffect(() => {

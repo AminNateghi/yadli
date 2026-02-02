@@ -80,20 +80,20 @@ const FeedbackPage: React.FC = () => {
                     </Button>
                   )}
                 </Flex>
+                <Space orientation='vertical'>
+                  <Text>
+                    <Tag>
+                      {dayjs(item.createdAt)
+                        .locale(language == 'en' ? 'en' : 'fa')
+                        .toNow(true)}{' '}
+                      {t('timelineTab.ago')}
+                    </Tag>
+                  </Text>
+                  <Text>{item.feedback}</Text>
+                </Space>
+                <Divider size='small' />
                 {item.response ? (
                   <>
-                    <Space orientation='vertical'>
-                      <Text>
-                        <Tag>
-                          {dayjs(item.createdAt)
-                            .locale(language == 'en' ? 'en' : 'fa')
-                            .toNow(true)}{' '}
-                          {t('timelineTab.ago')}
-                        </Tag>
-                      </Text>
-                      <Text>{item.feedback}</Text>
-                    </Space>
-                    <Divider size='small' />
                     <Space orientation='vertical'>
                       <Text>
                         <Tag>
