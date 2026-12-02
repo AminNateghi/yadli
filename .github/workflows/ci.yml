@@ -2,8 +2,8 @@ name: Yadli CI/CD
 
 on:
   push:
-    branches:
-      - main
+    tags:
+      - "v*"
 
 jobs:
   deploy:
