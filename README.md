@@ -4,13 +4,13 @@ Web-based vehicle management application featuring user registration, unlimited 
 
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/t/AminNateghi/yadli)
 [![Architecture diagram](https://img.shields.io/badge/Architecture-Diagram-bf81fd)](https://gitdiagram.com/aminnateghi/yadli?utm_source=readme&utm_medium=badge)
-![NestJS](https://img.shields.io/badge/-NestJS-E65747)&nbsp;
-![ReactJS](https://img.shields.io/badge/-React-90DCCA)&nbsp;
-![TypeScript](https://img.shields.io/badge/-TypeScript-2f74c0)&nbsp;
-![Postgres](https://img.shields.io/badge/-Postgres-3446eb)&nbsp;
-![PrismaJS](https://img.shields.io/badge/-Prisma-194506)&nbsp;
-![NXJS](https://img.shields.io/badge/-NX-F5C46B)&nbsp;
-![AntDesign](https://img.shields.io/badge/-AntDesign-FF7171)&nbsp;
+![NestJS](https://img.shields.io/badge/-NestJS-E65747?style=flat&logo=nestjs&logoColor=white)&nbsp;
+![ReactJS](https://img.shields.io/badge/-React-90DCCA?style=flat&logo=react&logoColor=black)&nbsp;
+![TypeScript](https://img.shields.io/badge/-TypeScript-2f74c0?style=flat&logo=typescript&logoColor=white)&nbsp;
+![Postgres](https://img.shields.io/badge/-Postgres-3446eb?style=flat&logo=postgresql&logoColor=white)&nbsp;
+![PrismaJS](https://img.shields.io/badge/-Prisma-194506?style=flat&logo=prisma&logoColor=white)&nbsp;
+![NXJS](https://img.shields.io/badge/-NX-F5C46B?style=flat&logo=nx&logoColor=black)&nbsp;
+![AntDesign](https://img.shields.io/badge/-AntDesign-FF7171?style=flat&logo=antdesign&logoColor=white)&nbsp;
 
 ## Requirements on Local
 
