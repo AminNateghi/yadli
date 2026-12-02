@@ -1,12 +1,37 @@
-# Yad.li
+# Yadli
 
-## Build shared library
+Web-based vehicle management application featuring user registration, unlimited vehicle registration, logging of services and refueling, expense tracking, and multilingual support. Includes an administration panel for the system administrator.
+
+![GitHub commit activity](https://img.shields.io/github/commit-activity/t/AminNateghi/yadli)
+[![Architecture diagram](https://img.shields.io/badge/Architecture-Diagram-bf81fd)](https://gitdiagram.com/aminnateghi/yadli?utm_source=readme&utm_medium=badge)
+![NestJS](https://img.shields.io/badge/-NestJS-E65747)&nbsp;
+![ReactJS](https://img.shields.io/badge/-React-90DCCA)&nbsp;
+![TypeScript](https://img.shields.io/badge/-TypeScript-2f74c0)&nbsp;
+![Postgres](https://img.shields.io/badge/-Postgres-3446eb)&nbsp;
+![PrismaJS](https://img.shields.io/badge/-Prisma-194506)&nbsp;
+![NXJS](https://img.shields.io/badge/-NX-F5C46B)&nbsp;
+![AntDesign](https://img.shields.io/badge/-AntDesign-FF7171)&nbsp;
+
+## Requirements on Local
+
+- Node LTS + `pnpm` or `npm`
+- Postgres database
+
+## Quick start
+
+Installing packages
+
+```sh
+pnpm install
+```
 
 Run all projects:
 
 ```sh
 pnpm nx run-many -t serve -p panel frontend backend
 ```
+
+## Executed separately
 
 shared library:
 
@@ -27,6 +52,8 @@ backend:
 pnpm nx run @yadli/backend:serve --no-tui
 ```
 
+## Database migration
+
 prisma generate:
 
 ```sh
@@ -44,5 +71,7 @@ prisma v6
 ```sh
 pnpm prisma migrate dev --schema=./backend/prisma/schema.prisma
 ```
+
+## Icons used
 
 icons: https://www.svgrepo.com/collection/solar-line-duotone-icons/
