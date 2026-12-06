@@ -3,9 +3,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { VitePWA } from 'vite-plugin-pwa';
+import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 
 export default defineConfig(() => ({
-  root: __dirname,
+  root: import.meta.dirname,
   cacheDir: '../node_modules/.vite/frontend',
   server: {
     port: 4200,
@@ -36,17 +37,17 @@ export default defineConfig(() => ({
           },
         ],
       },
-    }),
+    }), nxReadySignal(),
   ],
   preserveSymlinks: true,
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@components': path.resolve(__dirname, './src/components'),
-      '@pages': path.resolve(__dirname, './src/pages'),
-      '@services': path.resolve(__dirname, './src/services'),
-      '@assets': path.resolve(__dirname, './src/assets'),
-      '@utils': path.resolve(__dirname, './src/utils'),
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@components': path.resolve(import.meta.dirname, './src/components'),
+      '@pages': path.resolve(import.meta.dirname, './src/pages'),
+      '@services': path.resolve(import.meta.dirname, './src/services'),
+      '@assets': path.resolve(import.meta.dirname, './src/assets'),
+      '@utils': path.resolve(import.meta.dirname, './src/utils'),
     },
   },
   build: {

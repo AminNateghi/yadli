@@ -8,14 +8,6 @@
     ],
     "targets": {
       "e2e": {
-        "executor": "@nx/jest:jest",
-        "outputs": [
-          "{projectRoot}/test-output/jest/coverage"
-        ],
-        "options": {
-          "jestConfig": "backend-e2e/jest.config.ts",
-          "passWithNoTests": true
-        },
         "dependsOn": [
           "@yadli/backend:build",
           "@yadli/backend:serve"

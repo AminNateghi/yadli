@@ -56,3 +56,9 @@ backend/src/modules/_orm/generated/*
 
 .npmrc
 dev-dist
+
+.claude/worktrees
+.claude/settings.local.json
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs

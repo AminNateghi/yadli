@@ -26,7 +26,7 @@ export class ExpenseService {
       success: true,
       data: {
         id: result.id,
-        dateTime: result.dateTime.toISOString(),
+        dateTime: result.dateTime,
         vehicleId: result.vehicleId!,
         expense: result.expense!,
         odometer: result.odometer,

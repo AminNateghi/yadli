@@ -21,7 +21,7 @@ export class ServiceService {
       success: true,
       data: {
         id: resultHistory.id,
-        dateTime: resultHistory.dateTime.toISOString(),
+        dateTime: resultHistory.dateTime,
         vehicleId: resultHistory.vehicleId!,
         service: resultHistory.service!,
         odometer: resultHistory.odometer!,

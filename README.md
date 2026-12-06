@@ -14,7 +14,7 @@ Web-based vehicle management application featuring user registration, unlimited 
 
 ## Requirements on Local
 
-- Node LTS + `pnpm` or `npm`
+- Node.js 20.19+ or 22.12+ (Node LTS) + `pnpm` or `npm`
 - Postgres database
 
 ## Quick start

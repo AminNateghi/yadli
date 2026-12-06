@@ -37,7 +37,8 @@
       "@shared/*": [
         "../../packages/shared/*"
       ]
-    }
+    },
+    "ignoreDeprecations": "6.0"
   },
   "exclude": [
     "out-tsc",

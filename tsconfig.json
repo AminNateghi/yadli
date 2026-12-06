@@ -18,5 +18,8 @@
     {
       "path": "./panel"
     }
-  ]
+  ],
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0"
+  }
 }

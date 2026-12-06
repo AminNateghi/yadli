@@ -37,7 +37,11 @@ const ExpenseUpdate: React.FC = () => {
 
   useEffect(() => {
     if (dataSource?.success) {
-      form.setFieldsValue({ ...dataSource.data, dateTime: dayjs(dataSource.data?.dateTime) });
+      form.setFieldsValue({
+        ...dataSource.data,
+        // Ant Design's DatePicker works with Dayjs values, while the shared DTO types the date as Date.
+        dateTime: dayjs(dataSource.data?.dateTime) as unknown as Date,
+      });
     }
   }, [dataSource]);
 

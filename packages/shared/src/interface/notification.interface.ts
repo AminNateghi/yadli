@@ -12,3 +12,7 @@ export interface NotificationDto {
   type: NotificationType;
   dateTime: string;
 }
+
+export interface ShouldNotificationDto {
+  shouldNotification: boolean;
+}
