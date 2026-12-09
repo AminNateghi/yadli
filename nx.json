@@ -72,18 +72,6 @@
           "targetName": "typecheck"
         }
       }
-    },
-    {
-      "plugin": "@nx/vitest",
-      "options": {
-        "testTargetName": "test"
-      }
-    },
-    {
-      "plugin": "@nx/jest/plugin",
-      "options": {
-        "targetName": "e2e"
-      }
     }
   ],
   "generators": {
@@ -105,5 +93,6 @@
   },
   "affected": {
     "legacy": true
-  }
+  },
+  "analytics": false
 }
