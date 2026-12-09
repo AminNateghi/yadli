@@ -1,5 +1,7 @@
 # Yadli
 
+`This project is no longer being updated.`
+
 Web-based vehicle management application featuring user registration, unlimited vehicle registration, logging of services and refueling, expense tracking, and multilingual support. Includes an administration panel for the system administrator.
 
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/t/AminNateghi/yadli)
